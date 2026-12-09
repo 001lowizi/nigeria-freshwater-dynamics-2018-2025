@@ -1,0 +1,154 @@
+{
+  "root_status": 200,
+  "root_id": "cdse-stac",
+  "root_links": [
+    {
+      "rel": "self",
+      "href": "https://stac.dataspace.copernicus.eu/v1/"
+    },
+    {
+      "rel": "root",
+      "href": "https://stac.dataspace.copernicus.eu/v1/"
+    },
+    {
+      "rel": "data",
+      "href": "https://stac.dataspace.copernicus.eu/v1/collections"
+    },
+    {
+      "rel": "conformance",
+      "href": "https://stac.dataspace.copernicus.eu/v1/conformance"
+    },
+    {
+      "rel": "search",
+      "href": "https://stac.dataspace.copernicus.eu/v1/search"
+    },
+    {
+      "rel": "search",
+      "href": "https://stac.dataspace.copernicus.eu/v1/search"
+    },
+    {
+      "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+      "href": "https://stac.dataspace.copernicus.eu/v1/queryables"
+    },
+    {
+      "rel": "service-desc",
+      "href": "https://stac.dataspace.copernicus.eu/v1/api"
+    },
+    {
+      "rel": "service-doc",
+      "href": "https://stac.dataspace.copernicus.eu/v1/api.html"
+    }
+  ],
+  "followed": [
+    {
+      "rel": "data",
+      "href": "https://stac.dataspace.copernicus.eu/v1/collections",
+      "status": 200,
+      "keys": [
+        "collections",
+        "links",
+        "numberMatched",
+        "numberReturned"
+      ],
+      "collections": [
+        "ccm-atmospheric-ch4-hr",
+        "ccm-atmospheric-ch4-mr",
+        "ccm-atmospheric-rad-vhr",
+        "ccm-hyperspectral-ref-hr",
+        "ccm-hyperspectral-ref-vhr",
+        "ccm-optical",
+        "ccm-sar",
+        "ccm-thermal-lst-hr",
+        "ccm-thermal-lst-mr",
+        "clms_ba_global_300m_daily_v3_cog"
+      ]
+    },
+    {
+      "rel": "conformance",
+      "href": "https://stac.dataspace.copernicus.eu/v1/conformance",
+      "status": 200,
+      "keys": [
+        "conformsTo"
+      ]
+    },
+    {
+      "rel": "search",
+      "href": "https://stac.dataspace.copernicus.eu/v1/search",
+      "status": 400,
+      "keys": [
+        "detail"
+      ]
+    },
+    {
+      "rel": "search",
+      "href": "https://stac.dataspace.copernicus.eu/v1/search",
+      "status": 400,
+      "keys": [
+        "detail"
+      ]
+    },
+    {
+      "rel": "http://www.opengis.net/def/rel/ogc/1.0/queryables",
+      "href": "https://stac.dataspace.copernicus.eu/v1/queryables",
+      "status": 200,
+      "keys": [
+        "$id",
+        "type",
+        "title",
+        "$schema",
+        "properties",
+        "additionalProperties"
+      ]
+    },
+    {
+      "rel": "service-desc",
+      "href": "https://stac.dataspace.copernicus.eu/v1/api",
+      "status": 200,
+      "keys": [
+        "openapi",
+        "info",
+        "servers",
+        "paths",
+        "components"
+      ]
+    },
+    {
+      "rel": "service-doc",
+      "href": "https://stac.dataspace.copernicus.eu/v1/api.html",
+      "status": 200,
+      "body_head": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <link type=\"text/css\" rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css\">\n    <link rel=\"shortcut icon\" href=\"https://fastapi.tiangolo.com/img/favicon.png\">\n    <title>Copernicus Data Space Ecosystem (CDSE) asset-level"
+    }
+  ],
+  "odata_variants": [
+    {
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1.0/Products?$top=1&$count=true",
+      "status": 404,
+      "body_head": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1.0",
+      "status": 404,
+      "body_head": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "url": "https://zipper.dataspace.copernicus.eu/odata/v1.0/Products?$top=1",
+      "status": 404,
+      "body_head": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+    },
+    {
+      "url": "https://catalogue.dataspace.copernicus.eu/Products?$top=1",
+      "status": 404,
+      "body_head": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+    },
+    {
+      "url": "https://catalogue.dataspace.copernicus.eu/api/Products?$top=1",
+      "status": 404,
+      "body_head": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+    },
+    {
+      "url": "https://catalogue.dataspace.copernicus.eu/stac/search?limit=1",
+      "status": 400,
+      "body_head": "{\"detail\":{\"code\":\"CollectionInQuerryIsMissingError\",\"message\":\"Search requests require at least one collection. Please provide the 'collections' parameter.\"}}"
+    }
+  ]
+}

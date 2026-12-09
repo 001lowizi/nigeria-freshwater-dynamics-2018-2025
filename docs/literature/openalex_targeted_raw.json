@@ -1,0 +1,1731 @@
+{
+  "nigeria_wetland": {
+    "query": "wetland mapping Nigeria",
+    "meta_count": 2,
+    "items": [
+      {
+        "title": "Wetland mapping at 10 m resolution reveals fragmentation in southern Nigeria",
+        "year": 2023,
+        "doi": "https://doi.org/10.1007/s11273-023-09919-2",
+        "venue": "Wetlands Ecology and Management",
+        "cited_by": 21,
+        "authors": [
+          "Sani Idris Garba",
+          "S. K. Ebmeier",
+          "Jean‐François Bastin",
+          "Danilo Mollicone",
+          "Joseph Holden"
+        ],
+        "abstract": "Wetland ecosystems play key roles in global biogeochemical cycling, but their spatial extent and connectivity is often not well known. Here, we detect the spatial coverage and type of wetlands at 10 m resolution across southern Nigeria (total area: 147,094 km2), thought to be one of the most wetland-rich areas of Africa. We use Sentinel-1 and Sentinel-2 imagery supported by 1500 control points for algorithm training and validation. We estimate that the swamps, marshes, mangroves, and shallow water wetlands of southern Nigeria cover 29,924 km2 with 2% uncertainty of 460 km2. We found larger mangrove and smaller marsh extent than suggested by earlier, coarser spatial resolution studies. Average continuous wetland patch areas were 120, 11, 55 and 13 km2 for mangrove, marsh, swamp, and shallow water respectively. Our final map with 10 m pixels captures small patches of wetland which may not have been observed in earlier mapping exercises, with 20% of wetland patches being < 1 km2; these were clustered around urban centres, suggesting anthropogenic wetland fragmentation. Our approach fills a knowledge gap between very local (< 400 km2) studies reliant on field studies and aerial photos, and low resolution (> 250 m pixel dimensions) global wetland datasets and provides data critical for both improving land-surface climate models and for wetland conservation."
+      },
+      {
+        "title": "Electrical resistivity imaging and multichannel analysis of surface waves for mapping the subsurface of a Wetland Area of Lagos, Nigeria",
+        "year": 2021,
+        "doi": "https://doi.org/10.1080/20909977.2021.1927427",
+        "venue": "NRIAG Journal of Astronomy and Geophysics",
+        "cited_by": 16,
+        "authors": [
+          "Charles Chinedu Uwaezuoke",
+          "Kehinde Saheed Ishola",
+          "Elijah Adebowale Ayolabi"
+        ],
+        "abstract": "Electrical resistivity imaging (ERI) and Multichannel Analysis of Surface Waves (MASW) surveys were carried out over a reclaimed wetland area of University of Lagos, Nigeria. The main purpose of the geophysical surveys was to characterise the site for better understanding of the subsurface conditions before building construction is carried out. For this purpose, seven traverses were established for electrical resistivity and surface waves measurements. The PASI resistivity metre was used for the ERI surveys with minimum electrode spacing of 5 m using the Wenner array. The MASW measurements were carried out using Terraloc seismograph with 24 channel 4.5 Hz vertical component geophones. The results of the ERI surveys show that the subsurface strata are composed of peat/organic materials with resistivity values of (0.7– 3) Ω-m, silty clay having resistivity values of (5– 50) Ω-m and sandy clay sediments of resistivity between (51– 105) Ω-m, all were mapped at different depths. Also, the shear wave velocity models from MASW measurements show that three zones were clearly mapped. These zones are the low shear strength strata of peat/organic materials with Vs between (25– 70) m/s, silty clay with Vs ranges between (70– 120) m/s and sandy clay of Vs ranging from (120– 150) m/s. The combined approach has helped to better define the interface between layers, their thicknesses and consistency of each stratum. Thus, moderate to very strong correlations between the measured resistivity and velocity and the boreholes drilled were achieved. The regression models obtained compared reasonably well for all the traverses. The engineering implication of the geological units mapped is that the site is characterised with weak/incompetent materials not suitable for hosting the foundation of especially massive engineering structures. Hence, deep foundation through pilling to the competent layer is to be giving consideration or soils improvement techniques can be employed for the stabilisation of the soils."
+      }
+    ]
+  },
+  "nigeria_surface_water": {
+    "query": "surface water Nigeria",
+    "meta_count": 624,
+    "items": [
+      {
+        "title": "Occurrence, seasonal variation and human exposure to pharmaceuticals and personal care products in surface water, groundwater and drinking water in Lagos State, Nigeria",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.emcon.2020.02.004",
+        "venue": "Emerging contaminants",
+        "cited_by": 301,
+        "authors": [
+          "Anekwe Jennifer Ebele",
+          "Temilola O. Oluseyi",
+          "Daniel S. Drage",
+          "Stuart Harrad",
+          "Mohamed Abou‐Elwafa Abdallah"
+        ],
+        "abstract": "The occurrence of 28 pharmaceuticals and personal care products (PPCPs) was investigated in 17 surface water samples (rivers, canals, and lagoons), 12 groundwater samples (wells and boreholes, which can also be consumed for drinking) and 8 drinking water samples (bottles and sachets) during dry and rainy seasons in Lagos state, Nigeria. The most prevalent compound detected in all samples was amoxicillin (an antibiotic) at median concentrations of 1614, 238 and 358 ng/L in surface water, ground water and drinking water, respectively. This is of concern due to potential impact on development of antibiotic-resistant microbial strains. Other frequently-detected compounds include acetaminophen, nicotine, ibuprofen, and codeine with detection frequencies of more than 70%. Investigation of seasonal variability revealed that glyburide, caffeine, naproxen and diclofenac concentrations were significantly (P < 0.05) higher during the dry season (winter), while Nicotine and Codeine levels were higher during the rainy season (summer). The factors influencing such seasonal variability include: dilution by extensive rainfall, agricultural activity (for nicotine) and usage patterns of pharmaceuticals among the local community. Measured concentrations in drinking water samples were used to assess inadvertent human exposure to PPCPs in Nigerian adults. Results revealed average daily exposures of 81, 14 and 3 ng ƩPPCPs/kg BW/day via drinking borehole, sachet water and bottled water, respectively. While there exists no health-based limit value (HBLV) for chronic exposure to mixtures of PPCPs, our results raise concern and warrant further investigation of the potential health implications of such unintended PPCPs exposure."
+      },
+      {
+        "title": "Salinity, Dissolved Oxygen, pH and Surface Water Temperature Conditions in Nkoro River, Niger Delta, Nigeria",
+        "year": 2010,
+        "doi": null,
+        "venue": "Advance Journal of Food Science and Technology",
+        "cited_by": 283,
+        "authors": [
+          "J. F. N. Abowei"
+        ],
+        "abstract": "Salinity, dissolved oxygen, pH and surface water temperature conditions in Nkoro River, in the Niger Delta area of Nigeria was studied for a period of one year (January - December 2008). The response of estuarine fishes to changes in salinity, dissolved oxygen, pH and surface water temperature conditions does not only enhance our biological understanding ore stuarine fish, but contributes to the understanding of the potential effects of anthropogenic impacts on estuarine fish species. Dissolved oxygen meter of the model: OxyGuard Handy MK II was used in measuring dissolved oxygen and temperature, pH was measured using pH meter (model: Hanna Instrument model No. H 1 8915 ATC) while salinity was measured using salinometer, model: New S- 100. for each of the parameters. The probe end of the meter was dipped into the river while the value at the pointer of the scale was read off and recorded. The measurements were taken while inside the canoe along Nkontoru-Job Ama, which is part of the Nkoro river system. Dissolved oxygen (DO) was measured in milligrams per litre (mg/I); temperature in ℃ (degrees centigrade); and salinity was in parts per thousand (ppt or ‰). Salinity values ranged from 5‰ (September) to 17‰ (February and March). Dissolved Oxygen values ranged from 6mg/l (January, April, July and October) to 10rag/1 (September). PH values ranged from 6.1(August) to 8.5(November) and Temperature values ranged from 24 0℃ (July) to 32 0℃ (M arch). Salinity values ranged from 12.8±0.30 (‰) (station 4) to 13.3±0.10(‰) (station 3). Dissolved Oxygen values ranged from 3.2±0.1 (mg/1)(station 3) to 7.3±0.16 mg/l(station 1). pH values ranged from 7.3±0.17 (station 1) to7.7±0.14(station 3) and Temperature values ranged from 27.3±0.24(station 1) to 33.7±0.21(station 3). There was no significant difference in salinity and pH between stations, but dissolved oxygen, and temperature showed significant differences between stations (P ＜ 0.05). The results of the correlation matrix analysis showed significant correlation between the variables at different stations. The association between the environmental variables in the Nkoro river was generally similar because the water at the stations was seemingly from the same source, Atlantic Ocean through Bonny River. Positive association was observed indicating functional similarity. The varying magnitude of the relationship between the water variables in lower Bonny River of Niger Delta was attributed to micro habit differences."
+      },
+      {
+        "title": "Potential health risk consequences of heavy metal concentrations in surface water, shrimp (Macrobrachium macrobrachion) and fish (Brycinus longipinnis) from Benin River, Nigeria",
+        "year": 2018,
+        "doi": "https://doi.org/10.1016/j.toxrep.2018.11.010",
+        "venue": "Toxicology Reports",
+        "cited_by": 240,
+        "authors": [
+          "Lawrence Ikechukwu Ezemonye",
+          "Princewill O. Adebayo",
+          "Alex Ajeh Enuneku",
+          "Isioma Tongo",
+          "Emmanuel Temiotan Ogbomida"
+        ],
+        "abstract": "Health risk consequences of consumption of heavy metal-contaminated water, shrimp (Macrobrachium macrobrachion) and fish (Brycinus longipinnis) from Benin River in Nigeria were evaluated. Three stations around Koko Community (Abialegbe, Ebenco/Optima and Total Facility) with known anthropogenic activities (industrial and petrochemical installations and loading) were studied. Samples of surface water, shrimp and fish were collected and analyzed using Buck scientific atomic absorption spectrophotometer, model 210VGP. Health risk indices were reported as Estimated Daily Intake (EDI), Target Hazard Quotient (THQ) and Total Target Hazard Quotient (TTHQ). Eight heavy metals were analyzed in water, shrimp and fish. Nickel (Ni) was observed to be the most dominant heavy metal in water, while Iron (Fe) was the most dominant in shrimp and fish. Heavy metal levels in water were below recommended limits set by World Health Organization (WHO) and Standard Organization of Nigeria (SON) except for cadmium (Cd), nickel (Ni) and lead (Pb). Assessment of non-carcinogenic health risk by target hazard quotient (THQ) indicated that THQ estimated for heavy metals in water (dermal exposure) and shrimp were below the threshold value of 1. However, THQ for heavy metals in water (oral exposure) and consumption of fish were above threshold value of 1 indicating potential health risk. Total Target Hazard Quotient (TTHQ) estimated for heavy metals in water (oral exposure) and consumption of fish were above 1 indicating potential non-carcinogenic health risk to consumers. The continuous monitoring of heavy metals in Benin River is of necessity in order to ensure the safety of aquatic organisms and humans who rely heavily on aquatic resources."
+      },
+      {
+        "title": "Surface and groundwater water quality assessment using multivariate analytical methods: A case study of the Western Niger Delta, Nigeria",
+        "year": 2008,
+        "doi": "https://doi.org/10.1016/j.pce.2008.06.019",
+        "venue": "Physics and Chemistry of the Earth Parts A/B/C",
+        "cited_by": 191,
+        "authors": [
+          "Omoleomo Olutoyin Omo-Irabor",
+          "Samuel Bamidele Olobaniyi",
+          "Kehinde O.K. Oduyemi",
+          "Joseph C. Akunna"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "The impact of industries on surface water quality of River Ona and River Alaro in Oluyole Industrial Estate, Ibadan, Nigeria",
+        "year": 2011,
+        "doi": null,
+        "venue": "AFRICAN JOURNAL OF BIOTECHNOLOGY",
+        "cited_by": 186,
+        "authors": [
+          "Oladele Osibanjo",
+          "Adegbenro Peter Daso",
+          "Adewole Michael Gbadebo"
+        ],
+        "abstract": "Nigeria were analysed to evaluate the impact of industrial discharges on the surface water quality. The results obtained indicated that most of the parameters analysed (pH, total hardness, sulphate, chloride, nitrate and dissolved solids) were lower than the World Health Organisation (WHO) maximum permissible limit for drinking water. However, the levels of nitrate, chloride, total phosphorus, total solids and oil and grease were higher in the industrial zones than those found in the upstream of both rivers. These ranged between 3.00 – 8.55, 7.48 – 11.78, 2.14 – 3.57, 260 – 520 mg/l and 381.20 – 430.80 mg/l, respectively. Nitrate and total phosphorus which are essential nutrients for plants were the most accumulated in both rivers. The gross organic pollution indicators monitored (chemical oxygen demand and oil and grease) revealed that River Alaro was more polluted than River Ona. It was established from the results of this study that industrial discharges had negative impact on the surface water qualities of both rivers. Hence, extraction of water from both rivers for domestic and agricultural purposes requires some forms of physical and chemical treatment. Key words: River Ona, River Alaro, industrial discharges, surface water quality."
+      },
+      {
+        "title": "Flame ionization gas chromatographic determination of phthalate esters in water, surface sediments and fish species in the Ogun river catchments, Ketu, Lagos, Nigeria",
+        "year": 2010,
+        "doi": "https://doi.org/10.1007/s10661-010-1354-2",
+        "venue": "Environmental Monitoring and Assessment",
+        "cited_by": 142,
+        "authors": [
+          "Adeleke Ayoola Adeniyi",
+          "Olumuyiwa O. Okedeyi",
+          "K. A. Yusuf"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Water quality assessment: surface water sources used for drinking and irrigation in Zaria, Nigeria are a public health hazard",
+        "year": 2011,
+        "doi": "https://doi.org/10.1007/s10661-011-2396-9",
+        "venue": "Environmental Monitoring and Assessment",
+        "cited_by": 119,
+        "authors": [
+          "Vincent N. Chigor",
+          "V.J. Umoh",
+          "Charles Amen Okuofu",
+          "Joseph Baba Ameh",
+          "Etinosa Ogbomoede Igbinosa",
+          "Anthony Ifeanyi Okoh"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Distributions, pollution evaluation and health risk of selected heavy metal in surface water of Taylor creek, Bayelsa State, Nigeria",
+        "year": 2021,
+        "doi": "https://doi.org/10.1007/s13530-020-00076-0",
+        "venue": "Toxicology and Environmental Health Sciences",
+        "cited_by": 107,
+        "authors": [
+          "Emmanuel Nwabueze Ogamba",
+          "Embelemi Edure Charles",
+          "Sylvester Chibueze Izah"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Pollution studies on Nigerian rivers: heavy metals in surface water of warri river, Delta State",
+        "year": 2011,
+        "doi": null,
+        "venue": null,
+        "cited_by": 82,
+        "authors": [
+          "Macdonald Daniel Wogu",
+          "Christopher Ehighaukuo Okaka"
+        ],
+        "abstract": "Surface water samples from Warri river in Delta State of Nigeria were analyzed quantitatively for the"
+      },
+      {
+        "title": "Surface water characteristics and trace metals level of the Bonny/New Calabar River Estuary, Niger Delta, Nigeria",
+        "year": 2015,
+        "doi": "https://doi.org/10.1007/s13201-015-0306-y",
+        "venue": "Applied Water Science",
+        "cited_by": 76,
+        "authors": [
+          "M. C. Onojake",
+          "F.D. Sikoki",
+          "O. Omokheyeke",
+          "Rachael Ununuma Akpiri"
+        ],
+        "abstract": "Surface water samples from three stations in the Bonny/New Calabar River Estuary were analyzed for the physicochemical characteristics and trace metal level in 2011 and 2012, respectively. Results show pH ranged from 7.56 to 7.88 mg/L; conductivity, 33,489.00 to 33,592.00 µScm −1 ; salinity, 15.33 to 15.50 ‰; turbidity, 4.35 to 6.65 NTU; total dissolved solids, 22111.00 to 23263.00 gm −3 ; dissolved oxygen, 4.53 to 6.65 mg/L; and biochemical oxygen demand, 1.72 mg/L. The level of some trace metals (Ca, Mg, K, Zn, Pb, Cd, Co, Cr, Cu, Fe, Ni, and Na) were also analyzed by Atomic absorption spectrometry with K, Zn, and Co being statistically significant ( P < 0.05). The results were compared with USEPA and WHO Permissible Limits for water quality standards. It was observed that the water quality parameters in the Bonny Estuary show seasonal variation with higher values for pH, DO, BOD, temperature, and salinity during the dry season than wet season. Concentrations of trace metals such as Pb, Cd, Zn, Ni, and Cr were higher than stipulated limits by WHO ( 2006 ). The result of the Metal Pollution Index suggests that the river was slightly affected and therefore continuous monitoring is necessary to avert possible public health implications of these metals on consumers of water and seafood from the study area."
+      },
+      {
+        "title": "Water Quality Assessment of Surface and Groundwater Sources Using a Water Quality Index Method: A Case Study of a Peri-Urban Town in Southwest, Nigeria",
+        "year": 2019,
+        "doi": "https://doi.org/10.3390/environments6020023",
+        "venue": "Environments",
+        "cited_by": 75,
+        "authors": [
+          "Samuel O. Olasoji",
+          "Oyewole O. Nather",
+          "Bayode Abiola",
+          "Joshua  Nosa Edokpayi"
+        ],
+        "abstract": "Sustainable access to safe drinking water remains a global problem as more people in the world still consume water from unimproved sources. This study was carried out to evaluate the quality of 12 different water sources and 2 treated water used by a peri-urban town in the Southwest region of Nigeria to assess their suitability for drinking and domestic use. Water quality parameters studied include pH, temperature, acidity, total alkalinity, chloride content and total CO2. A Flame Atomic Absorption spectrophotometer was used to determine the concentrations of Ca, Mg, Cu, Cr, and Pb in the water samples. The total coliform was determined using the most probable number technique while a qualitative method was used to detect the presence of faecal coliform and E. coli in the water samples. All the physicochemical water quality parameters complied with regulatory standards. Similarly, most of the heavy metals also complied except for some sites. Faecal coliform and E. coli tested positive for all the samples except one of the tap water sample. Majority of the water samples (86%) were rated as excellent based on the physicochemical parameters. One sample each was rated as having poor and good water quality, respectively. All the samples tested positive for faecal coliform bacteria and E. coli except one (treated water). It is recommended that Microbial water quality parameters be included in all Water Quality Index (WQI) analyses in order to give the true status of the quality of a water resource."
+      },
+      {
+        "title": "Integrated use of geoelectrical imaging and hydrochemical methods in delineating limits of polluted surface and ground water at a landfill site in Ibadan area, Southwestern Nigeria",
+        "year": 2001,
+        "doi": null,
+        "venue": null,
+        "cited_by": 69,
+        "authors": [
+          "A. I. Olayinka",
+          "Moshood Adégbőyèga Oláyíwolá"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "nigeria_land_cover": {
+    "query": "land cover change Nigeria",
+    "meta_count": 268,
+    "items": [
+      {
+        "title": "Assessing changes in the value of ecosystem services in response to land-use/land-cover dynamics in Nigeria",
+        "year": 2018,
+        "doi": "https://doi.org/10.1016/j.scitotenv.2018.04.277",
+        "venue": "The Science of The Total Environment",
+        "cited_by": 429,
+        "authors": [
+          "Aisha Olushola Arowolo",
+          "Xiangzheng Deng",
+          "Olusanya Abiodun Olatunji",
+          "Abiodun Elijah Obayelu"
+        ],
+        "abstract": "Increasing human activities worldwide have significantly altered the natural ecosystems and consequently, the services they provide. This is no exception in Nigeria, where land-use/land-cover has undergone a series of dramatic changes over the years mainly due to the ever-growing large population. However, estimating the impact of such changes on a wide range of ecosystem services is seldom attempted. Thus, on the basis of GlobeLand30 land-cover maps for 2000 and 2010 and using the value transfer methodology, we evaluated changes in the value of ecosystem services in response to land-use/land-cover dynamics in Nigeria. The results showed that over the 10-year period, cultivated land sprawl over the forests and savannahs was predominant, and occurred mainly in the northern region of the country. During this period, we calculated an increase in the total ecosystem services value (ESV) in Nigeria from 665.93 billion (2007 US$) in 2000 to 667.44 billion (2007 US$) in 2010, 97.38% of which was contributed by cultivated land. The value of provisioning services increased while regulation, support, recreation and culture services decreased, amongst which, water regulation (-11.01%), gas regulation (-7.13%), cultural (-4.84%) and climate regulation (-4.3%) ecosystem functions are estimated as the most impacted. The increase in the total ESV in Nigeria associated with the huge increase in ecosystem services due to cultivated land expansion may make land-use changes (i.e. the ever-increasing agricultural expansion in Nigeria) appear economically profitable. However, continuous loss of services such as climate and water regulation that are largely provided by the natural ecosystems can result in huge economic losses that may exceed the apparent gains from cultivated land development. Therefore, we advocate that the conservation of the natural ecosystem should be a priority in future land-use management in Nigeria, a country highly vulnerable to climate change and incessantly impacted by natural disasters such as flooding."
+      },
+      {
+        "title": "Land use/land cover change and statistical modelling of cultivated land change drivers in Nigeria",
+        "year": 2017,
+        "doi": "https://doi.org/10.1007/s10113-017-1186-5",
+        "venue": "Regional Environmental Change",
+        "cited_by": 186,
+        "authors": [
+          "Aisha Olushola Arowolo",
+          "Xiangzheng Deng"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "GIS and remote sensing-based analysis of the impacts of land use/land cover change (LULCC) on the environmental sustainability of Ekiti State, southwestern Nigeria",
+        "year": 2018,
+        "doi": "https://doi.org/10.1007/s10668-018-0214-z",
+        "venue": "Environment Development and Sustainability",
+        "cited_by": 170,
+        "authors": [
+          "Idowu Ezekiel Olorunfemi",
+          "Johnson Toyin Fasinmirin",
+          "Ayorinde Akinlabi Olufayo",
+          "Akinola Adesuji Komolafe"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "The interrelationship between LST, NDVI, NDBI, and land cover change in a section of Lagos metropolis, Nigeria",
+        "year": 2022,
+        "doi": "https://doi.org/10.1007/s12518-022-00434-2",
+        "venue": "Applied Geomatics",
+        "cited_by": 157,
+        "authors": [
+          "Alfred Sunday Alademomi",
+          "Chukwuma John Okolie",
+          "Olagoke Emmanuel Daramola",
+          "Samuel A. Akinnusi",
+          "Elias Adediran",
+          "Hamed O. Olanrewaju"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Application of remote sensing and GIS inland use/land cover mapping and change detection in a part of south western Nigeria",
+        "year": 2007,
+        "doi": null,
+        "venue": "African Journal of Environmental Science and Technology",
+        "cited_by": 149,
+        "authors": [
+          "Daniel Ayalew Mengistu",
+          "Ayobami Taofeek Salami"
+        ],
+        "abstract": "Mapping land use/land cover (LULC) and change detection using remote sensing and GIS techniques is an area of interest that has been attracting increasing attention. This paper is an attempt to assess the changes in land use/land cover in some parts of south-western Nigeria over a 16 year period. The study made use of LandSat imageries of 1986 and 2002. The images were classified using Maximum Likelihood classification method. The results show that disturbed/degraded forest constituted the most extensive type of land use/land cover in the study area. The increasing population and economic activities were noted to be putting pressure on the available land resources. This paper highlights the importance of remote sensing and GIS techniques in apprehending the situation in south-western Nigeria. Keywords: LULC, conversion, modification, forest reserve, change detection, classification scheme, encroachment"
+      },
+      {
+        "title": "Monitoring and Predicting Spatio-Temporal Land Use/Land Cover Changes in Zaria City, Nigeria, through an Integrated Cellular Automata and Markov Chain Model (CA-Markov)",
+        "year": 2020,
+        "doi": "https://doi.org/10.3390/su122410452",
+        "venue": "Sustainability",
+        "cited_by": 129,
+        "authors": [
+          "Auwalu Faisal Koko",
+          "Yue Wu",
+          "Ghali Abdullahi Abubakar",
+          "Roknisadeh Hamed",
+          "Akram Ahmed Noman Alabsi"
+        ],
+        "abstract": "Monitoring land use/land cover (LULC) change dynamics plays a crucial role in formulating strategies and policies for the effective planning and sustainable development of rapidly growing cities. Therefore, this study sought to integrate the cellular automata and Markov chain model using remotely sensed data and geographical information system (GIS) techniques to monitor, map, and detect the spatio-temporal LULC change in Zaria city, Nigeria. Multi-temporal satellite images of 1990, 2005, and 2020 were pre-processed, geo-referenced, and mapped using the supervised maximum likelihood classification to examine the city’s historical land cover (1990–2020). Subsequently, an integrated cellular automata (CA)–Markov model was utilized to model, validate, and simulate the future LULC scenario using the land change modeler (LCM) of IDRISI-TerrSet software. The change detection results revealed an expansion in built-up areas and vegetation of 65.88% and 28.95%, respectively, resulting in barren land losing 63.06% over the last three decades. The predicted LULC maps of 2035 and 2050 indicate that these patterns of barren land changing into built-up areas and vegetation will continue over the next 30 years due to urban growth, reforestation, and development of agricultural activities. These results establish past and future LULC trends and provide crucial data useful for planning and sustainable land use management."
+      },
+      {
+        "title": "Land Cover Change in the Abuja City-Region, Nigeria: Integrating GIS and Remotely Sensed Data to Support Land Use Planning",
+        "year": 2019,
+        "doi": "https://doi.org/10.3390/su11051313",
+        "venue": "Sustainability",
+        "cited_by": 117,
+        "authors": [
+          "Evidence Chinedu Enoguanbhor",
+          "Florian Gollnow",
+          "Jonas Østergaard Nielsen",
+          "Tobia Lakes",
+          "Blake Byron Walker"
+        ],
+        "abstract": "Rapid urban expansion is a significant contributor to land cover change and poses a challenge to environmental sustainability, particularly in less developed countries. Insufficient data about urban expansion hinders effective land use planning. Therefore, a high need to collect, process, and disseminate land cover data exists. This study focuses on urban land cover change detection using Geographic Information Systems and remote sensing methods to produce baseline information in support for land use planning. We applied a supervised classification of land cover of LANDSAT data from 1987, 2002, and 2017. We mapped land cover transitions from 1987 to 2017 and computed the net land cover change during this time. Finally, we analyzed the mismatches between the past and current urban land cover and land use plans and quantified the non-urban development area lost to urban/built-up. Our results indicated an increase in urban/built-up and bare land cover types, while vegetation land cover decreased. We observed mismatches between past/current land cover and the existing land use plan. By providing detailed insights into mismatches between the regional land use plan and unregulated urban expansion, this study provides important information for a critical debate on the role and effectiveness of land use planning for environmental sustainability and sustainable urban development, particularly in less developed countries."
+      },
+      {
+        "title": "Analyzing urban growth and land cover change scenario in Lagos, Nigeria using multi-temporal remote sensing data and GIS to mitigate flooding",
+        "year": 2021,
+        "doi": "https://doi.org/10.1080/19475705.2021.1887940",
+        "venue": "Geomatics Natural Hazards and Risk",
+        "cited_by": 112,
+        "authors": [
+          "Auwalu Faisal Koko",
+          "Yue Wu",
+          "Ghali Abdullahi Abubakar",
+          "Roknisadeh Hamed",
+          "Akram Ahmed Noman Alabsi"
+        ],
+        "abstract": "Lagos, Nigeria’s economic hub and one of Africa’s fastest-growing cities, has experienced remarkable urban growth due to rapid urbanization. The city has recently faced persistent urban flooding due to unsustainable growth and inadequate data for proper planning. Therefore, we analyzed urban growth and land cover change in Lagos, Nigeria, using multi-temporal datasets downloaded from the United States Geological Survey (USGS) at an interval of 10 years from 1990–2020. We employed the maximum likelihood classification and post-classification change detection to analyze the city’s urban growth and change dynamics. The study revealed three phases of growth in Lagos and a substantial increase in the city’s built-up area from 496 km2 in 1990 to approximately 860 km2 in 2000. This area increased further to 1113 km2 in 2010, and presently over 1256 km2. The result also revealed a substantial decrease in the city’s vegetation, water bodies, and bare soil by approximately 398 km2, 246 km2, and 115 km2, respectively, between 1990 and 2020. These changes contribute to urban flooding, the prominent natural and human-induced disaster in the city. Therefore, this study’s findings provided the historical and scientific data for the effective planning, management, and sustainable development of the city."
+      },
+      {
+        "title": "Change Detection in Land Surface Temperature and Land Use Land Cover over Lagos Metropolis, Nigeria.",
+        "year": 2016,
+        "doi": "https://doi.org/10.4172/2469-4134.1000171",
+        "venue": "Journal of Remote Sensing & GIS",
+        "cited_by": 94,
+        "authors": [
+          "Babalola OS",
+          "Akintomide A. Akinsanola"
+        ],
+        "abstract": "With more than 78% of Nigerians living in cities, urbanization has had an important impact on climatic variations. Lagos Metropolis is located in a region experiencing rapid urbanization, which has produced a remarkable Urban Heat Island (UHI) effect. This effect influences the climate and socio-economic development on a regional scale. In this study, the Land Surface Temperature (LST) and Land Use Land Cover of 1984, 2001 and 2013 were analyzed for the spatial distribution of changes in temperature and land cover using Landsat images. A quantitative approach was used to explore the relationships among land surface temperature, land cover areas and Normalized Difference Vegetation Index (NDVI). Results showed that the vegetal cover has decreased rapidly over the 30 years’ period from 70.043% to 10.127%; and this changes has contributed to the variations in the microclimate and affected the UHI intensity. Furthermore, the urban and bare areas correlated positively with high land surface temperatures (r>0.8) while water body and vegetated areas correlated positively with low LST values."
+      },
+      {
+        "title": "Land use/land cover change and land surface temperature of Ibadan and environs, Nigeria",
+        "year": 2020,
+        "doi": "https://doi.org/10.1007/s10661-019-8054-3",
+        "venue": "Environmental Monitoring and Assessment",
+        "cited_by": 91,
+        "authors": [
+          "Olutoyin Adeola Fashae",
+          "Efosa Gbenga Adagbasa",
+          "Adeyemi Oludapo Olusola",
+          "Rotimi Oluseyi Obateru"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Effect of land use land cover changes on the rate of soil erosion in the Upper Eyiohia river catchment of Afikpo North Area, Nigeria",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.envc.2020.100002",
+        "venue": "Environmental Challenges",
+        "cited_by": 88,
+        "authors": [
+          "Ota Henry Obiahu",
+          "Eyasu Elias"
+        ],
+        "abstract": "The growing demand for cultivable land, deforestation and land conversion have taken their tolls over the past several decades in the region leading to serious degradation on soil and other natural resources. The Revised Universal Soil Loss Equation (RUSLE) parameters were integrated with satellite remote sensing and geographical information systems (GIS) to determine the extent and rate of soil loss. The results indicate significant land conversation during1996 and 2016 with increases in cultivated land by 3400 ha, settlement by 2300 ha and bare land with 2600 ha except grazing land with 300 ha at the expense of forest land, that had declined by 8600 ha. Consistent with the land conversation from native vegetation, soil erosion rate for the entire Upper catchment was from 79 t/ha in 1996 which increased to 149 t/ha for 2016. This was further substantiated by significant (p<0.05) variation in soil loss among land use types with significant high soil loss in cultivated (38 t/ha) and bare land (28 t/ha) and the lowest under forest cover (17 t/ha). There is urgent need for the development of comprehensive and viable land management land-use necessary to improve the status and utilization of catchment resources in response to sustainable land management practices for supportive livelihood of the local people. Area with high soil erosion losses among land use types should be protected by stone bunds, cultivation and ridge making should be carried out across slope while bare lands should be covered with trees through reforestation approach."
+      },
+      {
+        "title": "Soil physico-chemical properties and fertility status of long-term land use and cover changes: A case study in Forest vegetative zone of Nigeria",
+        "year": 2018,
+        "doi": "https://doi.org/10.18393/ejss.366168",
+        "venue": "EURASIAN JOURNAL OF SOIL SCIENCE (EJSS)",
+        "cited_by": 83,
+        "authors": [
+          "Idowu Ezekiel Olorunfemi",
+          "Johnson Toyin Fasinmirin",
+          "Funke Florence Akinola"
+        ],
+        "abstract": "Proper utilization of land is essential to soil quality maintenance and sustainable agricultural development. This study was conducted to evaluate effects of land use management on physico-chemical characteristics of soils in Ekiti State, Southwestern Nigeria. In this study, a total of 105 sampling points in 35 locations comprising of the 3 land uses were sampled. Random sampling pattern of 3 sampling points per location were carried out and undisturbed soil samples were collected at depths up to 30 cm. Soil physical properties (bulk density (BD), water holding capacity (WHC), and particle size distribution) and chemical properties (organic matter content (SOM), cation exchange capacity (CEC), phosphorus (P) and organic nitrogen (SON)), were determined and evaluated. Results showed that natural forest on the overall accumulated more nutrients than plantations and cropland. The highest SOM value of 4.07 % was recorded in the natural forests, while the lowest value of 1.52 % was found in the croplands. Organic matter accumulation showed a decreasing trend in the order: forest > plantation > cropland. Natural forest soils had significantly higher volumetric moisture content (VMC) than plantations and croplands. C orrelation analysis of the 11 physico-chemical properties for the study area, showed a significant correlation among 70 of the 190 soil attribute pairs. Land use system reveals a significant decline of soil quality under cropland. Management systems by which soil could be improved towards the development of suitable agricultural management systems must be incorporated during land cultivation. In order to have sustainable land use systems, land use development must not be only economically sustainable but also socially acceptable and environmentally sound. Therefore, strategies to improve agricultural productivity have to seek a sustainable solution that better addresses soil fertility management."
+      }
+    ]
+  },
+  "africa_wetland_trend": {
+    "query": "wetland Africa trend",
+    "meta_count": 5,
+    "items": [
+      {
+        "title": "GEOGRAPHICAL TRENDS IN THE WATER CHEMISTRY OF WETLANDS IN THE SOUTH-WESTERN CAPE PROVINCE, SOUTH AFRICA",
+        "year": 1991,
+        "doi": "https://doi.org/10.1080/10183469.1991.9631315",
+        "venue": "Southern African Journal of Aquatic Sciences",
+        "cited_by": 31,
+        "authors": [
+          "M. J. Silberbauer",
+          "Jacqueline M. King"
+        ],
+        "abstract": "Summary Although it is becoming increasingly important for the aquatic chemistry of wetlands to be understood, little chemical information is available for the wetlands of South Africa. During a project aimed at beginning to redress this gap in our knowledge, conductivity and pH measurements were made at 73 wetlands in the south-western Cape Province. The concentrations of the major cations and anions were determined in samples from 42 of these wetlands. Total dissolved salts (TDS) concentrations ranged from below 20 mg l−1 to more than 200 000 mg l−1, and pH values as low as 4 and greater than 10 were recorded in some wetlands. Despite these extremes, the ionic ratios showed regional trends: Na+ and Cl are the dominant ions in wetlands near the coast, and HCO3 is the dominant anion in inland wetlands. Since the biological components of wetlands are dependent on the water chemistry, it is essential that the side-effects of any developments in a wetland or its catchment be carefully considered in the light of that wetland's ability to absorb such changes. The wide diversity of wetland chemistries found in the study area implies that this careful analysis should be done for each wetland encountered."
+      },
+      {
+        "title": "Changes in biomass burning, wetland extent, or agriculture drive atmospheric NH 3 trends in select African regions",
+        "year": 2021,
+        "doi": "https://doi.org/10.5194/acp-21-16277-2021",
+        "venue": "Atmospheric chemistry and physics",
+        "cited_by": 26,
+        "authors": [
+          "Jonathan E. Hickman",
+          "Niels Andela",
+          "Enrico Dammers",
+          "Lieven Clarisse",
+          "Pierre‐François Coheur",
+          "Martin Van Damme"
+        ],
+        "abstract": "Atmospheric ammonia (NH 3) is a precursor to fine particulate matter and a source of nitrogen (N) deposition that can adversely affect ecosystem health. The main sources of NH 3 – agriculture and biomass burning – are undergoing are or expected to undergo substantial changes in Africa. Although evidence of increasing NH 3 over parts of Africa has been observed, the mechanisms behind these trends are not well understood. Here we use observations of atmospheric NH 3 vertical column densities (VCDs) from the Infrared Atmospheric Sounding Interferometer (IASI) along with other satellite observations of the land surface and atmosphere to evaluate how NH 3 concentrations have changed over Africa from 2008 through 2018, and what has caused those changes. In West Africa NH 3 VCDs are observed to increase during the late dry season, with increases of over 6 % yr −1 in Nigeria during February and March (p < 0.01). These positive trends are associated with increasing burned area and CO trends during these months, likely related to agricultural preparation. Increases are also observed in the Lake Victoria basin region, where they are associated with expanding agricultural area. In contrast, NH 3 VCDs declined over the Sudd wetlands in South Sudan by over 1.5 % yr −1, though not significantly (p =0.28). Annual maxima in NH 3 VCDs in South Sudan occur during February through May and are associated with the drying of temporarily flooded wetland soils, which favor emissions of NH 3. The change in mean NH 3 VCDs over the Sudd is strongly correlated with variation in wetland extent in the Sudd: in years when more area remained flooded during the dry season, NH 3 VCDs were lower (r =0.64, p < 0.05). Relationships between biomass burning and NH 3 may be observed when evaluating national-scale statistics: countries with the highest rates of increasing NH 3 VCDs also had high rates of growth in CO VCDs; burned area displayed a similar pattern, though not significantly. Livestock numbers were also higher in countries with intermediate or high rates of NH 3 VCD growth. Fertilizer use in Africa is currently low but growing; implementing practices that can limit NH 3 losses from fertilizer as agriculture is intensified may help mitigate impacts on health and ecosystems."
+      },
+      {
+        "title": "Rainfall Trend and Its Relationship with Normalized Difference Vegetation Index in a Restored Semi-Arid Wetland of South Africa",
+        "year": 2020,
+        "doi": "https://doi.org/10.3390/su12218919",
+        "venue": "Sustainability",
+        "cited_by": 12,
+        "authors": [
+          "Florence M. Murungweni",
+          "Onisimo Mutanga",
+          "John O. Odiyo"
+        ],
+        "abstract": "Clearance of terrestrial wetland vegetation and rainfall variations affect biodiversity. The rainfall trend–NDVI (Normalized Difference Vegetation Index) relationship was examined to assess the extent to which rainfall affects vegetation productivity within Nylsvley, Ramsar site in Limpopo Province, South Africa. Daily rainfall data measured from eight rainfall stations between 1950 and 2016 were used to generate seasonal and annual rainfall data. Mann-Kendall and quantile regression were applied to assess trends in rainfall data. NDVI was derived from satellite images from between 1984 and 2003 using Zonal statistics and correlated with rainfall of the same period to assess vegetation dynamics. Mann-Kendall and Sen’s slope estimator showed only one station had a significant increasing rainfall trend annually and seasonally at p < 0.05, whereas all the other stations showed insignificant trends in both rainfall seasons. Quantile regression showed 50% and 62.5% of the stations had increasing annual and seasonal rainfall, respectively. Of the stations, 37.5% were statistically significant at p < 0.05, indicating increasing and decreasing rainfall trends. These rainfall trends show that the rainfall of Nylsvley decreased between 1995 and 2003. The R2 between rainfall and NDVI of Nylsvley is 55% indicating the influence of rainfall variability on vegetation productivity. The results underscore the impact of decadal rainfall patterns on wetland ecosystem change."
+      },
+      {
+        "title": "2019–2024 trends in African livestock and wetland emissions as contributors to the global methane rise",
+        "year": 2026,
+        "doi": "https://doi.org/10.5194/acp-26-4601-2026",
+        "venue": "Atmospheric chemistry and physics",
+        "cited_by": 9,
+        "authors": [
+          "Nicholas Balasus",
+          "Daniel J. Jacob",
+          "A. Anthony Bloom",
+          "James D. East",
+          "Lucas Estrada",
+          "Sarah E. Hancock"
+        ],
+        "abstract": "The African continent has been recognized as a major driver of the recent rise in atmospheric methane, but the causes are not well understood. Here we use blended TROPOMI+GOSAT satellite observations of methane to quantify and attribute African emission trends over August 2018–December 2024. We do this with monthly analytical inversions, optimizing surface fluxes at 50 km resolution on the continental scale and using two alternative bottom-up wetland emission models (WetCHARTs-CYGNSS and LPJ-EOSIM-MERRA2) as prior estimates. Our best estimate of total surface fluxes from Africa over the 2019–2024 period is 71–72 Tg a −1 depending on the choice of prior wetland emission estimate, including 28–32 Tg a −1 from wetlands and 23–25 Tg a −1 from livestock. We find that the bottom-up models greatly underestimate wetland emissions in South Sudan and Lake Chad and greatly overestimate emissions in the Congo Basin. Annual methane surface fluxes from Africa increased by 19–21 Tg a −1 over 2019–2024, contributing 27 % of the global emission increase in 2019–2021 and continuing to increase after 2021 even as global emissions decreased. The 2019–2024 increase in African emissions included 11 Tg a −1 from livestock, 4.3–5.7 Tg a −1 from wetlands, and 2.5–2.8 Tg a −1 from waste. The increase in livestock emissions was steady while wetland emissions surged in 2020 and 2024. Previous studies attributed uncertainties in bottom-up wetland data to poor information on inundation extent, but we find that the CYGNSS satellite inundation data match the spatial, seasonal, and interannual patterns of our optimized wetland emissions."
+      },
+      {
+        "title": "Wetland Destruction Trends in Three African Cities and Their Sustainability Implications",
+        "year": 2025,
+        "doi": "https://doi.org/10.55845/jos-2025-1287",
+        "venue": "Journal of Sustainability",
+        "cited_by": 4,
+        "authors": [
+          "Kwaku Karikari Manu",
+          "Seth Appiah‐Opoku",
+          "Nana Serwaa Antwi",
+          "Kwasi Aning Dwumah"
+        ],
+        "abstract": "Sustainable city development encompasses the integration of the natural environment; as such, key ecosystems such as wetlands are essential in ensuring ecological equilibrium and urban sustainability. Rapid urbanisation, weak regulatory frameworks, and socioeconomic pressures have led to a massive degradation of urban wetlands in Sub-Saharan Africa (SSA). This study examines the rate of wetland depletion in Dar es Salaam, Accra and Lagos, primarily relying on satellite imagery from the year 2000 to 2024. The result of the study is worrying and shows significant wetland loss across these three major cities. For instance, the rate of wetlands coverage in Dar es Salaam dropped from 11% in 2004 to 6% in 2024, while the coverage of built-up/developed areas rose from 18% to 67%. Land cover results for Accra and Lagos also showed similar trends. These changes over time suggest the need to adopt innovative, tried and tested approaches that can be used to protect the natural environment in developing countries. The study recommends approaches such as Conservation easements, Purchase of Development Rights (PDR), Transfer of Development Rights (TDR), and Urban Growth Boundaries (UGB) for the protection and preservation of wetlands in SSA. Incorporating these into urban planning and public awareness campaigns can help stop more loss and create sustainable urban futures in SSA cities."
+      }
+    ]
+  },
+  "africa_surface_water": {
+    "query": "surface water Africa",
+    "meta_count": 215,
+    "items": [
+      {
+        "title": "Changes in Surface Water Supply Across Africa with Predicted Climate Change",
+        "year": 2006,
+        "doi": "https://doi.org/10.1126/science.1119929",
+        "venue": "Science",
+        "cited_by": 535,
+        "authors": [
+          "Maarten de Wit",
+          "Jacek Stankiewicz"
+        ],
+        "abstract": "Across Africa, perennial drainage density as a function of mean annual rainfall defines three regimes separated by threshold values of precipitation. This nonlinear response of drainage to rainfall will most seriously affect regions in the intermediate, unstable regime. A 10% decrease in precipitation in regions on the upper regime boundary (1000 millimeters per year) would reduce drainage by 17%, whereas in regions receiving 500 millimeters per year, such a drop would cut 50% of surface drainage. By using predicted precipitation changes, we calculate that a decrease in perennial drainage will significantly affect present surface water access across 25% of Africa by the end of this century."
+      },
+      {
+        "title": "SURFACE-WATER CONSTRAINTS ON HERBIVORE FORAGING IN THE KRUGER NATIONAL PARK, SOUTH AFRICA",
+        "year": 2003,
+        "doi": "https://doi.org/10.1890/01-0625",
+        "venue": "Ecology",
+        "cited_by": 411,
+        "authors": [
+          "Jessica V. Redfern",
+          "Rina Grant",
+          "Harry Biggs",
+          "Wayne Marcus Getz"
+        ],
+        "abstract": "At a landscape scale, the combined influence of biotic and abiotic factors may determine the distribution patterns of large herbivores in African savanna ecosystems. Herbivores foraging in these ecosystems may become nutritionally stressed during an annual dry season when both forage quality and quantity are reduced. Additionally, the locations of water sources may impose a landscape-scale constraint on dry-season herbivore distributions. We used logistic regression to analyze 13 years of aerial census data collected in the Kruger National Park (KNP), South Africa, and evaluated hypotheses regarding the relative influences that surface water, forage quality, and forage quantity exert on the dry-season, landscape-scale distribution patterns of eight herbivore species. Hypotheses regarding the degree of correlation between species' distributions and distance to water were developed using previous observations of species' relative water dependence. We also developed hypotheses regarding species' responses to the trade-off that may occur between surface-water constraints and nutritional requirements when either forage quality or quantity is reduced. In general, we expect an increase in species' mean distance to water as a result of individuals mitigating limitations in nutritional requirements (i.e., intake quality or quantity) by foraging farther from water. Our analyses suggest that the trade-off between nutritional requirements and surface-water constraints that species face varies according to the species' water dependence, size, and gut morphology. Of the four grazers considered in our analyses, waterbuck distributions appear to be constrained primarily by surface-water availability. Distributions of buffalo, a large ruminant grazer, suggest that individuals face a trade-off between nutritional requirements and surface-water constraints when forage quantity is reduced. Alternatively, distributions of wildebeest, a smaller ruminant grazer, suggest that individuals face this trade-off when access to high-quality forage is limited. In comparison to buffalo and wildebeest, the strength of this trade-off is moderate for zebra, a nonruminant similar in size to wildebeest, when either forage quality or quantity is reduced. Distribution patterns for browsers are characterized by a weak relationship with distance to water, as expected for these relatively water-independent species. Population densities relative to forage quality confound exploration of this trade-off for mixed feeders."
+      },
+      {
+        "title": "The impact of invading alien plants on surface water resources in South Africa: A preliminary assessment",
+        "year": 2000,
+        "doi": null,
+        "venue": "Water SA",
+        "cited_by": 360,
+        "authors": [
+          "David C. Le Maître",
+          "D. B. Versfeld",
+          "RA Chapman"
+        ],
+        "abstract": "The impacts of the widespread invasions by alien plants in South Africa are increasingly recognised. Most of the past concern has been about the impacts on conservation areas, other areas of natural vegetation, and on agricultural productivity. The potential impact of invading alien woody plants on water resources was known to be serious but there has been no information available to evaluate the significance of these water losses across the whole country. This paper reports on the results of a preliminary survey aimed at obtaining an overview of the extent, impacts and implications of alien plant invasions at a national and regional level for South Africa and Lesotho. Data on the extent and location of the invaded areas were obtained from a variety of sources including detailed field mapping, mainly at a 1:250 000 scale with some at 1:50 000 and 1:10 000, and generalised information on species and densities. The density class of each species in each polygon was mapped and used to derive the condensed areas (the equivalent area with a canopy cover of 100%). Each of the invading species was classified as a tall shrub, medium tree or tall tree- based on growth form and likely water use- and its biomass was estimated from a function based on vegetation age. The incremental water use (i.e. the additional water use compared with the natural vegetation) was calculated using the following equation: Water use (mm) = 0.0238 x biomass (g/m2) which was derived from catchment studies. Alien plants, mainly trees and woody shrubs, have invaded an estimated 10.1 million ha of South Africa and Lesotho, an area larger than the province of KwaZulu-Natal. The equivalent condensed area is 1.7 million ha which is greater than the area of Gauteng"
+      },
+      {
+        "title": "Do artificial waterholes influence the way herbivores use the landscape? Herbivore distribution patterns around rivers and artificial surface water sources in a large African savanna park",
+        "year": 2007,
+        "doi": "https://doi.org/10.1016/j.biocon.2006.11.009",
+        "venue": "Biological Conservation",
+        "cited_by": 325,
+        "authors": [
+          "Izak P. J. Smit",
+          "Cornelia C. Grant",
+          "Bernard J. Devereux"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Impacts of Climate Variability and Drought on Surface Water Resources in Sub-Saharan Africa Using Remote Sensing: A Review",
+        "year": 2020,
+        "doi": "https://doi.org/10.3390/rs12244184",
+        "venue": "Remote Sensing",
+        "cited_by": 311,
+        "authors": [
+          "Trisha Deevia Bhaga",
+          "Timothy J. Dube",
+          "Munyaradzi Davis Shekede",
+          "Cletah Shoko"
+        ],
+        "abstract": "Climate variability and recurrent droughts have caused remarkable strain on water resources in most regions across the globe, with the arid and semi-arid areas being the hardest hit. The impacts have been notable on surface water resources, which are already under threat from massive abstractions due to increased demand, as well as poor conservation and unsustainable land management practices. Drought and climate variability, as well as their associated impacts on water resources, have gained increased attention in recent decades as nations seek to enhance mitigation and adaptation mechanisms. Although the use of satellite technologies has, of late, gained prominence in generating timely and spatially explicit information on drought and climate variability impacts across different regions, they are somewhat hampered by difficulties in detecting drought evolution due to its complex nature, varying scales, the magnitude of its occurrence, and inherent data gaps. Currently, a number of studies have been conducted to monitor and assess the impacts of climate variability and droughts on water resources in sub-Saharan Africa using different remotely sensed and in-situ datasets. This study therefore provides a detailed overview of the progress made in tracking droughts using remote sensing, including its relevance in monitoring climate variability and hydrological drought impacts on surface water resources in sub-Saharan Africa. The paper further discusses traditional and remote sensing methods of monitoring climate variability, hydrological drought, and water resources, tracking their application and key challenges, with a particular emphasis on sub-Saharan Africa. Additionally, characteristics and limitations of various remote sensors, as well as drought and surface water indices, namely, the Standardized Precipitation Index (SPI), Palmer Drought Severity Index (PDSI), Normalized Difference Vegetation (NDVI), Vegetation Condition Index (VCI), and Water Requirement Satisfaction Index (WRSI), Normalized Difference Water Index (NDWI), Modified Normalized Difference Water Index (MNDWI), Land Surface Water Index (LSWI+5), Modified Normalized Difference Water Index (MNDWI+5), Automated Water Extraction Index (shadow) (AWEIsh), and Automated Water Extraction Index (non-shadow) (AWEInsh), and their relevance in climate variability and drought monitoring are discussed. Additionally, key scientific research strides and knowledge gaps for further investigations are highlighted. While progress has been made in advancing the application of remote sensing in water resources, this review indicates the need for further studies on assessing drought and climate variability impacts on water resources, especially in the context of climate change and increased water demand. The results from this study suggests that Landsat-8 and Sentinel-2 satellite data are likely to be best suited to monitor climate variability, hydrological drought, and surface water bodies, due to their availability at relatively low cost, impressive spectral, spatial, and temporal characteristics. The most effective drought and water indices are SPI, PDSI, NDVI, VCI, NDWI, MNDWI, MNDWI+5, AWEIsh, and AWEInsh. Overall, the findings of this study emphasize the increasing role and potential of remote sensing in generating spatially explicit information on drought and climate variability impacts on surface water resources. However, there is a need for future studies to consider spatial data integration techniques, radar data, precipitation, cloud computing, and machine learning or artificial intelligence (AI) techniques to improve on understanding climate and drought impacts on water resources across various scales."
+      },
+      {
+        "title": "Occurrence and distribution pattern of acidic pharmaceuticals in surface water, wastewater, and sediment of the Msunduzi River, Kwazulu-Natal, South Africa",
+        "year": 2015,
+        "doi": "https://doi.org/10.1002/etc.3144",
+        "venue": "Environmental Toxicology and Chemistry",
+        "cited_by": 301,
+        "authors": [
+          "Foluso Oyedotun Agunbiade",
+          "Brenda Moodley"
+        ],
+        "abstract": "The paucity of information on the occurrence of pharmaceuticals in the environment in African countries led the authors to investigate 8 acidic pharmaceuticals (4 antipyretics, 3 antibiotics, and 1 lipid regulator) in wastewater, surface water, and sediments from the Msunduzi River in the province of KwaZulu-Natal, South Africa, using solid-phase extraction (SPE) and liquid chromatography-mass spectrometry (LC/MS). The method recoveries, limits of detection (LOD), and limits of quantification were determined. The method recoveries were 58.4% to 103%, and the LODs ranged between 1.16 ng/L and 29.1 ng/L for water and between 0.58 ng/g and 14.5 ng/g for sediment. The drugs were all present in wastewater and in most of the surface water and sediment samples. Aspirin was the most abundant pharmaceutical observed, 118 ± 0.82 μg/L in wastewater influent, and the most observed antibiotic was nalidixic acid (25.2-29.9 μg/L in wastewater); bezafibrate was the least observed. The distribution pattern of the antipyretic in water indicates more impact in suburban sites. The solid-liquid partitioning of the pharmaceuticals between sediment and water, measured as the distribution coefficient (log KD ) gave an average accumulation magnitude of 10× to 32× in sediments than in water. The downstream distribution patterns for both water and sediment indicate discharge contributions from wastewater, agricultural activities, domestic waste disposal, and possible sewer system leakages. Although concentrations of the pharmaceuticals were comparable with those obtained from some other countries, the contamination of the present study site with pharmaceuticals has been over time and continues at present, making effective management and control necessary."
+      },
+      {
+        "title": "The occurrence of anti-retroviral compounds used for HIV treatment in South African surface water",
+        "year": 2015,
+        "doi": "https://doi.org/10.1016/j.envpol.2015.01.030",
+        "venue": "Environmental Pollution",
+        "cited_by": 228,
+        "authors": [
+          "Timothy Paul Wood",
+          "Cornelia S.J. Duvenage",
+          "Egmont R. Rohwer"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Assessment of Trace Metals Contamination of Surface Water and Sediment: A Case Study of Mvudi River, South Africa",
+        "year": 2016,
+        "doi": "https://doi.org/10.3390/su8020135",
+        "venue": "Sustainability",
+        "cited_by": 194,
+        "authors": [
+          "Joshua  Nosa Edokpayi",
+          "John O. Odiyo",
+          "Oluwaseun Popoola",
+          "Titus A.M. Msagati"
+        ],
+        "abstract": "Trace metals contamination of rivers and sediments remains a global threat to biodiversity and humans. This study was carried out to assess the variation pattern in trace metals contamination in Mvudi River water and sediments for the period of January–June 2014. Metal concentrations were analyzed using an inductively-coupled plasma optical emission spectrometer after nitric acid digestion. A compliance study for the water samples was performed using the guidelines of the Department of Water Affairs and Forestry (DWAF) of South Africa and the World Health Organization (WHO). The National Oceanic and Atmospheric Administration (NOAA) sediment quality guidelines for marine and estuarine sediments and the Canadian Council of Ministers of the Environment sediment guidelines (CCME) for freshwater sediments were used to determine the possible toxic effects of the metals on aquatic organisms. pH (7.2–7.7) and conductivity (10.5–16.1 mS/m) values complied with DWAF and WHO standards for domestic water use. Turbidity values in nephelometric turbidity units (NTU) were in the range of 1.9–429 and exceeded the guideline values. The monthly average levels of trace metals in the water and sediments of Mvudi River were in the range of: Al (1.01–9.644 mg/L and 4296–5557 mg/kg), Cd (0.0003–0.002 mg/L and from below the detection limit to 2.19 mg/kg), Cr (0.015–0.357 mg/L and 44.23–149.52 mg/kg), Cu (0.024–0.185 mg/L and 13.22–1027 mg/kg), Fe (0.702–2.645 mg/L and 3840–6982 mg/kg), Mn (0.081–0.521 mg/L and 279–1638 mg/kg), Pb (0.002–0.042 mg/L and 1.775-4.157 mg/kg) and Zn (0.031–0.261 mg/L and 14.481–39.88 mg/kg). The average concentrations of Al, Cr, Fe, Mn and Pb in the water samples exceeded the recommended guidelines of DWAF and WHO for domestic water use. High concentrations of Al and Fe were determined in the sediment samples. Generally, the concentrations of Cd, Cr and Cu in the sediments exceeded the corresponding effect range low (ERL) values in the sediment quality guidelines and could have adverse effects on aquatic organisms in Mvudi River."
+      },
+      {
+        "title": "Contamination of rural surface and ground water by endosulfan in farming areas of the Western Cape, South Africa",
+        "year": 2003,
+        "doi": "https://doi.org/10.1186/1476-069x-2-1",
+        "venue": "Environmental Health",
+        "cited_by": 177,
+        "authors": [
+          "Mohamed Aqiel Dalvie",
+          "Eugene Cairncross",
+          "Abdullah Solomon",
+          "Leslie London"
+        ],
+        "abstract": "BACKGROUND: In South Africa there is little data on environmental pollution of rural water sources by agrochemicals. METHODS: This study investigated pesticide contamination of ground and surface water in three intensive agricultural areas in the Western Cape: the Hex River Valley, Grabouw and Piketberg. Monitoring for endosulfan and chlorpyrifos at low levels was conducted as well as screening for other pesticides. RESULTS: The quantification limit for endosulfan was 0.1 microg/L. Endosulfan was found to be widespread in ground water, surface water and drinking water. The contamination was mostly at low levels, but regularly exceeded the European Drinking Water Standard of 0.1 microg/L. The two most contaminated sites were a sub-surface drain in the Hex River Valley and a dam in Grabouw, with 0.83 +/- 1.0 microg/L (n = 21) and 3.16 +/- 3.5 microg/L (n = 13) average endosulfan levels respectively. Other pesticides including chlorpyrifos, azinphos-methyl, fenarimol, iprodione, deltamethrin, penconazole and prothiofos were detected. Endosulfan was most frequently detected in Grabouw (69%) followed by Hex River (46%) and Piketberg (39%). Detections were more frequent in surface water (47%) than in groundwater (32%) and coincided with irrigation, and to a lesser extent, to spraying and trigger rains. Total dietary endosulfan intake calculated from levels found in drinking water did not exceed the Joint WHO/FAO Meeting on Pesticide Residues (JMPR) criteria. CONCLUSION: The study has shown the need for monitoring of pesticide contamination in surface and groundwater, and the development of drinking water quality standards for specific pesticides in South Africa."
+      },
+      {
+        "title": "Regrowth and survival of indicator microorganisms on the surfaces of household containers used for the storage of drinking water in rural communities of South Africa",
+        "year": 2002,
+        "doi": "https://doi.org/10.1016/s0043-1354(02)00011-8",
+        "venue": "Water Research",
+        "cited_by": 162,
+        "authors": [
+          "Maggy Ndombo Benteke Momba",
+          "P Kaleni"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Detection and quantification of acidic drug residues in South African surface water using gas chromatography-mass spectrometry",
+        "year": 2016,
+        "doi": "https://doi.org/10.1016/j.chemosphere.2016.10.105",
+        "venue": "Chemosphere",
+        "cited_by": 154,
+        "authors": [
+          "Bhekumuzi Prince Gumbi",
+          "Brenda Moodley",
+          "Grace Birungi",
+          "Patrick Gathura Ndungu"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Isolation of Environmental Bacteria from Surface and Drinking Water in Mafikeng, South Africa, and Characterization Using Their Antibiotic Resistance Profiles",
+        "year": 2014,
+        "doi": "https://doi.org/10.1155/2014/371208",
+        "venue": "Journal of Pathogens",
+        "cited_by": 151,
+        "authors": [
+          "Suma George Mulamattathil",
+          "Cornelius Carlos Bezuidenhout",
+          "Moses Mbewe",
+          "Collins Njie Ateba"
+        ],
+        "abstract": "The aim of this study was to isolate and identify environmental bacteria from various raw water sources as well as the drinking water distributions system in Mafikeng, South Africa, and to determine their antibiotic resistance profiles. Water samples from five different sites (raw and drinking water) were analysed for the presence of faecal indicator bacteria as well as Aeromonas and Pseudomonas species. Faecal and total coliforms were detected in summer in the treated water samples from the Modimola dam and in the mixed water samples, with Pseudomonas spp. being the most prevalent organism. The most prevalent multiple antibiotic resistance phenotype observed was KF-AP-C-E-OT-K-TM-A. All organisms tested were resistant to erythromycin, trimethoprim, and amoxicillin. All isolates were susceptible to ciprofloxacin and faecal coliforms and Pseudomonas spp. to neomycin and streptomycin. Cluster analysis based on inhibition zone diameter data suggests that the isolates had similar chemical exposure histories. Isolates were identified using gyrB, toxA, ecfX, aerA, and hylH gene fragments and gyrB, ecfX, and hylH fragments were amplified. These results demonstrate that (i) the drinking water from Mafikeng contains various bacterial species and at times faecal and total coliforms. (ii) The various bacteria are resistant to various classes of antibiotics."
+      }
+    ]
+  },
+  "global_surface_water": {
+    "query": "global surface water Landsat",
+    "meta_count": 4,
+    "items": [
+      {
+        "title": "Assessing global surface water inundation dynamics using combined satellite information from SMAP, AMSR2 and Landsat",
+        "year": 2018,
+        "doi": "https://doi.org/10.1016/j.rse.2018.04.054",
+        "venue": "Remote Sensing of Environment",
+        "cited_by": 72,
+        "authors": [
+          "Jinyang Du",
+          "John S. Kimball",
+          "John F. Galantowicz",
+          "Seung-Bum Kim",
+          "S. Chan",
+          "Rolf Helmut Reichle"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "DeepWaterFraction: A globally applicable, self-training deep learning approach for percent surface water area estimation from Landsat mission imagery",
+        "year": 2024,
+        "doi": "https://doi.org/10.1016/j.jhydrol.2024.131512",
+        "venue": "Journal of Hydrology",
+        "cited_by": 15,
+        "authors": [
+          "Zhen Hao",
+          "Giles M. Foody",
+          "Yong Ge",
+          "Xiaobin Cai",
+          "Yun Du",
+          "Feng Ling"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Monitoring the water surface dynamics of four Mediterranean mountain lakes in the Middle Atlas (Morocco) using Landsat imagery in a global change context",
+        "year": 2025,
+        "doi": "https://doi.org/10.1016/j.ejrh.2025.102516",
+        "venue": "Journal of Hydrology Regional Studies",
+        "cited_by": 6,
+        "authors": [
+          "Tarik El Orfi",
+          "Mohamed El Ghachi",
+          "Sébastien Lebaut",
+          "Ionel Haidu"
+        ],
+        "abstract": "Study region Morocco's Middle Atlas, the wettest region in the country, hosts diverse water sources, including springs, rivers, and lakes. This study focuses on four representative mountain lakes—Azigza (LaZ), Ouiouan (LaO), the central lake of Tiglmamine (c-LaT), and Abakhan (LaB)—over the period from 1984 to 2023. These lakes are critical components of local hydrosystems, providing both ecological services and socioeconomic support in a region highly sensitive to climatic variability and increasing anthropogenic pressures. Study focus The research investigates the long-term surface water dynamics using multi-temporal Landsat imagery and spectral indices, complemented by field observations. The Modified Normalized Difference Water Index (MNDWI) was used to delineate lake surfaces, achieving an accuracy of 83 %. In parallel, the Normalized Difference Vegetation Index (NDVI) and field data were employed to evaluate the influence of human activities. Particular emphasis was placed on understanding the role of climate variability and agricultural intensification in altering lake dynamics. New hydrological insights for the region Findings reveal substantial reductions in lake surface areas, particularly between 2010 and 2023. LaB experienced a dramatic 95 % loss, nearing desiccation, while LaZ, c-LaT, and LaO declined by 52 %, 35 %, and 4 %, respectively. Around LaB, cultivated land expanded by over 300 %, indicating a pronounced anthropogenic impact. These results emphasize the urgent need for sustainable water and land management practices to safeguard these vulnerable high-altitude hydrosystems."
+      },
+      {
+        "title": "MAPPING THE BACTERIAL CONTENT OF SURFACE WATERS WITH LANDSAT TM DATA: IMPORTANCE FOR MONITORING GLOBAL SURFACE SOURCES OF POTABLE WATER",
+        "year": 2005,
+        "doi": null,
+        "venue": null,
+        "cited_by": 3,
+        "authors": [
+          "Robert K. Vincent",
+          "Robert Michael L. McKay",
+          "Mamoon M. D. Al‐Rshaidat",
+          "Kevin Czajkowski",
+          "Thomas B. Bridgeman",
+          "Jeffrey Savino"
+        ],
+        "abstract": "An imaging algorithm for mapping early blooms of cyanobacteria, blue-green algae that are sometimes toxic to mammals, with LANDSAT TM data has recently been tested in Lake Erie and its tributaries. Testing is underway on similar LANDSAT TM algorithms that have been developed for mapping the surface freshwater contents of total coliform bacteria and E. coli, a subset of coliform bacteria that feeds on fecal matter. Cyanobacteria, coliform, and E. coli are all major bacterial threats to potable drinking water in surface freshwater sources; monitoring them is important to public health around the globe. Although the 16-day repeat cycle of LANDSAT TM is not optimum for this global public health application, the 30- meter spatial resolution of LANDSAT TM aids the mapping of bacteria in streams with widths ≥ 90m and drinking water reservoirs ≥ 5 hectares in area, for water depths of ≥ 2m. Most other satellites either have insufficient spatial resolution to monitor streams and small drinking reservoirs or lack the appropriate bands (equivalent to TM bands 1-5 and 7) to do so. This is one of the biological applications of remote sensing that became possible only after the USGS/OhioView cooperation near the turn of the millennium that streamlined the data processing stream of LANDSAT TM data, such that freshly collected data could be delivered to a user from the EROS Data Center within 48 hours of collection. There is a global need for at least eight LANDSAT TM sensors in orbit continuously (2-day coverage) for these important biological applications."
+      }
+    ]
+  },
+  "sentinel_wetland": {
+    "query": "Sentinel wetland mapping",
+    "meta_count": 68,
+    "items": [
+      {
+        "title": "Mapping wetland characteristics using temporally dense Sentinel-1 and Sentinel-2 data: A case study in the St. Lucia wetlands, South Africa",
+        "year": 2019,
+        "doi": "https://doi.org/10.1016/j.jag.2019.102009",
+        "venue": "International Journal of Applied Earth Observation and Geoinformation",
+        "cited_by": 272,
+        "authors": [
+          "Bart Slagter",
+          "Nandin‐Erdene Tsendbazar",
+          "Andreas Vollrath",
+          "Johannes Reiche"
+        ],
+        "abstract": "Wetlands have been determined as one of the most valuable ecosystems on Earth and are currently being lost at alarming rates. Large-scale monitoring of wetlands is of high importance, but also challenging. The Sentinel-1 and -2 satellite missions for the first time provide radar and optical data at high spatial and temporal detail, and with this a unique opportunity for more accurate wetland mapping from space arises. Recent studies already used Sentinel-1 and -2 data to map specific wetland types or characteristics, but for comprehensive wetland characterisations the potential of the data has not been researched yet. The aim of our research was to study the use of the high-resolution and temporally dense Sentinel-1 and -2 data for wetland mapping in multiple levels of characterisation. The use of the data was assessed by applying Random Forests for multiple classification levels including general wetland delineation, wetland vegetation types and surface water dynamics. The results for the St. Lucia wetlands in South Africa showed that combining Sentinel-1 and -2 led to significantly higher classification accuracies than for using the systems separately. Accuracies were relatively poor for classifications in high-vegetated wetlands, as subcanopy flooding could not be detected with Sentinel-1’s C-band sensors operating in VV/VH mode. When excluding high-vegetated areas, overall accuracies were reached of 88.5% for general wetland delineation, 90.7% for mapping wetland vegetation types and 87.1% for mapping surface water dynamics. Sentinel-2 was particularly of value for general wetland delineation, while Sentinel-1 showed more value for mapping wetland vegetation types. Overlaid maps of all classification levels obtained overall accuracies of 69.1% and 76.4% for classifying ten and seven wetland classes respectively."
+      },
+      {
+        "title": "Co-Orbital Sentinel 1 and 2 for LULC Mapping with Emphasis on Wetlands in a Mediterranean Setting Based on Machine Learning",
+        "year": 2017,
+        "doi": "https://doi.org/10.3390/rs9121259",
+        "venue": "Remote Sensing",
+        "cited_by": 199,
+        "authors": [
+          "Andromachi Chatziantoniou",
+          "Emmanouil Psomiadis",
+          "George P. Petropoulos"
+        ],
+        "abstract": "This study aimed at evaluating the synergistic use of Sentinel-1 and Sentinel-2 data combined with the Support Vector Machines (SVMs) machine learning classifier for mapping land use and land cover (LULC) with emphasis on wetlands. In this context, the added value of spectral information derived from the Principal Component Analysis (PCA), Minimum Noise Fraction (MNF) and Grey Level Co-occurrence Matrix (GLCM) to the classification accuracy was also evaluated. As a case study, the National Park of Koronia and Volvi Lakes (NPKV) located in Greece was selected. LULC accuracy assessment was based on the computation of the classification error statistics and kappa coefficient. Findings of our study exemplified the appropriateness of the spatial and spectral resolution of Sentinel data in obtaining a rapid and cost-effective LULC cartography, and for wetlands in particular. The most accurate classification results were obtained when the additional spectral information was included to assist the classification implementation, increasing overall accuracy from 90.83% to 93.85% and kappa from 0.894 to 0.928. A post-classification correction (PCC) using knowledge-based logic rules further improved the overall accuracy to 94.82% and kappa to 0.936. This study provides further supporting evidence on the suitability of the Sentinels 1 and 2 data for improving our ability to map a complex area containing wetland and non-wetland LULC classes."
+      },
+      {
+        "title": "MAPPING AND MONITORING WETLANDS USING SENTINEL-2 SATELLITE IMAGERY",
+        "year": 2017,
+        "doi": "https://doi.org/10.5194/isprs-annals-iv-4-w4-271-2017",
+        "venue": "ISPRS annals of the photogrammetry, remote sensing and spatial information sciences",
+        "cited_by": 168,
+        "authors": [
+          "Gordana Kaplan",
+          "Uğur Avdan"
+        ],
+        "abstract": "Mapping and monitoring of wetlands as one of the world`s most valuable natural resource has gained importance with the developed of the remote sensing techniques. This paper presents the capabilities of Sentinel-2 successfully launched in June 2015 for mapping and monitoring wetlands. For this purpose, three different approaches were used, pixel-based, object-based and index-based classification. Additional, for more successful extraction of wetlands, a combination of object-based and index-based method was proposed. It was proposed the use of object-based classification for extraction of the wetlands boundaries and the use of Normalized Difference Vegetation Index (NDVI) and Normalized Difference Water Index (NDWI) for classifying the contents within the wetlands boundaries. As a study area in this paper Sakarbasi spring in Eskisehir, Turkey was chosen. The results showed successful mapping and monitoring of wetlands with kappa coefficient of 0.95."
+      },
+      {
+        "title": "Wetland mapping in East Asia by two-stage object-based Random Forest and hierarchical decision tree algorithms on Sentinel-1/2 images",
+        "year": 2023,
+        "doi": "https://doi.org/10.1016/j.rse.2023.113793",
+        "venue": "Remote Sensing of Environment",
+        "cited_by": 159,
+        "authors": [
+          "Ming Wang",
+          "Dehua Mao",
+          "Yeqiao Wang",
+          "Xiangming Xiao",
+          "Hengxing Xiang",
+          "Kaidong Feng"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Land use and land cover mapping in wetlands one step closer to the ground: Sentinel-2 versus landsat 8",
+        "year": 2019,
+        "doi": "https://doi.org/10.1016/j.jenvman.2019.06.084",
+        "venue": "Journal of Environmental Management",
+        "cited_by": 124,
+        "authors": [
+          "Antonio Sánchez",
+          "Christoph Schröder"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "MAPPING VEGETATION COMMUNITIES INSIDE WETLANDS USING SENTINEL-2 IMAGERY IN IRELAND",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.jag.2020.102083",
+        "venue": "International Journal of Applied Earth Observation and Geoinformation",
+        "cited_by": 114,
+        "authors": [
+          "Saheba Bhatnagar",
+          "Laurence William Gill",
+          "Shane Regan",
+          "Owen Naughton",
+          "Paul Meredith Johnston",
+          "Steve Waldren"
+        ],
+        "abstract": "Wetlands provide habitat for a wide variety of plant and animal species and contribute significantly to overall biodiversity in Ireland. Despite these known ecosystem services, the total wetland area in Ireland has reduced significantly over the past few decades leading to an ongoing need to protect such environments. The EU Habitats Directive (92/43/EEC) has recognised several wetlands types as “priority” habitats. This study concentrates on a subset of the priority habitats focussing on some groundwater dependent terrestrial ecosystems, (in particular calcareous fens and turloughs), as well as raised bogs. Monitoring these sites across the country by field visits is resource-intensive. Therefore, this study has evaluated remote sensing as a potentially cost-effective tool for monitoring the ecological health of the wetlands. Identification and presence of certain vegetation communities can indicate the condition of the wetland, which can be used for monitoring, for example, activities causing degradation or the progress of restoration attempts. The ecological composition of the wetlands has been analysed using open-source Sentinel-2 data. 10 bands of Sentinel-2 Level-2 data and 3 indices, Normalised Difference Vegetation Index (NDVI), Enhanced Vegetation Index (EVI) and Normalised Difference Water Index (NDWI) were used to create vegetation maps of each wetland using Bagged Tree (BT) ensemble classifier and graph cut segmentation also known as MAP (maximum a posteriori) estimation. The proposed methodology has been validated on five raised bogs, five turloughs, and three fens at different times during 2017 and 2018 from which three case studies are presented. An overall classification accuracy up to 87% depending on the size of the vegetation community within each wetland has been achieved which suggests that the proposed method is appropriate for wetland health monitoring."
+      },
+      {
+        "title": "Wetland Mapping with Landsat 8 OLI, Sentinel-1, ALOS-1 PALSAR, and LiDAR Data in Southern New Brunswick, Canada",
+        "year": 2020,
+        "doi": "https://doi.org/10.3390/rs12132095",
+        "venue": "Remote Sensing",
+        "cited_by": 91,
+        "authors": [
+          "Armand LaRocque",
+          "Chafika Phiri",
+          "Brigitte Leblon",
+          "Francesco Pirotti",
+          "Kevin J. Connor",
+          "Alan R. Hanson"
+        ],
+        "abstract": "Mapping wetlands with high spatial and thematic accuracy is crucial for the management and monitoring of these important ecosystems. Wetland maps in New Brunswick (NB) have traditionally been produced by the visual interpretation of aerial photographs. In this study, we used an alternative method to produce a wetland map for southern New Brunswick, Canada, by classifying a combination of Landsat 8 OLI, ALOS-1 PALSAR, Sentinel-1, and LiDAR-derived topographic metrics with the Random Forests (RF) classifier. The images were acquired in three seasons (spring, summer, and fall) with different water levels and during leaf-off/on periods. The resulting map has eleven wetland classes (open bog, shrub bog, treed bog, open fen, shrub fen, freshwater marsh, coastal marsh, shrub marsh, shrub wetland, forested wetland, and aquatic bed) plus various non-wetland classes. We achieved an overall accuracy classification of 97.67%. We compared 951 in-situ validation sites to the classified image and both the 2106 and 2019 reference maps available through Service New Brunswick. Both reference maps were produced by photo-interpretation of RGB-NIR digital aerial photographs, but the 2019 NB reference also included information from LiDAR-derived surface and ecological metrics. Of these 951 sites, 94.95% were correctly identified on the classified image, while only 63.30% and 80.02% of these sites were correctly identified on the 2016 and 2019 NB reference maps, respectively. If only the 489 wetland validation sites were considered, 96.93% of the sites were correctly identified as a wetland on the classified image, while only 58.69% and 62.17% of the sites were correctly identified as a wetland on the 2016 and 2019 NB reference maps, respectively."
+      },
+      {
+        "title": "SENTINEL-1 AND SENTINEL-2 DATA FUSION FOR WETLANDS MAPPING: BALIKDAMI, TURKEY",
+        "year": 2018,
+        "doi": "https://doi.org/10.5194/isprs-archives-xlii-3-729-2018",
+        "venue": "The international archives of the photogrammetry, remote sensing and spatial information sciences/International archives of the photogrammetry, remote sensing and spatial information sciences",
+        "cited_by": 88,
+        "authors": [
+          "Gordana Kaplan",
+          "Uğur Avdan"
+        ],
+        "abstract": "Wetlands provide a number of environmental and socio-economic benefits such as their ability to store floodwaters and improve water quality, providing habitats for wildlife and supporting biodiversity, as well as aesthetic values. Remote sensing technology has proven to be a useful and frequent application in monitoring and mapping wetlands. Combining optical and microwave satellite data can help with mapping and monitoring the biophysical characteristics of wetlands and wetlands` vegetation. Also, fusing radar and optical remote sensing data can increase the wetland classification accuracy. In this paper, data from the fine spatial resolution optical satellite, Sentinel-2 and the Synthetic Aperture Radar Satellite, Sentinel-1, were fused for mapping wetlands. Both Sentinel-1 and Sentinel-2 images were pre-processed. After the pre-processing, vegetation indices were calculated using the Sentinel-2 bands and the results were included in the fusion data set. For the classification of the fused data, three different classification approaches were used and compared. The results showed significant improvement in the wetland classification using both multispectral and microwave data. Also, the presence of the red edge bands and the vegetation indices used in the data set showed significant improvement in the discrimination between wetlands and other vegetated areas. The statistical results of the fusion of the optical and radar data showed high wetland mapping accuracy, showing an overall classification accuracy of approximately 90 % in the object-based classification method. For future research, we recommend multi-temporal image use, terrain data collection, as well as a comparison of the used method with the traditional image fusion techniques."
+      },
+      {
+        "title": "Wetland mapping of Yellow River Delta wetlands based on multi-feature optimization of Sentinel-2 images",
+        "year": 2019,
+        "doi": "https://doi.org/10.11834/jrs.20198083",
+        "venue": "National Remote Sensing Bulletin",
+        "cited_by": 85,
+        "authors": [
+          "Lei Zhang",
+          "GONG Zhaoning",
+          "WANG Qiwei",
+          "Diandian Jin",
+          "Xing Wang"
+        ],
+        "abstract": "ä»¥åæ¹å ¸åæ²³å£æ¹¿å°âé»æ²³ä¸è§æ´²æ¹¿å°ä¸ºç ç©¶åºï¼éç¨å¨ç¹å¾éæ©ååç±»æåçæ¹é¢å ·æææ¾ä¼å¿çéæºæ£®æç®æ³ï¼å¯¹ç ç©¶åºå çæ¹¿å°ä¿¡æ¯è¿è¡æåãé¦å åºäºå¤æ¶ç¸ãå è°±ä¿¡æ¯ä¸°å¯çSentinel-2æ°æ®çæ4ç±»ä¸åçç¹å¾åéï¼å æ¬å è°±ç¹å¾ãæ¤è¢«ææ°åæ°´ä½ææ°ãçº¢è¾¹ææ°ãçº¹çç¹å¾ï¼åæ ¹æ®ä»¥ä¸ç¹å¾æå»º6ç§ä¸åçæåæ¹æ¡ï¼å¯¹é»æ²³ä¸è§æ´²æ¹¿å°ä¿¡æ¯è¿è¡æåå¹¶éªè¯ä¸åæ¹æ¡çæåç²¾åº¦ï¼æ¨å¨éæ©æä½³æ¹æ¡æ¹åæ¹¿å°ä¿¡æ¯æåçææãç»æè¡¨æï¼(1)ææå°ä½¿ç¨å¤ç§ç¹å¾åéæ¯æé«æ¹¿å°ä¿¡æ¯æåçå ³é®ï¼å°±ä¸åç¹å¾å¯¹æ¹¿å°ä¿¡æ¯æåçè´¡ç®çèè¨ï¼çº¢è¾¹ææ°>æ¤è¢«ææ°åæ°´ä½ææ°>å è°±ç¹å¾>çº¹çç¹å¾ï¼(2)åºäºéæºæ£®æç®æ³ä¼éçç¹å¾åéæåæææä½³ï¼æ»ä½ç²¾åº¦é«è¾¾90.93%ï¼Kappaç³»æ°ä¸º0.90ï¼è¡¨æéæºæ£®æç®æ³å¯ä»¥ææå°è¿è¡ç¹å¾éæ©ï¼å¨ç¹å¾åéæ°æ®ææçåæ¶ï¼ä»è½ä¿è¯æ¹¿å°ä¿¡æ¯æåçç²¾åº¦ï¼æé«è¿è¡æçãæ¬ç ç©¶ä¸ºæ¹¿å°ä¿¡æ¯æåå¨æ°æ®æºéæ©ãç¹å¾éæ©åæ¹æ³éæ©æ¹é¢æä¾äºä¸ç§æ°æè·¯ãæ¹æ³åææ¯ææ®µã"
+      },
+      {
+        "title": "Continental-scale wetland mapping: A novel algorithm for detailed wetland types classification based on time series Sentinel-1/2 images",
+        "year": 2023,
+        "doi": "https://doi.org/10.1016/j.ecolind.2023.110113",
+        "venue": "Ecological Indicators",
+        "cited_by": 80,
+        "authors": [
+          "Kaifeng Peng",
+          "Weiguo Jiang",
+          "Peng Hou",
+          "Zhifeng Wu",
+          "Ziyan Ling",
+          "Xiaoya Wang"
+        ],
+        "abstract": "Wetlands have suffered from considerable degradation due to anthropogenic and natural disturbances in recent decades. Although some advancements have been made, effective methods that can produce large-scale wetland maps with detailed categories are still lacking due to the diversity and complexity of wetland ecosystems. To address this issue, we developed a novel algorithm for detailed wetland types classification integrating k-fold random forest and hierarchical decision tree, and so named two-step classification algorithm. Firstly, the phenology-based features were composited based on time series Sentinel-1/2 images, and the k-fold random forest was used to extract five rough wetland types in Google Earth Engine platform. Secondly, the hierarchical decision tree designed based on geometric features was used to separate the rough wetland types into fourteen detailed types. Application of the two-step classification method in Northern, Central and Southern Asia (NCSA) resulted in a continental-scale wetland map with an overall accuracy of 90.0 ± 0.5%. Wetland types, including inland marsh, lake, river, coastal swamp, estuarine water, lagoon, shallow marine water, reservoir, canal/channel and agricultural pond, had good accuracy with both UA and PA over 77%. The remaining wetland types had moderate accuracy, with both UA and PA over 58%. As we calculated, total wetland areas of NCSA were 1,375,489.27 km2. Among the fourteen wetland categories, the inland marsh had the largest area (544,584.38 km2) and was primarily distributed in subarctic and humid continental climates, while the canal/channel had the smallest area (1,651.57 km2) and was primarily scattered in desert, semiarid and humid subtropical climates. The lake and floodplain shared generally large areas with value of 392,413.55 km2 and 173,255.71 km2 respectively, which were typically distributed across desert and semiarid climates. This study successfully mapped continental-scale wetlands with detailed categories at a 10-m spatial resolution, which can provide valuable information for the management of wetland ecosystems and facilitate the implementation of wetland-related sustainable development goals."
+      },
+      {
+        "title": "Deep Forest classifier for wetland mapping using the combination of Sentinel-1 and Sentinel-2 data",
+        "year": 2021,
+        "doi": "https://doi.org/10.1080/15481603.2021.1965399",
+        "venue": "GIScience & Remote Sensing",
+        "cited_by": 64,
+        "authors": [
+          "Ali Jamali",
+          "Masoud Mahdianpari",
+          "Brian Brisco",
+          "Jean Elizabeth Granger",
+          "Fariba Mohammadimanesh",
+          "Bahram Salehi"
+        ],
+        "abstract": "Wetlands are among the most important, yet in danger ecosystems and play a vital role for the well-being of humans as well as flora and fauna. Over the past few years, state-of-the-art deep learning (DL) tools have gained attention for wetland classification within the remote sensing community. However, the DL methods could have complex structure and their efficiency greatly depends on the availability of a large number of training data. Inspired by DL methods, yet with less complexity, the Deep Forest (DF) classifier is an advanced tree-based deep learning tool with a great capability for several remote sensing applications. Despite the effectiveness of DF classifiers, few research studies have investigated the potential of such a powerful technique for classification of remote sensing, with no documented research for wetland classification. Accordingly, the potential of the DF algorithm for the classification of wetland complexes has been investigated in this study. In particular, three well-known classifiers, namely Extreme Gradient Boosting (XGB), Random Forest (RF), and Extra Tree (ET), were used as the tree-based classifier to build DF, for which the hyper parameter tuning is carried out to ensure the optimum classification accuracy. Three well-known tree-based classification algorithms, namely Decision Tree (DT), Conventional Random Forest (CRF), and Conventional Extreme Gradient Boosting (CXGB), as well as a Convolutional Neural Network (CNN) are used as benchmark tools to compare the results obtained from the DF classifiers for wetland mapping. The results demonstrated that the DF-XGB classifier outperforms both DF-RF and DF-ET in terms of classification accuracy albeit with a longer training time. The results also confirmed the superiority of all three DF-based classifiers compared to the CRF and DT classifiers. For example, the DF-XGB improved the F1-score by 14%, 13%, 7%, 3%, and 1% for fen, swamp, marsh, bog, and shallow water, respectively, compared to the optimized CRF. The results indicated that the DF algorithm has great capability to be applied over large areas to support regional and national wetland mapping and monitoring."
+      },
+      {
+        "title": "Wetland Mapping Using SAR Data from the Sentinel-1A and TanDEM-X Missions: A Comparative Study in the Biebrza Floodplain (Poland)",
+        "year": 2018,
+        "doi": "https://doi.org/10.3390/rs10010078",
+        "venue": "Remote Sensing",
+        "cited_by": 63,
+        "authors": [
+          "Magdalena Mleczko",
+          "M. Mróz"
+        ],
+        "abstract": "This research is related to the eco-hydrological problems of the herbaceous wetland drying and biodiversity loss in the floodplain lakes of the Middle Basin of the Biebrza River (Poland). An experiment was set up, with its main goals as follows: (i) mapping the vegetation types and the temporarily or permanently flooded areas, and (ii) comparing the usefulness of the C-band Sentinel-1A (S1A) and X-band TerraSAR-X/TanDEM-X (TSX/TDX) for mapping purposes. The S1A imagery was acquired on a regular basis using the dual polarization VV/VH and the Interferometric Wide Swath Mode. The TSX/TDX data were acquired in quad-pol, a fully polarimetric mode, during the Science Phase. The paper addresses the following aspects: (i) wetland mapping with the S1A multi-temporal series; (ii) wetland mapping with the fully polarimetric TSX/TDX data; (iii) comparing the wetland mapping using dual polarization TSX/TDX subsets, that is, the HH-HV, HH-VV and VV-VH; (iv) comparing wetland mapping using the S1A and TSX/TDX data based on the same polarization (VV-VH); (v) studying the suitability of the Shannon Entropy for wetland mapping; and (vi) assessing the contribution of interferometric coherence for wetland classification. Though the experimental results show the main limitations of the S1A dataset, they also highlight the good accuracy that can be achieved using the TSX/TDX data, especially those taken in fully polarimetric mode. Some practical outcomes significant for the study area management using SAR were also described."
+      }
+    ]
+  },
+  "water_seasonality": {
+    "query": "surface water seasonality",
+    "meta_count": 520,
+    "items": [
+      {
+        "title": "Assessment of seasonal variations in surface water quality",
+        "year": 2006,
+        "doi": "https://doi.org/10.1016/j.watres.2006.08.030",
+        "venue": "Water Research",
+        "cited_by": 606,
+        "authors": [
+          "Ying Ouyang",
+          "Peter Nkedi‐Kizza",
+          "Qi‐Tang Wu",
+          "Dilip Shinde",
+          "Chong Hao Huang"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Seasonal variation in surface‐subsurface water exchange and lateral hyporheic area of two stream‐aquifer systems",
+        "year": 1998,
+        "doi": "https://doi.org/10.1029/97wr03285",
+        "venue": "Water Resources Research",
+        "cited_by": 419,
+        "authors": [
+          "G. J. Wroblicky",
+          "Michael E. Campana",
+          "H. Maurice Valett",
+          "Clifford N. Dahm"
+        ],
+        "abstract": "We used two‐dimensional unconfined transient groundwater flow models to investigate the interface between stream and groundwater flow systems, or hyporheic zone, of two first‐order streams that drain catchments with distinctly different alluvial sediments and bedrock lithology. Particle tracking showed that lateral hyporheic area (planimetric area of flow paths lateral to the stream that are recharged by and return to the stream with travel times of 10 days or less) differed between the two study streams and varied with discharge within each system. At the Rio Calaveras (welded tuff), lateral hyporheic area ranged from 1.7 to 4 m2 over the annual cycle. In the Aspen Creek system (sandstone), lateral hyporheic area (1–1.5 m2) was restricted to roughly half of that observed at Rio Calaveras. The size of the hyporheic zone lateral to the streams at both sites decreased by approximately 50% during high flows. Sensitivity analyses indicated that changes in the hydraulic conductivity of alluvial and streambed sediments and variation in recharge rates have greatest impact on the magnitude, direction, and spatial distribution of stream‐groundwater exchange."
+      },
+      {
+        "title": "Seasonal variations of several pharmaceutical residues in surface water and sewage treatment plants of Han River, Korea",
+        "year": 2008,
+        "doi": "https://doi.org/10.1016/j.scitotenv.2008.06.038",
+        "venue": "The Science of The Total Environment",
+        "cited_by": 389,
+        "authors": [
+          "Kyungho Choi",
+          "Young‐Hee Kim",
+          "Jeongim Park",
+          "Chan Koo Park",
+          "MinYoung Kim",
+          "Hyun Soo Kim"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Surface water extent dynamics from three decades of seasonally continuous Landsat time series at subcontinental scale in a semi-arid region",
+        "year": 2016,
+        "doi": "https://doi.org/10.1016/j.rse.2016.02.034",
+        "venue": "Remote Sensing of Environment",
+        "cited_by": 321,
+        "authors": [
+          "Mirela G. Tulbure",
+          "Mark Broich",
+          "Stephen V. Stehman",
+          "Anil R. Kommareddy"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Occurrence, distribution and seasonal variation of organophosphate flame retardants and plasticizers in urban surface water in Beijing, China",
+        "year": 2015,
+        "doi": "https://doi.org/10.1016/j.envpol.2015.11.008",
+        "venue": "Environmental Pollution",
+        "cited_by": 315,
+        "authors": [
+          "Yali Shi",
+          "Lihong Gao",
+          "Wenhui Li",
+          "Yuan Wang",
+          "Jiemin Liu",
+          "Yaqi Cai"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Evaluation of spatial and seasonal variations in surface water quality using multivariate statistical techniques",
+        "year": 2009,
+        "doi": "https://doi.org/10.1007/bf03326086",
+        "venue": "International Journal of Environmental Science and Technology",
+        "cited_by": 315,
+        "authors": [
+          "Amirhossein Pejman",
+          "Gholamreza Nabi Bidhendi",
+          "Abdolreza Karbassi",
+          "Naser Mehrdadi",
+          "Mehdi Esmaeili Bidhendi"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Seasonal and interannual variations in deep-water particle fluxes in the Sargasso Sea and their relation to surface hydrography",
+        "year": 1986,
+        "doi": "https://doi.org/10.1016/0198-0149(86)90120-2",
+        "venue": "Deep Sea Research Part A Oceanographic Research Papers",
+        "cited_by": 313,
+        "authors": [
+          "W. G. Deuser"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Seasonal variability of carbon dioxide, nutrients and oxygen in the northern North Atlantic surface water: observations and a model",
+        "year": 1987,
+        "doi": "https://doi.org/10.3402/tellusb.v39i5.15361",
+        "venue": "Tellus B",
+        "cited_by": 302,
+        "authors": [
+          "Tsung‐Hung Peng",
+          "Taro Takahashi",
+          "Wallace S. Broecker",
+          "JON OLAFSSON"
+        ],
+        "abstract": "The seasonal variation of various surface water properties has been monitored at a station located at about 120 miles south of the Iceland-Greenland sill during the two-year period, March 1983 through May 1985. These properties include the temperature, salinity, mixedlayer depth, partial pressure of CO2 in seawater and the concentrations of dissolved total CO2, oxygen and nutrients. It was observed that during the summer, the C02 partial pressure and the concentrations of CO2 and nutrients in surface water were lowest, while the oxygen concentration was highest. This situation was reversed during the winter. The seasonal variation is attributed mainly to the high photosynthetic utilization rate of carbon and nutrients in a strongly stratified and shallow surface mixed layer during the summer. The winter observations are attributed to the upward transport of deep waters rich in total CO2 and nutrients by deep convective mixing. In order to account for the observed seasonal variation, a vertically one-dimensional, two-box Ocean model has been constructed. The vertical mixing between the surface mixed layer and deep water is characterized in terms of changes in the mixed layer thickness with time, and the biological productivity is related to the solar insolation and nutrient concentration in the mixed layer. Gas exchange of oxygen and CO2 between the mixed layer and the atmosphere is taken into consideration. When this model is calibrated using the observed phosphate concentration in surface water, it yields seasonal variations of carbon and oxygen values consistent with the observations, with an exception of a large excursion of spring time values resulting from phytoplankton blooms. It is shown that the spring bloom effect can be simulated by a short-term reduction of the phosphate residence time and of the gas exchange rate."
+      },
+      {
+        "title": "Seasonal variation and risk assessment of microplastics in surface water of the Manas River Basin, China",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.ecoenv.2020.111477",
+        "venue": "Ecotoxicology and Environmental Safety",
+        "cited_by": 301,
+        "authors": [
+          "Gaoliang Wang",
+          "Jianjiang Lu",
+          "Wanjie Li",
+          "Jianying Ning",
+          "Li Zhou",
+          "Yanbin Tong"
+        ],
+        "abstract": "The ubiquity of microplastics in the environment has caused great influence to ecosystems and seriously threatened human health. To better understand the variation in microplastics in different seasons in an inland freshwater environment and determine the sources of microplastic pollution and its migration features, this study investigated the characteristics of microplastic pollution during dry (April) and wet (July) seasons in surface water of the Manas River Basin, China. The size, color, shape, area distribution and compound composition of microplastics were studied. Moreover, the risk of microplastic contamination was explored based on risk assessment models. The results demonstrated that the degree of pollution caused by microplastic abundance was minor in this study area. The average abundance of microplastics in April (17 ± 4 items/L) was higher than that in July (14 ± 2 items/L). The range in the abundance of microplastics in April and July were 22 ± 5-14 ± 3 items/L and 19 ± 2-10 ± 1 items/L, respectively. Highly hazardous polymers such as Polyvinyl chloride (PVC) and Polycarbonate (PC) have a significant impact on the results of the evaluation of the presence of microplastics. This study is an important reference for understanding the characteristics of the seasonal variation in microplastics in inland freshwater environments and has practical significance, as it will allow relevant agencies to accurately assess the pollution level of microplastics in different seasons. It is of practical significance to understand the sources and sinks of microplastics in inland freshwater environment."
+      },
+      {
+        "title": "Occurrence, seasonal variation and human exposure to pharmaceuticals and personal care products in surface water, groundwater and drinking water in Lagos State, Nigeria",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.emcon.2020.02.004",
+        "venue": "Emerging contaminants",
+        "cited_by": 301,
+        "authors": [
+          "Anekwe Jennifer Ebele",
+          "Temilola O. Oluseyi",
+          "Daniel S. Drage",
+          "Stuart Harrad",
+          "Mohamed Abou‐Elwafa Abdallah"
+        ],
+        "abstract": "The occurrence of 28 pharmaceuticals and personal care products (PPCPs) was investigated in 17 surface water samples (rivers, canals, and lagoons), 12 groundwater samples (wells and boreholes, which can also be consumed for drinking) and 8 drinking water samples (bottles and sachets) during dry and rainy seasons in Lagos state, Nigeria. The most prevalent compound detected in all samples was amoxicillin (an antibiotic) at median concentrations of 1614, 238 and 358 ng/L in surface water, ground water and drinking water, respectively. This is of concern due to potential impact on development of antibiotic-resistant microbial strains. Other frequently-detected compounds include acetaminophen, nicotine, ibuprofen, and codeine with detection frequencies of more than 70%. Investigation of seasonal variability revealed that glyburide, caffeine, naproxen and diclofenac concentrations were significantly (P < 0.05) higher during the dry season (winter), while Nicotine and Codeine levels were higher during the rainy season (summer). The factors influencing such seasonal variability include: dilution by extensive rainfall, agricultural activity (for nicotine) and usage patterns of pharmaceuticals among the local community. Measured concentrations in drinking water samples were used to assess inadvertent human exposure to PPCPs in Nigerian adults. Results revealed average daily exposures of 81, 14 and 3 ng ƩPPCPs/kg BW/day via drinking borehole, sachet water and bottled water, respectively. While there exists no health-based limit value (HBLV) for chronic exposure to mixtures of PPCPs, our results raise concern and warrant further investigation of the potential health implications of such unintended PPCPs exposure."
+      },
+      {
+        "title": "Exchange of groundwater and surface-water mediated by permafrost response to seasonal and long term air temperature variation",
+        "year": 2011,
+        "doi": "https://doi.org/10.1029/2011gl047911",
+        "venue": "Geophysical Research Letters",
+        "cited_by": 262,
+        "authors": [
+          "Shemin Ge",
+          "Jeffrey M. McKenzie",
+          "Clifford I. Voss",
+          "Qingbai Wu"
+        ],
+        "abstract": "[1] Permafrost dynamics impact hydrologic cycle processes by promoting or impeding groundwater and surface water exchange. Under seasonal and decadal air temperature variations, permafrost temperature changes control the exchanges between groundwater and surface water. A coupled heat transport and groundwater flow model, SUTRA, was modified to simulate groundwater flow and heat transport in the subsurface containing permafrost. The northern central Tibet Plateau was used as an example of model application. Modeling results show that in a yearly cycle, groundwater flow occurs in the active layer from May to October. Maximum groundwater discharge to the surface lags the maximum subsurface temperature by two months. Under an increasing air temperature scenario of 3°C per 100 years, over the initial 40-year period, the active layer thickness can increase by three-fold. Annual groundwater discharge to the surface can experience a similar three-fold increase in the same period. An implication of these modeling results is that with increased warming there will be more groundwater flow in the active layer and therefore increased groundwater discharge to rivers. However, this finding only holds if sufficient upgradient water is available to replenish the increased discharge. Otherwise, there will be an overall lowering of the water table in the recharge portion of the catchment."
+      },
+      {
+        "title": "Occurrence, distribution and seasonal variation of five neonicotinoid insecticides in surface water and sediment of the Pearl Rivers, South China",
+        "year": 2018,
+        "doi": "https://doi.org/10.1016/j.chemosphere.2018.11.024",
+        "venue": "Chemosphere",
+        "cited_by": 211,
+        "authors": [
+          "Chao Zhang",
+          "Di Tian",
+          "Xiaohui Yi",
+          "Tao Zhang",
+          "Jujun Ruan",
+          "Renren Wu"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "water_persistence": {
+    "query": "surface water permanence",
+    "meta_count": 4,
+    "items": [
+      {
+        "title": "Dissimilarity in the riparian arthropod communities along surface water permanence gradients in aridland streams",
+        "year": 2017,
+        "doi": "https://doi.org/10.1002/eco.1819",
+        "venue": "Ecohydrology",
+        "cited_by": 13,
+        "authors": [
+          "Eric K. Moody",
+          "John L. Sabo"
+        ],
+        "abstract": "The riparian areas around streams and rivers are often thought of as distinct habitats with unique species. Research on riparian zones has traditionally focused on those bordering perennial waterways; thus, we know much less about riparian species supported by intermittent and ephemeral streams. As nonperennial streams make up the vast majority of stream channels in many landscapes, we aimed to investigate how surface water permanence affects riparian communities. We focus on riparian ground‐dwelling arthropods, a group that often depends on resources derived from surface and/or ground water. We sampled riparian ground‐dwelling arthropods along surface water permanence gradients in 3 replicated stream channels in southeastern Arizona to assess patterns in diversity and community similarity. We found that alpha diversity did not differ between reach types, but high species turnover led to significant community dissimilarity among perennial, intermittent, and ephemeral riparian zones. Further, intermittent and ephemeral riparian zones harbored more unique species not found at other reach types than did perennial reaches. These patterns were strongest during the dry season, when intermittent and ephemeral reaches are most likely to lack surface water. Our results suggest not only that the riparian zones of nonperennial streams host equivalent arthropod diversity to their perennial counterparts but also that these communities have little overlap with those at perennial reaches. As a result, intermittent and ephemeral stream channels should receive greater consideration than they currently do in efforts to conserve regional biodiversity."
+      },
+      {
+        "title": "Fungal communities across a surface water permanence gradient in a non-perennial prairie stream network",
+        "year": 2025,
+        "doi": "https://doi.org/10.1093/ismeco/ycaf151",
+        "venue": "ISME Communications",
+        "cited_by": 5,
+        "authors": [
+          "Charles Bond",
+          "Brett A Nave",
+          "Andrielle L. Kemajou Tchamba",
+          "Emily Stanley",
+          "Lydia H. Zeglin",
+          "Colin R. Jackson"
+        ],
+        "abstract": "Over half of the world's streams are non-perennial, drying at some point in space and time, but most research on stream-inhabiting fungi comes from perennial (continuously flowing) streams. To improve our understanding of fungal communities in non-perennial streams, we used ITS rDNA metabarcoding to survey fungal communities in three natural substrates (rock surfaces, decaying leaves, and sediments) across a surface water permanence gradient (determined via in-stream sensors) in a non-perennial prairie stream system in Kansas, USA. Fungal community composition varied along a continuum from wooded downstream reaches to increasingly open canopies (with grassy riparian vegetation) further upstream. Independently of position along this continuum, fungal community composition varied with annual surface water permanence. Communities on rock surfaces were the most sensitive to water impermanence, where rock-inhabiting freshwater lichens (Verrucariaceae) were bioindicators of wetter (Verrucaria humida) or drier (V. tallbackaensis) conditions. Position along the stream continuum explained more variation in fungal community composition than surface water permanence, possibly because of increasing network connectivity downstream or distinct fungal assemblages associated with grassy versus woody plants. Known drying-tolerant decomposers were among the dominant taxa (e.g. Alternaria spp. and Tetracladium marchalianum). However, DNA-based studies of stream fungal communities remain challenging due to underrepresentation of aquatic hyphomycetes in reference databases and contributions of terrestrial fungi (some of which may be active in non-perennial streams) to measured diversity. As streamflow intermittency increases globally, this study provides unprecedented intra-watershed coverage of fungal communities and insights into how hydrology and riparian plants influence fungi across different benthic substrates."
+      },
+      {
+        "title": "Estimating streamflow permanence with the watershed Erosion Prediction Project Model: Implications for surface water presence modeling and data collection",
+        "year": 2023,
+        "doi": "https://doi.org/10.1016/j.jhydrol.2023.129747",
+        "venue": "Journal of Hydrology",
+        "cited_by": 5,
+        "authors": [
+          "Konrad C. Hafen",
+          "Kyle W. Blasch",
+          "Paul E. Gessler",
+          "Jason B. Dunham",
+          "Erin S. Brooks"
+        ],
+        "abstract": "Many data collection efforts and modeling studies have focused on providing accurate estimates of streamflow while fewer efforts have sought to identify when and where surface water is present and the duration of surface water presence in stream channels, hereafter referred to as streamflow permanence. While physically-based hydrological models are frequently used to explore how water quantity may be influenced by various climatic and basin characteristics at local, regional, national, and global extents they are less often used to explore streamflow permanence. Herein, the Watershed Erosion Prediction Project (WEPP) hydrological model is applied to watersheds in the humid H. J. Andrews Experimental Forest (HJA) and watersheds of the arid Willow and Whitehorse creeks (WW), both in Oregon, to simulate daily (WW) and annual (HJA and WW) streamflow permanence. One thousand parameter combinations were tested to calibrate WEPP to observed streamflow in the HJA watersheds and one hundred parameter combinations were tested to calibrate WEPP to observed surface water presence time series data in WW watersheds. When calibrated to observed streamflow, WEPP correctly classified annual streamflow permanence for 83 % of HJA stream reaches. In the WW, WEPP simulations correctly classified 63–93 % of daily streamflow permanence observations and 59–87 % of annual streamflow permanence classifications. Inclusion of a dry-day threshold (the maximum number of days a stream reach could be modeled ‘dry’ but still classified as permanent for the year) improved annual accuracy in three WW watersheds from 2 to 10 %. Parameter sets that produced the best daily accuracies in WW resulted in poor annual accuracies. Results highlight the importance of evaluating physically-based streamflow permanence models on both permanent and nonpermanent streams at daily and annual time scales to ensure evaluation metrics are appropriate for interpretation purposes. Additionally, results suggest that strategic collection of surface water presence observations and streamflow observations may support robust calibration of physically based models to simulate streamflow permanence moving forward."
+      },
+      {
+        "title": "Macroinvertebrate Communities Vary With Surface Water Permanence but Not Land Management in a Tallgrass Prairie Stream Network",
+        "year": 2026,
+        "doi": "https://doi.org/10.1002/ece3.73289",
+        "venue": "Ecology and Evolution",
+        "cited_by": 1,
+        "authors": [
+          "Olivia Tow",
+          "Megan C. Malish",
+          "Stephen C. Cook",
+          "Michael T. Bogan",
+          "Daniel C. Allen",
+          "Thomas M. Neeson"
+        ],
+        "abstract": "Native tallgrass prairies once covered much of the North American Great Plains but have largely been converted to agriculture and other land uses. The remaining areas of native prairie thus serve as critical benchmarks for understanding global change. Konza Prairie Biological Station (KPBS) is located within one of the largest remaining areas of native tallgrass prairie. Streams within the biological station are characterized by hydrologic extremes, including prolonged periods of drying in some reaches. Additionally, experimental grazing and prescribed burn treatments vary among sub-watersheds. To examine the effects of surface water permanence, grazing, and prescribed burns, we collected stream aquatic macroinvertebrate samples from 10 sites annually for 2 years. We targeted both benthic and edge aquatic macroinvertebrate communities in our sampling. We also used continuous logger data from each site to classify sites as one of three stream types: short-flowing, long-flowing, or perennial. We expected aquatic macroinvertebrate richness and diversity to increase with surface water permanence and to be greater at sites located in sub-watersheds where no grazing or prescribed burns occur. Our analysis showed that benthic and edge macroinvertebrate richness varied with stream type and sampling year. Richness tended to increase with surface water permanence and was greater in the first year of sampling. The composition of benthic and edge communities also varied with stream type and sampling year. Macroinvertebrate diversity did not vary with any of the variables considered. Additionally, we found no impact of grazing or burn regime on aquatic macroinvertebrate community richness, diversity, or composition. In many parts of the Great Plains, streamflow is not sufficiently protected, and the spatial and temporal extent of stream drying is expanding. Our work underscores the importance of protecting streamflow in the Great Plains and that doing so is likely to benefit stream ecosystems even in the presence of potential co-occurring disturbances."
+      }
+    ]
+  },
+  "accuracy_assessment": {
+    "query": "accuracy assessment land cover maps",
+    "meta_count": 31,
+    "items": [
+      {
+        "title": "Sources of error in accuracy assessment of thematic land-cover maps in the Brazilian Amazon",
+        "year": 2004,
+        "doi": "https://doi.org/10.1016/j.rse.2003.12.007",
+        "venue": "Remote Sensing of Environment",
+        "cited_by": 267,
+        "authors": [
+          "Rebecca Powell",
+          "Nicholas J. Matzke",
+          "Carlos de Souza",
+          "Matthew L. Clark",
+          "Izaya Numata",
+          "Laura L. Hess"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "A note on procedures used for accuracy assessment in land cover maps derived from AVHRR data",
+        "year": 2000,
+        "doi": "https://doi.org/10.1080/014311600210434",
+        "venue": "International Journal of Remote Sensing",
+        "cited_by": 124,
+        "authors": [
+          "M. A. Friedl",
+          "Curtis E. Woodcock",
+          "Sucharita Gopal",
+          "Douglas M. Muchoney",
+          "Alan H. Strahler",
+          "Crystal Schaaf"
+        ],
+        "abstract": "We present results from analyses conducted to evaluate the performance of advanced supervised classification algorithms (decision trees and neural nets) applied to AVHRR data to map regional land cover in Central America. Our results indicate that the sampling procedure used to stratify ground data into train and test sub-populations can substantially bias accuracy assessment results. In particular, we found spatial autocorrelation in test data to inflate estimates of classification accuracy by up to 50 points. Results from evaluations performed using independent train and test data suggest that the feature space provided by AVHRR NDVI data is poorly suited for most land cover mapping problems, with the exception of those involving highly generalized classes."
+      },
+      {
+        "title": "Accuracy Assessment of a Land-Cover Map of the Kuparu k River Basin, Alaska: Considerations for Remote Regions",
+        "year": 1998,
+        "doi": null,
+        "venue": "Photogrammetric Engineering & Remote Sensing",
+        "cited_by": 98,
+        "authors": [
+          "Sven Müller",
+          "Donald A. Walker",
+          "Frederick E. Nelson",
+          "Nancy A. Auerbach",
+          "James G. Bockheim",
+          "S. Guyer"
+        ],
+        "abstract": "An accuracy assessment of a Landsat MSS-derived land-cover map of the Kuparuk River basin, Alaska was performed. We used a stratified systematic transect-based sampling design with a homogeneous 3- by %pixel block sampling unit. The ramifications of the sampling strategy are discussed. Sample sites were located using a helicopter and a Y-Code GPS receiver. Estimates of overall classification accuracy (P), Tau (T,), producer's accuracy, and user's accuracy were calculated from an error matrix. Assessment methods based on fuzzy sets theory were used to supplement the error matrix. The accuracy estimates indicate a classification with high accuracy. However, they are likely to have a fair degree of optimistic bias and can only be applied reliably to homogeneous 3 by 3 blocks of pixels. The combined use of an error matrix and fuzzy sets allowed for a more precise analysis of errors. Based on this analysis, changes were made to the final map. Several methodological advantages contributed to the high classification accuracy."
+      },
+      {
+        "title": "Conventional and fuzzy accuracy assessment of the New York Gap Analysis Project land cover map",
+        "year": 2002,
+        "doi": "https://doi.org/10.1016/s0034-4257(02)00020-2",
+        "venue": "Remote Sensing of Environment",
+        "cited_by": 83,
+        "authors": [
+          "Magdeline Laba",
+          "S.K Gregory",
+          "J Braden",
+          "Danielle E. Ogurcak",
+          "E Hill",
+          "E Fegraus"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Accuracy Assessment of ESA WorldCover 2020 and ESRI 2020 Land Cover Maps for a Region in Syria",
+        "year": 2022,
+        "doi": "https://doi.org/10.1007/s41651-022-00126-w",
+        "venue": "Journal of Geovisualization and Spatial Analysis",
+        "cited_by": 81,
+        "authors": [
+          "Fadi Chaaban",
+          "Jamal El Khattabi",
+          "Hanan Darwishe"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Valuing map validation: The need for rigorous land cover map accuracy assessment in economic valuations of ecosystem services",
+        "year": 2015,
+        "doi": "https://doi.org/10.1016/j.ecolecon.2015.01.003",
+        "venue": "Ecological Economics",
+        "cited_by": 77,
+        "authors": [
+          "Giles M. Foody"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Thematic mapper (TM) based accuracy assessment of a land cover product for Canada derived from SPOT VEGETATION (VGT) data",
+        "year": 2003,
+        "doi": "https://doi.org/10.5589/m02-091",
+        "venue": "Canadian Journal of Remote Sensing",
+        "cited_by": 52,
+        "authors": [
+          "J. Cihlar",
+          "R. Latifovic",
+          "Jean Beaubien",
+          "Bert Guindon",
+          "Mike Palmer"
+        ],
+        "abstract": "This paper addresses the accuracy assessment of land cover products derived from coarse-resolution data. The specific product being evaluated covers the landmass of Canada and was derived from the Satellite pour l'observation de la terre 4 SPOT-4 VEGETATION (VGT) data for 1998. A set of representative Landsat frames was identified using a selection algorithm. Recent growing season thematic mapper (TM) (or enhanced thematic mapper plus, ETM+) scenes were digitally classified and precisely registered to the VGT map, and confusion matrixes were produced. The paper addresses methodological issues concerned with geometric and thematic correspondence between the two data sets, the VGT class accuracies, and factors affecting these. It was found that depending on the number of thematic classes (35 to 9) and VGT pixel homogeneity, the agreement between VGT and TM classifications ranged from 20 to 70%. These results are consistent with earlier assessments of similar products using high-resolution land cover maps. Using a TM data set representing ~8% of the total area, the VGT and TM classifications overestimated the extent of forests by 7.2% (35 classes) and 5.9% (12 classes), respectively. It is shown that the main obstacle to achieving high accuracies of land cover products derived from coarse-resolution satellite data is the heterogeneous land cover at subpixel resolution. The effects of within-pixel land cover heterogeneity, labelling errors, and geographic variations are discussed."
+      },
+      {
+        "title": "Use of vector polygons for the accuracy assessment of pixel-based land cover maps",
+        "year": 2006,
+        "doi": "https://doi.org/10.5589/m06-023",
+        "venue": "Canadian Journal of Remote Sensing",
+        "cited_by": 44,
+        "authors": [
+          "Michael A. Wulder",
+          "Joanne C. White",
+          "Joan E. Luther",
+          "Guy Strickland",
+          "Tarmo K. Remmel",
+          "Scott W. Mitchell"
+        ],
+        "abstract": "Identifying appropriate validation sources for large-area land cover products is a challenge, with logistical constraints frequently necessitating the use of preexisting data sources. Several issues exist when comparing polygon (vector-based) datasets to raster imagery: geolocational mismatches, differences in features or classes mapped, disparity between the scale of polygon delineation and the spatial resolution of the image, and temporal discrepancies. To evaluate the potential impact of using vector coverages to assess the accuracy of pixel-based land cover maps, five evaluation protocols are applied to test sites located in British Columbia and Newfoundland and Labrador, Canada. One protocol directly compared the land cover of the sample unit to the land cover of the forest inventory polygon within which the sample unit fell, two protocols used different regions around the sample unit to define the land cover class, and two protocols were based on homogeneity criteria that restricted the selection of sample units. For the protocols tested, the overall accuracy values ranged from 34% to 58%. Given the broad range of accuracies achieved, the results suggest that caution is needed when making spatially explicit comparisons between raster and vector datasets. When possible, the use of purpose-collected validation data is recommended for the accuracy assessment of maps derived from remotely sensed data; if preexisting vector-based data are the only option for the validation, approaches accounting for the heterogeneity of classes within a given polygon are recommended."
+      },
+      {
+        "title": "A Weighted Accuracy Measure for Land Cover Mapping: Comment on Johnson et al. Local Climate Zone (LCZ) Map Accuracy Assessments Should Account for Land Cover Physical Characteristics that Affect the Local Thermal Environment. Remote Sens. 2019, 11, 2420",
+        "year": 2020,
+        "doi": "https://doi.org/10.3390/rs12111769",
+        "venue": "Remote Sensing",
+        "cited_by": 39,
+        "authors": [
+          "Benjamin Bechtel",
+          "Matthias Demuzere",
+          "Iain D. Stewart"
+        ],
+        "abstract": "In multi-class classification tasks such as land cover mapping, the achieved accuracies inherently depend on the complexity of the class typology. More specifically, the more complex the typology of (land cover) classes, the lower the resulting accuracies, since the common measures only consider whether a sample was correctly classified or not. To overcome this, a weighted accuracy measure was introduced in 2017 for the case of Local Climate Zone (LCZ) mapping. This method was recently criticized by Johnson and Jozdani and an alternative method was proposed. In this comment, we explain the weighted accuracy measure in more detail and reject the criticism. We show that the proposed method of Johnson and Jozdani is based on weakly supported assumptions. In addition, it is argued that the weighted accuracy is potentially a useful complementary measure beyond the LCZ classification case."
+      },
+      {
+        "title": "Scale Issues Related to the Accuracy Assessment of Land Use/Land Cover Maps Produced Using Multi-Resolution Data: Comments on “The Improvement of Land Cover Classification by Thermal Remote Sensing”. Remote Sens. 2015, 7(7), 8368–8390",
+        "year": 2015,
+        "doi": "https://doi.org/10.3390/rs71013436",
+        "venue": "Remote Sensing",
+        "cited_by": 27,
+        "authors": [
+          "Brian Alan Johnson"
+        ],
+        "abstract": "Much remote sensing (RS) research focuses on fusing, i.e., combining, multi-resolution/multi-sensor imagery for land use/land cover (LULC) classification. In relation to this topic, Sun and Schulz [1] recently found that a combination of visible-to-near infrared (VNIR; 30 m spatial resolution) and thermal infrared (TIR; 100–120 m spatial resolution) Landsat data led to more accurate LULC classification. They also found that using multi-temporal TIR data alone for classification resulted in comparable (and in some cases higher) classification accuracies to the use of multi-temporal VNIR data, which contrasts with the findings of other recent research [2]. This discrepancy, and the generally very high LULC accuracies achieved by Sun and Schulz (up to 99.2% overall accuracy for a combined VNIR/TIR classification result), can likely be explained by their use of an accuracy assessment procedure which does not take into account the multi-resolution nature of the data. Sun and Schulz used 10-fold cross-validation for accuracy assessment, which is not necessarily inappropriate for RS accuracy assessment in general. However, here it is shown that the typical pixel-based cross-validation approach results in non-independent training and validation data sets when the lower spatial resolution TIR images are used for classification, which causes classification accuracy to be overestimated."
+      },
+      {
+        "title": "Local Climate Zone (LCZ) Map Accuracy Assessments Should Account for Land Cover Physical Characteristics that Affect the Local Thermal Environment",
+        "year": 2019,
+        "doi": "https://doi.org/10.3390/rs11202420",
+        "venue": "Remote Sensing",
+        "cited_by": 26,
+        "authors": [
+          "Brian Alan Johnson",
+          "Shahab Eddin Jozdani"
+        ],
+        "abstract": "Local climate zone (LCZ) maps are increasingly being used to help understand and model the urban microclimate, but traditional land use/land cover map (LULC) accuracy assessment approaches do not convey the accuracy at which LCZ maps depict the local thermal environment. 17 types of LCZs exist, each having unique physical characteristics that affect the local microclimate. Many studies have focused on generating LCZ maps using remote sensing data, but nearly all have used traditional LULC map accuracy metrics, which penalize all map classification errors equally, to evaluate the accuracy of these maps. Here, we proposed a new accuracy assessment approach that better explains the accuracy of the physical properties (i.e., surface structure, land cover, and anthropogenic heat emissions) depicted in an LCZ map, which allows for a better understanding of the accuracy at which the map portrays the local thermal environment."
+      },
+      {
+        "title": "A priori evaluation of two-stage cluster sampling for accuracy assessment of large-area land-cover maps",
+        "year": 2004,
+        "doi": "https://doi.org/10.1080/0143116031000149998",
+        "venue": "International Journal of Remote Sensing",
+        "cited_by": 26,
+        "authors": [
+          "James Wickham",
+          "Stephen V. Stehman",
+          "Jonathan H. Smith",
+          "Timothy G. Wade",
+          "Limin Yang"
+        ],
+        "abstract": "Two-stage cluster sampling reduces the cost of collecting accuracy assessment reference data by constraining sample elements to fall within a limited number of geographic domains (clusters). However, because classification error is typically positively spatially correlated, within-cluster correlation may reduce the precision of the accuracy estimates. The detailed population information to quantify a priori the effect of within-cluster correlation on precision is typically unavailable. Consequently, a convenient, practical approach to evaluate the likely performance of a two-stage cluster sample is needed. We describe such an a priori evaluation protocol focusing on the spatial distribution of the sample by land-cover class across different cluster sizes and costs of different sampling options, including options not imposing clustering. This protocol also assesses the two-stage design's adequacy for estimating the precision of accuracy estimates for rare land-cover classes. We illustrate the approach using two large-area, regional accuracy assessments from the National Land-Cover Data (NLCD), and describe how the a priori evaluation was used as a decision-making tool when implementing the NLCD design."
+      }
+    ]
+  },
+  "spatial_autocorrelation_validation": {
+    "query": "spatial independence validation classification accuracy",
+    "meta_count": 0,
+    "items": []
+  },
+  "area_estimation_uncertainty": {
+    "query": "area estimation land cover change uncertainty",
+    "meta_count": 0,
+    "items": []
+  },
+  "landscape_fragmentation_metrics": {
+    "query": "landscape fragmentation metrics",
+    "meta_count": 48,
+    "items": [
+      {
+        "title": "The behavior of landscape metrics commonly used in the study of habitat fragmentation",
+        "year": 1998,
+        "doi": "https://doi.org/10.1023/a:1007965018633",
+        "venue": "Landscape Ecology",
+        "cited_by": 851,
+        "authors": [
+          "C. D. Hargis",
+          "John A. Bissonette",
+          "John L. David"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Measuring habitat fragmentation: An evaluation of landscape pattern metrics",
+        "year": 2014,
+        "doi": "https://doi.org/10.1111/2041-210x.12198",
+        "venue": "Methods in Ecology and Evolution",
+        "cited_by": 426,
+        "authors": [
+          "Xianli Wang",
+          "F. Guillaume Blanchet",
+          "Nicola Koper"
+        ],
+        "abstract": "Summary Landscape patterns influence a range of ecological processes at multiple spatial scales. Landscape pattern metrics are often used to study the patterns that result from the linear and nonlinear interactions between spatial aggregation and abundance of habitat. However, many class‐level pattern metrics are highly correlated with habitat abundance, making their use as a measure of habitat fragmentation problematic. We argue that a class‐level pattern metric should be (1) able to differentiate landscapes across a range of spatial aggregations, and (2) independent of habitat abundance, if it is to be used to distinguish between effects of habitat amount and fragmentation. Based on these criteria and using both simulated and actual landscapes, we evaluated 64 class‐level pattern metrics. These metrics were reclassified into four groups based on their correlation with aggregation and abundance. Among all these metrics, nine were considered robust for fragmentation measurements, which cover most of the characteristics that define pattern, including core area, shape, proximity / isolation, contrast, and contagion / interspersion. Optimal metrics for individual studies will depend on both biological rationales and statistically robust metrics that are appropriate for achieving each study objectives."
+      },
+      {
+        "title": "A comparison of spatial autocorrelation indices and landscape metrics in measuring urban landscape fragmentation",
+        "year": 2013,
+        "doi": "https://doi.org/10.1016/j.landurbplan.2013.10.002",
+        "venue": "Landscape and Urban Planning",
+        "cited_by": 374,
+        "authors": [
+          "Chao Fan",
+          "Soe Win Myint"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Assessment of forest fragmentation in the conservation priority Dudhwa landscape, India using FRAGSTATS computed class level metrics",
+        "year": 2010,
+        "doi": "https://doi.org/10.1007/s12524-010-0034-6",
+        "venue": "Journal of the Indian Society of Remote Sensing",
+        "cited_by": 163,
+        "authors": [
+          "Neha Midha",
+          "Pankaj Mathur"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Fragmentation of a Landscape: Incorporating landscape metrics into satellite analyses of land-cover change",
+        "year": 2002,
+        "doi": "https://doi.org/10.1080/01426390220149511",
+        "venue": "Landscape Research",
+        "cited_by": 152,
+        "authors": [
+          "Jane Southworth",
+          "Harini Nagendra",
+          "Catherine May Tucker"
+        ],
+        "abstract": "The relationship between trajectories of forest-cover change and the biophysical and social characteristics of the landscape in the mountains of Western Honduras is addressed. Metrics of land-cover change were used to infer patterns of land-use change, using Landsat TM imagery from 1987, 1991 and 1996. With 15-20% of the land cover changing across each two-date period, the study landscape was very dynamic. Areas of reforestation were significantly larger than areas of deforestation, across all dates. Patch size was a good indicator of economic activity. Stable patches of forest and agriculture were fewer and larger, compared to forest regrowth and clearing. Small patches of swidden agriculture were found close to roads, at lower elevations and on more gradual slopes between 1987 and 1991. Between 1991 and 1996, expansion of export coffee production resulted in forest clearings on steeper slopes and at higher elevations. Results highlight the importance of landscape metrics in monitoring land-cover change over time."
+      },
+      {
+        "title": "Testing landscape metrics as indicators of habitat loss and fragmentation in continuous eucalypt forests (Queensland, Australia)",
+        "year": 2002,
+        "doi": "https://doi.org/10.1023/a:1022902907827",
+        "venue": "Landscape Ecology",
+        "cited_by": 125,
+        "authors": [
+          "Clive McAlpine",
+          "Teresa J. Eyre"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Landscape metrics for assessment of land cover change and fragmentation of a heterogeneous watershed",
+        "year": 2018,
+        "doi": "https://doi.org/10.1016/j.rsase.2018.04.002",
+        "venue": "Remote Sensing Applications Society and Environment",
+        "cited_by": 124,
+        "authors": [
+          "Mukesh Kumar",
+          "Derrick Mario Denis",
+          "Sudhir Kumar Singh",
+          "Szilárd Szabó",
+          "Shakti Suryavanshi"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Essential fragmentation metrics for agricultural policies: Linking landscape pattern, ecosystem service and land use management in urbanizing China",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.agsy.2020.102833",
+        "venue": "Agricultural Systems",
+        "cited_by": 94,
+        "authors": [
+          "Lai Wei",
+          "Yun Luo",
+          "Miao Wang",
+          "Shiliang Su",
+          "Jianhua Pi",
+          "Guie Li"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Assessing fragmentation and disturbance of west Kenyan rainforests by means of remotely sensed time series data and landscape metrics",
+        "year": 2006,
+        "doi": "https://doi.org/10.1111/j.1365-2028.2006.00663.x",
+        "venue": "African Journal of Ecology",
+        "cited_by": 78,
+        "authors": [
+          "Tobias Lung",
+          "Gertrud Schaab"
+        ],
+        "abstract": "Biodiversity in tropical rainforests is heavily influenced by land use/cover change (LUCC), but so far there have been few LUCC studies conducted in Africa. We present several methods that make use of remotely sensed data and landscape metrics and allow for assessment of the development of land cover and thus forest fragmentation and disturbance over a substantial period of time. The study covers Kakamega Forest and its associated forest areas in western Kenya, over the last 30 years. The accuracy of a supervised multispectral classification of Landsat time series data encompassing seven time steps between 1972 and 2001 is numerically assessed using ground truth reference data considering the 2001 time step. Here, buffering the forest areas by 1 km, highest user's accuracies for the forest classes ‘near natural + old secondary forest’ (87.50%), ‘secondary forest’ (80.00%) and ‘bushland/shrubs’ (81.08%) are revealed. Images of a spatially distributed fragmentation index derived from the land cover time series by applying a three by 3 pixel‐sized moving window to determine forest pixels’ adjacency, highlight trends in forest fragmentation, e.g. the splitting into two separate forests along the Yala/Ikuywa corridor. Calculations of mean fragmentation indices for the Biodiversity Monitoring Transect Analysis in Eastern Africa (BIOTA‐East Africa) focus research areas are used to evaluate the fragmentation index and to demonstrate its potential to extrapolate (e.g. biological) field findings in space and time. Here we argue for a correlation of the fragmentation indices results not only with forest management regimes, but with population distribution and accessibility (e.g. by roads). A cluster analysis applying the isodata‐algorithm on the classification results of all seven times steps allows for a rapid visual assessment of the distinct pattern of typical land cover development trends since 1972. This reveals that parts of Kakamega Forest have experienced severe forest loss while others, especially in the north‐east, show signs of succession."
+      },
+      {
+        "title": "Analysis of the Habitat Fragmentation of Ecosystems in Belize Using Landscape Metrics",
+        "year": 2020,
+        "doi": "https://doi.org/10.3390/su12073024",
+        "venue": "Sustainability",
+        "cited_by": 77,
+        "authors": [
+          "Bryon Flowers",
+          "Kuo-Tsang Huang",
+          "Gerardo O. Aldana"
+        ],
+        "abstract": "Landscape metrics have been of game changing importance in the analysis of ecosystems’ composition and landscape cohesion. With the increasing urban and agricultural expansion, the natural flora and fauna of many highly diverse areas have been degraded. Fragmentation of ecosystems and habitats have stressed the biodiversity of Belize. To understand the dynamics of this change, a study was conducted using three moderately separate years of ecosystem landscape data. The metrics used for the analysis were area-weighted mean shape index (AWMSI), mean shape index (MSI), edge density (ED), mean patch size (MPS), number of patches (NUMP), and class area (CA). These metrics were produced for the years 2001, 2011, and 2017. The classes of agricultural use, lowland savannas, mangroves and littoral forests, urban, and wetlands were the subjects for analysis. Using the GIS extension Patch Analyst, parametric runs were performed. From these results, a one-way ANOVA test of the NUMP, Tukey HSD test, and Scheffé Multiple Comparison test were performed. The results indicate that there has been significant habitat fragmentation, especially from the years 2001 to 2011. Agricultural areas increased by 19.37% in just 10 years, with the NUMP of some habitats increasing by 284%. The results also show fluctuation in ED and a decrease in overall MPS, all indicating high fragmentation. These changes have been mostly induced due to the expansion of agricultural activities and urbanization, especially in the northern parts of Belize. It is imperative that additional policies be implemented to deter the effects of habitat fragmentation upon the existing ecosystems of Belize and elsewhere."
+      },
+      {
+        "title": "Utilities of edge-based metrics for studying landscape fragmentation",
+        "year": 2003,
+        "doi": "https://doi.org/10.1016/j.compenvurbsys.2003.09.002",
+        "venue": "Computers Environment and Urban Systems",
+        "cited_by": 71,
+        "authors": [
+          "Hui Zeng",
+          "Xinyuan Ben Wu"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Assessment of urban green space fragmentation using landscape metrics (case study: district 2, Tehran city)",
+        "year": 2020,
+        "doi": "https://doi.org/10.1007/s40808-020-00809-7",
+        "venue": "Modeling Earth Systems and Environment",
+        "cited_by": 50,
+        "authors": [
+          "Saeedeh Nasehi",
+          "Aysan Imanpour namin"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "hydroclimatic_driver": {
+    "query": "hydroclimatic driver wetland extent",
+    "meta_count": 0,
+    "items": []
+  },
+  "freshwater_biodiversity_land_use": {
+    "query": "freshwater biodiversity land use streams",
+    "meta_count": 2,
+    "items": [
+      {
+        "title": "Quantifying the effect of catchment land use and water nutrient concentrations on freshwater river and stream biodiversity",
+        "year": 2008,
+        "doi": "https://doi.org/10.1002/aqc.989",
+        "venue": "Aquatic Conservation Marine and Freshwater Ecosystems",
+        "cited_by": 205,
+        "authors": [
+          "Maaike J. Weijters",
+          "Jan H. Janse",
+          "Rob Alkemade",
+          "Jos T. A. Verhoeven"
+        ],
+        "abstract": "A major threat to freshwater taxon diversity is the alteration of natural catchment Land use into agriculture, industry or urban areas and the associated eutrophication of the water. In order to stop freshwater biodiversity loss, it is essential to quantify the relationships between freshwater diversity and catchment Land use and water nutrient concentrations. A literature survey was carried out on biodiversity data from rivers and streams. Fish and macroinvertebrates were selected as focal groups as they are widely used as indicator species of river and stream health. Only published data were selected that (a) compared data found at impaired sites with a pristine reference situation (either in time or space), (b) clearly defined the stressors studied (Land use cover and/or nutrient concentrations), and (c) clearly defined biodiversity (number of native species, species lists or IBI‐scores). The number of native taxa found in each study was transferred in an index of relative taxon richness (RTR) ranging from 0 (severely altered) to 100 (pristine reference conditions). Only those taxa were included that were (at least) present in the most pristine situation. This made it possible to combine, compare and analyse results from different studies. Catchment Land use was expressed as the percentage of non‐natural Land use (agriculture, industry, housing or mining). As a measure of nutrients, the concentrations of NO3, NH4, PO4, total N and total P in the river and stream water were used. Over 240 published articles have been studied, but only 22 met the criteria described above and could be used for further analysis. This study showed that altered catchment Land use has a major effect on freshwater biodiversity and that the rate of species loss is serious; on average every 10% of lost natural catchment Land use cover leads to a loss of almost 6% (±0.83) of the native freshwater fish and macroinvertebrate species. Copyright © 2008 John Wiley & Sons, Ltd."
+      },
+      {
+        "title": "Effects of agricultural land use on stream habitats, riparian zones, water quality, and freshwater biodiversity in Moorea, French Polynesia",
+        "year": 2014,
+        "doi": "https://doi.org/10.60950/bgtl.2014.2.chang.m",
+        "venue": "iPlaces-Kotahi",
+        "cited_by": 2,
+        "authors": [
+          "M. T. Chang"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "dynamic_world": {
+    "query": "Dynamic World land cover",
+    "meta_count": 10,
+    "items": [
+      {
+        "title": "Global 10 m Land Use Land Cover Datasets: A Comparison of Dynamic World, World Cover and Esri Land Cover",
+        "year": 2022,
+        "doi": "https://doi.org/10.3390/rs14164101",
+        "venue": "Remote Sensing",
+        "cited_by": 483,
+        "authors": [
+          "Zander Samuel Venter",
+          "David Nicholas Barton",
+          "TC Chakraborty",
+          "Trond Simensen",
+          "Geethen Singh"
+        ],
+        "abstract": "The European Space Agency’s Sentinel satellites have laid the foundation for global land use land cover (LULC) mapping with unprecedented detail at 10 m resolution. We present a cross-comparison and accuracy assessment of Google’s Dynamic World (DW), ESA’s World Cover (WC) and Esri’s Land Cover (Esri) products for the first time in order to inform the adoption and application of these maps going forward. For the year 2020, the three global LULC maps show strong spatial correspondence (i.e., near-equal area estimates) for water, built area, trees and crop LULC classes. However, relative to one another, WC is biased towards over-estimating grass cover, Esri towards shrub and scrub cover and DW towards snow and ice. Using global ground truth data with a minimum mapping unit of 250 m2, we found that Esri had the highest overall accuracy (75%) compared to DW (72%) and WC (65%). Across all global maps, water was the most accurately mapped class (92%), followed by built area (83%), tree cover (81%) and crops (78%), particularly in biomes characterized by temperate and boreal forests. The classes with the lowest accuracies, particularly in the tundra biome, included shrub and scrub (47%), grass (34%), bare ground (57%) and flooded vegetation (53%). When using European ground truth data from LUCAS (Land Use/Cover Area Frame Survey) with a minimum mapping unit of <100 m2, we found that WC had the highest accuracy (71%) compared to DW (66%) and Esri (63%), highlighting the ability of WC to resolve landscape elements with more detail compared to DW and Esri. Although not analyzed in our study, we discuss the relative advantages of DW due to its frequent and near real-time data delivery of both categorical predictions and class probability scores. We recommend that the use of global LULC products should involve critical evaluation of their suitability with respect to the application purpose, such as aggregate changes in ecosystem accounting versus site-specific change detection in monitoring, considering trade-offs between thematic resolution, global versus. local accuracy, class-specific biases and whether change analysis is necessary. We also emphasize the importance of not estimating areas from pixel-counting alone but adopting best practices in design-based inference and area estimation that quantify uncertainty for a given study area."
+      },
+      {
+        "title": "A Scalable Earth Observation Service to Map Land Cover in Geomorphological Complex Areas beyond the Dynamic World: An Application in Aosta Valley (NW Italy)",
+        "year": 2022,
+        "doi": "https://doi.org/10.3390/app13010390",
+        "venue": "Applied Sciences",
+        "cited_by": 43,
+        "authors": [
+          "Tommaso Orusa",
+          "Duke Cammareri",
+          "Enrico Borgogno-Mondino"
+        ],
+        "abstract": "Earth Observation services guarantee continuous land cover mapping and are becoming of great interest worldwide. The Google Earth Engine Dynamic World represents a planetary example. This work aims to develop a land cover mapping service in geomorphological complex areas in the Aosta Valley in NW Italy, according to the newest European EAGLE legend starting in the year 2020. Sentinel-2 data were processed in the Google Earth Engine, particularly the summer yearly median composite for each band and their standard deviation with multispectral indexes, which were used to perform a k-nearest neighbor classification. To better map some classes, a minimum distance classification involving NDVI and NDRE yearly filtered and regularized stacks were computed to map the agronomical classes. Furthermore, SAR Sentinel-1 SLC data were processed in the SNAP to map urban and water surfaces to improve optical classification. Additionally, deep learning and GIS updated datasets involving urban components were adopted beginning with an aerial orthophoto. GNSS ground truth data were used to define the training and the validation sets. In order to test the effectiveness of the implemented service and its methodology, the overall accuracy was compared to other approaches. A mixed hierarchical approach represented the best solution to effectively map geomorphological complex areas to overcome the remote sensing limitations. In conclusion, this service may help in the implementation of European and local policies concerning land cover surveys both at high spatial and temporal resolutions, empowering the technological transfer in alpine realities."
+      },
+      {
+        "title": "Is Dynamic World a Contender in Global Land-Cover Making Race? A Swift Field Assessment from Kastamonu, Türkiye",
+        "year": 2025,
+        "doi": "https://doi.org/10.1016/j.ejrs.2025.04.002",
+        "venue": "The Egyptian Journal of Remote Sensing and Space Science",
+        "cited_by": 23,
+        "authors": [
+          "Durmuş Ali Çelįk",
+          "Arif Oğuz Altunel"
+        ],
+        "abstract": "Alterations in land-cover significantly influence global climate fluctuations. To utilize land resources rationally and sustainably, it is essential to identify the open-source remote sensing capabilities, the resulting products, and assess their geographical accuracies. This study conceptualized over Kastamonu province in northwestern Türkiye, focused on comparing three of the high-resolution (10 m) land-cover products; Environmental Systems Research Institute (ESRI) 2022, European Space Agency (ESA) World-Cover 2021 and Google-The World Resources Institute, Dynamic Word (DW) 2022, and 2022 Google Earth imagery were utilized for spatial comparisons. The overall accuracy (OA) and Kappa coefficient were computed, along with additional accuracy assessment metrics. OAs of land-cover maps (local accuracy), from highest to lowest, were ESRI2022; 76 %, ESA2021; 75.8 % and DW2022; 73.4 %. The Kappa coefficients for the three land-cover maps were calculated as 0.703 (very good) for ESA2021 and 0.69 and 0.68 (very good) for ESRI2022 and DW2022, respectively. The maximum user accuracy value was recorded at 92.23 % for the crops and 92.21 % for the built area classes in ESA2021. A comparison was also conducted among the corresponding class definitions. The most exemplary portrayal was observed in the categories of water, trees, and crops. Consequently, ESRI, ESA, and DW datasets were found to be fairly comparable to one another and can serve as auxiliary data in research pertaining to water, forestry and cultivated land resources."
+      },
+      {
+        "title": "Spectral Characteristics of the Dynamic World Land Cover Classification",
+        "year": 2023,
+        "doi": "https://doi.org/10.3390/rs15030575",
+        "venue": "Remote Sensing",
+        "cited_by": 18,
+        "authors": [
+          "Christopher Small",
+          "Daniel J. Sousa"
+        ],
+        "abstract": "The Dynamic World product is a discrete land cover classification of Sentinel 2 reflectance imagery that is global in extent, retrospective to 2015, and updated continuously in near real time. The classifier is trained on a stratified random sample of 20,000 hand-labeled 5 × 5 km Sentinel 2 tiles spanning 14 biomes globally. Since the training data are based on visual interpretation of image composites by both expert and non-expert annotators, without explicit spectral properties specified in the class definitions, the spectral characteristics of the classes are not obvious. The objective of this study is to quantify the physical distinctions among the land cover classes by characterizing the spectral properties of the range of reflectance present within each of the Dynamic World classes over a variety of landscapes. This is achieved by comparing both the eight-class probability feature space (excluding snow) and the maximum probability class assignment (label) distributions to continuous land cover fraction estimates derived from a globally standardized spectral mixture model. Standardized substrate, vegetation, and dark (SVD) endmembers are used to unmix nine Sentinel 2 reflectance tiles from nine spectral diversity hotspots for comparison between the SVD land cover fraction continua and the Dynamic World class probability continua and class assignments. The variance partition for the class probability feature spaces indicates that eight of these nine hotspots are effectively five-dimensional to 95% of variance. Class probability feature spaces of the hotspots all show a tetrahedral form with probability continua spanning multiple classes. Comparison of SVD land cover fraction distributions with maximum probability class assignments (labels) and probability feature space distributions reveal a clear distinction between (1) physically and spectrally heterogeneous biomes characterized by continuous gradations in vegetation density, substrate albedo, and structural shadow fractions, and (2) more homogeneous biomes characterized by closed canopy vegetation (forest) or negligible vegetation cover (e.g., desert, water). Due to the ubiquity of spectrally heterogeneous biomes worldwide, the class probability feature space adds considerable value to the Dynamic World maximum probability class labels by offering users the opportunity to depict inherently gradational heterogeneous landscapes otherwise not generally offered with other discrete thematic classifications."
+      },
+      {
+        "title": "Tracking U.S. Land Cover Changes: A Dataset of Sentinel-2 Imagery and Dynamic World Labels (2016–2024)",
+        "year": 2025,
+        "doi": "https://doi.org/10.3390/data10050067",
+        "venue": "Data",
+        "cited_by": 9,
+        "authors": [
+          "Antonio Rangel",
+          "Juan R. Terven",
+          "Diana Margarita Córdova Esparza",
+          "Julio-Alejandro Romero-González",
+          "Alfonso Ramírez-Pedraza",
+          "Edgar Arturo Chávez‐Urbiola"
+        ],
+        "abstract": "Monitoring land cover changes is crucial for understanding how natural processes and human activities such as deforestation, urbanization, and agriculture reshape the environment. We introduce a publicly available dataset covering the entire United States from 2016 to 2024, integrating six spectral bands (Red, Green, Blue, NIR, SWIR1, and SWIR2) from Sentinel-2 imagery with pixel-level land cover annotations from the Dynamic World dataset. This combined resource provides a consistent, high-resolution view of the nation’s landscapes, enabling detailed analysis of both short- and long-term changes. To ease the complexities of remote sensing data handling, we supply comprehensive code for data loading, basic analysis, and visualization. We also demonstrate an example application—semantic segmentation with state-of-the-art models—to evaluate dataset quality and reveal challenges associated with minority classes. The dataset and accompanying tools facilitate research in environmental monitoring, urban planning, and climate adaptation, offering a valuable asset for understanding evolving land cover dynamics over time."
+      },
+      {
+        "title": "ESRI Land Cover ve Dynamic World arazi örtüsü verilerinin karşılaştırılması: Kıbrıs Adası örneği",
+        "year": 2024,
+        "doi": "https://doi.org/10.9733/jgg.2024r0002.t",
+        "venue": "Journal of Geodesy and Geoinformation",
+        "cited_by": 4,
+        "authors": [
+          "Ömer Gökberk Narin"
+        ],
+        "abstract": "Monitoring of Land Use/Land Cover (LU/LC) and determination of changes are very important in terms of understanding the relationship between human and the environment. With the development of remote sensing technologies, it has become easier to monitor LU/LC at local and global scales. However, many classification algorithms and methods have been developed and continue to be developed in the classification of remote sensing data. Classification algorithms and methods have advantages and disadvantages against each other. However, the detection of LULC can be used locally and globally. In this study, ESRI Land Cover and Dynamic World data, which are freely available on a global scale, were compared. Both of these data utilise Sentinel-2 imagery for classification and provide 10 m resolution LU/LC data. Cyprus island, an important island in the Mediterranean Sea, is considered in the comparison. For the comparison, firstly the consistency between the two data was analysed. Then, error matrices were created with the control points and their overall accuracy was analysed. There is 95% similarity in the water class, 78% in the crops class, 79% in the built area class, 97% in the trees class, 85% in the bare ground class, and 50% in the flooded vegetation class. Considering the general accuracy, ESRI Land Cover data gave an accuracy of 83.5% while Dynamic World data gave an accuracy of 84.5%. When the results are analysed, it is seen that both data can be used in the monitoring of LULC of the Cyprus island."
+      },
+      {
+        "title": "Enabling Advanced Land Cover Analytics: An Integrated Data Extraction Pipeline for Predictive Modeling With the Dynamic World Dataset",
+        "year": 2025,
+        "doi": "https://doi.org/10.1109/jstars.2025.3542282",
+        "venue": "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing",
+        "cited_by": 3,
+        "authors": [
+          "Victor Radermecker",
+          "Andrea Zanon",
+          "Nancy E. Thomas",
+          "Annita Vapsi",
+          "Saba Rahimi",
+          "Rama Ramakrishnan"
+        ],
+        "abstract": "Understanding land cover holds considerable potential for a myriad of practical applications, particularly as data accessibility transitions from being exclusive to governmental and commercial entities to now including the broader research community. Nevertheless, although the data is accessible to any community member interested in exploration, there exists a formidable learning curve and no standardized process for accessing, preprocessing, and leveraging the data for subsequent tasks. In this study, we democratize this data by presenting a flexible and efficient end-to-end pipeline for working with the Dynamic World dataset, a cutting-edge near-real-time land use/land cover (LULC) dataset. This includes a preprocessing and representation framework which tackles noise removal, efficient extraction of large amounts of data, and re-representation of LULC data in a format well suited for several downstream tasks. To demonstrate the power of our pipeline, we use it to extract data for an urbanization prediction problem and build a suite of machine learning models with excellent performance. This task is easily generalizable to the prediction of any type of land cover and our pipeline is also compatible with a series of other downstream tasks. To facilitate further research and validation, all code and data used in this study are made available online."
+      },
+      {
+        "title": "Compositing Strategies for the Dynamic World Land-Cover Product",
+        "year": 2026,
+        "doi": "https://doi.org/10.3390/rs18213828",
+        "venue": "Remote Sensing",
+        "cited_by": 0,
+        "authors": [
+          "Yan Xu",
+          "Yongming Xu",
+          "Yutong Sun",
+          "Yiqi Wang",
+          "Shanyou Zhu"
+        ],
+        "abstract": "Dynamic World provides near-real-time 10 m land-cover data, but scene-level classifications are affected by observation conditions and seasonal changes, causing missing valid data and unstable class labels. Using 2020 Dynamic World data, this study evaluated different temporal windows and compositing methods to identify suitable strategies for mapping stable annual land-cover types in China. We compared mode, cumulative-probability, and maximum-confidence composites at monthly, growing-season (April–October), and annual scales. Spatial coverage was assessed, and classification accuracy was evaluated using 14,042 reference samples. Effective observation rates showed clear spatial and temporal differences. Rates were lower in southwestern China, higher in northwestern and northern China, and generally lower in summer. Longer compositing windows significantly reduced data gaps. The monthly scale spatial coverage was 68.78%, while the growing-season and full-year windows increased spatial coverage to 98.52% and 98.57%, respectively. However, full-year coverage gains over the growing-season window were limited. Growing-season mode and cumulative-probability composites outperformed the other strategies, with the highest macro-F1 (64.96%) and OA (76.19%), respectively. However, performance varied by time window and land-cover type, and no method consistently performed best. These results can guide the selection of time windows and compositing methods for regional Dynamic World mapping."
+      },
+      {
+        "title": "Land cover change and vegetation trends in South Darfur Sudan using dynamic world",
+        "year": 2026,
+        "doi": "https://doi.org/10.1038/s41598-026-77402-y",
+        "venue": "Scientific Reports",
+        "cited_by": 0,
+        "authors": [
+          "Abdalrahman Ahmed",
+          "Ahmed Abdallah Adam",
+          "Musaab A. A. Mohammed",
+          "Kornél Czimber"
+        ],
+        "abstract": "Land use and land cover change (LULCC) in semi-arid regions provides important insights into environmental dynamics under climate variability and socio-political disturbance. This study investigated the spatiotemporal dynamics of land cover, vegetation greenness, and climate variability in Buram Locality, South Darfur, Sudan, using Dynamic World land-cover data (10 m; 2016–2025), Sentinel-2 Normalized Difference Vegetation Index (NDVI), Landsat-derived Land Surface Temperature (LST), and long-term meteorological observations (1980–2025). Trend analysis was performed using the Mann–Kendall test and Sen’s slope estimator within Google Earth Engine and R. Tree cover increased from 12.95% in 2016 to 18.03% in 2025, while shrub–grass–scrub vegetation and bare ground declined, with bare ground decreasing from 4.55 to 1.96%. Cropland fluctuated, increasing until 2020 before declining in 2025. Annual NDVI showed a significant increasing trend (Sen’s slope = 0.002 year⁻ 1 , p = 0.032), with the strongest increase occurring during the dry season (0.005 year⁻ 1 , p = 0.004), whereas rainy-season NDVI remained stable. Long-term rainfall increased significantly (3.92 mm year⁻ 1 , p < 0.01), accompanied by a significant warming trend (0.01 °C year⁻ 1 , p = 0.01). Pearson correlation analysis showed the largest observed association between dry-season NDVI and dry-season LST (r = − 0.581, p = 0.079), but none of the examined NDVI–climate correlations was statistically significant at p < 0.05. These findings indicate increasing vegetation greenness and changes in mapped land cover during 2016–2025 alongside long-term climatic changes. However, the observed patterns cannot be attributed to specific climatic or socio-economic drivers based on the available data. The study demonstrates the value of integrating high-resolution Earth observation data with long-term climate records to monitor environmental change in data-scarce and conflict-affected semi-arid regions."
+      },
+      {
+        "title": "Assessing Land Cover Shifts and Fire Impact in Uttarakhand (2018-2024): A Cloud-based Geospatial Solution Using GEE and Dynamic World Data",
+        "year": 2025,
+        "doi": "https://doi.org/10.9734/air/2025/v26i41424",
+        "venue": "Advances in Research",
+        "cited_by": 0,
+        "authors": [
+          "Shikha Goswami",
+          "Alaknanda Ashok"
+        ],
+        "abstract": "In Uttarakhand, the 2024 forest fire season has seen a dramatic rise in outbreaks, marking one of the most severe incidents in recent years. Effective environmental management in ecologically fragile areas like Uttarakhand depends on analysing land cover changes and fire intensity. This article introduces a web-based tool that leverages cloud geospatial analytics to evaluate forest fire severity and land cover shifts in Uttarakhand, India. The application, built on Google Earth Engine (GEE), combines multi-temporal Sentinel-2 satellite imagery, Dynamic World land cover probability data, and FIRMS active fire alerts to provide near-real-time monitoring. The platform utilizes probabilistic land cover change detection and an enhanced Difference Normalized Burn Ratio (dNBR) method, specifically adapted for Himalayan Forest conditions. Four distinct goals are addressed by this study's automated cloud-based platform for environmental monitoring in Uttarakhand, India: (1) To examine changes in land cover in Uttarakhand between 2018 and 2024, (2) Map and evaluate yearly fire incidents in Uttarakhand between 2018 and 2024, (3) Use spectral indices to assess burn severity within 10 km of a user-selected point, and (4) Create a time series analysis of changes in land cover for a user-selected pixel between 2018 and 2024. The study uses Google Earth Engine to combine FIRMS active fire records, Dynamic World land cover data, and multi-temporal Sentinel-2 imagery. The increase of built-up areas by 28%, the stability of forest cover (27,000–29,500 km2) with fire-induced oscillations, and the notable variability in climate-sensitive classes are some of the main results. Using enhanced dNBR algorithms, users can visualize burn severity within a 10 km radius of a selected point. It also offers interactive visualization features via a dedicated dashboard. At user-specified sites, this framework provides tool for land cover change detection, fire impact assessment, and temporal analysis, providing a solution for near-real-time environmental monitoring. The findings offer important new information for the sustainable management of Himalayan ecosystems in the face of mounting environmental stress."
+      }
+    ]
+  },
+  "worldcover": {
+    "query": "WorldCover land cover",
+    "meta_count": 3,
+    "items": [
+      {
+        "title": "Accuracy Assessment of ESA WorldCover 2020 and ESRI 2020 Land Cover Maps for a Region in Syria",
+        "year": 2022,
+        "doi": "https://doi.org/10.1007/s41651-022-00126-w",
+        "venue": "Journal of Geovisualization and Spatial Analysis",
+        "cited_by": 81,
+        "authors": [
+          "Fadi Chaaban",
+          "Jamal El Khattabi",
+          "Hanan Darwishe"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Thematic Comparison between ESA WorldCover 2020 Land Cover Product and a National Land Use Land Cover Map",
+        "year": 2023,
+        "doi": "https://doi.org/10.3390/land12020490",
+        "venue": "Land",
+        "cited_by": 44,
+        "authors": [
+          "Diogo Duarte",
+          "Cidália C. Fonte",
+          "Hugo Costa",
+          "Mario R. Caetano"
+        ],
+        "abstract": "This work presents a comparison between a global and a national land cover map, namely the ESA WorldCover 2020 (WC20) and the Portuguese use/land cover map (Carta de Uso e Ocupação do Solo 2018) (COS18). Such a comparison is relevant given the current amount of publicly available LULC products (either national or global) where such comparative studies enable a better understanding regarding different sets of LULC information and their production, focus and characteristics, especially when comparing authoritative maps built by national mapping agencies and global land cover focused products. Moreover, this comparison is also aimed at complementing the global validation report released with the WC20 product, which focused on global and continental level accuracy assessments, with no additional information for specific countries. The maps were compared by following a framework composed by four steps: (1) class nomenclature harmonization, (2) computing cross-tabulation matrices between WC20 and the Portuguese map, (3) determining the area occupied by each harmonized class in each data source, and (4) visual comparison between the maps to illustrate their differences focusing on Portuguese landscape details. Some of the differences were due to the different minimum mapping unit ofCOS18 and WC20, different nomenclatures and focuses on either land use or land cover. Overall, the results show that while WC20 detail is able to distinguish small occurrences of artificial surfaces and grasslands within an urban environment, WC20 is often not able to distinguish sparse/individual trees from the neighboring cover, which is a common occurrence in the Portuguese landscape. While selecting a map, users should be aware that differences between maps can have a range of causes, such as scale, temporal reference, nomenclature and errors."
+      },
+      {
+        "title": "Modeling the Spatial Impact of Topography on Land Cover Map Accuracy: A Spatial Statistical Analysis of the ESA WorldCover 2020 Product",
+        "year": 2026,
+        "doi": "https://doi.org/10.1007/s41976-026-00288-x",
+        "venue": "Remote Sensing in Earth Systems Sciences",
+        "cited_by": 0,
+        "authors": [
+          "Fadi Chaaban",
+          "Hanan Darwishe"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "small_lakes": {
+    "query": "small lakes surface water change",
+    "meta_count": 2,
+    "items": [
+      {
+        "title": "The Impact of Land Cover Change on Surface Water Temperature of Small Lakes in Eastern Ontario from 1985 to 2020",
+        "year": 2023,
+        "doi": "https://doi.org/10.3390/land12030547",
+        "venue": "Land",
+        "cited_by": 6,
+        "authors": [
+          "Matthew Senyshen",
+          "Dongmei Chen"
+        ],
+        "abstract": "Land Cover Change (LCC) has been shown to significantly impact the magnitude and trend of Land Surface Temperature (LST). However, the influence of LCC near waterbodies outside of an urban environment remain less understood. Waterbodies serve as local climate moderators where nearby LCC has the potential to decrease their cooling ability. Altered water surface temperatures can lead to altered species migration and distribution in aquatic species depending on a given species thermal boundary. In this study, using remotely sensed land cover and surface temperature data, we investigate the role that LCC around small lakes (500 m) plays on the surface water temperature change of nine small lakes in the Cataraqui Region Conservation Authority’s watershed, located in Eastern Ontario, from 1985 to 2020. The Continuous Change Detection Classification (CCDC) algorithm was used alongside the Statistical Mono-Window (SMW) algorithm to calculate LCC and LST, respectively. Results indicated a strong positive relationship (R2 = 0.81) between overall LCC and lake surface water temperature (LSWT) trends, where LSWT trends in all inland small lakes investigated were found to be positive. The land cover class sparse vegetation had a strong positive correlation with water temperature, whereas dense vegetation displayed a strong negative correlation. This 35-year study contributes to the broader understanding of the impact that LCC has on the surface water temperature trends of inland lakes."
+      },
+      {
+        "title": "Surface water change of a small lake in Central Asia and climatic factors: A dynamic linear model analysis",
+        "year": 2024,
+        "doi": "https://doi.org/10.24294/jipd7229",
+        "venue": "Journal of Infrastructure Policy and Development",
+        "cited_by": 0,
+        "authors": [
+          "Petr Jakubík",
+          "Akylzhan Teleuov",
+          "Saida Teleu"
+        ],
+        "abstract": "The area of lake surface water is shrinking rapidly in Central Asia. We explore anthropogenic and climate factors driving this trend in Shalkar Lake, located in the Aral Sea region in Kazakhstan, Central Asia. We employ the Landsat satellite archive to map interannual changes in surface water between 1986 and 2021. The high temporal resolution of our dataset allows us to analyze the water surface data to investigate the time series of surface water change, economic and agricultural activities, and climate drivers like precipitation, evaporation, and air temperature. Toward this end, we utilize dynamic linear models (DLM). Our findings suggest that the shrinking of Shalkar Lake does not exhibit a systemic trend that could be associated with climate factors. Our empirical analysis, adopted to address local conditions, reveals that water reduction in the area is related to human interventions, particularly agricultural activities during the research period. On the other hand, the retrospectively fitted values indicate a semi-regular periodicity despite anthropogenic factors. Our results demonstrate that climate factors still play an essential role and should not be disregarded. Additionally, considering long-term climate projections in environmental impact assessment is crucial. The projected increase in temperatures and the corresponding decline in lake size highlights the need for proactive measures in managing water resources under changing climatic conditions."
+      }
+    ]
+  },
+  "nigeria_urban_pressure": {
+    "query": "urban expansion wetland Nigeria",
+    "meta_count": 1,
+    "items": [
+      {
+        "title": "Continuous expansion of urban sprawls versus sustainable management of wetlands in Lagos State, Southern Nigeria (A brief review)",
+        "year": 2025,
+        "doi": "https://doi.org/10.4314/dujopas.v11i2a.17",
+        "venue": "Dutse Journal of Pure and Applied Sciences",
+        "cited_by": 0,
+        "authors": [
+          "Omorede Odigie",
+          "Nosa Omoregbe Obayagbona"
+        ],
+        "abstract": "The rapid expansion of urban sprawls in Lagos State, Nigeria, has led to significant environmental challenges, particularly the degradation and loss of wetland ecosystems. Wetlands in Lagos play a crucial role in flood control, biodiversity preservation, carbon sequestration, and supporting local livelihoods through fisheries, agriculture as well as tourism. Urbanization, driven by population growth, economic activities, and infrastructure development, is encroaching upon these vital ecosystems. Land reclamation, pollution, habitat loss, and the effects of climate change exacerbate the pressures on wetlands, leading to a decline in their ecological and socioeconomic benefits. This paper examines the impacts of urban expansion on wetlands in Lagos, discussing key drivers, the role of wetland ecosystems, and the effectiveness of existing environmental policies and regulations. It highlighted the role of the Lagos State Environmental Protection Agency (LASEPA) in monitoring and enforcing wetland protection but acknowledged significant enforcement challenges. Case studies of successful wetland management, such as the Lekki Conservation Centre and the Badagry mangrove restoration project, demonstrate the potential for balancing urban development with wetland conservation. The paper concludes with policy recommendations to strengthen wetland protection laws, promote eco-friendly urban development, enhance public awareness, and address research gaps. By adopting sustainable urban planning strategies, including green infrastructure and community participation, Lagos can safeguard its wetlands while fostering continued urban growth and development."
+      }
+    ]
+  },
+  "chirps_africa": {
+    "query": "CHIRPS precipitation Africa drought",
+    "meta_count": 0,
+    "items": []
+  }
+}

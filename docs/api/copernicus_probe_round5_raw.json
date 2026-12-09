@@ -1,0 +1,23 @@
+{
+  "collections_status": 200,
+  "n_collections": 10,
+  "collection_ids": [
+    "ccm-atmospheric-ch4-hr",
+    "ccm-atmospheric-ch4-mr",
+    "ccm-atmospheric-rad-vhr",
+    "ccm-hyperspectral-ref-hr",
+    "ccm-hyperspectral-ref-vhr",
+    "ccm-optical",
+    "ccm-sar",
+    "ccm-thermal-lst-hr",
+    "ccm-thermal-lst-mr",
+    "clms_ba_global_300m_daily_v3_cog"
+  ],
+  "sentinel_collections": [],
+  "searches": [],
+  "pystac": {
+    "open_ok": true,
+    "id": "cdse-stac",
+    "children": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "10.1007/s11273-023-09919-2": {
+    "status": 200,
+    "title": "Wetland mapping at 10 m resolution reveals fragmentation in southern Nigeria",
+    "container": "Wetlands Ecology and Management",
+    "volume": "31",
+    "issue": "3",
+    "page": "329-345",
+    "issued": [
+      [
+        2023,
+        3,
+        31
+      ]
+    ],
+    "abstract": "<jats:title>Abstract</jats:title><jats:p>Wetland ecosystems play key roles in global biogeochemical cycling, but their spatial extent and connectivity is often not well known. Here, we detect the spatial coverage and type of wetlands at 10 m resolution across southern Nigeria (total area: 147,094 km<jats:sup>2</jats:sup>), thought to be one of the most wetland-rich areas of Africa. We use Sentinel-1 and Sentinel-2 imagery supported by 1500 control points for algorithm training and validation. We estimate that the swamps, marshes, mangroves, and shallow water wetlands of southern Nigeria cover 29,924 km<jats:sup>2</jats:sup> with 2% uncertainty of 460 km<jats:sup>2</jats:sup>. We found larger mangrove and smaller marsh extent than suggested by earlier, coarser spatial resolution studies. Average continuous wetland patch areas were 120, 11, 55 and 13 km<jats:sup>2</jats:sup> for mangrove, marsh, swamp, and shallow water respectively. Our final map with 10 m pixels captures small patches of wetland which may not have been observed in earlier mapping exercises, with 20% of wetland patches being &lt; 1 km<jats:sup>2</jats:sup><jats:sub>;</jats:sub> these were clustered around urban centres, suggesting anthropogenic wetland fragmentation. Our approach fills a knowledge gap between very local (&lt; 400 km<jats:sup>2</jats:sup>) studies reliant on field studies and aerial photos, and low resolution (&gt; 250 m pixel dimensions) global wetland datasets and provides data critical for both improving land-surface climate models and for wetland conservation.</jats:p>",
+    "author": [
+      "Sani Idris Garba",
+      "Susanna K. Ebmeier",
+      "Jean-François Bastin",
+      "Danilo Mollicone",
+      "Joseph Holden"
+    ]
+  },
+  "10.1016/j.ecohyd.2024.01.006": {
+    "status": 200,
+    "title": "Comparative investigation provides further insights on how riparian deforestation and different land uses impact the distribution of freshwater macroinvertebrates in Nigerian streams",
+    "container": "Ecohydrology &amp; Hydrobiology",
+    "volume": "25",
+    "issue": "1",
+    "page": "90-105",
+    "issued": [
+      [
+        2025,
+        1
+      ]
+    ],
+    "abstract": null,
+    "author": [
+      "O.T. Akinpelu",
+      "F.O. Arimoro",
+      "A.V. Ayanwale",
+      "V.I. Chukwuemeka",
+      "A.M. Adedapo",
+      "E.O. Akindele"
+    ]
+  }
+}

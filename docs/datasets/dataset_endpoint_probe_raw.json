@@ -1,0 +1,146 @@
+[
+  {
+    "name": "chirps_v2_index",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v2.0/",
+    "status": 200,
+    "final_url": "https://data.chc.ucsb.edu/products/CHIRPS/v2.0/",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 2.48
+  },
+  {
+    "name": "chirps_v3_index",
+    "url": "https://www.chc.ucsb.edu/data/chirps3",
+    "status": 200,
+    "final_url": "https://www.chc.ucsb.edu/data/chirps3",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 0.88
+  },
+  {
+    "name": "hydrosheds_downloads",
+    "url": "https://data.hydrosheds.org/",
+    "status": 200,
+    "final_url": "https://www.backblaze.com/cloud-storage",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 1.79
+  },
+  {
+    "name": "hydrolakes_product",
+    "url": "https://www.hydrosheds.org/products/hydrolakes",
+    "status": 200,
+    "final_url": "https://www.hydrosheds.org/products/hydrolakes",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 0.63
+  },
+  {
+    "name": "worldcover_home",
+    "url": "https://esa-worldcover.org/en",
+    "status": 200,
+    "final_url": "https://esa-worldcover.org/en",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 0.47
+  },
+  {
+    "name": "worldcover_data_access",
+    "url": "https://esa-worldcover.org/en/data-access",
+    "status": 200,
+    "final_url": "https://esa-worldcover.org/en/data-access",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 0.46
+  },
+  {
+    "name": "dynamicworld_home",
+    "url": "https://dynamicworld.app/",
+    "status": 200,
+    "final_url": "https://dynamicworld.app/",
+    "content_type": "text/html",
+    "elapsed_s": 2.26
+  },
+  {
+    "name": "worldpop_catalog",
+    "url": "https://www.worldpop.org/datacatalog/",
+    "status": 200,
+    "final_url": "https://www.worldpop.org/datacatalog/",
+    "content_type": "text/html; charset=UTF-8",
+    "elapsed_s": 3.43
+  },
+  {
+    "name": "ramsar_rsis",
+    "url": "https://rsis.ramsar.org/",
+    "status": 418,
+    "final_url": "https://rsis.ramsar.org/",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 0.69
+  },
+  {
+    "name": "jrc_gsw_home",
+    "url": "https://global-surface-water.appspot.com/",
+    "status": 200,
+    "final_url": "https://global-surface-water.appspot.com/",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 0.63
+  },
+  {
+    "name": "jrc_gsw_download",
+    "url": "https://global-surface-water.appspot.com/download",
+    "status": 200,
+    "final_url": "https://global-surface-water.appspot.com/download",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 0.51
+  },
+  {
+    "name": "copernicus_dem_aws",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/",
+    "status": 200,
+    "final_url": "https://copernicus-dem-30m.s3.amazonaws.com/",
+    "content_type": "application/xml",
+    "elapsed_s": 2.07
+  },
+  {
+    "name": "cdse_stac",
+    "url": "https://catalogue.dataspace.copernicus.eu/stac",
+    "status": 200,
+    "final_url": "https://catalogue.dataspace.copernicus.eu/stac",
+    "content_type": "application/json",
+    "elapsed_s": 0.99
+  },
+  {
+    "name": "cdse_documentation",
+    "url": "https://documentation.dataspace.copernicus.eu/",
+    "status": 200,
+    "final_url": "https://documentation.dataspace.copernicus.eu/",
+    "content_type": "text/html",
+    "elapsed_s": 6.93
+  },
+  {
+    "name": "cds_era5_land",
+    "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
+    "status": 200,
+    "final_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=overview",
+    "content_type": "text/html; charset=utf-8",
+    "elapsed_s": 3.22
+  },
+  {
+    "name": "esa_worldcover_s3",
+    "url": "https://esa-worldcover.s3.amazonaws.com/",
+    "status": 200,
+    "final_url": "https://esa-worldcover.s3.amazonaws.com/",
+    "content_type": "application/xml",
+    "elapsed_s": 1.67
+  },
+  {
+    "name": "sentinel1_doc",
+    "url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-1",
+    "status": 404,
+    "final_url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-1",
+    "content_type": "text/html;charset=UTF-8",
+    "elapsed_s": 3.24
+  },
+  {
+    "name": "sentinel2_doc",
+    "url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2",
+    "status": 404,
+    "final_url": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2",
+    "content_type": "text/html;charset=UTF-8",
+    "elapsed_s": 3.81
+  }
+]

@@ -1,0 +1,148 @@
+{
+  "mandated": [
+    {
+      "doi": "10.1007/s11273-023-09919-2",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works/10.1007/s11273-023-09919-2"
+    },
+    {
+      "doi": "10.1080/10095020.2024.2362759",
+      "title": "Land transformation across agroecological zones reveals expanding cropland and settlement at the expense of tree-cover and wetland areas in Nigeria",
+      "authors": [
+        "Felicia O. Akinyemi",
+        "Chinwe Ifejika Speranza"
+      ],
+      "container": "Geo-spatial Information Science",
+      "publisher": "Informa UK Limited",
+      "type": "journal-article",
+      "issued": [
+        2024,
+        6,
+        21
+      ],
+      "volume": "28",
+      "issue": "3",
+      "page": "945-965",
+      "abstract": null,
+      "url": "https://doi.org/10.1080/10095020.2024.2362759",
+      "references_count": 71,
+      "is_referenced_by": 6,
+      "license": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    },
+    {
+      "doi": "10.1080/01431161.2024.2412802",
+      "title": "Surface water dynamics of Africa: Analysing continental trends and identifying drivers for major lakes and reservoirs",
+      "authors": [
+        "Patrick Sogno",
+        "Igor Klein",
+        "Soner Uereyen",
+        "Felix Bachofer",
+        "Claudia Kuenzer"
+      ],
+      "container": "International Journal of Remote Sensing",
+      "publisher": "Informa UK Limited",
+      "type": "journal-article",
+      "issued": [
+        2024,
+        10,
+        18
+      ],
+      "volume": "45",
+      "issue": "24",
+      "page": "9538-9568",
+      "abstract": null,
+      "url": "https://doi.org/10.1080/01431161.2024.2412802",
+      "references_count": 59,
+      "is_referenced_by": 10,
+      "license": [
+        "http://creativecommons.org/licenses/by/4.0/"
+      ]
+    },
+    {
+      "doi": "10.1038/s41467-026-70480-6",
+      "title": "African inland wetland area on the rise during the 21st century",
+      "authors": [
+        "Anzhen Li",
+        "Shengbo Chen",
+        "Kaishan Song",
+        "Yuanzhi Zhang",
+        "Zongming Wang",
+        "Dehua Mao"
+      ],
+      "container": "Nature Communications",
+      "publisher": "Springer Science and Business Media LLC",
+      "type": "journal-article",
+      "issued": [
+        2026,
+        3,
+        6
+      ],
+      "volume": "17",
+      "issue": "1",
+      "page": null,
+      "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Wetlands face threats from climate change and human activities worldwide, yet the status of African wetlands remains unknown. This study mapped African wetlands and assessed area loss, drivers, and future trends under climate change using 270,000 sampling points, 810,000 Landsat images, and soil moisture data from 14 CMIP6 models. The results reveal no large-scale loss of wetlands in Africa from 1984 to 2021 (0.51% net loss), with the loss concentrated in coastal areas (9.64% net loss), while inland wetlands show a slight increase in area (0.50% net increase). A comparison of the time series of wetland area and related drivers showed that the change of inland wetland area is closely related to climate change, and human activities have exacerbated the loss of coastal wetlands. TOPMODEL projections suggest an upward trend in inland wetland area by 2100, but uncertainty persists and inland wetlands remain at risk of loss in the future.</jats:p>",
+      "url": "https://doi.org/10.1038/s41467-026-70480-6",
+      "references_count": 61,
+      "is_referenced_by": 1,
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0",
+        "https://creativecommons.org/licenses/by/4.0"
+      ]
+    },
+    {
+      "doi": "10.1016/j.ecohyd.2024.01.006",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works/10.1016/j.ecohyd.2024.01.006"
+    }
+  ],
+  "searches": {
+    "nigeria_wetland_mapping": {
+      "query": "Nigeria wetland mapping remote sensing",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Nigeria+wetland+mapping+remote+sensing&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "nigeria_land_cover_change": {
+      "query": "Nigeria land cover change wetland cropland",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Nigeria+land+cover+change+wetland+cropland&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "africa_surface_water_dynamics": {
+      "query": "Africa surface water dynamics trends",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Africa+surface+water+dynamics+trends&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "africa_inland_wetland": {
+      "query": "Africa inland wetland area trend 21st century",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Africa+inland+wetland+area+trend+21st+century&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "sentinel2_wetland_classification": {
+      "query": "Sentinel-2 wetland classification machine learning",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Sentinel-2+wetland+classification+machine+learning&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "sentinel1_sar_wetland": {
+      "query": "Sentinel-1 SAR wetland mapping",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=Sentinel-1+SAR+wetland+mapping&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "surface_water_seasonality": {
+      "query": "surface water seasonality persistence permanent intermittent",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=surface+water+seasonality+persistence+permanent+intermittent&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "hydroclimatic_driver_wetland": {
+      "query": "hydroclimatic drivers wetland extent precipitation",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=hydroclimatic+drivers+wetland+extent+precipitation&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "riparian_deforestation_freshwater": {
+      "query": "riparian deforestation freshwater macroinvertebrates streams",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=riparian+deforestation+freshwater+macroinvertebrates+streams&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "spatial_validation_remote_sensing": {
+      "query": "spatially independent validation remote sensing classification accuracy",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=spatially+independent+validation+remote+sensing+classification+accuracy&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "landscape_fragmentation_wetland": {
+      "query": "landscape metrics fragmentation wetland patch size",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=landscape+metrics+fragmentation+wetland+patch+size&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    },
+    "freshwater_ecosystem_classification": {
+      "query": "freshwater ecosystem type classification remote sensing",
+      "error": "429 Client Error: Too Many Requests for url: https://api.crossref.org/works?query.bibliographic=freshwater+ecosystem+type+classification+remote+sensing&rows=20&filter=type%3Ajournal-article%2Chas-abstract%3Atrue&select=DOI%2Ctitle%2Cauthor%2Ccontainer-title%2Cissued%2Cabstract%2Ctype%2Cis-referenced-by-count"
+    }
+  }
+}

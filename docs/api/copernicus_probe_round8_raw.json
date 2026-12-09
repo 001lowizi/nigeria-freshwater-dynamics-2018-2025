@@ -1,0 +1,160 @@
+{
+  "odata_counts": [
+    {
+      "name": "S2L2A_Nigeria_2024",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-2' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'S2MSI2A') and ContentDate/Start ge 2024-01-01T00:00:00.000Z and ContentDate/Start lt 2025-01-01T00:00:00.000Z",
+      "status": 200,
+      "count": 20704
+    },
+    {
+      "name": "S1GRD_IW_Nigeria_2024",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-1' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'IW_GRDH_1S') and ContentDate/Start ge 2024-01-01T00:00:00.000Z and ContentDate/Start lt 2025-01-01T00:00:00.000Z",
+      "status": 200,
+      "count": 2086
+    },
+    {
+      "name": "S2L2A_Nigeria_2018",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-2' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'S2MSI2A') and ContentDate/Start ge 2018-01-01T00:00:00.000Z and ContentDate/Start lt 2019-01-01T00:00:00.000Z",
+      "status": 200,
+      "count": 19907
+    },
+    {
+      "name": "S1GRD_IW_Nigeria_2018",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-1' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'IW_GRDH_1S') and ContentDate/Start ge 2018-01-01T00:00:00.000Z and ContentDate/Start lt 2019-01-01T00:00:00.000Z",
+      "status": 200,
+      "count": 2090
+    },
+    {
+      "name": "S2L2A_Nigeria_2025",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-2' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'S2MSI2A') and ContentDate/Start ge 2025-01-01T00:00:00.000Z and ContentDate/Start lt 2026-01-01T00:00:00.000Z",
+      "status": 200,
+      "count": 27839
+    },
+    {
+      "name": "S1GRD_IW_Nigeria_2025",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-1' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'IW_GRDH_1S') and ContentDate/Start ge 2025-01-01T00:00:00.000Z and ContentDate/Start lt 2026-01-01T00:00:00.000Z",
+      "status": 200,
+      "count": 2256
+    }
+  ],
+  "stac_searches": [
+    {
+      "collection": "sentinel-2-l2a",
+      "year": 2024,
+      "payload": {
+        "collections": [
+          "sentinel-2-l2a"
+        ],
+        "bbox": [
+          2.68,
+          4.27,
+          14.68,
+          13.86
+        ],
+        "datetime": "2024-06-01T00:00:00Z/2024-06-30T23:59:59Z",
+        "limit": 2
+      },
+      "status": 200,
+      "numberMatched": null,
+      "numberReturned": 2,
+      "sample": [
+        {
+          "id": "S2A_MSIL2A_20240630T095031_N0510_R079_T32PNV_20240630T154006",
+          "datetime": "2024-06-30T09:50:31.024000Z",
+          "assets": [
+            "AOT_10m",
+            "AOT_20m",
+            "AOT_60m",
+            "B01_20m",
+            "B01_60m",
+            "B02_10m",
+            "B02_20m",
+            "B02_60m",
+            "B03_10m",
+            "B03_20m",
+            "B03_60m",
+            "B04_10m",
+            "B04_20m",
+            "B04_60m"
+          ]
+        },
+        {
+          "id": "S2A_MSIL2A_20240630T095031_N0510_R079_T32PNA_20240630T154006",
+          "datetime": "2024-06-30T09:50:31.024000Z",
+          "assets": [
+            "AOT_10m",
+            "AOT_20m",
+            "AOT_60m",
+            "B01_20m",
+            "B01_60m",
+            "B02_10m",
+            "B02_20m",
+            "B02_60m",
+            "B03_10m",
+            "B03_20m",
+            "B03_60m",
+            "B04_10m",
+            "B04_20m",
+            "B04_60m"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "sentinel-1-grd",
+      "year": 2024,
+      "payload": {
+        "collections": [
+          "sentinel-1-grd"
+        ],
+        "bbox": [
+          2.68,
+          4.27,
+          14.68,
+          13.86
+        ],
+        "datetime": "2024-06-01T00:00:00Z/2024-06-30T23:59:59Z",
+        "limit": 2
+      },
+      "status": 200,
+      "numberMatched": null,
+      "numberReturned": 2,
+      "sample": [
+        {
+          "id": "S1A_IW_GRDH_1SDV_20240630T173115_20240630T173140_054556_06A3D8_B2CC_COG",
+          "datetime": "2024-06-30T17:31:15.234221Z",
+          "assets": [
+            "vh",
+            "vv",
+            "Product",
+            "thumbnail",
+            "safe_manifest",
+            "schema-noise-vh",
+            "schema-noise-vv",
+            "schema-product-vh",
+            "schema-product-vv",
+            "schema-calibration-vh",
+            "schema-calibration-vv"
+          ]
+        },
+        {
+          "id": "S1A_IW_GRDH_1SDV_20240630T173050_20240630T173115_054556_06A3D8_EAAD_COG",
+          "datetime": "2024-06-30T17:30:50.234025Z",
+          "assets": [
+            "vh",
+            "vv",
+            "Product",
+            "thumbnail",
+            "safe_manifest",
+            "schema-noise-vh",
+            "schema-noise-vv",
+            "schema-product-vh",
+            "schema-product-vv",
+            "schema-calibration-vh",
+            "schema-calibration-vv"
+          ]
+        }
+      ]
+    }
+  ]
+}

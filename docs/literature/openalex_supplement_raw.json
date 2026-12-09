@@ -1,0 +1,786 @@
+{
+  "validation_sampling": {
+    "query": "accuracy assessment sampling design",
+    "meta_count": 7,
+    "items": [
+      {
+        "title": "Practical Implications of Design-Based Sampling Inference for Thematic Map Accuracy Assessment",
+        "year": 2000,
+        "doi": "https://doi.org/10.1016/s0034-4257(99)00090-5",
+        "venue": "Remote Sensing of Environment",
+        "cited_by": 160,
+        "authors": [
+          "Stephen V. Stehman"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Incurred Sample Accuracy Assessment: Design of Experiments Based on Standard Addition",
+        "year": 2011,
+        "doi": "https://doi.org/10.4155/bio.11.36",
+        "venue": "Bioanalysis",
+        "cited_by": 37,
+        "authors": [
+          "Theo de Boer",
+          "Jaap Wieling"
+        ],
+        "abstract": "It is commonly acknowledged that random and systematic analytical errors contribute to poor data quality, and moreover, to imprecise and inaccurate pharmacokinetic parameters. To investigate the random errors in GLP bioanalysis, common ground has been found in today's bioanalysis to assess the reproducibility of the method by reanalyzing part of the incurred samples. The undesired systematic errors in bioanalysis affecting the trueness of the method and leading to inaccurate data remain relatively unattended so far. In order to obtain both precise and accurate data it is suggested in this paper to apply standard addition experiments to calculate the relative systematic errors as an estimate for the incurred sample accuracy. This approach, which can be seen as an important extension to current guidelines in GLP bioanalysis, is illustrated by assessing the accuracy of the bioanalytical results for a bioequivalence study for alendronate."
+      },
+      {
+        "title": "Spatial Stratification Method for the Sampling Design of LULC Classification Accuracy Assessment: A Case Study in Beijing, China",
+        "year": 2022,
+        "doi": "https://doi.org/10.3390/rs14040865",
+        "venue": "Remote Sensing",
+        "cited_by": 35,
+        "authors": [
+          "Shiwei Dong",
+          "Hui Guo",
+          "Ziyue Chen",
+          "Yuchun Pan",
+          "Bingbo Gao"
+        ],
+        "abstract": "Spatial sampling design is important for accurately assessing land use and land cover (LULC) classification results from remote sensing data. Spatial stratification can dramatically improve spatial sampling efficiency by dividing the study area into several strata when classification correctness is spatially stratified heterogeneous. By integrating the LULC classification results from different sources and spatial resolutions, a spatial stratification method for spatial sampling of accuracy assessment is presented in this paper. Its efficiency is demonstrated in the case study using LULC data of Beijing, China, in the following steps. First, we standardized and reclassified multiresolution remote sensing data, including China’s land use/cover datasets (CLUDs) from 2017 (resolution: 30 m), 500 m MCD12Q1, and 10 m FROM-GLC10 data, into six classes. Second, we customized stratification rules, formulated a technical specification to realize 11 strata using CLUDs and MCD12Q1, and employed FROM-GLC10 as the reference data for accuracy assessment. Furthermore, six sample sets with sizes of 16,417; 1821; 652; 337; 198; and 142 were drawn using different methods, and their overall accuracy (OA), deviation accuracy (DA), root-mean-square error (RMSE), and standard deviation (STDEV) values were also evaluated to demonstrate the efficiency brought by spatial stratification. Compared with the spatial even sampling method, the OAs of the stratified even sampling method adopting the proposed stratification method was much closer to the true OA, and the corresponding RMSE and STDEV results decreased from 2.097% and 2.127% to 0.914% and 0.713%, respectively, due to the contribution of spatial stratification in the sampling scheme. The method can be used to distinguish the differences and improve the representativeness of samples, and it can be employed to select validation samples for LULC classification."
+      },
+      {
+        "title": "Accuracy assessment of mixed land cover using a GIS‐designed sampling scheme",
+        "year": 2009,
+        "doi": "https://doi.org/10.1080/01431160802562263",
+        "venue": "International Journal of Remote Sensing",
+        "cited_by": 28,
+        "authors": [
+          "Bethany A. Bradley"
+        ],
+        "abstract": "Land cover maps, based on remotely sensed data, are widely developed and used for studying global ecosystems and land use/land cover change. However, accuracy assessment of mixed land cover classes, including varying dominance of invasive species, is complicated by uncertainty about where to define a threshold of presence/absence. Geographic Information Science (GIS) can be used to target sampling locations that encompass a range of mixed pixels, but are also easily accessible for an efficient accuracy assessment. Here, an accuracy assessment of a Landsat‐derived map of the invasive species cheatgrass (Bromus tectorum) in the state of Nevada, USA is presented. The stratified random design used GIS to increase efficiency by limiting the target area while still sampling the distribution of mixed pixels present in the larger study area, and a receiver operating characteristic (ROC) curve was used to assess overall map accuracy with different thresholds of cheatgrass presence/absence. This approach is useful for validating map accuracy in the presence of mixed pixels."
+      },
+      {
+        "title": "Multi-Resolution Mapping and Accuracy Assessment of Forest Carbon Density by Combining Image and Plot Data from a Nested and Clustering Sampling Design",
+        "year": 2016,
+        "doi": "https://doi.org/10.3390/rs8070571",
+        "venue": "Remote Sensing",
+        "cited_by": 12,
+        "authors": [
+          "Enping Yan",
+          "Hui Lin",
+          "Guangxing Wang",
+          "Hua Sun"
+        ],
+        "abstract": "Combining sample plot and image data has been widely used to map forest carbon density at local, regional, national and global scales. When mapping is conducted using multiple spatial resolution images at different scales, field observations have to be collected at the corresponding resolutions to match image values in pixel sizes. Given a study area, however, to save time and cost, field observations are often collected from sample plots having a fixed size. This will lead to inconsistency of spatial resolutions between sample plots and image pixels and impede the mapping and product quality assessment. In this study, a methodological framework was proposed to conduct mapping and accuracy assessment of forest carbon density at four spatial resolutions by combining remotely sensed data and reference values of sample plots from a systematical, nested and clustering sampling design. This design led to one field observation dataset at a 30 m spatial resolution sample plot level and three other reference datasets by averaging the observations from three, five and seven sample plots within each of 250 m and 500 m sub-blocks and 1000 m blocks, respectively. The datasets matched the pixel values of a Landsat 8 image and three MODIS products. A sequential Gaussian co-simulation (SGCS) and a sequential Gaussian block co-simulation (SGBCS), an upscaling algorithm, were employed to map forest carbon density at the spatial resolutions. This methodology was tested for mapping forest carbon density in Huang-Feng-Qiao forest farm of You County in Eastern Hunan of China. The results showed that: First, all of the means of predicted forest carbon density values at four spatial resolutions fell in the confidence intervals of the reference data at a significance level of 0.05. Second, the systematical, nested and clustering sampling design provided the potential to obtain spatial information of forest carbon density at multiple spatial resolutions. Third, the relative root mean square error (RMSE) of predicted values at the plot level was much greater than those at the sub-block and block levels. Moreover, the accuracies of the up-scaled estimates were much higher than those from previous studies. In addition, at the same spatial resolution, SGCSWA (scaling up the SGCS and Landsat derived 30 m resolution map using a window average (WA)) resulted in smallest relative RMSEs of up-scaled predictions, followed by combinations of Landsat images and SGBCS. The accuracies from both methods were significantly greater than those from the combinations of MODIS images and SGCS. Overall, this study implied that the combinations of Landsat 8 images and SGCSWA or SGBCS with the systematical, nested and clustering sampling design provided the potential to formulate a methodological framework to map forest carbon density and conduct accuracy assessment at multiple spatial resolutions. However, this methodology needs to be further refined and examined in other forest landscapes."
+      },
+      {
+        "title": "Standard Area Diagram Design Determines Accuracy, Speed and Sampling Efficiency in Coffee Leaf Rust Assessment",
+        "year": 2026,
+        "doi": "https://doi.org/10.1111/ppa.70258",
+        "venue": "Plant Pathology",
+        "cited_by": 5,
+        "authors": [
+          "Mary Paz Romero-Benavides",
+          "Hugo Sebastião Sant",
+          "Emmeline Machado França",
+          "Débora Ribeiro Gonçalves",
+          "Luciana Gomes Soares",
+          "Carlos Victor Vieira Queiroz"
+        ],
+        "abstract": "Although standard area diagrams (SADs) are widely used to reduce subjectivity in visual disease assessment, their design has often prioritised accuracy metrics. Here we developed a two‐colour, 10‐diagram SAD to aid severity assessment of coffee leaf rust caused by Hemileia vastatrix, and evaluated its performance in terms of accuracy and implications for assessment time and field sampling efficiency. Seventeen raters provided visual estimates that were either unaided, aided by an existing true‐colour 21‐diagram SAD and aided by the new SAD. Estimates using the new SAD achieved the numerically highest mean accuracy (Lin's CCC > 0.93) and bias correction coefficient (Cb = 0.97). CP (0.70) was higher than for unaided assessments (CP = 0.29) and the existing SAD (CP = 0.65). Inter‐rater reliability was consistently high across methods (> 0.90). Field evaluations confirmed that both SADs were similarly effective (Lin's CCC > 0.86). The minimum number of plants required to achieve a 95% confidence interval half‐width of ±2 percentage points increased with mean field severity, and depended on sampling design and SAD method, ranging from 3 to 8 plants in the low disease‐severity field to > 40 plants under the least intensive design in the high disease‐severity field. Predicted total field scoring time ranged from < 10 to 50 min across scenarios and the new SAD reduced assessment time by approximately 11%–13% while maintaining the same precision target. Overall, a simplified SAD can preserve statistical performance while improving operational efficiency, enabling the same level of precision with reduced in‐field disease scoring effort."
+      },
+      {
+        "title": "Optimizing satellite-based cropland area estimation through integrated map accuracy assessment and stratified sampling design across six African countries",
+        "year": 2026,
+        "doi": "https://doi.org/10.1016/j.jag.2026.105223",
+        "venue": "International Journal of Applied Earth Observation and Geoinformation",
+        "cited_by": 2,
+        "authors": [
+          "Adebowale Daniel Adebayo",
+          "Catherine Nakalembe",
+          "Sergii V. Skakun",
+          "Diana Botchway Frimpong",
+          "Alana Ginsburg",
+          "Yash Hitesh Gadhiya"
+        ],
+        "abstract": "Accurate cropland area estimation is essential for food security, yet conventional surveys are costly. Satellite-derived area estimates offer a scalable alternative; however, “pixel-counting” from satellite products introduces bias, while probability-based sampling with design-based inference provides unbiased area estimates, but its efficiency depends on map quality. In this study, we introduce an integrated framework linking map accuracy with relative efficiency to optimize stratified sampling designs. We evaluated seven land cover products across six African countries using independent reference data. Our results demonstrate that map selection is a critical determinant of survey costs: the most efficient products (predominantly GLAD and Digital Earth Africa) reduced required sample sizes by 20%–40% compared to less efficient alternatives while maintaining a target 10% coefficient of variation. We found that for rare cropland classes, gains in producers’ accuracy improved sampling efficiency more than equivalent gains in users’ accuracy. Our sample-based estimates ranged from 1.41 Mha (Rwanda) to 12.66 Mha (Tanzania) and correlated strongly with FAOSTAT arable land statistics ( R 2 = 0 . 89 ). Our framework minimizes the sample size required to achieve a target precision, providing an operational-ready, cost-effective, and statistically rigorous guide for national agricultural monitoring in resource- and data-limited regions."
+      }
+    ]
+  },
+  "area_uncertainty": {
+    "query": "area estimation uncertainty land cover",
+    "meta_count": 1,
+    "items": [
+      {
+        "title": "Estimation Methods and Uncertainty in Area Frame Surveys of Land Cover",
+        "year": 2017,
+        "doi": "https://doi.org/10.1080/00291951.2017.1299214",
+        "venue": "Norsk Geografisk Tidsskrift - Norwegian Journal of Geography",
+        "cited_by": 0,
+        "authors": [
+          "Ole R. Vetaas",
+          "Helene H. Wagner"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "wetland_climate": {
+    "query": "wetland climate variability extent",
+    "meta_count": 1,
+    "items": [
+      {
+        "title": "Changes in Pond Water Levels and Surface Extent Due to Climate Variability Alter Solute Sources to Closed-Basin Prairie-Pothole Wetland Ponds, 1979 to 2012",
+        "year": 2016,
+        "doi": "https://doi.org/10.1007/s13157-016-0808-x",
+        "venue": "Wetlands",
+        "cited_by": 49,
+        "authors": [
+          "James W. LaBaugh",
+          "David Mushet",
+          "Donald O. Rosenberry",
+          "Ned H. Euliss",
+          "Martin B. Goldhaber",
+          "Christopher T. Mills"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "chirps": {
+    "query": "CHIRPS precipitation",
+    "meta_count": 113,
+    "items": [
+      {
+        "title": "Validating CHIRPS-based satellite precipitation estimates in Northeast Brazil",
+        "year": 2017,
+        "doi": "https://doi.org/10.1016/j.jaridenv.2016.12.009",
+        "venue": "Journal of Arid Environments",
+        "cited_by": 377,
+        "authors": [
+          "Franklin Paredes‐Trejo",
+          "Humberto Alves Barbosa",
+          "T. V. Lakshmi Kumar"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Validation of a high-resolution precipitation database (CHIRPS) over Cyprus for a 30-year period",
+        "year": 2015,
+        "doi": "https://doi.org/10.1016/j.atmosres.2015.05.015",
+        "venue": "Atmospheric Research",
+        "cited_by": 269,
+        "authors": [
+          "Dimitrios Katsanos",
+          "Adrianos Retalis",
+          "Silas Chr. Michaelides"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Performance assessment of CHIRPS, MSWEP, SM2RAIN-CCI, and TMPA precipitation products across India",
+        "year": 2019,
+        "doi": "https://doi.org/10.1016/j.jhydrol.2019.01.036",
+        "venue": "Journal of Hydrology",
+        "cited_by": 268,
+        "authors": [
+          "Satya Prakash"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Evaluation of extreme rainfall indices from CHIRPS precipitation estimates over the Brazilian Amazonia",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.atmosres.2020.104879",
+        "venue": "Atmospheric Research",
+        "cited_by": 243,
+        "authors": [
+          "Rosane Barbosa Lopes Cavalcante",
+          "Douglas Batista da Silva Ferreira",
+          "Paulo Rógenes Monteiro Pontes",
+          "Renata Gonçalves Tedeschi",
+          "Claudia Priscila Wanzeler da Costa",
+          "Everaldo Barreiros de Souza"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Validation of CHIRPS precipitation dataset along the Central Andes of Argentina",
+        "year": 2018,
+        "doi": "https://doi.org/10.1016/j.atmosres.2018.06.023",
+        "venue": "Atmospheric Research",
+        "cited_by": 230,
+        "authors": [
+          "Juan Antonio Rivera",
+          "Georgina Marianetti",
+          "Sofía Hinrichs"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Recent global performance of the Climate Hazards group Infrared Precipitation (CHIRP) with Stations (CHIRPS)",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.jhydrol.2020.125284",
+        "venue": "Journal of Hydrology",
+        "cited_by": 178,
+        "authors": [
+          "Zhehui Shen",
+          "Bin Yong",
+          "Jonathan J. Gourley",
+          "Weiqing Qi",
+          "Dekai Lu",
+          "Jiufu Liu"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Validation of the accuracy of the CHIRPS precipitation dataset at representing climate variability in a tropical mountainous region of South America",
+        "year": 2022,
+        "doi": "https://doi.org/10.1016/j.pce.2022.103184",
+        "venue": "Physics and Chemistry of the Earth Parts A/B/C",
+        "cited_by": 158,
+        "authors": [
+          "Carlos López-Bermeo",
+          "Rubén D. Montoya",
+          "Francisco Jose Caro-Lopera",
+          "José Antonio Díaz-García"
+        ],
+        "abstract": "This study aims to validate the accuracy of the Climate Hazards Group InfraRed Precipitation with Stations (CHIRPS) dataset at representing climate variability over various time scales. The study is carried out in Antioquia, in northwestern Colombia, and uses statistically independent information provided by 75 rain gauges located at different sites from 1981 to 2018. In this study, statistical metrics are used to analyze the error structure of the CHIRPS data. Resilient methods for validation are included based on Gauss-Markov diagnostic problems and influence points, leverage, and outliers in the form of the trimmed least squares boot method and principal component analysis. To represent the performance of CHIRPS more accurately at estimating precipitation at different time scales, a comparison is made using 12 specific rain gauge located in different subregions of Antioquia, which had well-differentiated climatic characteristics. The results show that the accuracy of CHIRPS estimates is conditioned by geographic and climatic characteristics of the region in which precipitation events occur. CHIRPS works well in most weather conditions in Antioquia, even during the most intense periods of ENSO. However, it does better in the Andean subregions and underperforms in warmer regions. This study finds that CHIRPS is a rainfall data source that can be considered for analyzing seasonal and interannual variability and spatial precipitation patterns. It provides good spatio-temporal coverage and is particularly suitable for areas with few rainfall gauges. However, its accuracy is minimal for daily analysis."
+      },
+      {
+        "title": "Variability of Trends in Precipitation across the Amazon River Basin Determined from the CHIRPS Precipitation Product and from Station Records",
+        "year": 2020,
+        "doi": "https://doi.org/10.3390/w12051244",
+        "venue": "Water",
+        "cited_by": 153,
+        "authors": [
+          "Victor Hugo da Motta Paca",
+          "Gonzalo Espinoza-Dávalos",
+          "Daniel Medeiros Moreira",
+          "Georges F. Comair"
+        ],
+        "abstract": "The Amazon River Basin is the largest rainforest in the world. Long-term changes in precipitation trends in the basin can affect the continental water balance and the world’s climate. The precipitation trends in the basin are not spatially uniform; estimating these trends only at locations where station data are available has an inherent bias. In the present research, the spatially distributed annual precipitation trends were studied in the Amazon River Basin from the year 1981 to 2017 using the Climate Hazards Group InfraRed Precipitation with Station data (CHIRPS) product. The precipitation trends were also cross-validated at locations where station data were available. The research also identifies clusters within the basin where trends showed a larger increase (nine clusters) or decrease in precipitation (10 clusters). The overall precipitation trend in the Amazon River Basin over 37 years showed a 2.8 mm/year increase, with a maximum of 45.1 mm/year and minimum of −37.9 mm/year. The highest positive cluster was in Cuzco in the Ucayali River basin, and the lowest negative was in Santa Cruz de la Sierra, in the upstream Madeira River basin. The total volume of the incoming precipitation was 340,885.1 km3, with a withdrawal of −244,337.1 km3. Cross-validation was performed using 98 in situ stations with more than 20 years of recorded data, obtaining an R2 of 0.981, a slope of 1.027, and a root mean square error (RMSE) of 363.6 mm/year. The homogeneous, standardized, and continuous long-term time series provided by CHIRPS is a valuable product for basins with a low-density network of stations such as the Amazon Basin."
+      },
+      {
+        "title": "Evaluation and comparison of CHIRPS and MSWEP daily-precipitation products in the Qinghai-Tibet Plateau during the period of 1981–2015",
+        "year": 2019,
+        "doi": "https://doi.org/10.1016/j.atmosres.2019.104634",
+        "venue": "Atmospheric Research",
+        "cited_by": 148,
+        "authors": [
+          "Jun Liu",
+          "Donghui Shangguan",
+          "Shiyin Liu",
+          "Yongjian Ding",
+          "Shaoping Wang",
+          "Xiuna Wang"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Hydrological Simulation Using TRMM and CHIRPS Precipitation Estimates in the Lower Lancang-Mekong River Basin",
+        "year": 2019,
+        "doi": "https://doi.org/10.1007/s11769-019-1014-6",
+        "venue": "Chinese Geographical Science",
+        "cited_by": 118,
+        "authors": [
+          "Xian Luo",
+          "Wenqi Wu",
+          "Daming He",
+          "Yungang Li",
+          "Xuan Ji"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Assessing current and future spatiotemporal precipitation variability and trends over Uganda, East Africa, based on CHIRPS and regional climate model datasets",
+        "year": 2021,
+        "doi": "https://doi.org/10.1007/s00703-021-00784-3",
+        "venue": "Meteorology and Atmospheric Physics",
+        "cited_by": 106,
+        "authors": [
+          "Hamida Ngoma",
+          "Wang Wen",
+          "Moses Ojara",
+          "Brian Odhiambo Ayugi"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Validation of CHIRPS satellite-based precipitation dataset over Pakistan",
+        "year": 2020,
+        "doi": "https://doi.org/10.1016/j.atmosres.2020.105289",
+        "venue": "Atmospheric Research",
+        "cited_by": 97,
+        "authors": [
+          "Muhammad Shahbaz Nawaz",
+          "Muhammad Farooq Iqbal",
+          "Irfan Mahmood"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "nigeria_riparian": {
+    "query": "riparian land use Nigeria",
+    "meta_count": 5,
+    "items": [
+      {
+        "title": "Assessing the impacts of land use on riparian vegetation dynamics in Osun State, Nigeria",
+        "year": 2021,
+        "doi": "https://doi.org/10.1016/j.tfp.2021.100099",
+        "venue": "Trees Forests and People",
+        "cited_by": 31,
+        "authors": [
+          "Tolulope Victor Borisade",
+          "Anthony Ifechukwude Odiwe",
+          "Akinola S. Akinwumiju",
+          "Nelson Obinna Uwalaka",
+          "Oluwagbenga O. I. Orimoogunje"
+        ],
+        "abstract": "The existence of riparian vegetation is greatly threatened by change in land uses in Nigeria and information on historical management of land use which influences riparian vegetation dynamics is critical to the conservation of plants species diversity. This information is poorly understood especially in Nigeria and by extension in Africa. This study therefore assessed the areas covered by riparian forests in Osun State, Nigeria in order to identify the main drivers of its decline using optical remote sensing data. It also assessed the availability and distribution of the riparian forests over three decades (1986–2016) using Landsat Enhanced Thematic Mapper (ETM). Results showed that the riparian forests covered 546.18km 2 (6.40%) with about 308riparian forests distributed across the state in 1986 but had declined to 176 by 2016. Three decades later, areas covered by riparian forests decreased to171.69km 2 (2.01%), representing a decline of about 69% and was predicted a rapid transition to disturbed lands. Human activities such as logging, farming, grazing and construction have greatly influenced the riparian vegetation cover with obvious decline in extent, distribution and quality. Observation from our case study showed that the disappearance of these forests is taken place at a rate that is faster than the predicted level of the Nigerian riparian forest loss by 2040. Notably deforestation, agriculture and urbanization are the main drivers of this decline, of the African gallery forests."
+      },
+      {
+        "title": "An integrated assessment of land use impact, riparian vegetation and lithologic variation on streambank stability in a peri-urban watershed (Nigeria)",
+        "year": 2022,
+        "doi": "https://doi.org/10.1038/s41598-022-15008-w",
+        "venue": "Scientific Reports",
+        "cited_by": 28,
+        "authors": [
+          "C A U Okeke",
+          "Jonathan Uno",
+          "Sunday Academe",
+          "PraiseGod Chidozie Emenike",
+          "T. K. S. Abam",
+          "David O. Omole"
+        ],
+        "abstract": "Bank erosion is an important source of sediment and phosphorus to inland fluvial systems and is generally responsible for more than half of the total watershed sediment export. Numerous studies have quantified bank erosion and the spatio-temporal variation of sediment flux in different watersheds. However, there is sparse research to date on the linkages between bank erosion/accretion and sediment export under different land uses, especially in rapidly evolving peri-urban watersheds. This research, therefore, integrated remote sensing techniques and repeated field survey of erosion pin plots to quantify bank erosion and sediment flux in the 80 km2 Nkisi River watershed (NRW), southeast Nigeria, over a three-year period. The impact of land use change on streambank erosion was evaluated by utilising remotely sensed Landsat datasets of 2003, 2010, 2016 and 2019. Geotechnical tests were used to characterise the lithologic properties of the banks, while the Bank Stability and Toe Erosion Model (BSTEM) was used to determine the stability of the banks under various hydrological conditions and mechanical properties of the riparian vegetation. Mean bank recession rates increased from 10.7 cm during the 2017-2018 monitoring period to 17.5 cm for the 2019-2020 monitoring period. The percentage of total watershed export ascribed to bank erosion in the three stream reaches varied from 6.6 to 44.9%. The high rates of bank erosion and accretion within the NRW were attributed to rapid changes in land use, which evolved from grassland and woodland to cropland, built-up and bare land. The BSTEM accurately predicted the high erosion rates of the streambanks and showed that riparian vegetation has a mechanical effect on bank stability. However, the mechanical effect diminishes as the depth to water table rises during high streamflow events."
+      },
+      {
+        "title": "Comparative investigation provides further insights on how riparian deforestation and different land uses impact the distribution of freshwater macroinvertebrates in Nigerian streams",
+        "year": 2024,
+        "doi": "https://doi.org/10.1016/j.ecohyd.2024.01.006",
+        "venue": "Ecohydrology & Hydrobiology",
+        "cited_by": 11,
+        "authors": [
+          "Oluwaseun T. Akinpelu",
+          "Francis O. Arimoro",
+          "Adesola Victoria Ayanwale",
+          "Victoria I. Chukwuemeka",
+          "Abiodun Matthew Adedapo",
+          "Emmanuel Olusegun Akindele"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Effect of Riparian Land Use on Phytoplankton Characteristics of Kwadon Stream, Gombe State of Nigeria",
+        "year": 2016,
+        "doi": "https://doi.org/10.9734/ajob/2016/31089",
+        "venue": "Asian Journal of Biology",
+        "cited_by": 1,
+        "authors": [
+          "Newton Moses",
+          "Danladi Mohammed Umar",
+          "Haruna Saidu",
+          "Abubakar Kotus",
+          "Daniel Lucky"
+        ],
+        "abstract": "Industrialization and agricultural activities are the two major sources of water pollution. Kwadon stream has long been known for its economic importance such as the provision of water for agricultural and domestic usage. However, poor management was identified as the priority factor affecting the usability of that stream thereby causing water crises in the region. This research was conducted in order to study the effect of the riparian land use on the phytoplankton distribution as well as the variation of its physicochemical parameters. Three sampling sites were selected for this study which includes; Sites A, B and C. Five-minute kicking technique was used for the collection of phytoplankton species. A total of 18 phytoplankton species were surveyed belonging to the families of Bacillariophyceae , Chlorophyceae, Chrysophyceae , and Myxophyceae . Shannon-weaver diversity index showed that a total of 1289 cells were quantified in all the sampling sites. The most diverse phytoplankton taxa were Chlorophyceae (431 cells), followed by Bacillariophyceae (377 cells), Myxophyceae (266 cells) and then Chrysophyceae (156 cells). In all the phytoplankton taxa, Ankistrodemus sp 103 (55.67%) was most abundance species. The physicochemical parameters measured in site A fell within the water quality standard for freshwater and marine aquaculture which enables it to support highest species score than Sites B and C. Results of this study is important in providing information on how phytoplankton respond to environmental change which can be used as a baseline for pollution control and ways to improve the economic activities in the region."
+      },
+      {
+        "title": "Spatio-Temporal Dynamics of Riparian Land Use/Land Cover and its Effects on Channel Morphology Along Dasin Hausa-Jimeta Reach of River Benue in Adamawa State, Nigeria",
+        "year": 2026,
+        "doi": "https://doi.org/10.64388/irev9i10-1716687",
+        "venue": "Iconic Research and Engineering Journals",
+        "cited_by": 0,
+        "authors": [
+          "Aliyu Ahmed Tijjani",
+          "Yakubu Dauda Zoaka",
+          "Fadimatu Kaigama"
+        ],
+        "abstract": "This study examines the spatio-temporal dynamics of riparian land use/land cover (LULC) changes and their implications for channel morphology along the Dasin Hausa–Jimeta reach of River Benue in Adamawa State, Nigeria. Multi-temporal satellite data for the years 1992, 2005, 2015, and 2025 were analyzed using geospatial techniques to quantify changes in key land use classes, including water bodies, sandbars, grassland/shrub, bare surfaces, riparian vegetation, built-up areas, and agricultural land. The results reveal a significant transformation of the riparian landscape over the 33-year period, characterized by a substantial increase in agricultural land from 40.0% to 71.9% and built-up areas from 0.8% to 3.2%. Conversely, natural vegetation types, particularly grassland/shrub and riparian vegetation, declined drastically by 22.11% and 6.94%, respectively. Sandbar expansion (+0.63%) and a reduction in water bodies (−0.36%) were also observed, indicating active geomorphological adjustments within the river channel. The findings suggest that intensified agricultural activities and human encroachment into riparian zones have accelerated soil erosion and sediment transport, leading to increased sediment deposition and channel instability. These processes have contributed to observable changes in channel morphology, including sandbar formation and potential alterations in flow regimes. The study underscores the strong linkage between land use changes and fluvial processes, highlighting the need for sustainable riparian management strategies to mitigate environmental degradation and preserve channel stability. It is recommended that riparian buffer zones be enforced and integrated land use planning be adopted to ensure the long-term sustainability of the river system."
+      }
+    ]
+  },
+  "nigeria_freshwater": {
+    "query": "freshwater Nigeria ecology",
+    "meta_count": 9,
+    "items": [
+      {
+        "title": "Ecology of freshwater snails in south-western Nigeria. I: Distribution and habitat preferences",
+        "year": 1989,
+        "doi": "https://doi.org/10.1007/bf00008146",
+        "venue": "Hydrobiologia",
+        "cited_by": 89,
+        "authors": [
+          "G. Tata Ndifon",
+          "F. M. A. Ukoli"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Ecology of Freshwater Snails in Opa Reservoir and Research Farm Ponds at Obafemi Awolowo University Ile-Ife, Nigeria",
+        "year": 2006,
+        "doi": "https://doi.org/10.3923/jas.2006.3004.3015",
+        "venue": "Journal of Applied Sciences",
+        "cited_by": 50,
+        "authors": [
+          "Olugbenga John Owojori",
+          "S. O. Asaolu",
+          "Ifeanyi Emmanuel Ofoezie"
+        ],
+        "abstract": "In a 12 month study, the ecology of freshwater snails in Opa Reservoir (OR) and Research Farm Ponds (RFPs), in Obafemi Awolowo University, Ile-Ife, Nigeria, was studied. During each monthly visit, eleven sites (seven sites in OR and four sites in RFPs) were sampled for relative snail density, vegetation cover and physicochemical properties of the water bodies. The data were analysed using non-parametric statistical methods. A total of 7,524 snails (4081 in OR and 3443 in RFPs) belonging to ten species were collected. The species and their overall relative proportions are: Bulinus globosus (1.5%), B. truncatus (1.7%), B. forskalii (0.2%), Biomphalaria pfeifferi (11.0%) Potadoma moerchi (36.0%), P. freethi (6.9%), Melanoides tuberculata (40.0%), Lanistes libycus (0.9%), Lymnaea natalensis (0.7%) and Gyraulus costulatus (1.1%). The density of the snails varied seasonally and spatially according to a pattern common to most species. The seasonal pattern was basically unimodal with peak in either November/December or March/April for most species. Factors identified as affecting focal and seasonal distribution of snails were rainfall, pH, oxygen concentration, conductivity and presence or absence of macrophytes. Out of a total of 11 dominant macrophytes identified, only Ludwigia erecta served as indicator species for the presence of B. globosus, which is the established intermediate host of urinary schistosomiasis in Ile-Ife area. Fuirena umbellata and Commelina africana suspected to have some molluscicidal effect correlated negatively with B. truncatus (in RFPs) and Lanistes libycus (in OR), respectively. The likelihood of M. tuberculata as competitor snail against B. pfeifferi is discussed."
+      },
+      {
+        "title": "The food and feeding ecology of Sarotherodon melanotheron (Ruppell) in a small freshwater reservoir in Ibadan, Nigeria",
+        "year": 1992,
+        "doi": "https://doi.org/10.1127/archiv-hydrobiol/124/1992/367",
+        "venue": "Archiv für Hydrobiologie",
+        "cited_by": 39,
+        "authors": [
+          "A.A.A. Ugwumba",
+          "A. Adebisi"
+        ],
+        "abstract": "The natural diet and feeding ecology of Sarotherodon melanotheron in a freshwater environment are described. Its most important food organisms are blue-green algae, mainly Microcystis and Agmenellum. Also included are other phytoplankters, zooplankters, insect larvae, vascular plant materials, organic debris, remains of unidentified organisms and sand grains. Adults (TL > 10 cm) feed mainly on blue-green algae and organic debris while the fry (TL < 1.4 cm) feed on a more balanced mix of algae, zooplankton, insect larvae and organic debris. Relative importance indices (RI) of animal food organisms in the fish's diet decreased with increasing fish size while RI of several taxa of the phytoplankton were higher in adults than in the fry. Obtained data on the electivity coefficients of the planktonic food organisms of the fish indicate that adult fish select for phytoplankton while the fry select for both zooplankton and phytoplankton. Seasonal variations in the RI and electivity coefficients of the various food organisms are discussed in relation to relative abundance and availability of these items in the immediate vicinity of each size group of the fish."
+      },
+      {
+        "title": "Studies on the ecology and distribution of some medically important freshwater snail species in Bauchi State, Nigeria.",
+        "year": 2007,
+        "doi": "https://doi.org/10.4314/ijbcs.v1i2.39681",
+        "venue": "International Journal of Biological and Chemical Sciences",
+        "cited_by": 29,
+        "authors": [
+          "H N Ntonifor",
+          "Jerry A. Ajayi"
+        ],
+        "abstract": "Two Local Government Areas in Bauchi State, Nigeria, harboring many snail infested water bodies were surveyed for the presence of intermediate host snail vector species for a period of 13 months. This study revealed five medically important snail species which were comprised of Bulinus (Physopsis) globosus, Bulinus (Bulinus) truncatus, Bulinus (Bulinus) forskalii, Biomphalaria pfeifferi, and Lymnaea natalensis. A significant fluctuation in relative abundance of these snails was observed with a peak at the beginning of the dry season. This peak was then followed by a decline during the rainy season resulting in almost the elimination of the snails in some sites and low numbers in others. It was equally observed that the snails had a water velocity, rainfall and temperature-dependent seasonal cycle with rapid increases in abundance during periods of favorable conditions. Snail-plant relationships and preferred substratum were also evaluated. Results obtained from this study are very vital for the planning of snail control in Bauchi State. International Journal of Biological & Chemical Sciences Vol. 1 (2) 2007: pp. 121-127"
+      },
+      {
+        "title": "Ecology and Distribution of Freshwater Snails in Gimbawa Dam, Kaduna State, Nigeria",
+        "year": 2017,
+        "doi": null,
+        "venue": "Nigerian Journal of Chemical Research",
+        "cited_by": 17,
+        "authors": [
+          "Fatima Muhammad Abdulkadir",
+          "D.B. Maikaje",
+          "Yahaya Abdullahi Umar"
+        ],
+        "abstract": "The influence of physico-chemical parameters on the distribution of freshwater snails in Gimbawa dam, Ikara Local Government Area of Kaduna State was investigated between January and December, 2013. Freshwater snails were collected using scoop net and the physico-chemical parameters were determined with appropriate instruments accordingly. Freshwater snails harvested from the study site were morphologically identified. Four thousand two hundred and six (4,206) freshwater snails belonging to seven genera and seven species were recorded during the study. The overall relative percentage of the various snail species recorded was: Melanoides tuberculata (66.4%), Biomphalaria pfeifferi (11.8%), Bellamya unicolor (11.6%), Bulinus globosus (5.5%), Lymnaea natalensis (4.2%), Cleopatra bulimoides (0.5%) and Physa spp (0.1%). Dissolved Oxygen (DO), Biochemical Oxygen Demand (BOD) and pH were found to significantly influence snail distribution in the dam (p<0.05). The snail distribution pattern observed may give an insight into some aspect of the epidemiology of trematode infection in the Local Government Area and the potential risks of human and animals. The implications of these findings for control of snail transmitted trematodes are also discussed. Keyword : Freshwater snails, Gimbawa dam, Physico-chemical parameters, Trematode."
+      },
+      {
+        "title": "Redescription of Sudanonautes Orthostylis Bott, 1955, a Freshwater Crab From Nigeria, Cameroon and Ghana With Notes On Its Ecology (Decapoda, Potamonautidae)",
+        "year": 1989,
+        "doi": "https://doi.org/10.1163/156854089x00220",
+        "venue": "Crustaceana",
+        "cited_by": 6,
+        "authors": [
+          "Neil Cumberlidge"
+        ],
+        "abstract": "Sudanonautes orthostylis (Bott, 1955) est decrit d'apres un specimen trouve dans les collines Oban (Oban Hills), Etat de Cross River, Nigeria, dans un tributaire du fleuve Kwa, en foret humide. D'autre specimens d'origines camerounienne et ghaneenne [examines au British Museum (Natural History), Londres] sont compares avec les exemplaires nigeriens. Sudanonautes orthostylis est le quatrieme espece connue du genre Sudanonautes Bott, 1955, les autres ayant ete trouvees en Afrique occidentale et Centrale. Sudanonautes orthostylis differe des autres especes du genre par les caracteristiques suivantes: Le segment terminal du gonopode 1 est large; le penultieme segment du gonopode 1 est elance, et la pince droite est plus allongee et renflee. Sudanonautes orthostylis est un hote intermediaire du parasite Paragonimus, source de la paragonimose chez l'homme."
+      },
+      {
+        "title": "An observation on the ecology, distribution and abundance of freshwater snails in the northern states of Nigeria.",
+        "year": 1990,
+        "doi": null,
+        "venue": "Nigerian Journal of Parasitology",
+        "cited_by": 3,
+        "authors": [
+          "Sothorn Prasertphon"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Water-Contact Behaviour, Community Knowledge and Freshwater Snail Ecology as Drivers of Urinary Schistosomiasis Transmission in Ekori, Cross River State, Nigeria",
+        "year": 2026,
+        "doi": "https://doi.org/10.9734/sajp/2026/v9i4318",
+        "venue": null,
+        "cited_by": 0,
+        "authors": [
+          "Arit Sunday Eno",
+          "SE Etim",
+          "Hannah Edim Etta",
+          "Victor Ekpenyong"
+        ],
+        "abstract": "Aims: Persistent urinary schistosomiasis transmission depends on human exposure to freshwater, contamination of water bodies, and the presence of suitable snail intermediate hosts. This article focuses on four freshwater sites in Ekori, examining behavioural exposure, community knowledge, and malacological findings. Study Design: A cross-sectional and malacological community survey. Place and Duration of Study: Four freshwater sites in Ekori, Yakurr Local Government Area, Cross River State, Nigeria, from June 2025 to January 2026. Methodology: A cross-sectional survey was conducted among 637 adults, who provided urine samples and completed a predesigned questionnaire on water-contact activities and knowledge of schistosomiasis. Freshwater snails were collected with scoop nets from 23 sampling points at the Ekori, Afrekpe, Epenti, and Ajere beaches, identified morphologically, and exposed to light to induce cercarial shedding. Results: Infection prevalence was highest among participants who reported swimming (23.41%), followed by fetching water (13.40%), bathing (7.41%), and washing (5.04%), with water-contact activity being significantly associated with infection (χ² = 24.184, p = 0.000023). Infection prevalence was 15.16% among participants without prior knowledge of schistosomiasis and 10.54% among those with prior knowledge. Fewer than one-third (27.9%) associated infection with contact with contaminated water, and none mentioned snails as part of transmission. Of 371 freshwater snails, 57.41% were Biomphalaria spp., 25.88% were Bulinus spp., and 16.71% were Lymnaea spp. Fifty-six snails (15.09%) shed cercariae. Conclusion: The findings indicate that transmission in Ekori is maintained through an interconnected human–snail–water system. The observed pattern supports integrated chemotherapy, WASH, behaviour change, snail surveillance, and environmental management because of repeated water contact, gaps in transmission knowledge, and the presence of cercaria-shedding freshwater snails."
+      },
+      {
+        "title": "ECOLOGY OF ENTERIC BACTERIA IN FRESHWATER CATFISH CLARIAS GARIEPINUS IN GUBI DAM, BAUCHI STATE, NIGERIA",
+        "year": 2016,
+        "doi": null,
+        "venue": "International Journal of Current Research",
+        "cited_by": 0,
+        "authors": [
+          "Samad",
+          "Nayaya"
+        ],
+        "abstract": "The ecological distribution of enteric bacteria in Clarias gariepinus was studied in Gubi reservoir,\nBauchi State, Nigeria. The study, showed the presence of some members of the Enterobacteriaceae\nfamily in the samples analyzed. From the..."
+      }
+    ]
+  },
+  "nigeria_lulc_classification": {
+    "query": "land cover classification Nigeria",
+    "meta_count": 7,
+    "items": [
+      {
+        "title": "Employing post classification comparison to detect land use cover change patterns and quantify conversions in Abakaliki LGA Nigeria from 2000 to 2022",
+        "year": 2024,
+        "doi": "https://doi.org/10.1038/s41598-024-59056-w",
+        "venue": "Scientific Reports",
+        "cited_by": 19,
+        "authors": [
+          "Francis Ezinwanne Onuegbu",
+          "Anthony Uzodinma Egbu"
+        ],
+        "abstract": "Rapid urbanization is restructuring landscapes across sub-Saharan Africa. This study employed post-classification comparison of multi-temporal Landsat imagery to characterize land cover changes in Abakaliki Local Government Area, Ebonyi State, Nigeria between 2000 and 2022, addressing the need for empirical baselines to guide sustainable planning. Four classes were considered and images classified with overall accuracy of 95% for the year 2000 and 97% for the year 2022. Notably, 21,000 hectares of vegetation were lost, while built-up and bare land increased by 7500 and 13,700 hectares respectively. Spatial patterns revealed built-up encroachment from vegetation and bare land; this establishes the first standardized quantification of Abakaliki LGA's shifting landscape, with results supporting compact development models while conserving ecological services under ongoing transformations. The study makes a significant contribution by establishing an empirical baseline characterizing Nigeria's urbanization trajectory essential for evidence-based stewardship of regional resources and livelihoods in a period of accelerating change."
+      },
+      {
+        "title": "Land use/ land cover classification and change detection mapping: A case study of Lagos state, Nigeria",
+        "year": 2020,
+        "doi": "https://doi.org/10.22161/ijreh.4.4.2",
+        "venue": "International journal of Rural Development Environment and Health Research",
+        "cited_by": 5,
+        "authors": [
+          "A. E. Oseni",
+          "Godwin O. Ode",
+          "A.T Kosoko"
+        ],
+        "abstract": "The study attempts to determine the land use/land cover expansion that occurred in the area over a period of thirty years. Multi temporal Landsat satellite images TM 1986, ETM+ 2001, 2006 and 2018 from the United States Geological Survey (USGS) website as primary dataset. Area of interest was clipped in ArcGIS environment and then enhanced and classified in ENVI. Using supervised classification algorithm, the images were classified into bare land, built-up area, vegetation and water body used to carry out change detection analysis or time series analysis. In-addition, figures from National Population Commission (NPC) were used. Change detection analyses was carried out on the imageries to obtain the physical expansion of the area. The Land Consumption Rate (LCR) and Land Absorption Coefficient (LAC) were determined as well. Accuracy assessment was carried out on the images classified using the confusion matrix with Ground truth image tool on ENVI. An overall kappa coefficient was generated from this assessment which proved to be a very good result. Results obtained from the analysis of built-up area dynamics for the past four decades revealed that the town has been undergoing urban expansion processes. There was an increase in the built-up area between 1986 and 2018 which is largely due to the increase in population of Lagos state based on its high Urbanization rate. Vegetation cover reduced between 1986 and 2001, which is reasonable considering the rate at which the builtup area was increasing. But between 2001But between and 2006But between , vegetation increased a little, this due to farming in 2006. . Bare land had an inconsistent change. The increase in bare land could be as result of bush burning while the reduction could be as a result of more farming in the state or development of more built-up areas. It is recommended that Global change research efforts should be encouraged through international research partnerships to establish international land use /land cover science program to bridge the gap between climate researchers, decision makers and land managers; There was more reduction in vegetation than increase which poised a great danger that could cause greenhouse effect on the environment. Government at all levels should ensure that all these land use/land cover types are maintained to save our ecological biodiversity."
+      },
+      {
+        "title": "Spatio-Temporal Classification and Prediction of Land Use and Land Cover Change in Finima Nature Park Bonny Island, Nigeria",
+        "year": 2022,
+        "doi": "https://doi.org/10.9734/jgeesi/2022/v26i830367",
+        "venue": "Journal of Geography Environment and Earth Science International",
+        "cited_by": 4,
+        "authors": [
+          "Rosemary Egodi Ubaekwe",
+          "Uzoma Darlington Chima",
+          "Funmilayo Sarah Eguakun"
+        ],
+        "abstract": "Land Use Land Cover (LULC) is naturally dynamic, thus change is inevitable. However, its changes have greatly increased to a frightening proportion as a result of high rate of anthropogenic and natural processes. Consequently, land use and land cover classes of Finima Nature Park were classified and changes were observed within the last 33 years (1987 - 2021) and predicted for the next 33 years (2021 – 2054). Remote sensing and Geographic Information System (GIS) were used to achieve the goal. Coordinate points were collected from the various land use and land cover classes as a reference data for accuracy assessment of the classification. Landsat imageries of 1987, 1999, 2010 and 2021 were acquired from The United States Geological Survey (USGS). The imageries were pre-processed, processed and classified into various LULC classes using Maximum Likelihood Classification in Idrisi and ArcGis10.5. Confusion matrix and Cellular Automata (CA) Markov Chain algorithm were used for accuracy assessment and prediction of LULC respectively. Results showed that dense vegetation, sparse vegetation, bare land, and water body were the main LULC class in 1987 and 1999, while dense vegetation, sparse vegetation, bare land, water body and built up were observed in the years 2010, 2021 and 2054. The Kappa Coefficient values were 93%, 81%, 83% and 90% for 1987, 1999, 2010 and 2021 respectively; an indication of strong accuracy of the classification. Generally, there were changes in land use and land cover within the study periods. However, changes were mostly observed in the areas of water body and bare lands closer to the sea coast. Hence, the sea was implicated as the major driver of land use and land cover change in the park. The slight decrease in dense vegetation and sparse vegetation from 1999 to 2021, and 2021 to 2054 underscores the importance and benefit of conservation."
+      },
+      {
+        "title": "GIS-Based Multi-Temporal Land Use and Land Cover Classification for Urban Expansion Planning in the Federal Capital Territory (FCT), Nigeria",
+        "year": 2026,
+        "doi": "https://doi.org/10.51244/ijrsi.2026.1307000400",
+        "venue": "International journal of research and scientific innovation",
+        "cited_by": 0,
+        "authors": [
+          "Ochimana Ebiojo"
+        ],
+        "abstract": "Rapid urbanisation in the Federal Capital Territory (FCT) of Nigeria has led to increased demand on land resources; hence it is imperative to have reliable and up-to-date land use and land cover (LULC) information for planning and environmental management. This project established a cloud-based GIS procedure for mapping LULC in the FCT using the processed Sentinel-2 Level-2A imagery in Google Earth Engine. The Random Forest classifier was trained using stratified reference samples from the ESA WorldCover dataset. Six spectral bands of Sentinel-2 (B2, B3, B4, B8, B11 and B12), four spectral indices (NDVI, NDBI, MNDWI and BSI) and elevation from Shuttle Radar Topography Mission (SRTM) were used as the predictor variables. Classification performance was tested using an independent validation dataset and standard accuracy metrics, including the confusion matrix, Overall Accuracy, Kappa coefficient, Producer's Accuracy and User's Accuracy. The classification produced an Overall Accuracy of 75.43% and a Kappa coefficient of 0.6928 showing a strong agreement between the classified and the reference data. Vegetation was the dominant land-cover class (47.44%), followed by agriculture (41.33%), built-up land (7.80%), bare terrain (3.11%) and water bodies (0.34%). The spatial distribution of built-up areas indicated high urban concentration in the Abuja Municipal Area Council, while vegetation and agricultural land dominated the outer area councils. The suggested methodology demonstrates the usefulness of merging Sentinel-2 imagery, machine learning and cloud computing for rapid regional LULC mapping. The resulting dataset provides an important baseline for monitoring future urban expansion, analysing environmental change, and enabling evidence-based spatial planning and sustainable land management inside the FCT."
+      },
+      {
+        "title": "Spatio-Temporal Classification of Land Use and Land Cover Changes between 1995 and 2025 of Idanre Forest Reserve, South-Western Nigeria",
+        "year": 2026,
+        "doi": "https://doi.org/10.51244/ijrsi.2026.1307000088",
+        "venue": "International journal of research and scientific innovation",
+        "cited_by": 0,
+        "authors": [
+          "Obadun F. M",
+          "Adedeji E. T.",
+          "Victor A. J. Adekunle"
+        ],
+        "abstract": "This study assessed the spatio-temporal dynamics of land use and land cover (LULC) changes in Idanre Forest Reserve, Ondo State, Nigeria, between 1995 and 2025 using Landsat imagery, Geographic Information System (GIS), and supervised Maximum Likelihood Classification to map six LULC classes which are undisturbed forest, disturbed forest, built-up land, bare land, bare rock and water bodies. The overall classification accuracies ranging from 87.7% to 91.2% and Kappa coefficients of 0.83–0.90. The results revealed a decline in undisturbed forest cover from 34,805 ha to 23,905 ha, representing a loss of 10,890 ha (273 ha yr⁻¹), accompanied by substantial increases in disturbed forest and bare land due to agricultural encroachment, illegal logging, and other anthropogenic activities, highlighting the need for strengthened forest protection, ecological restoration, and continuous geospatial monitoring to ensure the sustainable management of the reserve."
+      },
+      {
+        "title": "Application of Delta Classification Algorithm in Land Cover Change Detection in a Semi-Arid Environment of Northern Nigeria",
+        "year": 2016,
+        "doi": null,
+        "venue": "Civil and environmental research",
+        "cited_by": 0,
+        "authors": [
+          "A. Yaro",
+          "Adamu Auwal Umar"
+        ],
+        "abstract": "This study attempts to reveal Land use /land cover changes (LULCC) using multi-temporal and multi spectral satellite images in a semi-arid environment of northern Nigeria. Three separate Landsat satellite images for 1986, 1996 and 2001 were employed in this research. The study utilized Delta classification algorithm. The three images were separately classified before change in land use/land cover (LULC) was detected. Out of the seven detected LULC types in the study area, Scrubland, Woodland, and Riparian vegetation decreased while scattered cultivation, Settlement /built-up areas, Reservoir/water body and bare sand surface/rock out crops increased over spatial and temporal scales. Similarly, seven change scenario patterns were identified manifesting various patterns of change in the study area. The research revealed a gradual deforestation from grassland into agriculture, settlements/built-up areas and bare sand surfaces over the spatial and temporal scales. More researches are required that monitor and assess the trends of LULCC in this ecologically fragile environment."
+      },
+      {
+        "title": "Predicting Land Cover Type in West Africa from a Supervised Classification of Nigerian Vegetation using Temporal Fourier Processed AVHRR Data.",
+        "year": 2000,
+        "doi": null,
+        "venue": null,
+        "cited_by": 0,
+        "authors": [
+          "David John Rogers",
+          "Simon Iain Hay",
+          "Michelle Packer",
+          "W. Wint"
+        ],
+        "abstract": null
+      }
+    ]
+  },
+  "inland_water_africa": {
+    "query": "inland water mapping Africa",
+    "meta_count": 0,
+    "items": []
+  },
+  "water_extent_trends": {
+    "query": "surface water extent trends",
+    "meta_count": 0,
+    "items": []
+  },
+  "reservoir_mapping": {
+    "query": "reservoir mapping remote sensing",
+    "meta_count": 12,
+    "items": [
+      {
+        "title": "Landslide spatial susceptibility mapping by using GIS and remote sensing techniques: a case study in Zigui County, the Three Georges reservoir, China",
+        "year": 2014,
+        "doi": "https://doi.org/10.1007/s12665-014-3811-7",
+        "venue": "Environmental Earth Sciences",
+        "cited_by": 50,
+        "authors": [
+          "Tao Chen",
+          "Ruiqing Niu",
+          "Bo Du",
+          "Yi Wang"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Multi-Reservoir Water Quality Mapping from Remote Sensing Using Spatial Regression",
+        "year": 2021,
+        "doi": "https://doi.org/10.3390/su13116416",
+        "venue": "Sustainability",
+        "cited_by": 32,
+        "authors": [
+          "Hone‐Jay Chu",
+          "Yu-Chen He",
+          "Wachidatin Nisaul Chusnah",
+          "Lalu Muhamad Jaelani",
+          "Chih‐Hua Chang"
+        ],
+        "abstract": "Regional water quality mapping is the key practical issue in environmental monitoring. Global regression models transform measured spectral image data to water quality information without the consideration of spatially varying functions. However, it is extremely difficult to find a unified mapping algorithm in multiple reservoirs and lakes. The local model of water quality mapping can estimate water quality parameters effectively in multiple reservoirs using spatial regression. Experiments indicate that both models provide fine water quality mapping in low chlorophyll-a (Chla) concentration water (study area 1; root mean square error, RMSE: 0.435 and 0.413 mg m−3 in the best global and local models), whereas the local model provides better goodness-of-fit between the observed and derived Chla concentrations, especially in high-variance Chla concentration water (study area 2; RMSE: 20.75 and 6.49 mg m−3 in the best global and local models). In-situ water quality samples are collected and correlated with water surface reflectance derived from Sentinel-2 images. The blue-green band ratio and Maximum Chlorophyll Index (MCI)/Fluorescence Line Height (FLH) are feasible for estimating the Chla concentration in these waterbodies. Considering spatially-varying functions, the local model offers a robust approach for estimating the spatial patterns of Chla concentration in multiple reservoirs. The local model of water quality mapping can greatly improve the estimation accuracy in high-variance Chla concentration waters in multiple reservoirs."
+      },
+      {
+        "title": "Remote Sensing Classification and Mapping of Forest Dominant Tree Species in the Three Gorges Reservoir Area of China Based on Sample Migration and Machine Learning",
+        "year": 2024,
+        "doi": "https://doi.org/10.3390/rs16142547",
+        "venue": "Remote Sensing",
+        "cited_by": 17,
+        "authors": [
+          "Wenbo Zhang",
+          "Xiaohuang Liu",
+          "Bin Xu",
+          "Jiufen Liu",
+          "Hongyu Li",
+          "Xiaofeng Zhao"
+        ],
+        "abstract": "The distribution of forest-dominant tree species is crucial for ecosystem assessment. Remote sensing monitoring requires annual ground sample data, but consistent field surveys are challenging. This study addresses this by combining sample migration learning and machine learning for multi-year tree species classification in the Three Gorges Reservoir area in China. Using the continuous change detection and classification (CCDC) algorithm, sample data from 2023 were successfully migrated to 2018–2022, achieving high migration accuracy (R2 = 0.8303, RMSE = 4.64). Based on migrated samples, random forest (RF), support vector machine (SVM), and extreme gradient boosting (XGB) algorithms classified forest tree species with overall accuracies above 70% and Kappa coefficients above 0.6. XGB. They outperformed other algorithms, with classification accuracy of over 80% and Kappa above 0.75 in almost all years. The final map indicates stable distribution from 2018 to 2023, with eucalyptus covering over 40% of the forest area, followed by horsetail pine, fir, cypress, and wetland pine."
+      },
+      {
+        "title": "Mapping the Effects of Anthropogenic Activities in the Catchment of Weija Reservoir using Remote Sensing Techniques",
+        "year": 2020,
+        "doi": "https://doi.org/10.4314/gm.v17i2.2",
+        "venue": "Ghana Mining Journal",
+        "cited_by": 8,
+        "authors": [
+          "Naa Dedei Tagoe",
+          "Saviour Mantey"
+        ],
+        "abstract": "Man has contributed to land cover alteration since time-immemorial through clearing of land for residential, agriculture, recreational and industrial purposes. The emergence of adapting wild plants and animals for human use as well as industrialisation have also contributed to the alteration of land cover. Over the years, anthropogenic activities have had great impact on the Weija catchment. This study seeks to map the catchment and determine the impact of anthropogenic activities using Remote Sensing techniques. Observations and measurements were made on the field as well as classification of land cover using Landsat images of years 1991, 2003 and 2017. Results showed an increase in built-up areas by 18% from 1991 to 2017. Other classes such as shrubs increased due to decrease in dense vegetation. This study confirms the use of Remote Sensing as a valuable tool for detecting change in land cover and determining the impact of anthropogenic activities in the Weija Catchment. Keywords: Land Cover, GIS, Remote Sensing, Weija Catchment, Anthropogenic Activities"
+      },
+      {
+        "title": "Remote Sensing and GIS Approach for Spatiotemporal Mapping of Ramganga Reservoir",
+        "year": 2019,
+        "doi": "https://doi.org/10.20546/ijcmas.2019.805.092",
+        "venue": "International Journal of Current Microbiology and Applied Sciences",
+        "cited_by": 4,
+        "authors": [
+          "Vaibhav Deoli",
+          "Deepak Kumar"
+        ],
+        "abstract": "Remote sensing is very useful to collect information about water resource and to manage it by satellite data. In this paper, study has been carried out for Ramganga reservoir using Landsat 8 imagery for spatiotemporal mapping. The imagery has been collected from 2013 to 2018 for pre-monsoon and post monsoon season. The reservoir, under study, is presently used for hydroelectric purpose and irrigation. Landsat-8 images which were cloud free has been taken for the study. The study is carried out on QGIS platform and Normalized Difference Vegetation Index (NDVI) has been used to map water spread area of the reservoir. Results of this study suggested that in pre-monsoon session, maximum water spread area of 59.81 km2was in 2014 whereas year 2017 has shown minimum water spread area of 3.18 km2 for pre-monsoon session. In post monsoon session, year 2014 shows maximum water spread area of68.53 km2 the reservoir whereas year 2016 shows minimum water spread area of 53.97 km2. The average water spread area of the reservoir in pre-monsoon was 40.01km2 and in post-monsoon was 61.84 km2. The results also suggested that NDVI could be used with accuracy to extract water features and also the spread area."
+      },
+      {
+        "title": "Remote Sensing and GIS Contribution for Groundwater Mapping Reservoirs in the Baya Watershed (Eastern Region of Côte d'Ivoire)",
+        "year": 2019,
+        "doi": "https://doi.org/10.9734/jgeesi/2019/v23i330169",
+        "venue": "Journal of Geography Environment and Earth Science International",
+        "cited_by": 3,
+        "authors": [
+          "Oi Mangoua Jules Mangoua",
+          "Kouamé Auguste Kouassi",
+          "Gountôh Aristide Douagui",
+          "Issiaka Savané",
+          "Jean Biémi"
+        ],
+        "abstract": "This study is carried out in the Baya watershed in the eastern region of Côte d'Ivoire to highlight access to drinking water issue in the fratured areas of Côte d'Ivoire. It aims at mapping the groundwater reservoirs to optimize the future installment of new boreholes for a satisfactory success rate. For the methodological approach we use Landsat 7 satellite images to map fracture networks with the use of the directional filtering technique. The induced permeabilities from these fractures were calculated using Fanciss’s method. The multicriteria analysis and Hydrogeological Information System with Spatial Reference were adopted to map groundwater reservoirs. Structural mapping by remote sensing permitted the development of detailed fractures maps with more than 6,998 listed fractures responsible for the formation of fracture aquifers in the Baya watershed. The size of these fractures is spread over two orders of magnitude. The main orientations are NE-SO (N70-80), corresponding to the Eburnean orientations, E-O (N90-100) and NO-SE (N100-120), associated with the Liberian orientation. Induced permeabilities vary from 1.20.10-8 to 4.62.10-5 m/s with a regional average of about 5.32.10-6 m/s. The zones with strong induced permeabilities that coincide with those of high fracturing densities brought us to have five reservoirs in the basin, with two large reservoirs, two media and three small ones. This groundwater flows into the mainstream waters from two main directions."
+      },
+      {
+        "title": "The DLOD&MCCA Framework for Accurate Mapping of Reservoir Dams in Arid Regions from Remote Sensing Imagery: A Multimodal Fusion and Constraint Approach",
+        "year": 2026,
+        "doi": "https://doi.org/10.3390/rs18091297",
+        "venue": "Remote Sensing",
+        "cited_by": 1,
+        "authors": [
+          "Shu Qian",
+          "Qian Shen",
+          "Gulayozov Majid Shonazarovich",
+          "Junli Li",
+          "Bingqian Chen",
+          "Yakui Shao"
+        ],
+        "abstract": "Accurate reservoir dam detection in arid regions is challenging because of spectral similarity between dams and surrounding backgrounds, indistinct boundaries, and substantial target-scale variation. To address these issues, this study proposes a deep learning object detection with multi-conditional constraint assistance (DLOD&MCCA) framework that combines a dual deep enhancement YOLO network (DDE-YOLO) with a multi-conditional constraint assistance (MCCA) strategy. In DDE-YOLO, visible (VIS) and near-infrared (NIR) imagery are fused to enhance cross-spectral discrimination, while task-oriented architectural refinements improve the representation of dam targets with diverse scales and structural characteristics. Meanwhile, the MCCA strategy constrains the search space to geographically plausible candidate regions, thereby reducing background interference and improving detection efficiency. Experiments conducted on the self-constructed S2-Dam dataset and the public DIOR dataset show that DDE-YOLO achieves mAP50 values of 92.8% and 76.2%, respectively, outperforming existing state-of-the-art (SOTA) methods. Furthermore, regional-scale dam mapping in Xinjiang achieved an accuracy of over 95%, demonstrating the effectiveness and practical applicability of the proposed framework for large-scale reservoir dam detection in arid environments."
+      },
+      {
+        "title": "Remote sEnsing based multi-sensor Spatio-tEmporal fusion aided ReserVOIR MAPPing framEwoRk (RESERVOIR MAPPER)",
+        "year": 2026,
+        "doi": "https://doi.org/10.1016/j.rsase.2026.102054",
+        "venue": "Remote Sensing Applications Society and Environment",
+        "cited_by": 0,
+        "authors": [
+          "Sparsh Shekhar",
+          "RAAJ Ramsankaran"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "Mapping and characterization of the Cheffia watershed reservoir lake using remote sensing data (Northeast of Algeria)",
+        "year": 2025,
+        "doi": "https://doi.org/10.2298/gsgd2502077k",
+        "venue": "Glasnik srpskog geografskog drustva",
+        "cited_by": 0,
+        "authors": [
+          "Boubaker Khallef",
+          "Miloud Sallaye",
+          "Mohammed Hamzaoui",
+          "Fares Djema"
+        ],
+        "abstract": "This research focuses on the use of remote sensing tools and Geographic Information Systems (GIS) with the help of two software programs, ArcGIS 10.6 and ENVI 5.3, to map and analyze the Cheffia Dam Lake using the NDVI index. The methodology is based on the use of satellite images to identify and characterize various land cover classes, such as water, bare soil, and vegetation. The results reveal significant fluctuations in the lake reservoir area over the years, with an expansion observed between 1994 and 2004, followed by a gradual reduction until 2024. This dynamic is mainly explained by climatic factors, such as droughts and variations in precipitation, as well as anthropogenic factors, including increased water demand for human activities and agricultural practices. Monitoring and analyzing surface water in the study area provides crucial information for decision-makers. These data can help optimize water resource management, improve land-use planning, and make informed decisions regarding the use and allocation of water resources. Additionally, these tools allow for anticipating water scarcity risks and developing adaptation strategies aimed at preserving water resource availability in the face of growing environmental and human pressures."
+      },
+      {
+        "title": "OPPORTUNITIES FOR THE USE OF OPEN REMOTE SENSING DATA FOR MAPPING THE DYNAMICS OF THE BANKS OF RESERVOIRS",
+        "year": 2019,
+        "doi": "https://doi.org/10.33764/2618-981x-2019-1-2-172-177",
+        "venue": "Interexpo GEO-Siberia",
+        "cited_by": 0,
+        "authors": [
+          "Ступин Владимир Павлович",
+          "Пластинин Леонид Александрович"
+        ],
+        "abstract": "The article presents the results of an analysis of the possibilities of practical use of open-access space data for regionalization and mapping of types of shores of the reservoirs of the Angara cascade. The principles of coast typing and their interpretive features on medium- and large-scale publicly available satellite images are considered. The described experience may be useful if it is necessary to map the dynamics of extended coastal lines in a short time and with limited information capabilities."
+      },
+      {
+        "title": "Mapping of reservoir source rocks using remote sensing",
+        "year": 2016,
+        "doi": null,
+        "venue": "Journal of Earth Science & Climatic Change",
+        "cited_by": 0,
+        "authors": [
+          "Rajendran Sankaran Mohammed ElGhali Olga Shelukhina",
+          "Junaid Ahmed Khan"
+        ],
+        "abstract": null
+      },
+      {
+        "title": "MAPPING THE DYNAMICS OF LANDSCAPES NEAR BELORUSSIAN RESERVOIRS FROM REMOTE SENSING IMAGERY",
+        "year": 1988,
+        "doi": "https://doi.org/10.1080/07493878.1988.10641700",
+        "venue": "Mapping Sciences & Remote Sensing",
+        "cited_by": 0,
+        "authors": [
+          "V. I. Mikhaylov",
+          "V. N. Gubin"
+        ],
+        "abstract": "A program for monitoring changes in the shoreline zone caused by the creation of manmade reservoirs in the western USSR is described. More specifically, multilevel remote sensing imagery, ranging from 1:1,000,000-scale Landsat imagery to large-scale air photos, is employed in the study of shifts in shoreline positions, elevation of the water table, and changes in vegetation associations and soil types resulting from waterlogging produced by the filling of reservoirs. A map depicting changes in these characteristics both before and ten years after the filling of a reservoir is included. Translated from: Izvestiya Vsesoyuznogo Geograficheskogo Obshchestva, 1987, No. 4, pp. 351-356."
+      }
+    ]
+  }
+}

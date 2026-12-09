@@ -1,0 +1,135 @@
+{
+  "probes": [
+    {
+      "name": "cdse_odata_root",
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1.0/",
+      "method": "GET",
+      "status": 404,
+      "content_type": "application/json",
+      "elapsed_s": 1.22,
+      "body_head": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "name": "cdse_odata_products_top1",
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1.0/Products?$top=1&$count=true",
+      "method": "GET",
+      "status": 404,
+      "content_type": "application/json",
+      "elapsed_s": 0.53,
+      "body_head": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "name": "cdse_stac_root",
+      "url": "https://catalogue.dataspace.copernicus.eu/odata/v1.0/stac",
+      "method": "GET",
+      "status": 404,
+      "content_type": "application/json",
+      "elapsed_s": 0.56,
+      "body_head": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "name": "cdse_stac_root_alt",
+      "url": "https://catalogue.dataspace.copernicus.eu/stac",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json",
+      "elapsed_s": 0.63,
+      "body_head": "{\"type\":\"Catalog\",\"id\":\"cdse-stac\",\"title\":\"Copernicus Data Space Ecosystem (CDSE) asset-level STAC catalogue\",\"description\":\"A comprehensive and searchable catalog of Earth observation and scientific datasets that is actively maintained and updated by the Copernicus Data Space Ecosystem. The integrated STAC (SpatioTemporal Asset Catalog) API, which follows the open STAC specification, enables users to access detailed asset-level metadata, including spatial information, temporal coverage, and data specifications. This standardized interface facilitates efficient data discovery and retrieval across the extensive collection of environmental and scientific resources. More information: https://documentation.dataspace.copernicus.eu/\",\"stac_version\":\"1.0.0\",\"conformsTo\":[\"http://www.opengis.net/spec/cql2/1.0/conf/basic-cql2\",\"http://www.opengis.net/spec/cql2/1.0/conf/cql2-json\",\"http://www.opengis.net/spec/cql2/1.0/conf/cql2-text\",\"http://www.opengis.net/spec/ogcapi-common-2/1.0/conf/simple-query\",\"http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/core\",\"http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/geojson\",\"http://www.opengis.net/spec/ogcapi-features-1/1.0/conf/oas30\",\"http://www.opengis.net/spec/ogcapi-features-3/1.0/conf/features-filter\",\"http://www.opengis.net/spec/ogcapi-features-3/1.0/conf/filter\",\"https://api.stacspec.org/v1.0.0-rc.1/collection-search\",\"https://api.stacspec.org/v1.0.0-rc.1/collection-search#fields\",\"https://api.stacspec.org/v1.0.0-rc.1/collect"
+    },
+    {
+      "name": "sentinelhub_api_root",
+      "url": "https://services.sentinel-hub.com/api/v1/",
+      "method": "GET",
+      "status": 503,
+      "content_type": "text/html",
+      "elapsed_s": 3.73,
+      "body_head": "<html><body><h1>503 Service Unavailable</h1>\nNo server is available to handle this request.\n</body></html>\n\n"
+    },
+    {
+      "name": "sentinelhub_oauth_authorize",
+      "url": "https://services.sentinel-hub.com/oauth/token",
+      "method": "GET",
+      "status": 405,
+      "content_type": "application/json",
+      "elapsed_s": 0.5,
+      "body_head": "{\"error\":\"HTTP 405 Method Not Allowed\",\"error_description\":\"For more on this error consult the server log at the debug level.\"}"
+    },
+    {
+      "name": "sentinelhub_process_unauth",
+      "url": "https://services.sentinel-hub.com/api/v1/process",
+      "method": "POST",
+      "status": 401,
+      "content_type": "application/json",
+      "elapsed_s": 0.66,
+      "body_head": "{\"error\":{\"status\":401,\"reason\":\"Unauthorized\",\"message\":\"You are not authorized! Please provide a valid access token within the header [Authorization: Bearer <accessToken>] of your request.\",\"code\":\"COMMON_UNAUTHORIZED\"}}"
+    },
+    {
+      "name": "openeo_root",
+      "url": "https://openeo.dataspace.copernicus.eu/openeo/1.2/",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/json",
+      "elapsed_s": 2.32,
+      "body_head": "{\"_backend_deploy_metadata\":{\"backend_config_id\":\"os_creodias_openeo_k8s:prod\",\"date\":\"2026-12-07T14:45:00Z\",\"versions\":{\"geopyspark\":\"n/a\",\"geotrellis-extensions\":\"2.6.4_2.13-SNAPSHOT-20261204-213 e2d8e06-dirty\",\"geotrellis-extensions-static\":\"2.6.4_2.13-SNAPSHOT-20261204-213 e2d8e06-dirty\",\"openeo\":\"0.56.0a2\",\"openeo-geopyspark\":\"0.75.0a1.dev20261206+492\",\"openeo_driver\":\"0.142.0a7.dev20261205+46\",\"openeo_layer_catalog_version\":\"20261203-42\",\"openeo_udf\":\"n/a\",\"pystac\":\"1.16.1\"}},\"api_version\":\"1.2.0\",\"artifacts\":{\"providers\":[{\"config\":{\"bucket\":\"openeo-artifacts-waw3-1\",\"feature_flags\":{\"X-Proxy-Head-As-Get\":true,\"checksum-via-trailers\":true},\"role\":\"arn:openeo:iam:::role/openeo-artifacts-waw3-1\",\"s3_endpoint\":\"https://s3.waw3-1.openeo.v1.dataspace.copernicus.eu\",\"sts_endpoint\":\"https://sts.waw3-1.openeo.v1.dataspace.copernicus.eu\"},\"id\":\"s3\",\"type\":\"S3STSConfig\"}]},\"backend_version\":\"0.75.0a1.dev20261206+492\",\"billing\":{\"currency\":\"credits\"},\"conformsTo\":[\"https://api.openeo.org/1.2.0\",\"https://api.openeo.org/extensions/remote-process-definition/0.1.0\",\"https://api.openeo.org/extensions/processing-parameters/0.1.0\",\"https://api.stacspec.org/v1.0.0/collections\"],\"description\":\"This openEO service runs on the [Copernicus Data Space Ecosystem](https://dataspace.copernicus.eu/)\\nand offers data access and processing on full archives of Copernicus data, such as the Sentinels.\",\"endpoints\":[{\"methods\":[\"GET\"],\"path\":\"/file_formats\"},{\"methods\":[\"GET\"],\"path\":\"/processing_param"
+    },
+    {
+      "name": "openeo_capabilities",
+      "url": "https://openeo.dataspace.copernicus.eu/openeo/1.2/capabilities",
+      "method": "GET",
+      "status": 404,
+      "content_type": "application/json",
+      "elapsed_s": 0.9,
+      "body_head": "{\"code\":\"NotFound\",\"id\":\"r-26120914004148fbb2fc0ded6fb69a2c\",\"message\":\"404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}\n"
+    },
+    {
+      "name": "openeo_account",
+      "url": "https://openeo.dataspace.copernicus.eu/openeo/1.2/account",
+      "method": "GET",
+      "status": 404,
+      "content_type": "application/json",
+      "elapsed_s": 0.52,
+      "body_head": "{\"code\":\"NotFound\",\"id\":\"r-261209140042412b9b4b5b778775ac97\",\"message\":\"404 Not Found: The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.\"}\n"
+    },
+    {
+      "name": "cdse_token_endpoint_nocreds",
+      "url": "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
+      "method": "POST",
+      "status": 401,
+      "content_type": "application/json",
+      "elapsed_s": 0.98,
+      "body_head": "{\"error\":\"invalid_client\",\"error_description\":\"Invalid client or Invalid client credentials\"}"
+    },
+    {
+      "name": "cdse_zipper",
+      "url": "https://zipper.dataspace.copernicus.eu/odata/v1.0/",
+      "method": "GET",
+      "status": 404,
+      "content_type": "text/html",
+      "elapsed_s": 0.71,
+      "body_head": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+    },
+    {
+      "name": "cdse_s3_console",
+      "url": "https://s3nb.dataspace.copernicus.eu/",
+      "method": "GET",
+      "error": "ConnectionError: HTTPSConnectionPool(host='s3nb.dataspace.copernicus.eu', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='s3nb.dataspace.copernicus.eu', port=443): Failed to resolve 's3nb.dataspace.copernicus.eu' ([Errno 11001] getaddrinfo failed)\"))",
+      "elapsed_s": 0.32
+    }
+  ],
+  "odata_counts": [
+    {
+      "name": "S2L2A_Nigeria_2024",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-2' and ContentDate/Start gt 2024-01-01T00:00:00.000Z and ContentDate/Start lt 2025-01-01T00:00:00.000Z and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'S2MSI2A')",
+      "status": 404,
+      "elapsed_s": 0.71,
+      "body_head": "{\"detail\":\"Not Found\"}"
+    },
+    {
+      "name": "S1GRD_Nigeria_2024",
+      "filter": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.68 4.27,14.68 4.27,14.68 13.86,2.68 13.86,2.68 4.27))') and Collection/Name eq 'SENTINEL-1' and ContentDate/Start gt 2024-01-01T00:00:00.000Z and ContentDate/Start lt 2025-01-01T00:00:00.000Z and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/Value eq 'GRD')",
+      "status": 404,
+      "elapsed_s": 0.61,
+      "body_head": "{\"detail\":\"Not Found\"}"
+    }
+  ]
+}
