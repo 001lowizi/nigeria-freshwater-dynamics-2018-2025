@@ -8,6 +8,13 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 This document defines what the pilot *would* do once authorised. It does not authorise
 acquisition, national processing or any download.
 
+**Task 11 scope confirmation:** the [approved manifest](../datasets/pilot_workload_manifest_proposal.md)
+fixes three exact AOI clips, 2018/2025, 12 primary cells plus one repeat, no full scenes and
+the existing caps. Use the current [gate checklist](pre_pilot_gate_checklist.md) and
+[infrastructure evidence](pre_pilot_infrastructure_readiness_update.md) for approvals and access.
+The approved direction is one unified optical–SAR framework; seasonal windows remain inputs
+to a common design, without separate seasonal classification systems.
+
 **Basis:** [research readiness report §9](research_readiness_report.md#9-task-7--processing-strategy-and-acquisition-gate)
 (Task 7 recommendation), [acquisition readiness verification](acquisition_readiness_verification.md)
 (Task 8 measurements), and the [decision log](decision_log.md) outstanding-decisions table.
@@ -25,10 +32,10 @@ freeze the method settings that both routes must implement identically.
 | # | Question | Measurement |
 |---|---|---|
 | P1 | Do both routes produce **equivalent outputs** from the same inputs and rules? | Output agreement within pre-agreed tolerances (§5) |
-| P2 | Does **authenticated CDSE asset access** actually work, and at what quota? | Day-one token + single-asset download test (§7.1) |
+| P2 | Can the routes deliver equivalent subsets with known entitlement and quota? | Reuse prior limited access evidence; any later authorised access/clip check (§7) |
 | P3 | What does one tile-season cost in **disk, RAM, runtime and credits**? | Instrumented runs on both routes (§6) |
 | P4 | How many **usable observations** exist per area/season/year? | Cloud/valid-observation counts before thresholds are fixed (§4.4) |
-| P5 | Is **SAR alone** sufficient for wet-season extent where optical is unusable? | Cross-route SAR output vs sparse optical/independent reference |
+| P5 | Does SAR provide usable evidence when optical support is sparse? | Cross-route usable counts, valid masks and SAR summaries; route QC does not establish independent accuracy |
 
 **Out of scope:** national archive download, classification of the full country, any change to
 [`requirements-environment-freeze.txt`](../../requirements-environment-freeze.txt), any commit
@@ -42,13 +49,13 @@ Small, contrasting windows — chosen from the verified probe sites, one per cli
 
 | Stratum | Site | Coordinates | Why this stratum |
 |---|---|---|---|
-| **Humid south** | **OBU** | 8.33 °E, 6.08 °N | Wet-season cloud median 93–98 %, **0 scenes ≤40 % cloud** in Jul–Oct (2018 and 2025); tests SAR-led wet-season handling and the hardest optical case |
-| **Central floodplain** | **LOK** | 6.74 °E, 7.80 °N | Transitional: dry season well supplied (7 scenes ≤20 % in 2025), wet season unusable optically (median 85 %); tests mixed optical/SAR rules |
+| **Humid south** | **OBU** | 8.33 °E, 6.08 °N | Wet-season scene cloud median 93–98 %, **0 scenes ≤40 % cloud** in Jul–Oct (2018 and 2025); tests validity and radar support in the hardest optical case |
+| **Central floodplain** | **LOK** | 6.74 °E, 7.80 °N | Transitional: dry season well supplied (7 scenes ≤20 % in 2025), median scene cloud 85% in wet 2018; tests mixed sensor support and dual-tile staging |
 | **Drier north** | **NGU** | 10.46 °E, 12.88 °N | Best optical supply (2025 wet: 11 scenes ≤40 %; 2025 dry: 7/7 clear Landsat); tests the route where optical is viable year-round |
 
-**Geometry:** a bounded MGRS tile or a fixed small polygon per stratum (recommend one 10 km × 10 km
-cell per stratum initially, expanding to one full tile only if tolerances pass). Exact AOI shapes
-are fixed **before** the pilot so both routes see identical inputs.
+**Geometry:** one approved, fixed 10 km × 10 km polygon per stratum. Both routes use the same
+[exact boundaries](../datasets/pilot_aoi_proposals.md). LOK reconciles T32NKP and T31NHJ within
+the clip. Expanding a clip to a full tile is outside the approved scope.
 
 **Deliberate exclusions:** no nationwide run, no BIR-area summer-2025 SAR window (that point has a
 known local swath gap, verification §5.2 — it would test an outage rather than a method).
@@ -60,11 +67,11 @@ known local swath gap, verification §5.2 — it would test an outage rather tha
 | Dimension | Choice | Rationale |
 |---|---|---|
 | **Years** | **2018 and 2025** (early + late) | 2018 = N0500 baseline, S2A+S2B, S1A+S1B; 2025 = N0511 baseline, S2A+S2B+**S2C**, S1A+**S1C**. Maximises baseline/platform contrast — exactly what R18 asks us to test |
-| **Seasons** | **Dry (Jan–Mar)** and **wet (Jul–Oct)** | Dry = optical-viable; wet = SAR-critical. Matches the cloud statistics already collected |
-| **Optional middle year** | 2022 or 2023 (N0510) | Only if baseline-harmonisation results (Q2) are ambiguous after 2018/2025 |
+| **Seasons** | **Dry (Jan–Mar)** and **wet (Jul–Oct)** | Contrast observation support using the same processing/interpretation rules |
 
 Each run therefore = 3 strata × 2 years × 2 seasons = **12 bounded workload cells** per route,
-plus one overlap cell repeated for determinism checks.
+plus **one exact repeat of LOK 2025 dry** for determinism. A middle year is outside the
+approved workload and would require a separate design decision.
 
 ---
 
@@ -140,18 +147,18 @@ Agreed **before** execution; a failure is a finding, not a reason to move the go
 
 | Fact | Value | Source |
 |---|---|---|
-| Free disk at audit | **124.4 GB** of 237.3 GB (re-check immediately before the pilot) | [requirements inventory](requirements_inventory.md) |
+| Free disk at Task 11 audit | **138.47 GB (128.96 GiB)** free on `C:\`; execution-time recheck/sign-off pending | [infrastructure update](pre_pilot_infrastructure_readiness_update.md) |
 | S2 L2A full scene | 2.39 GB (43 assets) | [verification §9](acquisition_readiness_verification.md) |
 | S1 GRD full scene | 2.44 GB (11 assets) | verification §9 |
-| One full month nationally (1,644 S2 products) | ≈ **3.9 TB** — ~31× free disk | verification §6, §9 |
+| One full month nationally (1,644 S2 products) | ≈ **3.9 TB** | verification §6, §9 |
 | Full 2018–2025 national archive | ≈ **445 TB** (S2 ≈ 402 TB + S1 ≈ 43 TB) | verification §9 |
 | National tile footprint | **179 distinct MGRS tiles** (June 2024) | verification §6 |
 | Local staging rule | **Bounded batches only**; stage a cell, process, retain outputs, release inputs. No archive building | R11 |
 
-**Implication:** the local route is viable **only** as a windowed/streamed pipeline. The pilot
-must prove that one cell fits comfortably inside the disk budget with headroom for retries
-(recommended working ceiling for a single cell: **≤ 20 GB staged at once**, i.e. ~8 full scenes
-or ~50 band-subset scenes concurrently).
+**Implication:** the local route must use bounded **AOI-clipped** staging, with a **20 GB/cell**
+maximum and no full scenes or full-tile band subsets. Verify actual clipped delivery, peak
+intermediates and retry headroom. The approved design does not guarantee that both routes can
+produce compatible clipped inputs.
 
 ### 6.3 openEO credit economics (already measured)
 
@@ -177,9 +184,9 @@ log rather than assumed away.
 
 | Step | Action | Gate |
 |---|---|---|
-| 0 | Researcher approves AOIs, dates, workloads, tolerances, storage cap and spending cap | **Approval required** |
-| 1 | **Access test:** obtain a CDSE token using approved credentials (never logged/stored in docs), fetch **one** S2 and **one** S1 asset, verify checksums and quota headers | Fails → route blocked, stop |
-| 2 | **Account test:** confirm openEO login, collections `SENTINEL2_L2A` and `SENTINEL1_GRD`, and remaining credits | Fails → route blocked, stop |
+| 0 | Review design approvals, freeze bounded settings and complete the applicable gate checks | **Separate execution authorisation required** |
+| 1 | Reuse the prior CDSE token and single-S2-asset HEAD evidence as a record. If separately authorised, verify clipped access to the necessary S2 and S1 assets and quota without full-scene downloads. | Fails → route blocked, stop |
+| 2 | Reuse prior openEO login/job-list evidence as a record. Verify actual back-end compute/asset entitlement and available credits only with separate permission for the applicable checks. | Fails → route blocked, stop |
 | 3 | Workload A on both routes (observation inventory) | Parity check (§5) |
 | 4 | Workloads B and C on both routes, dry and wet, 2018 and 2025 | All §5 tolerances |
 | 5 | Instrumentation review: disk/RAM/credits/runtime/reliability recorded | Data complete |
@@ -213,18 +220,18 @@ interpretation, validation and analysis — with the split recorded in the decis
 
 ## 9. Limitations and open questions for this design
 
-1. **AOI geometry is provisional** — final tile/polygon selection happens at step 0.
+1. **AOIs are approved** — actual tiled valid coverage and LOK overlap remain to be checked.
 2. **Credit rate is unknown** until step 4; all national cloud-cost figures are provisional.
 3. **The humid-south wet-season cell may fail the usable-observation floor by design** — the
    pilot must report that honestly rather than adjusting the window until it passes.
-4. **Disk at audit (124.4 GB) is stale** — re-measure before step 3.
-5. **Authenticated access has never been tested** (P2) — steps 1–2 may fail, in which case the
-   cloud route cannot be compared at all and the finding is "cloud route blocked pending
-   entitlement".
+4. **G4 is measured for Task 11 only** — re-measure on the actual drive(s) immediately before
+   execution and obtain acceptance.
+5. **Limited access checks were completed under G2.** Actual subset access, paid/compute
+   entitlement, balance and route equivalence remain unverified.
 6. **No field data** will be collected during the pilot; the pilot compares routes, it does
    not validate the science.
-7. **SAR independence caveat:** if the primary method uses Sentinel-1, SAR-based reference
-   interpretation is no longer independent (validation assessment V3).
+7. **Validation:** the approved fusion direction uses both Sentinel sensors. Neither is
+   independent reference for it; see the [V4 proposal](independent_validation_design_proposal.md).
 
 ---
 

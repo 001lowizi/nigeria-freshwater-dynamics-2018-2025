@@ -8,6 +8,11 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 [decision log](decision_log.md). Nothing here changes an approved decision; Task 8 produced
 **no downloads, no processing, no package changes and no commits**.
 
+**Current approvals:** see the [Task 11 gate checklist](pre_pilot_gate_checklist.md) and
+[licensing review](reference_dataset_and_licensing_review.md). This report records Task 8/9
+evidence and risk status at those tasks; “ready” is a technical assessment, not permission to
+execute. G1 has since been approved, with G4 sign-off and separate execution approval pending.
+
 **Evidence:** [acquisition readiness verification](acquisition_readiness_verification.md) ·
 [recorded probe results](../api/acquisition_readiness_probe_evidence.json) ·
 [national coverage matrix](../datasets/national_coverage_matrix.md) ·
@@ -140,9 +145,9 @@ is a gated step with a stop rule rather than an unbounded exposure.
 6. **Supporting-dataset decisions** — CHIRPS version/grid/aggregation choice, and confirmation
    of the outstanding licence texts (GloFAS, WorldPop terms, Ramsar/RSIS) before any
    redistribution of derived products.
-7. **No national acquisition** — this status authorises **only** the bounded pilot. National
-   acquisition, national processing and any archive download remain unauthorised and require a
-   separate decision after pilot results are recorded in the decision log.
+7. **No national acquisition** — the status supports planning for a bounded pilot under its
+   separate execution gate. National acquisition, national processing and any archive download
+   remain unauthorised and require a separate decision.
 
 **Stop point.** Task 8 ends here. No further action will be taken until the researcher
 reviews this report and either grants the approvals above or directs changes.

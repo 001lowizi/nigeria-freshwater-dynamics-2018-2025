@@ -10,7 +10,14 @@ and the coverage of individual local files are distinct. The
 extent and reuse limits of the files in the sibling project.
 
 **Reachable** records an HTTP 200 response during the readiness checks. It does not
-establish asset access or usable coverage. Authenticated routes remain untested.
+establish asset access or usable coverage. The prior limited G2 tests verified CDSE login and
+HEAD access to one S2 asset and openEO login and job-list access. The
+[current access record](../reports/pre_pilot_infrastructure_readiness_update.md#3-access-status--reused-g2-evidence-no-re-authentication)
+distinguishes those outcomes, still-unverified entitlements and zero imagery downloaded.
+
+See the [reference and licensing review](../reports/reference_dataset_and_licensing_review.md)
+for current release, role and reuse evidence. Dataset selection, acquisition and project
+redistribution require separate decisions.
 
 ---
 
@@ -18,7 +25,7 @@ establish asset access or usable coverage. Authenticated routes remain untested.
 
 | Dataset | Product | Resolution | Coverage | Access (this run) | Notes |
 |---|---|---|---|---|---|
-| CHIRPS v2.0 | [UCSB Climate Hazards Center](https://www.chc.ucsb.edu/data/chirps) | 0.05° standard grid; 0.25° daily is also distributed | 1981 onward, 50°S–50°N | **Reachable (200)** | [v3](https://www.chc.ucsb.edu/data/chirps3) is available. Select one version, grid, and aggregation for the 2018–2025 pressure series. |
+| CHIRPS v2.0 / v3.0 | UCSB Climate Hazards Center: [v2](https://www.chc.ucsb.edu/data/chirps), [v3](https://www.chc.ucsb.edu/data/chirps3) | 0.05° standard grid; v2 also has a 0.25° daily distribution | 1981 onward, 50°S–50°N (v2), 60°S–60°N (v3); both cover Nigeria in 2018–2025 | Provider metadata and v3 monthly indexes verified | Final v3 monthly at 0.05° is recommended, not yet selected. Keep one version and aggregation for all years. |
 | ERA5-Land | [CDS hourly](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land) and [monthly means](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means) | 0.1° distribution grid | 1950 onward; global land | **Catalogue reachable (200)**; authenticated access untested | Reanalysis covariates. Confirm the precipitation accumulation and monthly aggregation convention before use. |
 | CHIRPS local copies | `flood cross river/data/raw/chirps/` and `rainfall/` | 0.05° annual; 0.25° daily | 2016 annual GeoTIFF; daily NetCDF files for 2020, 2024, 2025; all have footprints encompassing Nigeria | Local; partial set | The 2016 file is outside the study window. The three daily files do not make a complete 2018–2025 series. |
 | ERA5-Land local copies | `flood cross river/data/raw/era5hourly/` and `wapor/` | 0.1°; hourly and monthly | Selected Benue-area hourly months, 2015–2025; Benue-area monthly means for 2020–2024 | Local; **regional only** | Both are Benue-area extracts. See the provenance checklist for dates and bounds. |
@@ -29,7 +36,7 @@ establish asset access or usable coverage. Authenticated routes remain untested.
 | Dataset | Product | Resolution | Coverage | Access (this run) | Notes |
 |---|---|---|---|---|---|
 | JRC Global Surface Water v1.4 (deprecated) | [JRC data access and release notes](https://global-surface-water.appspot.com/download) | Nominal 30 m | **Historical Yearly History: 1984–2021** | **Catalogue reachable (200)** | Landsat Collection 1 era; no annual observations after 2021 in v1.4. |
-| JRC Global Surface Water v1.5 | [JRC data access and release notes](https://global-surface-water.appspot.com/download) | Nominal 30 m | **Updated historical product: 1984–2024** | **Catalogue reachable (200)** | Separate 2022–2024 history assets use Landsat Collection 2. Long-period summaries cover 1984–2024. **No JRC annual observation for 2025.** Use v1.5 as the comparison/reference release. |
+| JRC Global Surface Water v1.5 | [JRC data access and release notes](https://global-surface-water.appspot.com/download) | Nominal 30 m | **Updated historical product: 1984–2024** | **Catalogue reachable (200)** | Separate 2022–2024 history assets use Landsat Collection 2. Long-period summaries cover 1984–2024. **No JRC annual observation for 2025.** Use v1.5 for separate open-water comparison only. |
 | JRC local tiles | `flood cross river/data/raw/surfacewater/` | Nominal 30 m | v1.3 Occurrence through 2020; 2020 Seasonality; partial tiles | Local | Earlier release and regional coverage at best. The seasonality file's header footprint differs from the prior manifest; see the provenance checklist. |
 | Dynamic World | [Project site](https://dynamicworld.app/) and [data catalogue](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | 10 m; per-scene class predictions and probabilities | 27 June 2015 onward; coverage follows eligible Sentinel-2 scenes | **Project site reachable (200)** | Comparison layer only; Dynamic World is **not ground truth** or independent validation for a Sentinel-based map. |
 | HydroLAKES | [HydroLAKES](https://www.hydrosheds.org/products/hydrolakes) | Vector lake polygons; source inventory threshold 10 ha (0.1 km²) | Static | **Product page reachable (200)** | Context for larger lakes and reservoirs. |
@@ -66,19 +73,18 @@ establish asset access or usable coverage. Authenticated routes remain untested.
   sensitivity around 2021/2022 and narrow water features. JRC does not validate the
   full freshwater ecosystem typology, and 2025 has no JRC counterpart.
 
-**Primary series:** apply a consistent Sentinel-based methodology for all eight
-years (**2018–2025**) across all Nigeria. Apply the same harmonisation, observation,
-seasonal compositing, grid and quality rules across years; document any planned
-Sentinel-1 contribution and missing-observation rule before the pilot. JRC remains a
-separate comparison dataset; it supplies no years, pixels, or gap fills to the primary
-series.
+**Primary series:** use the approved unified Sentinel-1/Sentinel-2 direction across all Nigeria
+for **2018–2025** with one classification framework across seasons. The [Task 11 methodology
+proposal](../reports/unified_optical_sar_methodology_proposal.md) documents implementation and
+missing-observation choices still to be approved. JRC remains a separate comparison dataset;
+it supplies no years, pixels or gap fills to the primary series.
 
 ## 3. Land cover
 
 | Dataset | Product | Resolution | Coverage | Access (this run) | Notes |
 |---|---|---|---|---|---|
 | ESA WorldCover | [ESA WorldCover data access](https://esa-worldcover.org/en/data-access) (2020 v100, 2021 v200) | 10 m (S1+S2) | **2020 and 2021 only** | **Reachable (200)** for site and S3 bucket | Comparison at two epochs. ESA notes that differences reflect both actual change and the change of algorithm. |
-| Esri Land Cover | ArcGIS | 10 m | Release and year list not verified in this audit | Not probed | Candidate comparison layer if the release, licence, class definitions and coverage are confirmed. |
+| Esri/Impact Observatory Land Cover | [ArcGIS Living Atlas item](https://www.arcgis.com/home/item.html?id=cfcb7609de5f478eb7666240902d4d3d) | 10 m | Annual 2017–2025 in current product metadata | Public item metadata checked | Candidate comparison only; Sentinel-2-derived, not independent reference. Separate terms apply to source data and hosted service. |
 | Copernicus LCM tile (local) | `flood cross river/data/raw/landcover/LCFM_LCM-10_V100_2020_N06E006_MAP.tif` | Nominal 10 m | One 2020 tile, 6–9°E and 6–9°N | Local | Regional comparison candidate; distinct from ESA WorldCover. |
 
 ## 4. Terrain / hydrography enablers
@@ -92,13 +98,15 @@ series.
 
 | Dataset | Product | Coverage | Access (this run) | Notes |
 |---|---|---|---|---|
-| WorldPop | [WorldPop catalogue](https://www.worldpop.org/datacatalog/) | Year-specific estimates; versions and grids vary | **Reachable (200)** | Verify a single compatible release and its years before adoption. The prior sibling manifest lists a 2025 grid that is not in this workspace copy. |
+| WorldPop | [Global2 R2025A v1 country 100 m catalogue](https://hub.worldpop.org/geodata/listing?id=135) | Single release of constrained Nigeria annual estimates covers 2018–2025 | Product listing reachable; CC BY 4.0 | Candidate population pressure covariate. Verify exact annual items if selected; the prior sibling manifest's 2025 grid is not in this workspace copy. |
 | Groundwater points (local) | `flood cross river/data/raw/groundwater/Water_points_in_Nigeria_*` | Documented incomplete point inventory | Local | Supplementary context only after confirming survey vintage and licence. No national completeness assumption. |
 | Admin boundaries (local) | `geoboundaries_Nigeria_ADM1.geojson` and `grid3_operational_wards_v4_makurdi.geojson` | National ADM1; Makurdi LGA only, respectively | Local | ADM1 is a candidate for national reporting after boundary checks. The ward extract is regional and operational. |
 
 ## 6. Copernicus data access (summary of API probes)
 
-See the [API readiness note](../api/copernicus_api_readiness.md) for the original probe evidence.
+See the [API readiness note](../api/copernicus_api_readiness.md) for the original anonymous
+probes and the [access record](../reports/pre_pilot_infrastructure_readiness_update.md) for
+the later limited G2 evidence.
 
 - **OData product search (unauthenticated):** `catalogue.dataspace.copernicus.eu/odata/v1/Products`
   returned HTTP 200 with `$count=true` for three test years. Counts intersect the screening rectangle

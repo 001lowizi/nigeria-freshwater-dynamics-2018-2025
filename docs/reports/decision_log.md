@@ -2,8 +2,9 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of
 Inland Freshwater Ecosystems in Nigeria (2018–2025)  
-**Review date:** 2026-12-09. **Status:** Initial readiness audit accepted; this
-follow-up authorises documentation corrections only.
+**Initial review:** 2026-12-09. **Current status:** seven Task 10 design approvals recorded in
+[Task 11](#task-11--unified-methodology-and-open-research-decisions-2026-12-11).
+The controlled pilot is not authorised. Earlier entries preserve their state at the time.
 
 ## Decisions already approved
 
@@ -104,7 +105,7 @@ Deliverables: [AOI scientific representativeness review](aoi_scientific_represen
 [Sentinel-1 methodology decision note](sentinel1_methodology_decision_note.md) ·
 [pilot workload manifest proposal](../datasets/pilot_workload_manifest_proposal.md).
 
-### Unresolved decisions identified by Task 10 (all require the researcher)
+### Decisions awaiting review at the end of Task 10 (historical)
 
 | # | Unresolved decision | Where documented | Status |
 |---|---|---|---|
@@ -123,3 +124,38 @@ with before/after in [reconciliation §2](pre_pilot_documentation_reconciliation
 decision, approval, cap or tolerance was altered. **P1–P9, G1–G10, the QC tolerances, Task 8
 status A and the risk register stand unchanged; the pilot remains NOT authorised (G1 and G4
 open).**
+
+## Task 11 — unified methodology and open research decisions (2026-12-11)
+
+### Researcher's Task 10 approvals recorded
+
+| # | Approved | Scope |
+|---|---|---|
+| 1 | **AOI geometries (G1)** | OBU, LOK and NGU unchanged, as defined in the [AOI record](../datasets/pilot_aoi_proposals.md). |
+| 2 | **Site codes** | OBU = Obubra, LOK = Lokoja, NGU = Nguru. |
+| 3 | **Administrative boundary** | Local geoBoundaries/GRID3 snapshot for national containment. Precise state attribution remains unverified and would need authoritative confirmation (including the OBU state split). |
+| 4 | **Unified optical–SAR fusion direction** | One framework across all eight years and both seasonal windows. Detailed V3 implementation remains open. |
+| 5 | **LOK tiles** | Both T32NKP and T31NHJ, with AOI-level deduplication and provenance. |
+| 6 | **Pilot workload manifest** | 12 primary cells per route plus one exact determinism repeat (LOK 2025 dry), as [listed](../datasets/pilot_workload_manifest_proposal.md). |
+| 7 | **Staging strategy** | AOI-clipped, no full-scene staging, 20 GB per cell maximum. The separate 500-credit aggregate ceiling remains binding. |
+
+**Researcher instruction:** “Proceed with the unified optical–SAR framework. Do not use separate
+seasonal classification systems.” This supersedes the Task 10 seasonal dominance recommendation.
+These seven decisions are design approvals. P9 and G9–G10 continue to prohibit national
+acquisition and processing. No dataset acquisition, new authentication, credit spending or pilot
+execution was authorised.
+
+### Evidence and decisions still open
+
+| Item | Finding / proposal (not an approval) | Researcher decision needed |
+|---|---|---|
+| **V3 implementation** | [Unified proposal](unified_optical_sar_methodology_proposal.md): one native-missing gradient-boosted tree classifier across seasons; calibrated SAR and valid optical features on a proposed common 20 m equal-area grid. | Freeze class definitions, grid, preprocessing, inputs, coverage and confidence gates, calibration and decision rules. No separate seasonal classifier. |
+| **V4 independent validation** | [Validation proposal](independent_validation_design_proposal.md): spatially held-out probability panel, blinded independent interpretation, design-weighted accuracy/area and unknown-reference accounting. Neither Sentinel sensor, Dynamic World nor other same-input products supply independent truth. | Approve frame, spatial separation, allocation/precision, admissible sources, response and analysis protocol. No samples drawn. |
+| **V1, V2, V5** | [Reference review](reference_dataset_and_licensing_review.md): Leeds CC BY 4.0 verified, Garba 2018 southern comparison only recommended; NIHSA request outline drafted; RSIS official records known, authoritative Nigerian GIS polygons and terms unverified. | Approve any V1 comparison/acquisition, V2 request scope/contact/costs, V5 source and terms, and any release separately. No request submitted. |
+| **Supporting data and release** | Recommend final CHIRPS v3 at 0.05° monthly, one release/aggregation per series; main provider terms documented in [licensing review](reference_dataset_and_licensing_review.md#4-supporting-datasets--exact-role-version-and-terms). | Select releases, variables, access and applicable terms, and decide release of original or adapted data separately. |
+| **G4 and R2** | [Infrastructure update](pre_pilot_infrastructure_readiness_update.md): 138.47 GB (128.96 GiB) free on `C:\`, 2026-12-11 23:43:19 UTC+01:00; suitable planning headroom for one clipped cell. Current openEO balance/compute entitlement unverified. | G4 remains pending re-measurement and acceptance; separately authorise any authenticated entitlement/balance recheck. |
+| **Credential relocation** | `docs/literature/.env` is present inside the working tree, ignored/untracked; workspace `.env` and openEO cache are outside. Dedicated private location and loader-path verification proposed in the infrastructure update. | Separate explicit approval before changing credential locations; none moved. |
+| **Pilot and national scope** | G1 approved, G2 limited prior test complete, G3 provisioning signed, G5–G8 as set, G9–G10 in force. Clipped delivery, peak capacity, route parity and actual costs await verification. | Freeze bounded pilot settings, close applicable gate rechecks and issue explicit pilot execution authorisation separately. National route/scale remains a later decision under P9; no national work. |
+
+**Task 11 stop:** documentation and read-only infrastructure review complete. No imagery or
+reference dataset downloaded, no processing or samples, no authentication and no credits used.

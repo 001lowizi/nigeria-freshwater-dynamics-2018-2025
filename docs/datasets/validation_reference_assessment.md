@@ -8,6 +8,13 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 availability statements are metadata/index queries (STAC searches, catalogue pages, official
 exports) taken on 2026-12-11.
 
+**Task 11 update:** both Sentinel sensors are inputs in the approved methodological direction.
+Neither is independent validation for it. The
+[V4 proposal](../reports/independent_validation_design_proposal.md) supersedes the conditional
+reference strategy for an optical-only map; the
+[licensing review](../reports/reference_dataset_and_licensing_review.md) records current evidence
+for V1/V2/V5. Task 8 counts and original design context are retained below.
+
 **Governing rules (already approved):**
 - Primary series = one consistent Sentinel-based methodology for **all eight years, all Nigeria**.
 - **Dynamic World is a comparison dataset only — never independent ground truth** (R4).
@@ -146,10 +153,10 @@ From the [acquisition readiness verification §7](../reports/acquisition_readine
    design requirement, not a preference. SAR has no seasonal blackout nationally
    (verification §3), and point-level continuity holds at 16/16 sites except the local
    BIR gap in mid-2025 (§5.2).
-2. **Optical reference for wet-season southern interpretation is effectively unavailable**,
-   so wet-season validation must rely on (a) SAR-based reference interpretation with
-   independent evidence (field/photo records, NIHSA inundation reports, high-water marks) and
-   (b) honest reporting of unverifiable strata.
+2. **Independent optical reference is sparse in the wet-season south.** Use independently
+   sourced field/photo or agency evidence where scale and dates fit. A Sentinel-1 interpretation
+   can illustrate plausibility only; it is not independent for the fused map. Report areas
+   and classes for which reference evidence is unavailable.
 3. **SAR carries its own limitation (R9):** C-band backscatter cannot reliably detect flooding
    beneath dense vegetation. Wet-season accuracy must be reported **per wetland/vegetation
    class**, with low-confidence flags propagated — open-water agreement alone does not
@@ -164,10 +171,10 @@ From the [acquisition readiness verification §7](../reports/acquisition_readine
 
 | Stratum | Primary reference | Secondary / context | Independence from Sentinel? |
 |---|---|---|---|
-| **Humid south, wet season** | Sentinel-1 SAR interpretation with independent evidence (NIHSA inundation reports, field/photo records) | Ramsar polygons (context); Garba 2018 points for 2018 only | SAR reference is independent of the optical map but **not** of a SAR-inclusive map → must be flagged if our method uses S1 |
+| **Humid south, wet season** | Dated field/photo records or independently sourced inundation records with compatible support, if available | Ramsar designation context; Garba regional 2018 comparison | Neither Sentinel sensor is independent; record unverified support where evidence is absent |
 | **Humid south, dry season** | Clear Landsat 8/9 scenes (0–2 per window exist) + probability-sample interpretation | Garba points (2018), JRC to 2024 | Yes (different mission) |
 | **Central, dry season** | Clear Landsat 8/9 (5–11 per window) + probability sample | JRC to 2024, HydroLAKES | Yes |
-| **Central, wet season** | SAR-led as above; Landsat where clear | — | Partial |
+| **Central, wet season** | Landsat where clear or compatible independent evidence as above | — | Independent when admissible; coverage unverified |
 | **Drier north, all seasons** | Clear Landsat 8/9 (up to 7/7 clear) + probability sample | JRC to 2024, HydroRIVERS/HydroLAKES | Yes |
 | **National area estimates** | **Documented probability sample with error adjustment** (R5) | — | Must be interpreted without seeing the map |
 
@@ -207,7 +214,7 @@ From the [acquisition readiness verification §7](../reports/acquisition_readine
 |---|---|---|
 | V1 | Licence and permitted use of the Garba et al. control points/shapefile (DOI 10.5518/1314) | Any use of those points |
 | V2 | Formal NIHSA data request: variables, period, format, cost, response time | Wet-season southern validation |
-| V3 | Whether the primary method will include Sentinel-1 (if yes, SAR-based reference interpretation loses independence and must be re-specified) | Method freeze |
+| V3 | Detailed method freeze for approved unified S1/S2 direction; no same-input reference | Method freeze |
 | V4 | Probability-sample design: strata, sample size, allocation, interpretation protocol | Accuracy assessment |
 | V5 | Official Ramsar site polygons for Nigeria | Stratification layer |
 | V6 | Whether independent very-high-resolution or field imagery can be obtained for wet-season southern sites | Before any wet-season accuracy claim |

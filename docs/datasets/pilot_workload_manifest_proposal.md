@@ -5,10 +5,10 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 **Task:** 10 — how the complete AOIs (including LOK's two MGRS tiles) are represented in a
 future workload manifest
 **Date:** 2026-12-11
-**Status:** **PROPOSAL ONLY — not executed, not approved.** No imagery was acquired, no query
-was run against any authenticated endpoint, and no workload exists. This manifest may be
-executed only after gate **G1** (AOI geometry approval) and the researcher's separate
-execution authorisation. It changes no approved geometry, window, cap or tolerance.
+**Status:** **Workload design approved; execution not authorised.** This records the
+[researcher's decisions](../reports/researcher_approval_register.md#2-task-10-approvals-and-pilot-scope).
+No workload has run. The [remaining gates](../reports/pre_pilot_gate_checklist.md) and a separate
+explicit authorisation apply. Geometries, product types, windows and tolerances are unchanged.
 
 **Evidence classes:** **[V] Verified evidence** · **[I] Interpretation** · **[R] Recommendation**
 · **[U] Unresolved** · **[A] Researcher approval required**.
@@ -35,7 +35,7 @@ QC tolerances) · [acquisition readiness verification](../reports/acquisition_re
 
 ## 2. Site register (AOI → tiles)
 
-| Code | Place **[I]** (pending researcher confirmation) | Centre (EPSG:4326) | AOI bbox (W,S,E,N) | S2 MGRS tile(s) | Dominant S2 orbit (metadata sample) |
+| Code | Approved place name | Centre (EPSG:4326) | AOI bbox (W,S,E,N) | S2 MGRS tile(s) | Dominant S2 orbit (metadata sample) |
 |---|---|---|---|---|---|
 | **OBU** | Obubra, Cross River State | 8.330000, 6.080000 | 8.284757, 6.034714, 8.375235, 6.125283 | **T32NMM** (single) | R036 |
 | **LOK** | Lokoja, Kogi State | 6.740000, 7.800000 | 6.694437, 7.754564, 6.785553, 7.845434 | **T32NKP (primary) + T31NHJ (dual-tile)** | R079 |
@@ -43,6 +43,8 @@ QC tolerances) · [acquisition readiness verification](../reports/acquisition_re
 
 Geometry of record (WKT, projected bounds, geodesic areas): the
 [AOI proposals](pilot_aoi_proposals.md) §2–§4 — **unchanged by this document**.
+The Obubra place name does not assign the entire OBU polygon to Cross River State; see the
+[boundary review](../reports/aoi_scientific_representativeness_review.md#7-administrative-boundary-provenance-task-10-4).
 Tile membership was established by anonymous STAC point checks at centre + 4 corners
 (proposal §5) **[V]**; it is **re-confirmed from metadata at execution time**, never assumed
 (proposal §7.4).
@@ -65,11 +67,11 @@ Tile membership was established by anonymous STAC point checks at centre + 4 cor
 | 10 | `PILOT-NGU-2018-WET` | NGU | 2018 | wet | 2018-07-01→2018-10-31 | T32PPV | AOI-intersecting, both passes | not recorded at probe |
 | 11 | `PILOT-NGU-2025-DRY` | NGU | 2025 | dry | 2025-01-01→2025-03-31 | T32PPV | AOI-intersecting, both passes | not recorded at probe (Landsat 7/7 clear) |
 | 12 | `PILOT-NGU-2025-WET` | NGU | 2025 | wet | 2025-07-01→2025-10-31 | T32PPV | AOI-intersecting, both passes | 11 ≤40 % (total not recorded) |
-| 13 | `PILOT-LOK-2025-DRY-R2` | LOK | 2025 | dry | same as #7, identical parameters | **T32NKP + T31NHJ** | as #7 | determinism repeat **[R]** |
+| 13 | `PILOT-LOK-2025-DRY-R2` | LOK | 2025 | dry | same as #7, identical parameters | **T32NKP + T31NHJ** | as #7 | determinism repeat |
 
-- **[R] The determinism repeat (entry 13) should be a LOK cell** so the repeat simultaneously
-  exercises the dual-tile mosaic path; the design does not mandate which cell — **[A]**
-  researcher/executor may substitute another.
+- **[V]** The approved repeat is **entry 13, an exact replay of entry 7 on each route**. Re-use
+  the original input IDs/revisions and parameters; compare repeat against original on the same
+  route under G7. Substituting a different cell would change the approved manifest.
 - "Recorded scenes" are point-probe counts from the Task 8 verification (metadata, one
   window); they are **planning figures**, not guarantees. Workload A counts the true in-AOI
   inventory at execution.
@@ -81,7 +83,7 @@ Tile membership was established by anonymous STAC point checks at centre + 4 cor
 
 ## 4. LOK dual-tile representation (the required four points)
 
-### 4.1 Complete AOI coverage — both tiles are requested, always **[R]**
+### 4.1 Complete AOI coverage — both tiles are requested
 
 Every LOK query requests **`T32NKP` and `T31NHJ` together** for the full window. A single-tile
 request is **prohibited** in the manifest: the AOI's western corners intersect T31NHJ
@@ -89,7 +91,7 @@ request is **prohibited** in the manifest: the AOI's western corners intersect T
 on the incidental overlap margin of T32NKP products for the strip's validity is exactly the
 kind of silent under-coverage the pilot is designed to detect.
 
-### 4.2 The western part is never excluded **[R]**
+### 4.2 The western part is never excluded
 
 - The **west strip** is defined *empirically at execution*: `west_strip = AOI ∩ footprint(T31NHJ)`
   computed from the returned product metadata (tile footprints are not hard-coded here —
@@ -97,10 +99,10 @@ kind of silent under-coverage the pilot is designed to detect.
 - Workload A must report observation counts **separately for the west strip and for the
   remainder**; a window in which the west strip has fewer observations than the remainder
   beyond the documented tile geometry is a **flagged finding**, not a silent pass.
-- Pixel-level source rule (§4.3) guarantees a strip pixel can always fall back to the tile
-  that actually covers it.
+- The pixel-level rule (§4.4) uses T31NHJ where it supplies a valid pixel and T32NKP does
+  not. Where neither tile is valid, the pixel remains unobserved for that acquisition.
 
-### 4.3 No duplicate observations — the (date, orbit) key **[R]**
+### 4.3 No duplicate observations — the (date, orbit) key
 
 **Observation identity = (sensing_date, relative_orbit). MGRS tile is an attribute of the
 assets, never part of the identity.**
@@ -115,7 +117,7 @@ This keeps the G7 parity check ("identical distinct (date, orbit) sets on both r
 meaningful for LOK: **both routes must deduplicate identically or parity fails by
 construction.**
 
-### 4.4 Tile-level assets → one AOI-level inventory (reconciliation algorithm) **[R]**
+### 4.4 Tile-level assets → one AOI-level inventory
 
 ```
 for each manifest cell:
@@ -141,26 +143,24 @@ for each manifest cell:
 
 ---
 
-## 5. Storage and processing implications **[R]**
+## 5. Storage and processing implications
 
 ### 5.1 Staging rules (all cells, LOK most acutely)
 
-| Staging mode | Size per product | LOK worst window (#6, 19 scenes × 2 tiles) | Within 20 GB/cell ceiling (P6)? |
+| Staging mode | Size per product | Illustrative LOK window (#6, 19 scenes × 2 tiles) | Status under P6 and Task 10 approval |
 |---|---|---|---|
 | Full S2 L2A scene | **2.39 GB** (43 assets) | ≈ **90.8 GB** | ❌ **Prohibited** |
-| Band subset (design-doc working assumption) | ≈ 0.4 GB | ≈ 15.2 GB | ⚠️ Under, but close — batch it |
-| **AOI-clipped (10 × 10 km + margin)** | **tens of MB** (≈12 bands × 1000² px × 2 B ≈ 24 MB + SCL/QA) | ≈ **1.5 GB** | ✅ Comfortable |
+| **AOI-clipped (10 × 10 km + necessary margin)** | **tens of MB** (≈12 bands × 1000² px × 2 B ≈ 24 MB + SCL/QA) | ≈ **1.5 GB** for S2 inputs in this illustration | ✅ Approved strategy; total peak unmeasured |
 
-- **Manifest rule:** stage **AOI-clipped** assets (band subset as the acceptable fallback);
-  **full-scene staging is prohibited** for any cell (it breaches P6 in the LOK wet window
-  alone and is unnecessary for a 100 km² AOI).
-- **LOK batching:** if band-subset staging is used, LOK windows are processed in date batches
-  (e.g. ≤10 dates staged at once), inputs released after each batch (R11 bounded staging) —
-  keeps the 19×2 window well under the ceiling with retry headroom.
+- **Manifest rule:** stage **AOI-clipped assets only**, including any necessary processing
+  margin. Choose a band subset within the clip if helpful; **no full-scene or full-tile band
+  staging**. Use bounded date batches if needed and release completed scratch inputs. Verify
+  total peak storage (both sensors, intermediates, retained outputs and retries) at execution.
 - S1 GRD: same rule — AOI-clipped GRD (full GRD 2.44 GB each; dual-tile does not apply, but
   dual-pass windows still add up).
-- G4 (fresh free-disk measurement) remains mandatory immediately before execution; the
-  124.4 GB audit figure is stale.
+- G4 needs an execution-time recheck and sign-off; the
+  [Task 11 storage snapshot](../reports/pre_pilot_infrastructure_readiness_update.md#1-g4--current-storage-snapshot)
+  is a capacity estimate, not a staging test.
 
 ### 5.2 Processing cost **[I]**
 
@@ -168,9 +168,9 @@ for each manifest cell:
   extra reprojection/mosaic step versus OBU/NGU; on openEO this means more bytes processed
   per LOK job → **expect higher credit burn for entries 5–8 and 13** (**[U]** actual rate must
   be measured, never extrapolated — R23).
-- Credit context: 500-credit hard aggregate (P7) ÷ 12 cells ≈ **41 credits/cell average**; if
-  LOK cells run hot, the aggregate still governs — execution stops at the cap and is
-  re-scoped, never topped up (gate G6 rule).
+- The **500-credit aggregate** ceiling (P7/G6) includes the determinism repeat and billable
+  retries or other steps. If projected spend approaches the ceiling, stop and report;
+  no automatic top-up or per-entry allocation.
 
 ---
 
@@ -198,15 +198,13 @@ for each manifest cell:
 
 ---
 
-## 8. Approval block (researcher)
+## 8. Researcher approval record
 
 | Item | Decision | Date |
 |---|---|---|
-| Manifest structure: 12 cells + 1 determinism repeat (§3) | ☐ Approved ☐ Revised | |
-| Determinism-repeat cell = LOK 2025 dry (§3, entry 13) | ☐ Approved ☐ Revised | |
-| LOK dual-tile rules: both tiles requested; (date, orbit) dedupe; primary/fallback mosaic (§4) | ☐ Approved ☐ Revised | |
-| Staging rule: AOI-clip mandatory, full-scene prohibited, LOK batching (§5.1) | ☐ Approved ☐ Revised | |
-| Site-code name expansions (§2) | ☐ Confirmed ☐ Corrected | |
+| Manifest structure: 12 primary cells + 1 determinism repeat (§3), entry 13 replaying LOK 2025 dry | **Approved as proposed** | 2026-12-11 |
+| LOK dual-tile handling: both tiles, AOI-level deduplication and provenance (§4) | **Approved** | 2026-12-11 |
+| Staging: AOI clip only, no full scenes, 20 GB per cell (§5.1) | **Approved** | 2026-12-11 |
+| Site-code name expansions (§2) | **Approved** | 2026-12-11 |
 
-**This manifest is inert until G1 is signed and the researcher separately authorises
-execution.**
+**Separate pilot execution authorisation remains outstanding.**

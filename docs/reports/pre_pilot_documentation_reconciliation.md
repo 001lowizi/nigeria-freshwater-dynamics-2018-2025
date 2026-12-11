@@ -10,6 +10,12 @@ credential operation was performed for this task** (the only prior test is the G
 of the same date, already recorded in [approval register §3.0](researcher_approval_register.md)).
 No imagery was downloaded, no processing run, no credits consumed, no pilot executed.
 
+**Task 11 update:** this report preserves the Task 10 audit. Use the
+[infrastructure readiness update](pre_pilot_infrastructure_readiness_update.md) for current
+presence checks, five-state access evidence and the secure relocation proposal. The workspace
+`.env` already exists; do not overwrite or merge it by default. The
+[gate checklist](pre_pilot_gate_checklist.md) records G1 approval and G4 pending sign-off.
+
 **Evidence classes:** **[V] Verified evidence** · **[I] Interpretation** · **[R] Recommendation**
 · **[U] Unresolved** · **[A] Researcher approval required**.
 
@@ -100,10 +106,10 @@ Checked 2026-12-11 with existence tests only; **no file contents were opened**:
 | openEO auth config | `%APPDATA%\openeo-python-client\auth-config.json` | No | **Absent** |
 | Any `.env` tracked by git | — | — | **None** (`git ls-files` empty for `.env`) |
 
-**[V]** The claim "credentials cannot be committed" is now *enforced* by `.gitignore` + the
-untracked state, not merely asserted. **[R]** Consolidating everything at the workspace-root
-`.env` (moving `docs/literature/.env` out of the repository) remains the recommended
-end-state and is the researcher's action to take.
+**[V]** The file was untracked and `.gitignore` protected against normal accidental staging;
+ignore rules do not prevent force-add or disclosure through workspace sharing. The Task 10
+recommendation to consolidate in the workspace-root `.env` has been superseded by the
+[Task 11 private-file proposal](pre_pilot_infrastructure_readiness_update.md#2-credentials-and-token-storage-presence-only).
 
 **[U]** Whether any *other* credential material exists inside the repository was checked only
 for `.env` filenames — a broader content sweep would require reading files and was not
@@ -115,7 +121,7 @@ performed beyond the Task 9 secret-shape scan of documentation (which found none
 
 | # | Unresolved | Why unresolved | Safe procedure (to run only under the appropriate gate/approval) |
 |---|---|---|---|
-| U1 | Is the cached openEO **refresh token still valid**? | Verifying requires an authenticated token refresh — outside this task's remit | At gate **R2**: run `list_jobs` via the installed client; record only success/failure + the **credit balance number**; no token output |
+| U1 | Is the cached openEO **refresh token still valid**? | Verifying requires authorised authentication — outside this task's remit | Under separate approval, verify session access without displaying token contents. Use an authorised account/billing view for the separate R2 credit balance; a job listing does not report it. |
 | U2 | Do the **CDS/EWDS keys** work? | Untested by design (routes not selected) | Only if ERA5-Land/GloFAS are selected: one authenticated metadata call under separate approval; record HTTP status only |
 | U3 | Contents/expiry of `docs/literature/.env` beyond the Task 9 key-name inventory | Values must never be read into any output | Presence-and-key-name check only (parse key names, print nothing else) |
 | U4 | Does the **OBU state straddle** (Cross River/Ebonyi, 84.2/15.8 %) match an authoritative boundary? | Would require downloading COD-AB/OSGOF or GRID3 full-precision data — prohibited here | See [AOI review §7](aoi_scientific_representativeness_review.md); researcher decides timing; metadata already recorded |
@@ -134,9 +140,8 @@ performed beyond the Task 9 secret-shape scan of documentation (which found none
   ([acquisition_stage_risk_updates.md](acquisition_stage_risk_updates.md)) are unchanged.
 - Task 8's measurements, Task 9's P1–P9 and the QC tolerances are untouched.
 
-**[A] Researcher actions outstanding:** move `docs/literature/.env` to the workspace root
-(recommended, not required for the gate); sign G1; arrange G4; decide U4's timing; and later
-issue the separate execution authorisation.
+**[A]** The current actions, including relocation approval, G4 and separate execution
+authorisation, are tracked in the [Task 11 decision log](decision_log.md#task-11--unified-methodology-and-open-research-decisions-2026-12-11).
 
 ---
 

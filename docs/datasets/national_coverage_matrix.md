@@ -8,6 +8,11 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 codes below were observed on 2026-12-11 (HEAD or GET of catalogue/index pages and file
 listings) unless another date is stated.
 
+**Task 11 follow-up:** this is the Task 8 coverage record. The current
+[reference and licensing review](../reports/reference_dataset_and_licensing_review.md) documents
+CEMS-FLOODS rev. 1, the WorldPop release licence, CHIRPS provider terms and outstanding RSIS
+geometry/access issues. Dataset selection and project redistribution remain separate decisions.
+
 **Scope rule:** all Nigeria. **A dataset with a Benue-only or Makurdi-only footprint is
 regional evidence, never a national input** — see the
 [local dataset provenance checklist](local_dataset_provenance_checklist.md) and risk R21.

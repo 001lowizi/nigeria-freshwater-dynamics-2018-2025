@@ -5,10 +5,11 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 **Task:** 10 — scientific comparison of optical-only, SAR-only and optical–SAR fusion
 approaches for the 2018–2025 primary series
 **Date:** 2026-12-11
-**Status:** Decision support only. **No protocol change is made or implied by this note** —
-the approved protocol ("one consistent Sentinel-based methodology for all eight years") stands
-until the researcher decides open item **V3**. The controlled pilot is NOT authorised; nothing
-here was executed. No data was downloaded and no authentication was performed.
+**Status:** Historical Task 10 comparison; no data were downloaded or processed. The researcher
+subsequently approved **unified optical–SAR fusion without separate seasonal classification
+systems**. Use the [Task 11 methodology proposal](unified_optical_sar_methodology_proposal.md)
+for the current V3 implementation proposal. The seasonal dominance rule below is historical
+and was not adopted. The controlled pilot remains unauthorised.
 
 **Evidence classes:** **[V] Verified evidence** · **[I] Interpretation** · **[R] Recommendation**
 · **[U] Unresolved** · **[A] Researcher approval required**.

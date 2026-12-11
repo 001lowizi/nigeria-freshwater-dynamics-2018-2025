@@ -5,10 +5,11 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 **Task:** 10 — scientific review of the three proposed pilot AOIs, including administrative
 boundary provenance
 **Date:** 2026-12-11
-**Status:** Read-only review. **The controlled pilot is NOT authorised.** No imagery was
-downloaded, no processing was run, no authentication or credit-consuming operation was
-performed, and **the approved geometries were not changed**. This document recommends; it does
-not approve — final approval of the AOI geometries remains gate **G1** (researcher).
+**Status:** Task 10 read-only review. The researcher's subsequent **G1 geometry, site-name and
+national-containment approvals** are recorded in the
+[Task 11 register](researcher_approval_register.md#2-task-10-approvals-and-pilot-scope). The
+findings and limitations below are retained, including the tentative OBU state split. The
+geometries did not change and pilot execution is not authorised.
 
 **Evidence classes used throughout:** **[V] Verified evidence** (read directly from a cited
 source) · **[I] Interpretation** (reasoning over the evidence) · **[R] Recommendation** ·

@@ -4,10 +4,10 @@
 Freshwater Ecosystems in Nigeria (2018–2025)
 **Task:** 9 — resolve the provisional pilot-scope details (AOI geometries)
 **Date:** 2026-12-11
-**Status:** **PROPOSAL — not approved, not executed.** These geometries must be approved by
-the researcher before any pilot workload runs. No imagery was downloaded and no workload was
-executed; the only external calls made were anonymous STAC **metadata** searches used to
-identify MGRS tile membership (§5).
+**Status:** **Geometries approved (G1), execution not authorised.** The exact polygons below
+were approved unchanged. Site names: **OBU = Obubra, LOK = Lokoja, NGU = Nguru**. The national
+containment finding is approved for that purpose; state-level attribution remains limited.
+The Task 9 tile checks used anonymous STAC metadata (§5), without imagery acquisition.
 
 **Cross-references:** [researcher approval register](../reports/researcher_approval_register.md) ·
 [pre-pilot gate checklist](../reports/pre_pilot_gate_checklist.md) ·
@@ -188,39 +188,38 @@ inside that tile.
 **Containment test method:** each AOI polygon was tested against the union of the ADM1
 polygons in the local file
 `flood cross river/data/raw/admin/geoboundaries_Nigeria_ADM1.geojson` (union bounds
-2.6926–14.6780 °E, 4.2702–13.8857 °N, all component polygons valid). This is a local,
-sibling-project file whose national use is still subject to the boundary checks recorded in
-the [provenance checklist](local_dataset_provenance_checklist.md); the containment result is
-therefore indicative, and the definitive national-boundary check remains an open item
-(see gate checklist).
+2.6926–14.6780 °E, 4.2702–13.8857 °N, all component polygons valid). The researcher approved
+this local geoBoundaries/GRID3 file for national containment. For precise border/state use,
+retain the limitations in the [AOI review §7](../reports/aoi_scientific_representativeness_review.md#7-administrative-boundary-provenance-task-10-4)
+and [provenance checklist](local_dataset_provenance_checklist.md), including the apparent
+Cross River/Ebonyi overlap of OBU. Selection of a national production mask is a separate decision.
 
 ---
 
 ## 7. Limitations and open items
 
-1. **Nothing here is approved.** The researcher must approve the final geometries before any
-   workload runs ([gate checklist item 1](../reports/pre_pilot_gate_checklist.md)).
-2. **Centres are inherited from metadata probe points**, chosen in Task 8 for national spread,
-   not for hydrological representativeness. If the researcher prefers centres on a specific
-   floodplain, wetland or river reach, the same construction rule reproduces a new AOI in
-   minutes — the rule, not the centre, is what makes the three cells comparable.
+1. **Approval covers these exact geometries.** A revised centre or boundary would require a
+   new approval. The remaining [gate requirements](../reports/pre_pilot_gate_checklist.md)
+   and separate execution authorisation still apply.
+2. **Centres are inherited from metadata probe points**, chosen for contrasting conditions.
+   The three cells are technical test areas, not a probability sample for national inference.
 3. **No imagery was inspected** when choosing these locations; nothing here says what the
    terrain, land cover or water within each AOI looks like.
 4. **Tile membership is sampled, not proven for all dates.** The checks used one three-month
    window in 2025; tile assignment is a geometric property of the mission and is stable, but a
    given acquisition date may come from a neighbouring tile in overlap zones.
-5. **LOK needs two tiles** (§3) — this must be resolved in the manifest before execution.
-6. **ADM1 containment relies on a local boundary file** (§6).
+5. **LOK uses both approved tiles** (§3), reconciled in the [manifest](pilot_workload_manifest_proposal.md).
+6. **Containment is the approved boundary use** (§6); state attribution needs independent confirmation.
 7. **Geodesic and projected areas differ by up to 0.07 %** — irrelevant at 10 m pixels, but
    recorded so that area-based credit or volume estimates use one convention consistently.
 
 ---
 
-**Approval block (to be completed by the researcher):**
+**Researcher approval record** ([Task 11 register](../reports/researcher_approval_register.md#2-task-10-approvals-and-pilot-scope)):
 
 | Item | Decision | Date |
 |---|---|---|
-| OBU AOI geometry (§2) | ☐ Approved ☐ Revised | |
-| LOK AOI geometry (§3), including dual-tile staging | ☐ Approved ☐ Revised | |
-| NGU AOI geometry (§4) | ☐ Approved ☐ Revised | |
-| Construction rule for any re-centred AOI (§1) | ☐ Approved ☐ Revised | |
+| OBU AOI geometry (§2) | **Approved unchanged** | 2026-12-11 |
+| LOK AOI geometry (§3), including dual-tile staging | **Approved unchanged** | 2026-12-11 |
+| NGU AOI geometry (§4) | **Approved unchanged** | 2026-12-11 |
+| Construction rule for any re-centred AOI (§1) | No re-centred AOI approved | — |
