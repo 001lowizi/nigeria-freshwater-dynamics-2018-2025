@@ -158,7 +158,7 @@ authorised to run.**
 | §6 approval | Now recorded in | State |
 |---|---|---|
 | 1. Pilot scope (AOIs, windows, 12 cells) | [Decision log — Task 9](decision_log.md) P1–P5; [AOI proposals](../datasets/pilot_aoi_proposals.md) | Scope approved **in principle**; **final AOI geometries pending approval (G1)** |
-| 2. Access approval | [Approval register §3](researcher_approval_register.md) | **Pending (G2)** — no authentication or credential test performed |
+| 2. Access approval | [Approval register §3](researcher_approval_register.md) | **Signed 2026-12-11 (limited scope)** — one credential/access test performed: CDSE token + asset entitlement verified, openEO OIDC login verified (§3.0); no imagery downloaded, zero credits consumed |
 | 3. Caps (storage, credits) | [Gate checklist G5–G6](pre_pilot_gate_checklist.md) | **Set:** 20 GB per cell (ceiling, not target; disk re-measured before execution) and **500 credits total for the whole pilot — hard aggregate, no top-up** |
 | 4. QC tolerances | [Gate checklist G7](pre_pilot_gate_checklist.md) | **Frozen and binding** |
 | 5. Validation references (V1–V5) | [Approval register §4](researcher_approval_register.md) | **All pending** — no contact with NIHSA, no reference downloads |

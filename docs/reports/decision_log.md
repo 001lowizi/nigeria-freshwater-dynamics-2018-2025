@@ -65,7 +65,7 @@ remain in force exactly as written; nothing in this section supersedes them.
 
 | Pending decision | Progress after Task 9 |
 |---|---|
-| Pilot and access | Scope, locations, years, seasons, workload, ceilings and tolerances now recorded; **G1–G4 (AOI approval, access approval, credential provisioning, disk measurement) remain pending** |
+| Pilot and access | Scope, locations, years, seasons, workload, ceilings and tolerances now recorded; **G1 and G4 remain pending — G2 (access test) and G3 (credentials) were signed on 2026-12-11** (see access-test entry below) |
 | National processing architecture | Unchanged — awaits pilot results; both routes still candidates |
 | National inputs and primary method | Sentinel-1 role (V3) still open; seasonal windows and observation thresholds fixed in principle by P4/P8 |
 | Reference and local assets | V1, V2, V4, V5 open; no reference data downloaded, no agency contacted |
@@ -94,3 +94,32 @@ authorise the pilot, downloads or processing.
 **Gate state after this test:** G2 **signed (limited scope)**; G3 **signed — both pilot routes
 verified working** (CDSE token + asset entitlement; openEO login, zero credits consumed);
 **G1 (AOI approval) and G4 (disk measurement) still pending — the pilot remains NOT authorised.**
+
+## Task 10 — AOI review, documentation reconciliation, method note (2026-12-11)
+
+Read-only review and documentation. **Nothing was executed, nothing was approved, no imagery
+or reference data was downloaded, no authentication was performed, no credits were consumed.**
+Deliverables: [AOI scientific representativeness review](aoi_scientific_representativeness_review.md) ·
+[pre-pilot documentation reconciliation](pre_pilot_documentation_reconciliation.md) ·
+[Sentinel-1 methodology decision note](sentinel1_methodology_decision_note.md) ·
+[pilot workload manifest proposal](../datasets/pilot_workload_manifest_proposal.md).
+
+### Unresolved decisions identified by Task 10 (all require the researcher)
+
+| # | Unresolved decision | Where documented | Status |
+|---|---|---|---|
+| **T10-1** | **AOI geometries (G1)** — review recommends **RETAIN** all three (OBU, LOK, NGU) with caveats: OBU straddles Cross River/Ebonyi per the local boundary file; LOK dual-tile staging must be accepted with the geometry; NGU wetland context pending V5 | [AOI review §8](aoi_scientific_representativeness_review.md); [AOI proposals](../datasets/pilot_aoi_proposals.md) approval block | **Open — researcher** |
+| **T10-2** | **Site-code expansions** — OBU = Obubra, LOK = Lokoja, NGU = Nguru (coordinate matches, inference) | [AOI review §2](aoi_scientific_representativeness_review.md); [manifest §2](../datasets/pilot_workload_manifest_proposal.md) | Open — researcher confirmation |
+| **T10-3** | **Authoritative-boundary check timing** — confirm the OBU state straddle against COD-AB (OSGOF) or GRID3 full precision, before or after the pilot; not required for Nigeria containment, only for state-level reporting | [AOI review §7](aoi_scientific_representativeness_review.md) | Open — researcher |
+| **T10-4** | **V3 — Sentinel-1 role** (optical-only / SAR-only / fusion). The note recommends **fusion with a pre-specified seasonal dominance rule** and sets out its validation-independence consequences; the pilot (which already stages both product types) produces the evidence for this decision | [Sentinel-1 note §6](sentinel1_methodology_decision_note.md) | Open — researcher (unchanged) |
+| **T10-5** | **Manifest acceptance** — 12 cells + 1 determinism repeat (recommended: a LOK cell), LOK dual-tile rules ((date, orbit) dedupe, primary/fallback mosaic, west-strip reporting), AOI-clip-only staging | [Manifest §8](../datasets/pilot_workload_manifest_proposal.md) approval block | Open — researcher |
+| **T10-6** | **Move `docs/literature/.env` to the workspace root** (recommended end-state; the file is currently ignored and untracked inside the repo) | [Reconciliation §4](pre_pilot_documentation_reconciliation.md) | Open — researcher action |
+
+### Reconciliation record
+
+Eleven stale status lines across the approval register, gate checklist, risk updates and this
+log were corrected to match the already-recorded 2026-12-11 access test (C1–C11, each listed
+with before/after in [reconciliation §2](pre_pilot_documentation_reconciliation.md)). No
+decision, approval, cap or tolerance was altered. **P1–P9, G1–G10, the QC tolerances, Task 8
+status A and the risk register stand unchanged; the pilot remains NOT authorised (G1 and G4
+open).**

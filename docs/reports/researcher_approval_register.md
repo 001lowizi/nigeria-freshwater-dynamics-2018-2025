@@ -5,9 +5,11 @@ Freshwater Ecosystems in Nigeria (2018–2025)
 **Task:** 9 — record preliminary decisions, access checklist, and the validation /
 supporting-dataset approval registers
 **Date:** 2026-12-11
-**Status:** Documentation only. **The controlled pilot is NOT authorised to run.** No
-authentication was attempted, no credentials were requested or read, no datasets were
-downloaded, and no processing was performed.
+**Status:** Documentation only. **The controlled pilot is NOT authorised to run.** At the time
+of writing (before the §3.0 test below) no authentication had been attempted and no credential
+had been read. A single limited-scope credential/access test was later approved by the
+researcher and performed the same day — its scope and results are recorded in §3.0. No
+dataset was downloaded and no processing was performed.
 
 **Companion deliverables:** [pre-pilot gate checklist](pre_pilot_gate_checklist.md) ·
 [pilot AOI proposals](../datasets/pilot_aoi_proposals.md) ·
@@ -91,19 +93,23 @@ any document, output or log during this test.**
 
 | Route | Purpose in the pilot | What approval covers | Current known state |
 |---|---|---|---|
-| **CDSE authentication** | Fetching Sentinel-2 L2A and Sentinel-1 GRD assets for the 12 cells; reading quota headers | Obtaining and using a CDSE account for the pilot only, within the 20 GB/cell staging ceiling | Catalogue and STAC metadata are readable anonymously; the token endpoint returns **401 `invalid_client` without credentials**. **Credentials now exist and are verified working** (2026-12-11, under G2): token request 200, asset entitlement 200-with-token / 401-without. Provisioned by the researcher locally; **values never read into any document**. openEO still pending its OIDC device login (§3.0) |
-| **openEO account access** | Running the equivalent cloud workload and recording credit consumption against the 500-credit cap | Logging in and running the 12 cells as batch/sync jobs, with spend tracked | Backend reachable anonymously (API 1.2.0); collections and processes confirmed; **account entitlement not verified** |
+| **CDSE authentication** | Fetching Sentinel-2 L2A and Sentinel-1 GRD assets for the 12 cells; reading quota headers | Obtaining and using a CDSE account for the pilot only, within the 20 GB/cell staging ceiling | Catalogue and STAC metadata are readable anonymously; the token endpoint returns **401 `invalid_client` without credentials**. **Credentials now exist and are verified working** (2026-12-11, under G2): token request 200, asset entitlement 200-with-token / 401-without. Provisioned by the researcher locally; **values never read into any document**. openEO login completed 2026-12-11 (§3.0) |
+| **openEO account access** | Running the equivalent cloud workload and recording credit consumption against the 500-credit cap | Logging in and running the 12 cells as batch/sync jobs, with spend tracked | Backend reachable anonymously (API 1.2.0); collections and processes confirmed; **authenticated account access verified 2026-12-11** (`AUTH_OK`, job list `count=0`, zero credits consumed); **remaining credit balance not yet read** — to be confirmed at gate recheck R2 against the 500-credit cap |
 | **CDS / EWDS access** | Only if ERA5-Land or GloFAS are actually needed for the pilot cells | Provisioning tokens for CDS and/or EWDS **if** those routes are selected | **Keys already present and set** in the workspace-root `.env`: `CDSAPI_URL`, `CDSAPI_KEY`, `EWDS_API_URL`, `EWDS_API_KEY` (existence confirmed 2026-12-11; **values never read, printed or logged**). Validity and entitlement **untested**. Not needed unless the researcher selects those inputs |
 | **WEkEO HDA (existing local keys)** | Alternative authenticated route for Copernicus **source downloads** if CDSE turns out to be unavailable | **Separate researcher approval required** — using WEkEO would be a route change from the approved CDSE/openEO design | `WEKEO_USER`, `WEKEO_PASSWORD`, `WEKEO_TOKEN` present and set (names only; values never read). The `.env.example` marks these as "needed only for authenticated source downloads" |
 
-**Credential inventory (names only, values never read):** the workspace-root `.env` contains
-seven set variables — `WEKEO_USER`, `WEKEO_PASSWORD`, `WEKEO_TOKEN`, `CDSAPI_URL`,
-`CDSAPI_KEY`, `EWDS_API_URL`, `EWDS_API_KEY`. **Not present:** any `CDSE_USERNAME` /
-`CDSE_PASSWORD`, any openEO account token, and any NASA/Earthdata entry. In other words the
-two routes the pilot actually depends on (**CDSE asset access** and **openEO account access**)
-are the ones still missing, while the supporting-data routes (CDS → ERA5-Land, EWDS → GloFAS)
-and a possible WEkEO fallback already have local keys. The `.env` sits **outside** the
-repository, so it cannot be committed. No key has been tested.
+**Credential inventory (names only, values never read):** the workspace-root `.env` (outside
+the repository) contains seven set variables — `WEKEO_USER`, `WEKEO_PASSWORD`, `WEKEO_TOKEN`,
+`CDSAPI_URL`, `CDSAPI_KEY`, `EWDS_API_URL`, `EWDS_API_KEY`. **Also present** (2026-12-11,
+provisioned by the researcher): `CDSE_EMAIL` and `CDSE_PASSWORD` in `docs/literature/.env`
+(inside the repository working tree, untracked and ignored — see the §3.0 handling note);
+`CDSE_USERNAME` is empty (the login e-mail is used as the username); the openEO session is
+established via OIDC with its refresh token cached **outside** the repository at
+`%APPDATA%\openeo-python-client\refresh-tokens.json` (path from the installed client's own
+configuration; file exists, **contents never read**). **Absent:** any NASA/Earthdata entry.
+**Tested 2026-12-11 under G2:** CDSE token + asset entitlement and the openEO login — both
+working. **Untested:** the CDS, EWDS and WEkEO keys (routes not selected; using WEkEO would
+be a route change requiring separate approval).
 
 ### 3.2 Secure local credential handling (binding rules)
 
@@ -112,9 +118,12 @@ repository, so it cannot be committed. No key has been tested.
    password, token or key into any conversation, file or log.
 2. **Never print tokens.** No token, cookie, session value or authorization header may be
    written to output, a report, a notebook or a debug log.
-3. **Never commit secrets.** The repository `nigeria-freshwater-dynamics-2018-2025/`
-   contains no `.env` file; credentials live **outside** the repository (workspace root
-   `.env`), so they cannot be staged or pushed. This must remain true.
+3. **Never commit secrets.** No `.env` or credential file may ever be **tracked or staged**
+   in `nigeria-freshwater-dynamics-2018-2025/`. Current state (verified 2026-12-11): the
+   workspace-root `.env` sits outside the repository; the researcher-placed
+   `docs/literature/.env` sits inside the working tree but is **untracked and ignored** by
+   the repository `.gitignore` (`git ls-files` returns no `.env`; `git check-ignore` matches).
+   Moving it to the workspace root remains the recommended end-state. This must remain true.
 4. **Never save credentials in documentation.** Only variable *names* may appear in
    documentation (as in the `.env.example` templates); values never do.
 5. **Use the existing `.env.example` convention.** Copy the template locally, fill values
@@ -131,7 +140,8 @@ repository, so it cannot be committed. No key has been tested.
 
 - **Authorised (G2, 2026-12-11, limited scope):** one credential/access test — the token
   request and minimal authenticated calls recorded in §3.0. That test was performed and is
-  complete for CDSE; openEO awaits the researcher's browser login.
+  complete for **both** routes: CDSE token + asset entitlement, and the researcher-completed
+  openEO OIDC login (`AUTH_OK`).
 - **Still not authorised:** the pilot itself, any imagery or reference-data download, any
   processing, any further authenticated activity beyond completing the openEO login check, and
   account creation by the agent.
