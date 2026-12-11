@@ -2,9 +2,9 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of
 Inland Freshwater Ecosystems in Nigeria (2018–2025)  
-**Initial review:** 2026-12-09. **Current status:** seven Task 10 design approvals recorded in
-[Task 11](#task-11--unified-methodology-and-open-research-decisions-2026-12-11).
-The controlled pilot is not authorised. Earlier entries preserve their state at the time.
+**Initial review:** 2026-12-09. **Current status:** [Task 12](#task-12--final-technical-review-2026-12-12)
+finds the controlled pilot **NOT READY; execution is not authorised**. The seven design
+approvals recorded in Task 11 stand. Earlier entries preserve their state at the time.
 
 ## Decisions already approved
 
@@ -159,3 +159,17 @@ execution was authorised.
 
 **Task 11 stop:** documentation and read-only infrastructure review complete. No imagery or
 reference dataset downloaded, no processing or samples, no authentication and no credits used.
+
+## Task 12 — final technical review (2026-12-12)
+
+All seven design approvals stand, including the AOIs, national-containment-only boundary,
+single unified classifier, both LOK tiles, 12 primary cells and replay, clips, caps and QC.
+
+| Record | Finding / recommendation | Status |
+|---|---|---|
+| [Technical methodology](final_technical_methodology_review.md) | Catalogue evidence supports a fixed S1A ascending look (30 at OBU/LOK; 59 at NGU) in every seasonal window. Propose 20 m EPSG:6933, half-month medians, one boosted tree scorer with explicit nulls and a separately qualified radar-only release rule. | V3 implementation and frozen scorer require approval; no usable-pixel results. |
+| [Independent validation specification](independent_validation_final_specification.md) | Two-stage spatial probability panel, independent blinded reference and design-based inference with unknowns and paired change. | V4 approval and reference access needed before sampling, not for route QC. |
+| [Pilot executability](controlled_pilot_executability_assessment.md) | LOK lists both tiles in all four windows; no scope change required. Compatible clipped/RTC paths, enforceable 500-credit bounds and execution-time G4, and a pinned scorer/change encoding remain open. | **NOT READY.** Resolve the [blockers](controlled_pilot_executability_assessment.md#2-blocking-issues), close applicable rechecks, then seek separate explicit pilot authorisation. |
+
+**Task 12 stop:** public catalogue and documentation review only. No imagery or reference
+data downloaded, no processing or samples, no project authentication and no credits used.

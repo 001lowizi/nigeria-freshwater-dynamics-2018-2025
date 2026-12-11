@@ -2,11 +2,12 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland
 Freshwater Ecosystems in Nigeria (2018–2025)
-**Tasks:** 9–11 — preliminary decisions, access evidence, Task 10 approvals and open decisions
-**Date:** 2026-12-11
-**Status:** **The controlled pilot is NOT authorised to run.** The researcher approved the
-seven design decisions in §2. The separate, limited access test in §3.0 is historical.
-Task 11 performed no authentication, data acquisition, processing or credit-consuming operation.
+**Tasks:** 9–12 — design approvals, access evidence and outstanding decisions
+**Updated:** 2026-12-12
+**Status:** **NOT READY; the controlled pilot is not authorised.** The seven approvals in §2
+stand. The [Task 12 assessment](controlled_pilot_executability_assessment.md) records the
+remaining blockers. The limited access test in §3.0 is historical; Task 12 used public metadata
+and documentation, with no new authentication, asset retrieval, processing or credits.
 
 **Companion deliverables:** [pre-pilot gate checklist](pre_pilot_gate_checklist.md) ·
 [pilot AOI proposals](../datasets/pilot_aoi_proposals.md) ·
@@ -159,8 +160,8 @@ for the five access states and relocation proposal.
 |---|---|---|---|---|
 | **V1** | Garba dataset use and rights | [Leeds DOI 10.5518/1314](https://doi.org/10.5518/1314) lists CC BY 4.0 unless otherwise stated; southern Nigeria, 2018 only | Regional comparison only. Shared Sentinel inputs; original holdout is not independent probability validation here. | Approve exact assets, class/date crosswalk and comparison only; verify asset exceptions and decide release separately. |
 | **V2** | NIHSA request | Official [request page](https://nihsa.gov.ng/request-data) lists stage/discharge; national inventory, event footprints, format, cost and terms unconfirmed | Seek measured context and independently sourced inundation evidence where fit. Gauges alone do not label pixels. | Approve the [draft scope](reference_dataset_and_licensing_review.md#2-v2--nigeria-hydrological-services-agency-nihsa), sender, acceptable costs and terms before contact. No contact made. |
-| **V3** | Implementation of the unified optical–SAR methodology | Fusion direction and one seasonal framework explicitly approved (§2); Task 8 finds severe optical scarcity and local SAR gaps from metadata | Use one missing-aware classification framework and class dictionary; neither Sentinel sensor is independent validation. | **Direction only approved.** Detailed [methodology](unified_optical_sar_methodology_proposal.md) (products, masks, features, grid, classifier and thresholds) **remains open**. |
-| **V4** | Independent probability validation | No probability sample exists; documented clear-reference shortfall in the humid-south wet windows | [Proposal](independent_validation_design_proposal.md): spatial probability panel, blinded non-Sentinel interpretation, area-adjusted accuracy and explicit unknown reference. | Approve frame, design, size/allocation, independent sources, date/support rules, adjudication and uncertainty before sampling. |
+| **V3** | Implementation of the unified optical–SAR methodology | Direction explicitly approved (§2). Task 12 finds an AOI-covering dual-pol ascending series in every seasonal window. | [Final technical review](final_technical_methodology_review.md) proposes 20 m EPSG:6933, fixed S1A look, one missing-aware boosted tree model, and explicit abstention and radar-only release criteria. | **Direction only approved.** Accept the bounded recipe and pin a suitable frozen scorer and QC encoding before the full pilot. Approve any later release eligibility based on independent evidence. |
+| **V4** | Independent probability validation | No probability sample exists; documented historic reference shortfall in the humid-south wet windows. | [Final specification](independent_validation_final_specification.md): area-weighted probability panel, blinded non-Sentinel interpretation, explicit unknown reference and design-based intervals. | Approve frame, precision/allocation budget and reference protocol before a separate accuracy assessment. V4 sampling does not gate the A–C engineering comparison. |
 | **V5** | Ramsar geometry source and terms | Official designation records documented; direct RSIS checks blocked, authoritative Nigerian GIS polygons and reuse terms unverified; PDF coordinates unreliable | Site context; use for stratification only with approved, verified boundaries. No annual truth. | Approve source, vintage, polygon/authority verification, terms and release scope. |
 
 **V1–V5 remain open for the decisions above.** No reference data were acquired or interpreted
@@ -240,16 +241,17 @@ terms for the selected distribution.
 |---|---|
 | §1 Preliminary decisions P1–P9 | **Recorded** (as given by the researcher) |
 | §2 Task 10 approvals | **Seven design decisions recorded; G1 approved** |
-| §3 Authenticated access | **G2 signed (limited scope) and G3 signed — CDSE and openEO both verified working; zero credits consumed (§3.0)** |
+| §3 Authenticated access | **G2 prior test complete and G3 provisioning signed**; current clipped/compute entitlement and credit guard unverified. Separate permission required for any new check. |
 | G4 storage | **Snapshot recorded; execution-time recheck and sign-off pending** |
 | §4 Validation V1–V5 and method | **Open** (V3 direction approved only) — no contact or downloads |
 | §5 Supporting datasets | **Provider terms documented as above; selections and release decisions open** |
-| Pilot execution | **NOT AUTHORISED** |
+| Pilot execution | **NOT READY / NOT AUTHORISED** — clipped route/RTC freeze, verified cap controls with G4, and an approved frozen scorer remain open. |
 
 **History:** all earlier decisions in the [decision log](decision_log.md) — readiness audit
 acceptance, all-Nigeria extent, Sentinel primary series with JRC as a separate 2018–2024
 comparison, association-only reporting, and the exclusion of a national archive download —
 remain in force and unaltered. This register adds to them; it changes none of them.
 
-**Review required:** the methodology, independent validation and open decisions above, the
-[gate checklist](pre_pilot_gate_checklist.md) and separate explicit execution authorisation.
+**Review required:** accept the bounded V3 implementation, grant any separately needed access
+or local security change permission, and sign the [execution gate](pre_pilot_gate_checklist.md)
+before explicit pilot authorisation. Review V4 separately before sampling or accuracy claims.

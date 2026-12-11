@@ -2,16 +2,18 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland
 Freshwater Ecosystems in Nigeria (2018–2025)
-**Tasks:** 9–11 — controlled pilot gate record
-**Date:** 2026-12-11
-**Status:** **The controlled pilot is NOT authorised to run.** This checklist defines what
-must be true — and explicitly signed off — before any workload executes.
+**Tasks:** 9–12 — controlled pilot gate record
+**Updated:** 2026-12-12
+**Status:** **NOT READY; execution not authorised.** See the
+[Task 12 blockers](controlled_pilot_executability_assessment.md#2-blocking-issues) for the
+clip-compatible route freeze, verifiable cap controls and missing frozen scorer.
 
 **Companion deliverables:** [researcher approval register](researcher_approval_register.md) ·
 [pilot AOI proposals](../datasets/pilot_aoi_proposals.md) ·
 [controlled pilot design](controlled_pilot_design.md) ·
 [Task 8 risk updates](acquisition_stage_risk_updates.md) ·
-[Task 11 infrastructure update](pre_pilot_infrastructure_readiness_update.md)
+[Task 11 infrastructure update](pre_pilot_infrastructure_readiness_update.md) ·
+[Task 12 executability assessment](controlled_pilot_executability_assessment.md)
 
 **Gate rule:** **G1 is approved** and **G2–G3 were signed on 2026-12-11** for the prior limited
 access test and provisioning. **G4 has a Task 11 storage snapshot; execution-time recheck and
@@ -19,8 +21,9 @@ sign-off remain pending.** G5–G8 apply as set and G9–G10 remain in force. Co
 implementation details against the approved scope, complete applicable rechecks and obtain the
 researcher's **separate explicit execution authorisation**. The
 [seven design approvals](researcher_approval_register.md#2-task-10-approvals-and-pilot-scope)
-include unified fusion without separate seasonal classifiers; detailed method (V3), independent
-validation (V4) and the reference/licensing decisions remain open for researcher review.
+stand. V3's bounded recipe, scorer and QC encoding still need approval. Independent V4 sampling
+and other reference/licensing decisions are separate from the engineering pilot unless a
+specific dependency is authorised for its scope.
 
 ---
 
@@ -35,7 +38,7 @@ validation (V4) and the reference/licensing decisions remain open for researcher
 | **G5** | **20 GB per-cell storage ceiling** | ✅ **SET** | AOI-clipped strategy approved (P6); **no full-scene staging.** 20 GB is a maximum, and approaching it is a finding. Record staged data, scratch, retained outputs and retries. | Researcher (already given) |
 | **G6** | **500-credit total pilot ceiling** | ✅ **SET** | Approved in principle (P7). **Hard aggregate limit for the entire pilot — not per cell, not per route.** No automatic top-up; no additional expenditure without a new explicit approval | Researcher (already given) |
 | **G7** | **QC tolerances frozen** | ✅ **FROZEN** | [Controlled pilot design §5](controlled_pilot_design.md): observation-inventory parity = 0 difference; valid-mask agreement ≥99 %; median absolute index difference ≤0.02 and ≥95 % within ±0.05; class agreement ≥98 %; change agreement ≥95 %; determinism; 100 % provenance. The usable-observation floor remains report-only. Binding; do not relax after results are seen. | Researcher (already given) |
-| **G8** | **Stop conditions documented** | ✅ **DOCUMENTED** | [Controlled pilot design §7](controlled_pilot_design.md) and §3 below: credential exposure, unexplained tolerance breach, storage-cap breach, credit-cap breach → stop and report | Researcher (acknowledged at sign-off) |
+| **G8** | **Stop conditions documented** | ✅ **DOCUMENTED** | Use §3 below: cap forecast/reach, coverage or unexpected support gap, QC or access failure, exposure, or scope violation. | Researcher (acknowledged at sign-off) |
 | **G9** | **No national acquisition** | ✅ **IN FORCE** | Prohibited pending a separate explicit approval (P9); a national archive download is excluded from both routes. | Standing |
 | **G10** | **No national processing** | ✅ **IN FORCE** | Bounded scope only after authorisation: 12 primary cells and one exact determinism repeat per route. National classification, mosaics and staging are out of scope. | Standing |
 
@@ -51,9 +54,11 @@ validation (V4) and the reference/licensing decisions remain open for researcher
 | Documented reference point (CDSE, March 2026) | 10 ha NDWI series = **8.2 credits**; sync request = 7; batch job fixed = 2 |
 | Unknown | **Actual credits per cell** — never extrapolated from the 10 ha example (risk R23); measured during the pilot |
 
-**Rule:** if the measured burn rate implies a total above 500 credits, execution stops at the
-cap and the pilot is re-scoped **before** any further spend. Expanding the ceiling requires a
-new, separate researcher approval — it is not a gate-time adjustment.
+**Rule:** confirm an enforceable spending guard against billed and committed charges and a
+forecast for all remaining work, including the repeat, overhead and any retries. Stop at
+**500 credits** or when projected to exceed it. Unknown bounds or credit balance block job
+submission; the illustrative average does not bound a job. See the
+[budget control](controlled_pilot_executability_assessment.md#4-stop-conditions-and-controls).
 
 ---
 
@@ -61,17 +66,21 @@ new, separate researcher approval — it is not a gate-time adjustment.
 
 Execution must stop immediately and report to the researcher if **any** of the following occurs:
 
-1. **Credential exposure** — any token, password or key appears in output, a file, a log or a
-   commit.
-2. **Tolerance breach that cannot be explained** — any G7 tolerance fails without a
-   documented, technically justified cause.
-3. **Storage cap exceeded** — staged bytes for a cell approach or exceed **20 GB**.
-4. **Credit cap reached** — cumulative spend approaches or reaches **500 credits**.
-5. **Access failure** — CDSE or openEO authentication or asset access fails (G2/G3 not
-   actually working); the cloud route is then reported as *blocked pending entitlement*, not
-   worked around.
-6. **Any attempt to exceed approved scope** — a job, manifest or request that extends beyond
-   the three approved AOIs, 12 primary cells and one exact repeat.
+1. **Credit** — actual/committed spend reaches **500 credits**, the next job or remaining work
+   is forecast to exceed it, or the guard cannot bound new spend. Prevent further submissions.
+2. **Storage** — actual staged bytes reach **20 GB** per cell or the next stage is forecast to
+   exceed it. Bounded scratch and available-drive headroom must include retries and output.
+3. **AOI coverage** — a required footprint, LOK tile contribution or part of the approved AOI
+   grid is omitted or truncated. Validity masks must retain the full approved output extent.
+4. **Unexpected sensor support gap** — required product/polarisation/look or valid support is
+   lost unexpectedly. Record planned optical scarcity and optional descending gaps; the
+   existing `<3` usable-observation flag remains report-only.
+5. **QC or access failure** — stop dependent work on any G7 failure or authentication/asset
+   entitlement failure. Report any non-estimable planned comparison. No retry, protocol change,
+   or threshold relaxation without recorded disposition and appropriate approval.
+6. **Credential exposure** — any token, password or key appears outside approved secret storage.
+7. **Out of approved scope** — any job, manifest or request adds unapproved geography or time,
+   omits mandated coverage, or exceeds twelve primary cells and one exact replay per route.
 
 Stopping is a correct outcome and is recorded as a finding, never as a failure to be retried
 around.
@@ -83,11 +92,11 @@ around.
 | Step | Check | Recorded in |
 |---|---|---|
 | R1 | Re-measure free disk on staging/scratch drive(s) immediately before execution and confirm headroom above the 20 GB/cell ceiling; record/accept G4. | gate record |
-| R2 | **With explicit permission for the authenticated recheck**, confirm openEO entitlement, available credit balance and a zero starting value for the pilot-spend ledger against the 500-credit aggregate cap. G2's earlier limited test is complete. | gate record |
+| R2 | **With separate explicit permission**, verify current CDSE clipped-asset entitlement and openEO compute entitlement and balance. Confirm an enforceable guard and initialise the pilot-spend ledger; G2's earlier test cannot be reused as permission. | gate record |
 | R3 | Confirm credential presence **without printing values** (e.g. variable *is set* / *is not set*) | gate record |
-| R4 | Verify both routes against the approved coordinates, windows, product specifications, clipped-only strategy, LOK tiles and inventory rules, and exact re-use of entry 7 parameters and assets for entry 13. Freeze route settings before execution. | gate record |
+| R4 | Freeze the [bounded V3 settings](final_technical_methodology_review.md) plus a runnable scorer, QC masks/encodings, compatible clipped paths, grid/RTC/DEM, IDs and versions. Check both LOK tiles and exact re-use of entry 7 assets and parameters for entry 13. | gate record |
 | R5 | Confirm no `.env` or credential material is **tracked or staged**; check locations/presence without reading values. A move of `docs/literature/.env` to a private outside-repo file needs separate approval. | gate record |
-| R6 | Confirm no national-scope items are present and caps include the determinism repeat and retries. | gate record |
+| R6 | Verify no national or extra temporal scope. Verify 20 GB staged-byte controls and an enforceable 500-credit aggregate bound/forecast including replay, overhead and any approved retries. | gate record |
 
 ---
 
@@ -101,7 +110,7 @@ around.
 - No national acquisition, no national processing.
 - No credentials in project documents, tracked/staged files or logs; use the approved local
   provisioning rules in the [register](researcher_approval_register.md).
-- No git commit or push unless separately authorised.
+- Completed documentation may be committed and pushed under the standing repository workflow.
 
 ---
 
@@ -113,6 +122,7 @@ around.
 | Researcher | G2 access testing approved | 2026-12-11, prior completed test only |
 | Researcher | G3 credentials provisioned locally | 2026-12-11, provisioning verified under G2 |
 | Researcher / executor | G4 execution-time storage recheck and acceptance | Pending |
+| Researcher / executor | Bounded V3, runnable scorer and compatible clipped routes/time and spend controls | Pending |
 | Researcher | G5–G8 ceilings, tolerances and stop conditions acknowledged as binding | |
 | Either | G9–G10 national prohibitions acknowledged | |
 | Researcher | **Explicit authorisation to execute the pilot** (separate decision, required) | **Pending** |
