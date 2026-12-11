@@ -1,0 +1,167 @@
+{
+  "note": "Recorded probe RESULTS (status codes, counts and extracted metadata fields) from read-only metadata/API queries run for Task 8 (acquisition readiness verification). This file stores query outcomes and selected field values, not full HTTP response bodies. No imagery was downloaded, no credentials were used, read or stored. All Copernicus Data Space Ecosystem (CDSE) probes were anonymous. Access date for every entry: 2026-12-11 unless stated otherwise.",
+  "project": "Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland Freshwater Ecosystems in Nigeria (2018-2025)",
+  "task": "Task 8 - acquisition readiness verification (metadata/API queries only)",
+  "access_date": "2026-12-11",
+  "endpoints": {
+    "cdse_odata": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products",
+    "cdse_stac_search": "https://stac.dataspace.copernicus.eu/v1/search",
+    "cdse_openeo": "https://openeo.dataspace.copernicus.eu",
+    "landsat_stac": "https://landsatlook.usgs.gov/stac-server/search",
+    "cdse_docs_credit_usage": "https://documentation.dataspace.copernicus.eu/APIs/openEO/credit_usage.html"
+  },
+  "query_patterns": {
+    "national_rectangle": "OData.CSC.Intersects(area=geography'SRID=4326;POLYGON((2.60 4.20,14.75 4.20,14.75 13.95,2.60 13.95,2.60 4.20)))",
+    "rectangle_note": "Screening rectangle covering Nigeria (ADM1 bounds 2.693-14.678E, 4.270-13.886N). Counts are product-tile intersections with this rectangle, not unique national footprints.",
+    "s2_filter": "Collection/Name eq 'SENTINEL-2' and Attributes/OData.CSC.StringAttribute/any(a:a/Name eq 'productType' and a/Value eq 'S2MSI2A')",
+    "s1_filter": "Collection/Name eq 'SENTINEL-1' and Attributes/OData.CSC.StringAttribute/any(a:a/Name eq 'productType' and a/Value eq 'IW_GRDH_1S')",
+    "count_request": "$count=true&$top=0&$filter=...",
+    "known_error": "OData geometry filter requires a closed polygon ring; a non-closed ring returns 400 'geometry contains non-closed rings'."
+  },
+  "s2_national_counts": {
+    "annual": {"2018": 19985, "2019": 20146, "2020": 19950, "2021": 19844, "2022": 19847, "2023": 19813, "2024": 20763, "2025": 27917, "total_2018_2025": 168265},
+    "quarterly": {
+      "2018": [4904, 5005, 5034, 5042], "2019": [5030, 5045, 5135, 4936],
+      "2020": [4964, 5116, 5073, 4797], "2021": [4908, 4956, 5033, 4947],
+      "2022": [4894, 4951, 5076, 4926], "2023": [4914, 5006, 5021, 4872],
+      "2024": [4886, 4951, 5073, 5853], "2025": [5266, 7554, 7426, 7671]
+    }
+  },
+  "s1_national_counts": {
+    "annual": {"2018": 2181, "2019": 2182, "2020": 2216, "2021": 2227, "2022": 2173, "2023": 2253, "2024": 2115, "2025": 2310, "total_2018_2025": 17657},
+    "quarterly": {
+      "2018": [517, 537, 564, 563], "2019": [534, 532, 553, 563],
+      "2020": [544, 549, 570, 553], "2021": [537, 560, 541, 589],
+      "2022": [507, 537, 567, 562], "2023": [550, 568, 580, 555],
+      "2024": [484, 536, 537, 558], "2025": [576, 624, 573, 537]
+    }
+  },
+  "s2_processing_baseline_by_year": {
+    "2018": {"N0500": 19985}, "2019": {"N0500": "count timed out on retry; 2018 and 2020 both effectively all-N0500", "S2A": 10170, "S2B": 9976},
+    "2020": {"N0500": 19918, "N0510": 32}, "2021": {"N0500": "count timed out on retry", "S2A": 9890, "S2B": 9954},
+    "2022": {"N0510": 19796, "N0400": 51}, "2023": {"N0510": 19740, "N0511": 54},
+    "2024": {"N0510": 11042, "N0511": 9721}, "2025": {"N0511": 27917}
+  },
+  "s2_platform_by_year": {
+    "2018": {"S2A": 9962, "S2B": 10023}, "2020": {"S2A": 9930, "S2B": 10020},
+    "2021": {"S2A": 9890, "S2B": 9954}, "2022": {"S2A": 9844, "S2B": 10003},
+    "2023": {"S2A": 9823, "S2B": 9990}, "2024": {"S2A": 9980, "S2B": 9854, "S2C": 929},
+    "2025": {"S2A": 8596, "S2B": 10013, "S2C": 9308}
+  },
+  "s1_platform_by_year": {
+    "2018": {"S1A": 1865, "S1B": 316}, "2019": {"S1A": 1900, "S1B": 282},
+    "2020": {"S1A": 1915, "S1B": 301}, "2021": {"S1A": 1935, "S1B": 292},
+    "2022": {"S1A": 2173, "S1B": 0}, "2023": {"S1A": 2253, "S1B": 0},
+    "2024": {"S1A": 2115, "S1B": 0}, "2025": {"S1A": 2107, "S1C": 203}
+  },
+  "s1b_2019_national": {"rows": 282, "distinct_sensing_dates": 89, "cadence_note": "roughly 6-day revisit contributed by S1B alongside S1A in 2018-2021"},
+  "s2_2025_surge_checks": {
+    "2025Q2_total": 7554,
+    "2025Q2_by_baseline": {"N0511": 7554, "N0510": 0, "N0500": 0},
+    "2025Q2_by_platform": {"S2A": 2568, "S2B": 2496, "S2C": 2490},
+    "2018Q1_total": 4904,
+    "2018Q1_by_baseline": {"N0500": 4904},
+    "tile_32NMM_2025Q2": {"products": 27, "distinct_sensing_dates": 27, "baselines": ["N0511"], "conclusion": "no duplicate-date reprocessing; increase is the S2C third satellite plus baseline uniformity"}
+  },
+  "point_probe_sites": {
+    "OYA": [3.22, 7.26], "ADO": [5.23, 7.62], "OGU": [6.79, 5.71], "ABA": [8.12, 6.32],
+    "OBU": [8.33, 6.08], "YEN": [6.26, 4.93], "LOK": [6.74, 7.80], "JOS": [8.89, 9.91],
+    "ILE": [5.30, 13.73], "JIB": [7.23, 13.09], "NGU": [10.46, 12.88], "BAG": [13.85, 13.10],
+    "YOL": [12.46, 9.23], "NGA": [14.16, 12.34], "BIR": [4.20, 12.45], "MAK": [8.54, 7.73]
+  },
+  "s1_point_level_2018_2025": {
+    "sites_queried": 16,
+    "coverage": "all 16 sites have S1 IW GRDH acquisitions in every month from 2018-01 to 2025-12 except BIR 2025-06 and BIR 2025-07",
+    "zero_months": ["BIR 2025-06", "BIR 2025-07"],
+    "longest_gaps_days": {"BIR": 84, "OYA": 36, "others_max": 24},
+    "gap_detail": {"BIR": "2025-05-23 to 2025-08-15", "OYA": "2024-01-10 to 2024-02-15"},
+    "quarterly_site_month_min_median_max": "approximately [1-2, 3, 5-7]",
+    "platform_timeline": "S1A+S1B in 2018; S1A-only 2019-2024 at these points (S1B national products exist only through 2021); S1A+S1C in 2025 (NGU, YOL, NGA)",
+    "bir_localisation": {
+      "box": "1 degree box around BIR, Jun-Aug 2025: 18 DV products present nationally in that box",
+      "grid_lat_12_45": {"lon_3.0": 4, "lon_4.5": 0, "lon_6.0_and_east": 5},
+      "cardinal_points_2025_summer": "N/W/E/NE of BIR = 0 products",
+      "cardinal_points_2024_summer": "all cardinal points = 5 products",
+      "conclusion": "swath/orbit-local gap at BIR, not a national or seasonal blackout; S2 at BIR unaffected (2024 = 74 products, 2025 = 102 products in the same 1-degree box test)"
+    }
+  },
+  "s2_point_level_windows": {
+    "method": "16 sites x 4 two-year windows (2018-2019, 2020-2021, 2022-2023, 2024-2025), OData point intersects, $select=Name,ContentDate",
+    "completed_queries": "64 of 64 after retries",
+    "zero_months": "none at any site in any window",
+    "longest_inter_acquisition_gap_days": "5-10",
+    "examples": {
+      "OBU_2018_single_orbit": {"rows": 73, "distinct_dates": 72, "orbits": ["R036"], "max_gap_days": 5},
+      "ADO_2018_dual_orbit": {"rows": 144, "distinct_dates": 144, "orbits": ["R079", "R122"], "max_gap_days": "2-3"},
+      "JOS_2018_dual_tile": {"rows": 144, "distinct_dates": 72, "tiles": ["T32PMR", "T32PMS"], "note": "rows exceed distinct dates because both tiles intersect the point"}
+    }
+  },
+  "tile_footprint": {
+    "month": "2024-06",
+    "products": 1644,
+    "distinct_mgrs_tiles": 179,
+    "distinct_orbits": 7,
+    "utm_zones": ["T31", "T32", "T33"],
+    "note": "179 tiles is the monthly footprint; the full-national tile set is at least this size and grows with orbit/tile overlap."
+  },
+  "cloud_cover_probe": {
+    "method": "OData $expand=Attributes exposes cloudCover, processorVersion, tileId, platformSerialIdentifier, relativeOrbitNumber; $select inside $expand returns 400. STAC exposes eo:cloud_cover.",
+    "windows": ["2018-dry (Jan-Mar)", "2018-wet (Jul-Oct)", "2025-dry (Jan-Mar)", "2025-wet (Jul-Oct)"],
+    "sites": ["OBU", "LOK", "NGU"],
+    "results": [
+      {"site": "OBU", "window": "2018-dry", "scenes": 11, "le40pct": 7, "le20pct": 4, "median_cloud_pct": 28.3, "online": 11, "baseline": ["05.00"], "platforms": ["A", "B"]},
+      {"site": "OBU", "window": "2018-wet", "scenes": 17, "le40pct": 0, "le20pct": 0, "median_cloud_pct": 93.6, "online": 17, "baseline": ["05.00"]},
+      {"site": "OBU", "window": "2025-dry", "scenes": 12, "le40pct": 5, "le20pct": 2, "median_cloud_pct": 43.1, "online": 12, "baseline": ["05.11"], "platforms": ["A", "B", "C"]},
+      {"site": "OBU", "window": "2025-wet", "scenes": 27, "le40pct": 0, "le20pct": 0, "median_cloud_pct": 98.1, "online": 27, "baseline": ["05.11"]},
+      {"site": "LOK", "window": "2018-dry", "scenes": 12, "le40pct": 8, "le20pct": 6, "median_cloud_pct": 28.5, "online": 12, "baseline": ["05.00"]},
+      {"site": "LOK", "window": "2018-wet", "scenes": 19, "le40pct": 0, "le20pct": 0, "median_cloud_pct": 85.0, "online": 19, "baseline": ["05.00"]},
+      {"site": "LOK", "window": "2025-dry", "scenes": 12, "le40pct": 7, "le20pct": 7, "median_cloud_pct": 18.2, "online": 12, "baseline": ["05.11"], "platforms": ["A", "B", "C"]},
+      {"site": "NGU", "window": "2025-wet", "scenes": null, "le40pct": 11, "note": "11 scenes at or below 40 percent cloud; median cloud 50 percent"}
+    ],
+    "summary": "Humid-south wet season: 0 scenes at or below 40 percent cloud at OBU and LOK in both 2018 and 2025 (median 85-98 percent). Dry season: 4-8 scenes at or below 20 percent at all three sites. All probed scenes Online=true.",
+    "landsat_reference": {
+      "collection": "landsat-c2l2-sr (Landsat 8/9 surface reflectance), cloud <= 20 percent",
+      "OBU": {"2018-dry": "4 scenes, 0 clear", "2018-wet": "6 scenes, 0 clear", "2025-dry": "7 scenes, 2 clear", "2025-wet": "11 scenes, 1 clear"},
+      "LOK": {"2018-dry": "6 scenes, 5 clear", "2018-wet": "12 scenes, 0 clear", "2025-dry": "16 scenes, 11 clear", "2025-wet": "22 scenes, 4 clear"},
+      "NGU": {"2018-dry": "4 scenes, 3 clear", "2018-wet": "5 scenes, 2 clear", "2025-dry": "7 scenes, 7 clear", "2025-wet": "11 scenes, 4 clear"},
+      "conclusion": "independent optical reference is sparse in the humid-south wet season; the north is far better supplied"
+    }
+  },
+  "asset_sizes": {
+    "s2_l2a_scene": {"id_example": "S2B_MSIL2A_20250128T094149_N0511_R036_T32NMM_20250128T120500", "assets": 43, "total_bytes": 2393661206, "largest": [["Product", 1199028531], ["TCI_10m", 134987066], ["B08_10m", 134971681], ["B03_10m", 120052860], ["B04_10m", 118053374], ["B02_10m", 114745578]]},
+    "s1_grd_scene": {"id_example": "S1A_IW_GRDH_1SDV_20250130T174537_20250130T174602_057677_071BBF_626D_COG", "assets": 11, "total_bytes": 2438134227, "largest": [["Product", 1219457146], ["vv", 646364144], ["vh", 566037100]]},
+    "volume_estimate": {"s2_full_products_TB": 402, "s1_full_products_TB": 43, "combined_TB": 445, "basis": "168265 x 2.39 GB and 17657 x 2.44 GB; order-of-magnitude only"},
+    "local_disk_free_at_audit_GB": 124.4
+  },
+  "openeo": {
+    "api_version": "1.2.0",
+    "backend": "0.75.0a1.dev20261206+492",
+    "billing": "credits",
+    "collections_confirmed": ["SENTINEL2_L2A", "SENTINEL1_GRD"],
+    "processes_confirmed": ["load_collection", "filter_bbox", "filter_temporal", "filter_bands", "aggregate_temporal", "reduce_dimension", "sar_backscatter", "save_result", "load_stac"],
+    "free_tier": "10000 credits per month (20000 on collaborative accounts)",
+    "cost_examples": {"sync_request": 7, "batch_job_fixed": 2, "example_10ha_ndwi_series": 8.2, "conversion_note": "13400773 mb-seconds = 3.64 GB hours = 3.9 credits; 5099 CPU seconds = 1.4 CPU hours = 2.3 credits (CDSE factors, March 2026)"},
+    "guidance": "start at 10 ha at 10 m resolution"
+  },
+  "quota_docs_accessed": ["2026-12-09", "2026-12-11"],
+  "quota_values": {"openeo_credits_per_month": 10000, "direct_http_cog_requests_per_month": 50000, "token_validity_minutes": 10},
+  "authentication": {
+    "cdse_token_endpoint": "identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token",
+    "anonymous_result": "401 invalid_client (no credentials supplied)",
+    "statement": "No credential, token, key or password was read, printed, logged or stored. Authenticated asset access remains untested."
+  },
+  "rate_limits_observed": {
+    "stac_concurrency": "keep at or below 3-4 concurrent STAC calls; higher concurrency triggers WAF 429",
+    "odata_timeouts": "occasional timeouts on concurrent long queries; sequential retry succeeds"
+  },
+  "supporting_dataset_probes_2026_12_11": {
+    "chirps_v3_annual_tifs_2018_2025": "present (all 8 years, HTTP 200)",
+    "hydrosheds_hydrorivers_af_gdb_head": {"status": 200, "bytes": 116303789},
+    "hydrosheds_hydrorivers_af_shp_head": {"status": 200, "bytes": 107873468},
+    "hydrosheds_hydrolakes_polys_af_gdb_head": {"status": 200, "bytes": 762519774},
+    "worldpop_nigeria_2018_2025_head": {"status": 200, "bytes_each": "149800000-157000000"},
+    "copernicus_dem_s3_listing": "HTTP 200 for Nigerian tiles N06E008, N07E006, N12E010 including AUXFILES",
+    "glofas_realtime_url": "404",
+    "ramsar_rsis_export_via_proxy": {"sites": 18, "total_area_ha": 1109169, "proxy": "r.jina.ai (direct ramsar.org and rsis.ramsar.org return 403/418)"}
+  }
+}
