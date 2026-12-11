@@ -146,3 +146,25 @@ is a gated step with a stop rule rather than an unbounded exposure.
 
 **Stop point.** Task 8 ends here. No further action will be taken until the researcher
 reviews this report and either grants the approvals above or directs changes.
+
+---
+
+## 7. Task 9 cross-reference (added 2026-12-11)
+
+Task 9 recorded the researcher's **preliminary** decisions on the approvals listed in §6 and
+prepared the gate material. **Status A above is unchanged, and the pilot is still not
+authorised to run.**
+
+| §6 approval | Now recorded in | State |
+|---|---|---|
+| 1. Pilot scope (AOIs, windows, 12 cells) | [Decision log — Task 9](decision_log.md) P1–P5; [AOI proposals](../datasets/pilot_aoi_proposals.md) | Scope approved **in principle**; **final AOI geometries pending approval (G1)** |
+| 2. Access approval | [Approval register §3](researcher_approval_register.md) | **Pending (G2)** — no authentication or credential test performed |
+| 3. Caps (storage, credits) | [Gate checklist G5–G6](pre_pilot_gate_checklist.md) | **Set:** 20 GB per cell (ceiling, not target; disk re-measured before execution) and **500 credits total for the whole pilot — hard aggregate, no top-up** |
+| 4. QC tolerances | [Gate checklist G7](pre_pilot_gate_checklist.md) | **Frozen and binding** |
+| 5. Validation references (V1–V5) | [Approval register §4](researcher_approval_register.md) | **All pending** — no contact with NIHSA, no reference downloads |
+| 6. Supporting-dataset decisions | [Approval register §5](researcher_approval_register.md) | Licence verification **partial**; **redistribution not granted**; CHIRPS v3.0 recommended |
+| 7. National acquisition | [Decision log P9](decision_log.md) | **Prohibited** pending separate explicit approval (R26/R11 context unchanged) |
+
+Risk-register changes from Task 9: **none.** R22–R29 stand as written in §2; the gate
+material in the approval register and gate checklist is the mitigation vehicle for R23
+(credit burn), R24 (entitlement) and R26 (licence gaps).

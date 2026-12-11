@@ -1,0 +1,2 @@
+# Credentials must never be committed (Task 9 credential-handling rules).
+.env
