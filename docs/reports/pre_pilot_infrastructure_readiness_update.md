@@ -3,7 +3,8 @@
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland
 Freshwater Ecosystems in Nigeria (2018–2025)
 
-**Review:** Task 11, 2026-12-11 · **Controlled pilot execution not authorised.**
+**Review:** Task 11, 2026-12-11 · **Task 15 addendum, 2026-12-12** · **Controlled pilot
+execution not authorised.**
 
 **Evidence key:** **[V] Verified evidence** · **[I] Interpretation** · **[R] Recommended approach** ·
 **[U] Unresolved limitation** · **[A] Researcher approval required**.
@@ -117,7 +118,30 @@ needed for the bounded comparison must be frozen under the existing gate. The re
 still grant **separate explicit execution authorisation**. No imagery or reference data were
 downloaded, no processing, authentication or pilot was attempted, and no credits were consumed.
 
-## 5. Evidence sources (accessed 2026-12-11)
+## 5. Alternative platform assessment — Task 15 addendum (2026-12-12)
+
+**[V]** A public-evidence and anonymous-catalogue assessment of alternatives to openEO is
+recorded in the [alternative platform assessment](alternative_platform_assessment.md). It
+compared bounded local CDSE access, Google Earth Engine (noncommercial), Microsoft Planetary
+Computer, Element 84 Earth Search and the incumbent CDSE openEO. No imagery was downloaded, no
+authentication, job or credit operation was performed, and no cost estimate was invented.
+
+| Finding | Consequence for readiness |
+|---|---|
+| **[V] No platform provides a provider-enforced all-in spending cap.** Published mechanisms are monthly quotas (CDSE ~10,000 openEO credits; CDSE 12 TB/month IAD transfer; Earth Engine tier EECU-hours), throttles (CDSE 1 MB/s; Earth Engine restricted mode; PC SAS/egress limits) or retrospective billing. GCP budgets are alerts-only, Azure budgets do not stop consumption and AWS Budgets do not block spend. | **[U]** Blocker B remains open on every platform. The [resource enforcement plan](pilot_resource_enforcement_plan.md) controls stand; the 500-credit ceiling is not closed by a platform change. |
+| **[V]** Local CDSE is the only route that preserves the pinned S1 revisions, local γ° RTC with GLO-30, both LOK tiles and full grid/mask control without a methodology change. | **[R]** Primary architecture: bounded local CDSE, with openEO retained as the paired comparison route. |
+| **[V]** Earth Engine's S1 GRD is σ° with SRTM/ASTER, 2017–2018 S2 L2A coverage is not yet global and quotas are not hard cut-offs. | **[R]** Rejected for core production; using it would require a methodology change and new approvals. |
+| **[V]** Planetary Computer 2018 LOK S2 items use older baselines than CDSE (0 exact matches); 2025 matches exactly. PC S1 RTC uses PlanetDEM in UTM. | **[U]** Usable only as a conditional fallback after a recorded baseline/DEM/RTC re-freeze. |
+| **[V]** Earth Search `sentinel-2-c1-l2a` matches CDSE products exactly in all four LOK windows, but S1 is requester-pays, there is no RTC collection and there is no SLA. | **[I]** Conditional S2-only fallback; S1 stays on CDSE. |
+| **[V]** National volume (~445 TB full, ~55–70 TB band subset) against 12 TB/month transfer and 138.47 GB local free space. | **[U]** National scale remains a separate decision under P9/G9–G10; no platform choice is justified by national scale alone. |
+
+**Decision:** no new controlled preflight is designed. The existing
+[Task 13 paired LOK preflight](clip_safe_route_implementation_specification.md#4-small-paired-preflight--specification-only)
+already tests the binding unknowns; a fallback preflight would be meaningful only after a
+recipe re-freeze, and no preflight would close blocker B. The §1 G4 snapshot and its pending
+sign-off are unchanged; this addendum does not authorise execution and consumed no credits.
+
+## 6. Evidence sources (accessed 2026-12-11; Task 15 addendum 2026-12-12)
 
 - Local Windows read-only storage, presence and Git index/ignore checks (§§1–2).
 - Project: [approval register — prior G2 evidence](researcher_approval_register.md#30-access-test-results-2026-12-11),
@@ -128,3 +152,6 @@ downloaded, no processing, authentication or pilot was attempted, and no credits
 - Provider documentation: [CDSE S3 access](https://documentation.dataspace.copernicus.eu/APIs/S3.html),
   [CDSE terms](https://dataspace.copernicus.eu/terms-and-conditions),
   [ESA S1 product specification overview](https://sentiwiki.copernicus.eu/web/s1-products).
+- Task 15 addendum (accessed 2026-12-12): [alternative platform assessment](alternative_platform_assessment.md)
+  and its cited provider documentation (Earth Engine, CDSE quotas/openEO, Planetary Computer,
+  Earth Search) plus local OS/cgroup/Slurm and cloud-budget sources.

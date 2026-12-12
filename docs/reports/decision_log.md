@@ -2,9 +2,11 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of
 Inland Freshwater Ecosystems in Nigeria (2018–2025)  
-**Initial review:** 2026-12-09. **Current status:** [Task 14](#task-14--engineering-diagnostic-and-preflight-gate-2026-12-12)
-records **NO-GO for requesting paired runtime preflight; execution is not authorised**. The
-seven Task 11 design approvals stand. Earlier entries preserve their state at the time.
+**Initial review:** 2026-12-09. **Current status:** [Task 15](#task-15--alternative-platform-assessment-2026-12-12)
+records the alternative-platform assessment; [Task 14](#task-14--engineering-diagnostic-and-preflight-gate-2026-12-12)
+records the engineering diagnostic approval. Both keep the **NO-GO for requesting paired runtime
+preflight; execution is not authorised**. The seven Task 11 design approvals stand. Earlier
+entries preserve their state at the time.
 
 ## Decisions already approved
 
@@ -192,3 +194,25 @@ data downloaded, no processing or samples, no project authentication and no cred
 
 No real imagery downloaded, staged or processed. No CDSE/openEO authentication or provider
 jobs initiated; zero credits consumed. No national work.
+
+## Task 15 — alternative platform assessment (2026-12-12)
+
+Documentation and public-evidence assessment only. The [report](alternative_platform_assessment.md)
+compares bounded local CDSE, CDSE openEO, Google Earth Engine (noncommercial), Microsoft
+Planetary Computer and Element 84 Earth Search against the frozen recipe and the resource
+controls.
+
+| Decision | Recorded position |
+|---|---|
+| **Primary architecture** | **Bounded local CDSE** — the only route that preserves the pinned S1 revisions, local γ°/GLO-30 RTC, both LOK tiles, 20 m EPSG:6933 grid and masking control without a methodology change. CDSE openEO remains the paired comparison route; its implementation is retained. |
+| **Fallback A** | **Planetary Computer** for S2 L2A COGs and, if needed, S1 RTC — conditional on a recorded baseline re-freeze (2018 LOK items currently have 0 exact product matches with CDSE), a PlanetDEM/GLO-30 equivalence decision and a SAS-refresh path. |
+| **Fallback B** | **Earth Search** `sentinel-2-c1-l2a` for S2 (exact CDSE baseline matches in all four LOK windows), with **S1 retained on CDSE** because Earth Search S1 is requester-pays and has no RTC collection. |
+| **Rejected** | **Earth Engine** for core production: its S1 GRD is σ° with SRTM/ASTER (not γ°/GLO-30), 2017–2018 S2 L2A coverage is not yet global, and its quotas restrict throughput rather than enforce a cap. |
+| **Blocker B** | **Unchanged.** No platform supplies a provider-enforced all-in cap; published controls are monthly quotas, throttles, alerts or retrospective billing. The 500-credit ceiling and 20 GB/cell limit stand, and cloud execution stays blocked. |
+| **New preflight** | **Not designed.** The existing Task 13 paired LOK preflight already tests the binding unknowns; a fallback preflight would only be meaningful after a recipe re-freeze, and no preflight can close blocker B. |
+| **Cost evidence** | No monetary estimate is invented; missing prices, EECU/credit-per-cell and egress costs are recorded as unknown in the report. |
+
+Scope, AOIs, years, seasons, unified optical–SAR method, both LOK tiles, grid, compositing,
+G7 tolerances, independent validation, P1–P9 and G1–G10 are unchanged. No imagery was
+downloaded, staged or processed; no authentication test, provider job or credit consumption
+occurred; no national work was performed.
