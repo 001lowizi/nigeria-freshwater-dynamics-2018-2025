@@ -2,12 +2,13 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland
 Freshwater Ecosystems in Nigeria (2018–2025)
-**Tasks:** 9–12 — design approvals, access evidence and outstanding decisions
+**Tasks:** 9–14 — design approvals, access evidence and outstanding decisions
 **Updated:** 2026-12-12
 **Status:** **NOT READY; the controlled pilot is not authorised.** The seven approvals in §2
-stand. The [Task 12 assessment](controlled_pilot_executability_assessment.md) records the
-remaining blockers. The limited access test in §3.0 is historical; Task 12 used public metadata
-and documentation, with no new authentication, asset retrieval, processing or credits.
+stand, with an engineering-only diagnostic approval recorded in §2.1. The
+[blocker register](pre_pilot_blocker_register.md) records the current clip and enforcement
+blockers. The limited access test in §3.0 is historical; Task 14 used public documentation,
+repository inspection and synthetic tests only.
 
 **Companion deliverables:** [pre-pilot gate checklist](pre_pilot_gate_checklist.md) ·
 [pilot AOI proposals](../datasets/pilot_aoi_proposals.md) ·
@@ -71,6 +72,13 @@ new authentication or any national acquisition/processing. G4, V1–V5 and licen
 decisions are not signed by these approvals. **[U/A]** Pin the actual route-comparison input
 and processing parameters, complete outstanding applicable gates and obtain separate explicit
 pilot authorisation under the [gate checklist](pre_pilot_gate_checklist.md).
+
+### 2.1 Task 14 approval — engineering class/change agreement
+
+The researcher approved the [fixed engineering diagnostic](frozen_scoring_implementation_specification.md#3-approved-engineering-only-diagnostic-for-g7)
+for G7 class and four-state change **route-agreement testing only**. The approved configuration
+and G7 tolerances stand. This is not approval for ecological classification, scientific accuracy,
+independent validation, preflight access, or pilot execution. Scientific V3/V4 remain separate.
 
 ---
 
@@ -160,7 +168,7 @@ for the five access states and relocation proposal.
 |---|---|---|---|---|
 | **V1** | Garba dataset use and rights | [Leeds DOI 10.5518/1314](https://doi.org/10.5518/1314) lists CC BY 4.0 unless otherwise stated; southern Nigeria, 2018 only | Regional comparison only. Shared Sentinel inputs; original holdout is not independent probability validation here. | Approve exact assets, class/date crosswalk and comparison only; verify asset exceptions and decide release separately. |
 | **V2** | NIHSA request | Official [request page](https://nihsa.gov.ng/request-data) lists stage/discharge; national inventory, event footprints, format, cost and terms unconfirmed | Seek measured context and independently sourced inundation evidence where fit. Gauges alone do not label pixels. | Approve the [draft scope](reference_dataset_and_licensing_review.md#2-v2--nigeria-hydrological-services-agency-nihsa), sender, acceptable costs and terms before contact. No contact made. |
-| **V3** | Implementation of the unified optical–SAR methodology | Direction explicitly approved (§2). Task 12 finds an AOI-covering dual-pol ascending series in every seasonal window. | [Final technical review](final_technical_methodology_review.md) proposes 20 m EPSG:6933, fixed S1A look, one missing-aware boosted tree model, and explicit abstention and radar-only release criteria. | **Direction only approved.** Accept the bounded recipe and pin a suitable frozen scorer and QC encoding before the full pilot. Approve any later release eligibility based on independent evidence. |
+| **V3** | Implementation of the unified optical–SAR methodology | Direction explicitly approved (§2). Task 12 finds an AOI-covering dual-pol ascending series in every seasonal window. | [Final technical review](final_technical_methodology_review.md) proposes 20 m EPSG:6933, fixed S1A look, one missing-aware boosted tree model, and explicit abstention and radar-only release criteria. | **Scientific direction only approved.** The Task 14 G7 diagnostic (§2.1) addresses engineering class/change agreement. Scientific model/recipe and release eligibility still require separate approval and evidence. |
 | **V4** | Independent probability validation | No probability sample exists; documented historic reference shortfall in the humid-south wet windows. | [Final specification](independent_validation_final_specification.md): area-weighted probability panel, blinded non-Sentinel interpretation, explicit unknown reference and design-based intervals. | Approve frame, precision/allocation budget and reference protocol before a separate accuracy assessment. V4 sampling does not gate the A–C engineering comparison. |
 | **V5** | Ramsar geometry source and terms | Official designation records documented; direct RSIS checks blocked, authoritative Nigerian GIS polygons and reuse terms unverified; PDF coordinates unreliable | Site context; use for stratification only with approved, verified boundaries. No annual truth. | Approve source, vintage, polygon/authority verification, terms and release scope. |
 
@@ -240,18 +248,19 @@ terms for the selected distribution.
 | Section | State |
 |---|---|
 | §1 Preliminary decisions P1–P9 | **Recorded** (as given by the researcher) |
-| §2 Task 10 approvals | **Seven design decisions recorded; G1 approved** |
+| §2 Design approvals | **Seven design decisions recorded; G1 approved.** Task 14 engineering-only G7 approval in §2.1. |
 | §3 Authenticated access | **G2 prior test complete and G3 provisioning signed**; current clipped/compute entitlement and credit guard unverified. Separate permission required for any new check. |
 | G4 storage | **Snapshot recorded; execution-time recheck and sign-off pending** |
 | §4 Validation V1–V5 and method | **Open** (V3 direction approved only) — no contact or downloads |
 | §5 Supporting datasets | **Provider terms documented as above; selections and release decisions open** |
-| Pilot execution | **NOT READY / NOT AUTHORISED** — clipped route/RTC freeze, verified cap controls with G4, and an approved frozen scorer remain open. |
+| Pilot execution | **NOT READY / NOT AUTHORISED** — clipped route/RTC and hard resource controls with G4 remain open; the engineering-only scorer is approved and independently scoped from V3/V4. |
 
 **History:** all earlier decisions in the [decision log](decision_log.md) — readiness audit
 acceptance, all-Nigeria extent, Sentinel primary series with JRC as a separate 2018–2024
 comparison, association-only reporting, and the exclusion of a national archive download —
 remain in force and unaltered. This register adds to them; it changes none of them.
 
-**Review required:** accept the bounded V3 implementation, grant any separately needed access
-or local security change permission, and sign the [execution gate](pre_pilot_gate_checklist.md)
-before explicit pilot authorisation. Review V4 separately before sampling or accuracy claims.
+**Review required:** close the [route and resource-control blockers](pre_pilot_blocker_register.md),
+grant any separately needed access or local security change permission, and sign the
+[execution gate](pre_pilot_gate_checklist.md) before explicit pilot authorisation. Review
+scientific V3 and V4 separately before training, sampling or accuracy claims.

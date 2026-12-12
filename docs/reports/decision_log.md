@@ -2,9 +2,9 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of
 Inland Freshwater Ecosystems in Nigeria (2018–2025)  
-**Initial review:** 2026-12-09. **Current status:** [Task 12](#task-12--final-technical-review-2026-12-12)
-finds the controlled pilot **NOT READY; execution is not authorised**. The seven design
-approvals recorded in Task 11 stand. Earlier entries preserve their state at the time.
+**Initial review:** 2026-12-09. **Current status:** [Task 14](#task-14--engineering-diagnostic-and-preflight-gate-2026-12-12)
+records **NO-GO for requesting paired runtime preflight; execution is not authorised**. The
+seven Task 11 design approvals stand. Earlier entries preserve their state at the time.
 
 ## Decisions already approved
 
@@ -173,3 +173,22 @@ single unified classifier, both LOK tiles, 12 primary cells and replay, clips, c
 
 **Task 12 stop:** public catalogue and documentation review only. No imagery or reference
 data downloaded, no processing or samples, no project authentication and no credits used.
+
+## Task 14 — engineering diagnostic and preflight gate (2026-12-12)
+
+- **Approval:** The researcher approved Task 13's unchanged engineering diagnostic for G7
+  class/change route agreement only. No scientific accuracy or ecological claim is authorised;
+  no preflight or pilot execution approval was given. The ≥98% class and ≥95% change tolerances
+  and all other approved scope and limits stand.
+- **C resolved offline:** [Task 14 report](task_14_implementation_report.md) records verification
+  of the frozen grid, AOI mask, revision pins and handoff hashes, and comparison of the four
+  change codes. Thirty synthetic tests passed. No live G7 results or V3/V4 scientific finding.
+- **A partially resolved:** Bounded route specifications exist; runtime evidence for clipping,
+  common terrain correction/DEM, masks, alignments and immutable LOK source inputs is absent.
+- **B still blocking:** No applicable proof of a provider-enforced 500-credit aggregate ceiling
+  or equivalent all-in maximum. The 20 GB per-cell scratch guard is not provisioned or demonstrated.
+  **NO-GO** until the [blocker register's evidence](pre_pilot_blocker_register.md) for requesting
+  a paired runtime preflight is in place. Execution needs separate authorisation.
+
+No real imagery downloaded, staged or processed. No CDSE/openEO authentication or provider
+jobs initiated; zero credits consumed. No national work.

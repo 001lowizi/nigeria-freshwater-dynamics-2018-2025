@@ -1,8 +1,9 @@
-# Frozen Scoring Implementation Specification — Task 13
+# Frozen Scoring Implementation Specification — Tasks 13–14
 
-**Date:** 2026-12-12. **Status:** Offline scoring interface, encodings and synthetic tests
-implemented. Scientific model, calibration and radar-release evidence are absent. No scoring
-recipe below is approved for a live pilot by this task.
+**Date:** 2026-12-12. **Status:** Offline scoring and agreement verified on synthetic fixtures.
+Task 14 approves the fixed diagnostic for G7 class and change route agreement only; it does
+not authorise runtime preflight or pilot execution. Scientific model, calibration and radar-
+release evidence remain open.
 
 ## 1. Training and runtime inventory
 
@@ -59,9 +60,9 @@ counts, time and domain do not become fit features.
   state is null, or the pair is not comparable, the result is null. Across-route change
   comparison uses only pixels valid in both years **and** both routes on the same season/grid.
 
-## 3. Smallest engineering-only alternative for G7
+## 3. Approved engineering-only diagnostic for G7
 
-**Proposed for separate approval:** call `engineering_water_class` explicitly on both routes'
+**Approved for engineering route-agreement testing only:** call `engineering_water_class` explicitly on both routes'
 aligned feature cubes. For an eligible paired radar observation with valid geometry, return
 binary `water` when the window VV feature is **strictly below −17.0 dB**, else `non_water`.
 Insufficient radar support returns null. This fixed diagnostic cut exercises classification
@@ -75,9 +76,18 @@ label these outputs `engineering_only` and report support, per-class counts and 
 Empty overlap is not estimable. A one-class comparison can be trivial and must be identified;
 do not tune the cut retrospectively. This baseline can test route parity and all encoding paths
 on fixtures. It cannot establish fused accuracy, qualify radar-only release or satisfy a
-scientific classifier requirement. The researcher must explicitly accept it for **engineering
-G7 class/change measurements** or approve a separate effort to obtain labels and freeze a
-real scorer. Neither decision changes the approved unified scientific framework.
+scientific classifier requirement. Obtaining labels and freezing a trained scientific scorer
+remains a separate effort for **V3/V4**. The approval leaves the unified scientific framework
+unchanged.
+
+[`pilot/agreement.py`](../../pilot/agreement.py) takes two decoded row-major route outputs per
+window, a separately pinned `WindowContract` and the handoff payload SHA-256 for each route.
+It verifies the grid, allowed cell ID, AOI/nodata mask, source revisions and manifest, recipe
+and scorer identities before comparison. It returns explicit `engineering_agreement` results
+with common, one-sided, missing and excluded counts. A wrong contract or changed payload fails;
+zero common pixels returns no estimate. Change uses the two primary 2018/2025 windows of one
+AOI and season plus a joint comparability mask. The checks do not prove the backend actually
+used the reported assets; runtime traces and the existing G7 provenance requirement still apply.
 
 ## 4. Reproducibility and tests
 
@@ -100,8 +110,10 @@ python -B -m unittest discover -s tests -v
 
 The [synthetic suite](../../tests/test_pilot_scoring.py) covers fixed order and real zeros, NaN
 masking, support and geometry, release gates, confidence and probability validation, hash
-mismatch and immutability, the engineering cut, all four change codes and missing pairs. **15
-tests passed** in Task 13. Repeatability of actual route cubes and model outputs remains a
-future, authorised measurement. The [XGBoost FAQ](https://xgboost.readthedocs.io/en/stable/faq.html)
+mismatch and immutability, the engineering cut, all four change codes and missing pairs. Task 14's
+[agreement fixtures](../../tests/test_pilot_agreement.py) exercise both route outputs, hard threshold
+boundaries, guard failures and canonical repeats. **30 tests passed** in Task 14 (15 new, 15
+existing). Repeatability of actual route cubes remains a separately authorised measurement.
+The [XGBoost FAQ](https://xgboost.readthedocs.io/en/stable/faq.html)
 and [model IO guide](https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html) were
 consulted on 2026-12-12 for dense missing values and portable model formats.

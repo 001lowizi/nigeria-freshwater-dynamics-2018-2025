@@ -2,18 +2,19 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland
 Freshwater Ecosystems in Nigeria (2018–2025)
-**Tasks:** 9–12 — controlled pilot gate record
+**Tasks:** 9–14 — controlled pilot gate record
 **Updated:** 2026-12-12
-**Status:** **NOT READY; execution not authorised.** See the
-[Task 12 blockers](controlled_pilot_executability_assessment.md#2-blocking-issues) for the
-clip-compatible route freeze, verifiable cap controls and missing frozen scorer.
+**Status:** **NO-GO for requesting paired runtime preflight; execution not authorised.**
+The [blocker register](pre_pilot_blocker_register.md) records remaining clipped-route and hard
+resource-control evidence. The engineering-only G7 class/change diagnostic is approved and
+verified on synthetic fixtures.
 
 **Companion deliverables:** [researcher approval register](researcher_approval_register.md) ·
 [pilot AOI proposals](../datasets/pilot_aoi_proposals.md) ·
 [controlled pilot design](controlled_pilot_design.md) ·
 [Task 8 risk updates](acquisition_stage_risk_updates.md) ·
 [Task 11 infrastructure update](pre_pilot_infrastructure_readiness_update.md) ·
-[Task 12 executability assessment](controlled_pilot_executability_assessment.md)
+[Task 14 implementation report](task_14_implementation_report.md)
 
 **Gate rule:** **G1 is approved** and **G2–G3 were signed on 2026-12-11** for the prior limited
 access test and provisioning. **G4 has a Task 11 storage snapshot; execution-time recheck and
@@ -21,9 +22,9 @@ sign-off remain pending.** G5–G8 apply as set and G9–G10 remain in force. Co
 implementation details against the approved scope, complete applicable rechecks and obtain the
 researcher's **separate explicit execution authorisation**. The
 [seven design approvals](researcher_approval_register.md#2-task-10-approvals-and-pilot-scope)
-stand. V3's bounded recipe, scorer and QC encoding still need approval. Independent V4 sampling
-and other reference/licensing decisions are separate from the engineering pilot unless a
-specific dependency is authorised for its scope.
+stand. Task 14 approves the fixed engineering diagnostic for G7 class/change only; the bounded
+route recipe and actual inputs still need to be frozen. Scientific V3/V4 and other reference
+decisions remain separate. Neither the preflight nor the full pilot is authorised.
 
 ---
 
@@ -91,10 +92,10 @@ around.
 
 | Step | Check | Recorded in |
 |---|---|---|
-| R1 | Re-measure free disk on staging/scratch drive(s) immediately before execution and confirm headroom above the 20 GB/cell ceiling; record/accept G4. | gate record |
-| R2 | **With separate explicit permission**, verify current CDSE clipped-asset entitlement and openEO compute entitlement and balance. Confirm an enforceable guard and initialise the pilot-spend ledger; G2's earlier test cannot be reused as permission. | gate record |
+| R1 | Verify the hard 20 GB per-cell staging/scratch guard, re-measure actual drives and accept G4 before execution. Record measured peak usage during any authorised run. | gate record |
+| R2 | Require [provider enforcement evidence](pilot_resource_enforcement_plan.md#1-what-can-enforce-a-limit) before requesting paired runtime preflight. Verify CDSE entitlement, openEO entitlement and balance only under separate explicit permission; G2's earlier test cannot be reused as permission. | gate record |
 | R3 | Confirm credential presence **without printing values** (e.g. variable *is set* / *is not set*) | gate record |
-| R4 | Freeze the [bounded V3 settings](final_technical_methodology_review.md) plus a runnable scorer, QC masks/encodings, compatible clipped paths, grid/RTC/DEM, IDs and versions. Check both LOK tiles and exact re-use of entry 7 assets and parameters for entry 13. | gate record |
+| R4 | Freeze the bounded route recipe, clipped paths, grid/RTC/DEM, QC masks and actual asset IDs/revisions. Pin the [approved engineering diagnostic](frozen_scoring_implementation_specification.md#3-approved-engineering-only-diagnostic-for-g7) and compare recorded per-route SHA-256 and window metadata. Check both LOK tiles and exact re-use of entry 7 assets and parameters for entry 13. | gate record |
 | R5 | Confirm no `.env` or credential material is **tracked or staged**; check locations/presence without reading values. A move of `docs/literature/.env` to a private outside-repo file needs separate approval. | gate record |
 | R6 | Verify no national or extra temporal scope. Verify 20 GB staged-byte controls and an enforceable 500-credit aggregate bound/forecast including replay, overhead and any approved retries. | gate record |
 
@@ -122,7 +123,8 @@ around.
 | Researcher | G2 access testing approved | 2026-12-11, prior completed test only |
 | Researcher | G3 credentials provisioned locally | 2026-12-11, provisioning verified under G2 |
 | Researcher / executor | G4 execution-time storage recheck and acceptance | Pending |
-| Researcher / executor | Bounded V3, runnable scorer and compatible clipped routes/time and spend controls | Pending |
+| Researcher | Engineering-only G7 class/change diagnostic | Approved in Task 14; no runtime permission |
+| Researcher / executor | Frozen bounded recipe, compatible clipped routes and verified resource guards | Pending |
 | Researcher | G5–G8 ceilings, tolerances and stop conditions acknowledged as binding | |
 | Either | G9–G10 national prohibitions acknowledged | |
 | Researcher | **Explicit authorisation to execute the pilot** (separate decision, required) | **Pending** |

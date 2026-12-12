@@ -1,4 +1,4 @@
-# Pilot Resource Enforcement Plan — Task 13
+# Pilot Resource Enforcement Plan — Tasks 13–14
 
 **Date:** 2026-12-12. **Decision: NOT READY.** No backend guarantee has been established that
 limits total openEO charges for this pilot to **500 credits**. Keep submission disabled. The
@@ -9,8 +9,9 @@ scratch provisioning, job submission or billing operation was performed.
 
 | Control type | Available evidence | Implication for this pilot |
 |---|---|---|
-| Provider account/concurrency controls | CDSE documents a general monthly credit allowance (typically 10,000) and up to two concurrent batch jobs per account in the public guide. The actual account, balance and entitlements were not inspected. | The published allowance and job limit do not enforce **500 credits** or **one active job**. An account balance is not a pilot ceiling. |
-| Provider per-job controls | openEO API 1.2 defines a `budget` field in backend currency and describes possible rejection or partial results. CDSE documents CPU/memory settings, not a verified all-in charge bound for this account. | Do not rely on `budget`, graph estimates, fixed overhead alone, or resource settings. Require provider evidence of what is enforced **before launch**, in credits, across success, timeout, cancellation, failure and provider-side retries. |
+| Provider-enforced pilot ceiling | The public material reviewed in Task 14 establishes no non-overrunning project allowance applicable to this pilot. Organisation administration describes credit distribution; the federation contract describes central usage accounting. | No evidence of a hard aggregate guard. Require an applicable provider confirmation of its enforced scope and settlement terms. |
+| Entitlements and concurrency quotas | CDSE documents a general monthly credit allowance (typically 10,000, resetting monthly) and up to two concurrent batch jobs per account in the public guide. Account, balance and entitlements were not inspected. | The published quota does not enforce this pilot's **500 credits** or **one active job**. A low account balance is not evidence of no overrun, renewal or other bills. |
+| Provider request-level controls | openEO API 1.2 defines `budget` in backend currency and describes possible rejection or partial results. CDSE documents CPU/memory settings without a verified all-in bound for the actual request. | `budget`, job settings and estimates do not establish an aggregate ceiling. Require evidence of applicable enforced bounds across success, timeout, cancellation, failure and provider-side retries. |
 | Client-side controls | A single dispatcher with an exclusive persistent lock and a reserving ledger can deny duplicate or over-budget launches. This is a design; no dispatcher or live ledger is deployed. | Gate every authorised call before submission and disable automatic retries. This cannot cap an accepted job's charges or prevent other clients using a shared identity. |
 | Monitoring and alerts | Usage, job state, cancel acknowledgement and local size telemetry can be observed if separately authorised. | Monitoring detects departures; cancellation may leave charges or a posting delay. Neither protects the hard cap. |
 | Retrospective billing | CDSE documents the billing view and charge components, including a fixed batch startup/storage cost (currently two credits). | Reconcile the invoice/posted amounts with each held reservation, including canceled/error jobs. No estimate or apparent unused balance may substitute for reconciliation. |
@@ -22,6 +23,14 @@ with every other billable action cannot exceed 500. Confirm the evidence applies
 entitlement/backend and covers startup, compute, storage, outputs/transfers if billable, and
 cancellation and delayed charges. If any component is unbounded, neither alternative is met.
 No test job may be launched to discover whether the cap works.
+
+For closure, record provider evidence tying the hard restriction to the participating backend,
+account/project, currency/credit conversion and lifetime of this pilot. Verify denial when an
+admission would exceed the restriction even with simultaneous requests, and that no path can
+charge an unbounded external account. For equivalent per-job ceilings, the admission/hold
+mechanism must serialise every in-scope charge and prevent bypass; creating and starting a job,
+an uncertain submission and a retry cannot receive untracked allowances. A guard that stops
+compute but permits a cancellation or storage tail beyond the ceiling is insufficient.
 
 ## 2. Credit reservation and one active job
 
@@ -50,6 +59,11 @@ to `H` atomically under the lock before sending it; do not double-count it.
   do not change the cap.
 
 ## 3. Peak staging and scratch control
+
+**Inspected in Task 14:** the byte ceiling, workspace design and ledger are documented. The
+repository has no quota provisioning, quota-confined route writer, scratch pre-write guard or
+deployed dispatcher. Synthetic diagnostic tests do not exercise disk capacity. No workload
+peak or new G4 free-space measurement was taken.
 
 **Proposed mechanism, not provisioned:** put all per-cell staged work under a dedicated
 filesystem quota or approved fixed-size scratch volume (e.g. Windows fixed-size VHDX), with
@@ -101,6 +115,9 @@ cells is not the per-cell check.
 
 **Sources (accessed 2026-12-12):** [CDSE openEO overview and concurrency](https://documentation.dataspace.copernicus.eu/APIs/openEO/openEO.html),
 [credit usage and billing](https://documentation.dataspace.copernicus.eu/APIs/openEO/credit_usage.html),
+[CDSE quotas](https://documentation.dataspace.copernicus.eu/Quotas.html),
+[Plaza organisation administration](https://documentation.dataspace.copernicus.eu/Applications/PlazaDetails/ManageOrg.html),
+[federation accounting](https://documentation.dataspace.copernicus.eu/APIs/openEO/federation/backends/contract.html),
 [job configuration](https://documentation.dataspace.copernicus.eu/APIs/openEO/job_config.html),
 [openEO API 1.2](https://api.openeo.org/1.2.0/),
 [GDAL cache configuration](https://gdal.org/en/stable/user/configoptions.html) and

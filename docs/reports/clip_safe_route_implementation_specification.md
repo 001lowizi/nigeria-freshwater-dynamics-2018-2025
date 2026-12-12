@@ -1,4 +1,4 @@
-# Clip-Safe Route Implementation Specification — Task 13
+# Clip-Safe Route Implementation Specification — Tasks 13–14
 
 **Date:** 2026-12-12. **Status:** Proposed implementation; neither route is runtime-qualified.
 No authenticated access, staging, job or imagery processing was performed. The
@@ -50,7 +50,7 @@ No authenticated access, staging, job or imagery processing was performed. The
 |---|---|---|
 | Entitlement and object access | CDSE provides S3 access to unpacked products and an S1 COG-SAFE archive. Earlier limited S2 HEAD entitlement is recorded separately. | Verify entitlement to the pinned S1/S2 assets and auxiliary DEM/orbit objects under a new access authorisation. Use `/vsis3` or a range-backed reader of individual objects. A ZIP/SAFE product download or whole-tile band staging is outside scope. |
 | S1 reads and corrections | Bundled GDAL registers GTiff/COG and SAFE. GRDH is detected ground-range data; COG packaging does not perform RTC. | Resolve required VV/VH objects and calibration, thermal/border noise, geolocation and orbit annotations without a complete local SAFE mirror. Verify that one pinned processor reads only the bounded sensor windows and finite ancillary files, applies noise handling and calibration once, geocodes with the agreed DEM and exports required validity layers. An installed compatible RTC engine was not established; no `gpt` was found on PATH and the inspected SAR packages are absent. |
-| S2 JP2 reads and QA | `JP2OpenJPEG` and `SENTINEL2` drivers register offline. GDAL describes virtual I/O and internal JP2 tile decoding. | Check image and SCL objects separately. Windowed API requests do not prove windowed transfer or bounded decoding. Require valid range responses and bounded bytes/decoder scratch for the actual JP2 layout; mask raw fill and preserve scene offsets and source tile identity. |
+| S2 JP2 reads and QA | `JP2OpenJPEG` and `SENTINEL2` drivers register offline. GDAL documents virtual I/O but warns that JPEG2000 network reads depend on layout. | Check image and SCL objects separately. Windowed API requests do not prove windowed transfer or bounded decoding. Require valid range responses and bounded bytes/decoder scratch for the actual JP2 layout; mask raw fill and preserve scene offsets and source tile identity. |
 | Work space and grid | Python 3.10.11, rasterio 1.4.4 with GDAL 3.10.3, pyproj and Shapely are present. | Pin output transform/mask and resampling kernel; validate stable edges and seam alignment. Direct archives, caches, spill and writes only to the [bounded cell workspace](pilot_resource_enforcement_plan.md#3-peak-staging-and-scratch-control). No assumption that default caches are bounded. |
 
 Before reading a payload, bind a finite **aggregate range-byte limit per object** and finite
@@ -77,8 +77,8 @@ AOI, silently substitute products/DEM, or add a third route.
 ## 4. Small paired preflight — specification only
 
 **Permission first.** Obtain specific approval for authenticated access, any imagery preflight
-and any chargeable operation, separate from Task 13. Establish the resource guards and G4
-headroom before staging, and enforce the 500-credit ceiling before any cloud submission. No
+and any chargeable operation, separate from Task 14's diagnostic approval. Establish the
+resource guards and G4 headroom before staging, and enforce the 500-credit ceiling before any cloud submission. No
 live preflight is authorised. Pin exact inputs, upper bounds and the test decision without
 submitting work merely to see what it costs.
 
@@ -106,6 +106,24 @@ submitting work merely to see what it costs.
    tile loss, invalid pixel alignment/radiometry, incompatible masks, unauthorised scope,
    access failure, credential leakage, or a resource guard that cannot bound the work. No
    scientific scoring, retries or wider fetches to work around a failed test.
+
+## 5. Task 14 static checks and runtime evidence
+
+The repository specifies both routes' geometry, source constraints, masks, clipping and
+RTC/DEM requirements. It does not implement a live reader, bounded RTC processor integration,
+openEO graph runner or output adapter. The [offline comparator](../../pilot/agreement.py)
+verified on synthetic inputs that differing measured extents, transforms, CRS, dimensions,
+AOI masks, nodata or asset revisions cannot pass by agreement between two incorrect outputs.
+
+For a future paired preflight, the adapters must record **observed** CRS, bounds, pixel size,
+affine, dimensions, raw nodata/mask semantics and immutable source IDs/revisions from each
+route. Preserve both LOK tiles, tile-selection evidence and actual intrinsic validity masks;
+record the DEM/version and RTC/mask options. Decode unavailable classes to null while keeping
+the same AOI mask, then record a handoff SHA-256 before comparison against the separately
+pinned grid/mask and asset contract. Copying expected metadata onto an output is not evidence.
+Validated metadata and digests are part of G7; actual clips still require transfer/storage
+traces from local CDSE and evidence of bounded loads and equivalent processing on openEO.
+See the [current readiness decision](pre_pilot_blocker_register.md).
 
 **Sources (accessed 2026-12-12):** [CDSE S3](https://documentation.dataspace.copernicus.eu/APIs/S3.html),
 [CDSE S1 archive](https://dataspace.copernicus.eu/explore-data/data-collections/sentinel-data/sentinel-1),
