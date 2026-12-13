@@ -65,11 +65,20 @@ counts, allocation and scratch paths without recording credential-bearing URLs o
 `pilot/acquisition/download.py` streams HTTPS assets with a cell/aggregate guard, range resume
 and checksum enforcement, but it does **not** perform the bounded per-object reads required by
 this section. OData delivers whole-product ZIPs; CDSE S3 `eodata` exposes unpacked objects but
-requires SigV4 signing and a range-capable reader, neither of which is implemented. Per-band or
-range-backed reads therefore remain an **unverified asset contract**: the first authorised
-catalogue response must show whether STAC advertises per-band S2 assets, and S1 needs a recorded
-full-product staging decision (bounded scratch → clip → delete), an approved signed S3
-object/range reader, or a COG/RTC fallback. See the [Task 16 report](local_cdse_acquisition_pipeline.md#6-download-path-and-the-bounded-access-question).
+requires SigV4 signing and a range-capable reader, neither of which was implemented in Task 16.
+See the [Task 16 report](local_cdse_acquisition_pipeline.md#6-download-path-and-the-bounded-access-question).
+
+**Task 17 addendum (2026-12-13):** `pilot/acquisition/s3.py` now **implements offline** the
+CDSE path-style SigV4 signer, HEAD metadata/revision checks, per-object range planning, a
+bounded reader with `206`/`Content-Range` validation, `If-Match`, short-body retry, byte budget
+and a credential-free provenance trace. It refuses a full-object plan and a `200` full-body
+fallback by default. This closes the *code* gap for signed object/range access; it does **not**
+prove entitlement, actual COG/JP2 block layout, GDAL's issued ranges, RTC/DEM processing or peak
+bytes. The first authorised step is a HEAD and one small range, not a windowed read assumed to
+be bounded. The S1 staging decision now adopts bounded ranges as the required path and rejects a
+whole-product ZIP as a default; see the
+[Task 17 report](bounded_cdse_access_and_storage_controls.md#8-sentinel-1-staging-decision).
+Per-band S2 asset availability remains **Catalogue-verified: no**.
 
 ## 3. openEO route — pinned feature-cube export
 

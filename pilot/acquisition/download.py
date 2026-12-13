@@ -66,10 +66,18 @@ class DownloadRequest:
     def __post_init__(self) -> None:
         if not self.product_id.strip():
             raise ValueError("A product identifier is required.")
-        if not re.match(r"^https?://", self.url):
+        if self.endpoint_kind not in ("odata", "s3"):
+            raise ValueError("Endpoint kind must be 'odata' or 's3'.")
+        if self.endpoint_kind == "s3":
+            if not re.match(r"^(https?|s3)://", self.url):
+                raise ValueError(
+                    "An s3 request needs an https asset, a presigned URL or an "
+                    "s3://bucket/key URI handled by a signing transport."
+                )
+        elif not re.match(r"^https?://", self.url):
             raise ValueError(
-                "The downloader streams HTTPS URLs. Map s3:// objects to an https "
-                "asset or presigned URL before requesting a download."
+                "The OData downloader streams HTTPS URLs. Use endpoint_kind='s3' "
+                "with a signing transport for an s3:// object."
             )
         if self.expected_size is not None and (
             type(self.expected_size) is not int or self.expected_size < 0
@@ -77,8 +85,6 @@ class DownloadRequest:
             raise ValueError("Expected size must be a non-negative integer or null.")
         if self.integrity is not None:
             parse_integrity(self.integrity)
-        if self.endpoint_kind not in ("odata", "s3"):
-            raise ValueError("Endpoint kind must be 'odata' or 's3'.")
         object.__setattr__(self, "destination", Path(self.destination))
 
 
@@ -93,10 +99,13 @@ class DownloadResult:
 
 
 def s3_https_url(bucket: str, key: str, region: str = "eu-central-1") -> str:
-    """Map a bucket/key to a virtual-hosted HTTPS URL.
+    """Map a bucket/key to a generic virtual-hosted HTTPS URL.
 
-    CDSE's ``eodata`` bucket requires SigV4 signing, which is not implemented here.
-    Use a presigned asset URL or an explicitly approved S3 client instead.
+    This is not the CDSE layout. CDSE uses path-style
+    ``https://eodata.dataspace.copernicus.eu/eodata/<key>`` and requires SigV4
+    signing; use :class:`pilot.acquisition.s3.S3Location` and
+    :class:`pilot.acquisition.s3.S3SigningTransport` for that route. This helper
+    remains for the generic HTTPS-asset case and its existing tests.
     """
     if not bucket or not key:
         raise ValueError("Both bucket and key are required.")

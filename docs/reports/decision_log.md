@@ -238,3 +238,28 @@ imagery download, staging, processing, provider job or credit use occurred.
 Scope, AOIs, years, seasons, unified optical–SAR method, both LOK tiles, grid, compositing,
 G7 tolerances, independent validation, P1–P9 and G1–G10 are unchanged. No national work was
 performed.
+
+## Task 17 — bounded S3 access and storage controls (2026-12-13)
+
+Offline engineering and documentation only. The [report](bounded_cdse_access_and_storage_controls.md)
+records the S3 contract in `pilot/acquisition/s3.py`, the staging comparison in
+`pilot/acquisition/staging.py`, the enforcement taxonomy in `pilot/acquisition/enforcement.py`
+and 36 new tests (124 passing). No credential value was read, no S3 token generated, no
+authenticated request sent, no imagery downloaded and no disk quota or volume provisioned.
+
+| Decision | Recorded position |
+|---|---|
+| **S3 access** | Implement CDSE **path-style** access (`https://eodata.dataspace.copernicus.eu/eodata/<key>`), region `default`, service `s3`, SigV4 with `UNSIGNED-PAYLOAD`; temporary access/secret keys are separate from the account password and are redacted in representations. |
+| **Object identity** | Use HEAD `Content-Length`, ETag, `x-amz-checksum-sha256`, `Last-Modified` and optional version ID. ETag is a revision token, not a multipart checksum; the pinned manifest revision remains product/baseline/orbit identity. |
+| **Bounded reads** | Require a per-object byte cap, refuse a complete-object plan by default, require `206`, validate `Content-Range`, refuse a `200` full body, send `If-Match`, retry only a short body, and account retried bytes. |
+| **S1 staging** | **Bounded S3 ranges / COG_SAFE are the required route.** A whole-product OData ZIP is not approved as a default for a small AOI; it is only a separately approved fallback with bounded scratch, clip-before-retain, verified deletion and a within-limit peak estimate. |
+| **RTC and DEM** | The range reader does **not** perform RTC. A qualified local RTC engine and pinned GLO-30 DEM remain mandatory; without them the S1 range route is blocked, not replaced by a ZIP. |
+| **Windows enforcement** | Application guards, ledger, scratch monitor and single-job lock are **not** hard filesystem limits. NTFS per-user quota and fixed-size VHDX are hard candidates; job objects cap memory/processes, not disk bytes. **None is provisioned.** |
+| **Runtime evidence** | The plan measures downloaded bytes, peak scratch, peak process memory, temp growth, per-cell retained bytes, cleanup effectiveness and range-contract compliance. It is documented, **not executed**. |
+| **Readiness** | **Not ready.** The smallest safe sequence after separate authorisation is HEAD → one small range → one annotation → hard-control refusal test → fresh G4 → RTC/DEM qualification → bounded cell pilot. |
+| **Blockers** | A unchanged; **B remains blocking** (no provisioned hard control, no provider all-in cap, no runtime measurement, G4 pending); C unchanged. |
+
+Scope, AOIs, years, seasons, unified optical–SAR method, both LOK tiles, grid, compositing,
+G7 tolerances, independent validation, P1–P9 and G1–G10 are unchanged. No imagery was
+downloaded, staged or processed; no authentication test, provider job or credit consumption
+occurred; no national work was performed.

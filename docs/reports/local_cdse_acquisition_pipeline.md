@@ -200,10 +200,22 @@ neither is implemented here. Therefore:
   scratch, clipped and deleted, or a signed S3 object/range reader is implemented and approved
   (or the fallback COG/RTC route is chosen).
 
-**S3 mapping.** `s3_https_url` maps a bucket/key to a virtual-hosted HTTPS URL. CDSE's `eodata`
-bucket requires SigV4 signing, which is **not implemented**. The downloader therefore accepts
-an `s3` request only when the caller supplies an already-valid HTTPS asset or presigned URL.
-Claiming direct `s3://` support without signing would be wrong.
+**S3 mapping.** `s3_https_url` maps a bucket/key to a generic virtual-hosted HTTPS URL, which is
+not the CDSE layout. Task 17 added the CDSE path-style location and SigV4 signer in
+[`pilot/acquisition/s3.py`](../../pilot/acquisition/s3.py). An `s3://eodata/<key>` request is now
+accepted only for `endpoint_kind="s3"` and must be handled by `S3SigningTransport`; an OData
+request still requires HTTPS. The signed HEAD/range path is **Implemented / Synthetic-tested**
+but has **not** been run against CDSE. See the
+[Task 17 report](bounded_cdse_access_and_storage_controls.md).
+
+**Task 17 addendum (2026-12-13).** The bounded-access question is now implemented offline, not
+resolved at runtime. `s3.py` signs CDSE path-style GET/HEAD requests, parses object metadata,
+plans per-object byte ranges, refuses a complete-object plan by default, validates `206` and
+`Content-Range`, supports `If-Match`, retries a short body, accounts retried bytes and writes a
+credential-free provenance trace. `staging.py` compares OData ZIP, S3 prefix and bounded S3
+ranges against the 20 GB cell limit. The first authorised check is still a HEAD and one small
+range; no signed request was sent. The S1 staging decision in that report is **bounded ranges
+required, whole-product ZIP not approved as a default**.
 
 Evidence: **Implemented / Synthetic-tested**. **Download-verified: no.**
 
@@ -211,8 +223,9 @@ Evidence: **Implemented / Synthetic-tested**. **Download-verified: no.**
 
 ## 7. Test evidence
 
-`python -B -m unittest discover -s tests` → **88 tests pass** (30 existing + **58 new**). All
-new tests are offline and use temporary directories and fake transports.
+`python -B -m unittest discover -s tests` → **88 tests pass** at the Task 16 commit (30 existing
++ **58 new**); Task 17 raises the total to **124**. All new tests are offline and use temporary
+directories and fake transports.
 
 | Area | Cases covered |
 |---|---|
@@ -240,25 +253,29 @@ provider resume behaviour, real product sizes or disk headroom. Those remain run
 | Live checksum values and sizes | ❌ **Catalogue-verified: no** |
 | Credential/token flow exercised | ❌ **Authentication-verified: no** |
 | Real transfer, resume and provider headers | ❌ **Download-verified: no** |
-| Full-product S1 staging decision recorded | ❌ **Open** |
+| Signed S3 HEAD/range path executed | ❌ **Runtime-verified: no** |
+| Full-product S1 staging decision recorded | ✅ **Recorded in Task 17 — bounded ranges required; ZIP not a default** |
+| Provisioned hard storage control | ❌ **Not provisioned** |
 | G4 free-space re-measure and sign-off | ❌ **Pending** |
 | Separate execution authorisation | ❌ **Not given** |
 
 **First-download readiness: not ready.** The local code path is ready to be tested against a
-small authorised catalogue response, but a real download must wait for execution authorisation,
-the S1 staging decision and a fresh G4 measurement.
+small authorised HEAD and range request, but a real download must wait for execution
+authorisation, a provisioned hard storage control, a fresh G4 measurement and RTC/DEM
+qualification. See the [Task 17 readiness recommendation](bounded_cdse_access_and_storage_controls.md#10-first-download-readiness).
 
 ---
 
 ## 9. Blockers and gate impact
 
-- **Blocker A (clip-safe routes):** no change. The downloader supplies bounded local bytes but
-  does not implement clipping, RTC, DEM handling or grid alignment.
+- **Blocker A (clip-safe routes):** no change. Task 17 adds a bounded range *reader*, not
+  clipping, RTC, DEM handling or grid alignment. The local RTC engine and GLO-30 identity remain
+  unqualified.
 - **Blocker B (enforceable resources):** **still blocking.** Task 16 makes the 20 GB cell cap,
   aggregate accounting, single-job admission, retry bound and disk pre-check *local code*, and
-  proves them on synthetic fixtures. It does not provision a filesystem/VHDX quota, does not
-  measure real peak bytes and does not create a provider-enforced all-in cap. Cloud execution
-  remains blocked.
+  proves them on synthetic fixtures. Task 17 adds the control taxonomy and confirms that no
+  NTFS quota, fixed-size VHDX or job object is provisioned. It does not measure real peak bytes
+  and does not create a provider-enforced all-in cap. Cloud execution remains blocked.
 - **Blocker C:** no change.
 - **G4:** unchanged; the Task 11 snapshot still needs an execution-time re-measure.
 - **G5:** the 20 GB ceiling now has executable local guards, but only synthetic evidence.

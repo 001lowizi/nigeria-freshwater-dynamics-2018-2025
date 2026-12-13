@@ -15,7 +15,13 @@ from typing import Iterable, Mapping
 
 CDSE_ENV_NAMES = ("CDSE_USERNAME", "CDSE_PASSWORD", "CDSE_EMAIL")
 CDSE_TOKEN_NAMES = ("CDSE_ACCESS_TOKEN", "CDSE_REFRESH_TOKEN")
-SENSITIVE_NAMES = frozenset(CDSE_ENV_NAMES + CDSE_TOKEN_NAMES)
+CDSE_S3_ENV_NAMES = (
+    "CDSE_S3_ACCESS_KEY",
+    "CDSE_S3_SECRET_KEY",
+    "CDSE_S3_SESSION_TOKEN",
+    "CDSE_S3_EXPIRES_AT",
+)
+SENSITIVE_NAMES = frozenset(CDSE_ENV_NAMES + CDSE_TOKEN_NAMES + CDSE_S3_ENV_NAMES)
 SENSITIVE_HEADERS = frozenset(
     {"authorization", "cookie", "set-cookie", "x-amz-security-token", "x-auth-token"}
 )

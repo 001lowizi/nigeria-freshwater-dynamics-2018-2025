@@ -1,6 +1,7 @@
-# Pilot Resource Enforcement Plan — Tasks 13–14, 16
+# Pilot Resource Enforcement Plan - Tasks 13-14, 16-17
 
-**Date:** 2026-12-12; Task 16 addendum 2026-12-13. **Decision: NOT READY.** No backend
+**Date:** 2026-12-12; Task 16 addendum 2026-12-13; Task 17 addendum 2026-12-13.
+**Decision: NOT READY.** No backend
 guarantee has been established that limits total openEO charges for this pilot to **500
 credits**. Keep submission disabled. The approved **20 GB peak per cell** and workload remain
 binding. No account check, quota change, scratch provisioning, job submission or billing
@@ -94,6 +95,18 @@ checksum before renaming. All of this is **synthetic-tested only**. It is not a 
 quota, does not confine library temporaries outside the cell directory, and has no runtime
 peak-byte or G4 evidence. The provisioned VHDX/quota and pre-write reservation remain
 requirements, not completed controls.
+
+**Task 17 status (2026-12-13): taxonomy recorded, still not provisioned.** The
+[Task 17 report](bounded_cdse_access_and_storage_controls.md#7-windows-storage-enforcement-hard-versus-application)
+separates application accounting (`CellStorageGuard`, `AggregateLedger`, `ScratchMonitor`,
+`SingleJobLock`) from hard controls (NTFS per-user quota, fixed-size VHDX) and process isolation
+(Windows Job Objects). `pilot/acquisition/enforcement.py` records that no hard disk control is
+provisioned and that job objects cap memory/processes, not disk bytes. A dedicated low-privilege
+user with a 20,000,000,000-byte NTFS quota, or a fixed-size VHDX of the same usable size, is a
+candidate hard control; neither was created, mounted, resized or formatted. Before a run, redirect
+`TEMP`/`TMP`, GDAL temporary/cache paths and all cell writes to the bounded volume, then prove
+refusal with a non-cooperating writer and measure actual peak bytes and cleanup. The runtime
+measurement plan is in the [Task 17 report](bounded_cdse_access_and_storage_controls.md#9-runtime-measurement-plan-not-executed).
 
 ## 4. Resource ledger template
 

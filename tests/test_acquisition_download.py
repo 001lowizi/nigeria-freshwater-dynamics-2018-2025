@@ -234,8 +234,40 @@ class DownloadTests(unittest.TestCase):
                 aggregate=ledger,
             )
             self.assertEqual(result.bytes_written, len(PAYLOAD))
+            # An s3:// object is accepted only for an s3 request; the transport
+            # must sign it. The OData path still refuses a non-HTTPS URL.
+            request(cell / "signed.zip", url="s3://eodata/key", endpoint_kind="s3")
             with self.assertRaises(ValueError):
                 request(cell / "x.zip", url="s3://eodata/key")
+
+    def test_signing_transport_downloads_an_s3_uri_with_range_signature(self):
+        from datetime import datetime, timezone
+
+        from pilot.acquisition.s3 import S3Credentials, S3SigningTransport
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cell, guard, ledger = self.make_environment(tmp)
+            inner = FakeTransport([FakeResponse([PAYLOAD])])
+            transport = S3SigningTransport(
+                inner,
+                S3Credentials("AKIDEXAMPLE", "secret"),
+                clock=lambda: datetime(2026, 12, 13, tzinfo=timezone.utc),
+            )
+            result = StreamingDownloader(transport).download(
+                request(
+                    cell / "product.bin",
+                    url="s3://eodata/Sentinel-1/SAR/GRD/x.SAFE/measurement/a.tiff",
+                    endpoint_kind="s3",
+                ),
+                cell_guard=guard,
+                aggregate=ledger,
+            )
+            self.assertEqual(result.bytes_written, len(PAYLOAD))
+            url, headers = inner.calls[0]
+            self.assertTrue(
+                url.startswith("https://eodata.dataspace.copernicus.eu/eodata/")
+            )
+            self.assertIn("authorization", headers)
 
     def test_debug_log_redacts_query_credentials(self):
         with tempfile.TemporaryDirectory() as tmp:

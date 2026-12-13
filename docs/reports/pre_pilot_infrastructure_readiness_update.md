@@ -3,8 +3,9 @@
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland
 Freshwater Ecosystems in Nigeria (2018–2025)
 
-**Review:** Task 11, 2026-12-11 · **Task 15 addendum, 2026-12-12** · **Controlled pilot
-execution not authorised.**
+**Review:** Task 11, 2026-12-11 · **Task 15 addendum, 2026-12-12** · **Task 16 addendum,
+2026-12-13** · **Task 17 addendum, 2026-12-13** · **Controlled pilot execution not
+authorised.**
 
 **Evidence key:** **[V] Verified evidence** · **[I] Interpretation** · **[R] Recommended approach** ·
 **[U] Unresolved limitation** · **[A] Researcher approval required**.
@@ -161,7 +162,28 @@ enforcement. **58 new tests** were added; the suite now has **88 passing tests**
 The §1 G4 snapshot and pending sign-off are unchanged. No authentication test, catalogue
 query, imagery download, processing, provider job or credit use occurred.
 
-## 7. Evidence sources (accessed 2026-12-11; Task 15 addendum 2026-12-12; Task 16 addendum 2026-12-13)
+## 7. Bounded S3 access and storage enforcement — Task 17 addendum (2026-12-13)
+
+**Implemented and synthetic-tested only.** The [Task 17
+report](bounded_cdse_access_and_storage_controls.md) records the CDSE path-style SigV4 signer,
+temporary-credential handling, HEAD metadata/revision checks, per-object range planning, a
+bounded range reader and a credential-free provenance trace in `pilot/acquisition/s3.py`. It
+also records the Sentinel-1 staging comparison and the hard-versus-application storage taxonomy.
+**36 new tests** were added; the suite now has **124 passing tests**.
+
+| Finding | Consequence for readiness |
+|---|---|
+| **[I]** SigV4 signing is implemented offline and checked against the AWS published `GET /` vector; `S3SigningTransport` accepts `s3://` only for `endpoint_kind="s3"`. | The code gap is closed, but **no signed request has been sent**; entitlement, key validity and object keys remain **Runtime-verified: no**. |
+| **[I]** `S3RangeReader` requires `206`, validates `Content-Range`, refuses a `200` full body, supports `If-Match` and short-body resume, and accounts retried bytes. | A bounded read can now be attempted safely; the first authorised check is a HEAD and one small range, not a whole-product fallback. |
+| **[I]** Peak-scratch estimation compares OData ZIP, S3 prefix and S3 ranges; bounded ranges are the required S1 route and a whole-product ZIP is only a separately approved fallback. | The S1 staging decision is recorded; the range route still needs COG_SAFE availability and a local RTC engine/DEM. |
+| **[I]** `pilot/acquisition/enforcement.py` classifies NTFS quota, fixed-size VHDX and job objects and reports no provisioned hard disk control. | **Blocker B remains blocking**: application guards and job objects do not bound disk bytes; G4 is still pending. |
+| **[U]** Product sizes, checksums, COG block layouts and actual GDAL byte usage are unverified. | Replace the illustrative staging assumptions with HEAD/catalogue values before any estimate is evidence. |
+
+The §1 G4 snapshot and pending sign-off are unchanged. No credential value was read, no S3
+token was generated, no socket was opened, and no quota, VHDX, mount point or disk setting was
+created or modified.
+
+## 8. Evidence sources (accessed 2026-12-11; Task 15 addendum 2026-12-12; Task 16 addendum 2026-12-13; Task 17 addendum 2026-12-13)
 
 - Local Windows read-only storage, presence and Git index/ignore checks (§§1–2).
 - Project: [approval register — prior G2 evidence](researcher_approval_register.md#30-access-test-results-2026-12-11),
@@ -177,3 +199,8 @@ query, imagery download, processing, provider job or credit use occurred.
   Earth Search) plus local OS/cgroup/Slurm and cloud-budget sources.
 - Task 16 addendum (2026-12-13): [local CDSE acquisition pipeline](local_cdse_acquisition_pipeline.md),
   `pilot/acquisition/` and `tests/test_acquisition_*.py` (offline fixtures only).
+- Task 17 addendum (2026-12-13): [bounded CDSE access and storage controls](bounded_cdse_access_and_storage_controls.md),
+  `pilot/acquisition/{s3,staging,enforcement}.py` and their offline tests; CDSE
+  [S3 access](https://documentation.dataspace.copernicus.eu/APIs/S3.html),
+  [quotas](https://documentation.dataspace.copernicus.eu/Quotas.html), AWS SigV4 request-signing
+  documentation and Microsoft NTFS-quota/VHDX/job-object documentation cited there.

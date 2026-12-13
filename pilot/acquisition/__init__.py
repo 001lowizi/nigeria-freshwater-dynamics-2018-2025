@@ -46,11 +46,27 @@ from pilot.acquisition.resources import (
     SingleJobLock,
     StorageLimitExceeded,
 )
+from pilot.acquisition.s3 import (
+    ByteRange,
+    RangePlan,
+    S3Credentials,
+    S3Location,
+    S3ObjectMetadata,
+    S3RangeReader,
+    S3SigningTransport,
+    plan_ranges,
+)
+from pilot.acquisition.staging import (
+    StagingAssumptions,
+    StagingDecision,
+    recommend_sentinel1,
+)
 from pilot.acquisition.workload import CELLS, WORKLOAD, WorkloadCell, get_cell
 
 __all__ = [
     "AcquisitionEntry",
     "AggregateLedger",
+    "ByteRange",
     "CELLS",
     "CatalogueError",
     "CellStorageGuard",
@@ -59,8 +75,16 @@ __all__ = [
     "ManifestMismatchError",
     "ProductRecord",
     "ProductRevisionConflict",
+    "RangePlan",
     "Redactor",
+    "S3Credentials",
+    "S3Location",
+    "S3ObjectMetadata",
+    "S3RangeReader",
+    "S3SigningTransport",
     "SingleJobLock",
+    "StagingAssumptions",
+    "StagingDecision",
     "StorageLimitExceeded",
     "WORKLOAD",
     "WorkloadCell",
@@ -75,8 +99,10 @@ __all__ = [
     "odata_products_url",
     "parse_odata_entry",
     "parse_stac_item",
+    "plan_ranges",
     "presence_report",
     "read_manifest",
+    "recommend_sentinel1",
     "records_for_cell",
     "replay_entries_consistent",
     "stac_search_body",
