@@ -1,9 +1,10 @@
-# Pilot Resource Enforcement Plan — Tasks 13–14
+# Pilot Resource Enforcement Plan — Tasks 13–14, 16
 
-**Date:** 2026-12-12. **Decision: NOT READY.** No backend guarantee has been established that
-limits total openEO charges for this pilot to **500 credits**. Keep submission disabled. The
-approved **20 GB peak per cell** and workload remain binding. No account check, quota change,
-scratch provisioning, job submission or billing operation was performed.
+**Date:** 2026-12-12; Task 16 addendum 2026-12-13. **Decision: NOT READY.** No backend
+guarantee has been established that limits total openEO charges for this pilot to **500
+credits**. Keep submission disabled. The approved **20 GB peak per cell** and workload remain
+binding. No account check, quota change, scratch provisioning, job submission or billing
+operation was performed.
 
 ## 1. What can enforce a limit
 
@@ -82,6 +83,17 @@ If a library can create uncontrolled temporaries, cannot be confined, or would e
 quota, stop before using it. Monitor peak size for evidence, not enforcement. Validate refusal
 of an over-reservation and an attempted spill using a small disposable quota with non-research
 fixtures before any authorised run. A configured disk or polling alone does not certify G5.
+
+**Task 16 status (2026-12-13): partially mechanised, not provisioned.** The
+[local acquisition report](local_cdse_acquisition_pipeline.md) records an executable package
+that enforces the per-cell cap (`CellStorageGuard`), persists aggregate accounting
+(`AggregateLedger`, `13 × 20,000,000,000` bytes), refuses a second job (`SingleJobLock`,
+including from another OS process), bounds retries (`RetryPolicy`), checks disk before the
+transport opens (`check_disk_space`), resumes partials with `Range`, and verifies size and
+checksum before renaming. All of this is **synthetic-tested only**. It is not a filesystem
+quota, does not confine library temporaries outside the cell directory, and has no runtime
+peak-byte or G4 evidence. The provisioned VHDX/quota and pre-write reservation remain
+requirements, not completed controls.
 
 ## 4. Resource ledger template
 

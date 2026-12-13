@@ -1,2 +1,6 @@
 # Credentials must never be committed (Task 9 credential-handling rules).
 .env
+
+# Python bytecode and test caches are generated, never committed.
+__pycache__/
+*.py[cod]

@@ -2,19 +2,21 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of Inland
 Freshwater Ecosystems in Nigeria (2018–2025)
-**Tasks:** 9–14 — controlled pilot gate record
-**Updated:** 2026-12-12
+**Tasks:** 9–16 — controlled pilot gate record
+**Updated:** 2026-12-13
 **Status:** **NO-GO for requesting paired runtime preflight; execution not authorised.**
 The [blocker register](pre_pilot_blocker_register.md) records remaining clipped-route and hard
 resource-control evidence. The engineering-only G7 class/change diagnostic is approved and
-verified on synthetic fixtures.
+verified on synthetic fixtures. Task 16 adds a synthetic-tested local acquisition path but no
+execution evidence.
 
 **Companion deliverables:** [researcher approval register](researcher_approval_register.md) ·
 [pilot AOI proposals](../datasets/pilot_aoi_proposals.md) ·
 [controlled pilot design](controlled_pilot_design.md) ·
 [Task 8 risk updates](acquisition_stage_risk_updates.md) ·
 [Task 11 infrastructure update](pre_pilot_infrastructure_readiness_update.md) ·
-[Task 14 implementation report](task_14_implementation_report.md)
+[Task 14 implementation report](task_14_implementation_report.md) ·
+[Task 16 local acquisition pipeline](local_cdse_acquisition_pipeline.md)
 
 **Gate rule:** **G1 is approved** and **G2–G3 were signed on 2026-12-11** for the prior limited
 access test and provisioning. **G4 has a Task 11 storage snapshot; execution-time recheck and
@@ -35,8 +37,8 @@ decisions remain separate. Neither the preflight nor the full pilot is authorise
 | **G1** | **Researcher approval of final AOI geometries** | ✅ **APPROVED** | Exact 10 km × 10 km [OBU, LOK and NGU polygons](../datasets/pilot_aoi_proposals.md) with approved site names and national containment. State-attribution limitation retained. [Manifest](../datasets/pilot_workload_manifest_proposal.md) includes both LOK tiles with AOI-level deduplication and provenance. | Researcher, recorded 2026-12-11 |
 | **G2** | **Researcher approval of access testing** | ✅ **SIGNED (limited scope)** | Approved by the researcher 2026-12-11 ("try and see if it goes through"). Scope: **one credential/access test only** — not the pilot, not downloads, not processing. Results recorded in [approval register §3.0](researcher_approval_register.md): CDSE token **200**, asset entitlement **200 with token / 401 without**, openEO OIDC device login **`AUTH_OK`** + authenticated job list `count=0` (zero credits consumed) | Researcher, 2026-12-11 |
 | **G3** | **Account credentials provisioned locally** | ✅ **SIGNED (provisioning)** | Presence rechecked in Task 11: `docs/literature/.env` is **inside** the working tree, ignored and untracked; workspace `.env` and the openEO refresh-token cache are **outside**. [Relocation proposal and access states](pre_pilot_infrastructure_readiness_update.md#2-credentials-and-token-storage-presence-only); no move or new authentication. | Researcher (provisioning) — verified under G2 |
-| **G4** | **Current free disk measurement** | ⬜ **PENDING SIGN-OFF** | [Task 11 snapshot](pre_pilot_infrastructure_readiness_update.md#1-g4--current-storage-snapshot): **138.47 GB (128.96 GiB)** free on `C:\` at **2026-12-11 23:43:19 UTC+01:00**. Re-measure target and scratch drive(s) immediately before execution and confirm 20 GB/cell plus operating headroom. | Executor (record) and researcher (acceptance) pending |
-| **G5** | **20 GB per-cell storage ceiling** | ✅ **SET** | AOI-clipped strategy approved (P6); **no full-scene staging.** 20 GB is a maximum, and approaching it is a finding. Record staged data, scratch, retained outputs and retries. | Researcher (already given) |
+| **G4** | **Current free disk measurement** | ⬜ **PENDING SIGN-OFF** | [Task 11 snapshot](pre_pilot_infrastructure_readiness_update.md#1-g4--current-storage-snapshot): **138.47 GB (128.96 GiB)** free on `C:\` at **2026-12-11 23:43:19 UTC+01:00**. Task 16 added a pre-write disk check but took **no new measurement**. Re-measure target and scratch drive(s) immediately before execution and confirm 20 GB/cell plus operating headroom. | Executor (record) and researcher (acceptance) pending |
+| **G5** | **20 GB per-cell storage ceiling** | ✅ **SET — guards synthetic-tested** | AOI-clipped strategy approved (P6); **no full-scene staging.** 20 GB is a maximum, and approaching it is a finding. Task 16 implements a `20,000,000,000`-byte cell guard and `ScratchMonitor`, proven with temporary fixtures but **not provisioned as a filesystem quota**. Record staged data, scratch, retained outputs and retries. | Researcher (already given); runtime evidence pending |
 | **G6** | **500-credit total pilot ceiling** | ✅ **SET** | Approved in principle (P7). **Hard aggregate limit for the entire pilot — not per cell, not per route.** No automatic top-up; no additional expenditure without a new explicit approval | Researcher (already given) |
 | **G7** | **QC tolerances frozen** | ✅ **FROZEN** | [Controlled pilot design §5](controlled_pilot_design.md): observation-inventory parity = 0 difference; valid-mask agreement ≥99 %; median absolute index difference ≤0.02 and ≥95 % within ±0.05; class agreement ≥98 %; change agreement ≥95 %; determinism; 100 % provenance. The usable-observation floor remains report-only. Binding; do not relax after results are seen. | Researcher (already given) |
 | **G8** | **Stop conditions documented** | ✅ **DOCUMENTED** | Use §3 below: cap forecast/reach, coverage or unexpected support gap, QC or access failure, exposure, or scope violation. | Researcher (acknowledged at sign-off) |
@@ -92,7 +94,7 @@ around.
 
 | Step | Check | Recorded in |
 |---|---|---|
-| R1 | Verify the hard 20 GB per-cell staging/scratch guard, re-measure actual drives and accept G4 before execution. Record measured peak usage during any authorised run. | gate record |
+| R1 | Verify the hard 20 GB per-cell staging/scratch guard, re-measure actual drives and accept G4 before execution. Record measured peak usage during any authorised run. Task 16 provides synthetic guard tests only; the provisioned quota/VHDX check remains open. | gate record |
 | R2 | Require [provider enforcement evidence](pilot_resource_enforcement_plan.md#1-what-can-enforce-a-limit) before requesting paired runtime preflight. Verify CDSE entitlement, openEO entitlement and balance only under separate explicit permission; G2's earlier test cannot be reused as permission. | gate record |
 | R3 | Confirm credential presence **without printing values** (e.g. variable *is set* / *is not set*) | gate record |
 | R4 | Freeze the bounded route recipe, clipped paths, grid/RTC/DEM, QC masks and actual asset IDs/revisions. Pin the [approved engineering diagnostic](frozen_scoring_implementation_specification.md#3-approved-engineering-only-diagnostic-for-g7) and compare recorded per-route SHA-256 and window metadata. Check both LOK tiles and exact re-use of entry 7 assets and parameters for entry 13. | gate record |

@@ -2,9 +2,10 @@
 
 **Project:** Spatiotemporal Dynamics, Classification and Environmental Pressures of
 Inland Freshwater Ecosystems in Nigeria (2018–2025)  
-**Initial review:** 2026-12-09. **Current status:** [Task 15](#task-15--alternative-platform-assessment-2026-12-12)
+**Initial review:** 2026-12-09. **Current status:** [Task 16](#task-16--local-cdse-acquisition-pipeline-2026-12-13)
+implements and synthetic-tests the offline local acquisition pipeline; [Task 15](#task-15--alternative-platform-assessment-2026-12-12)
 records the alternative-platform assessment; [Task 14](#task-14--engineering-diagnostic-and-preflight-gate-2026-12-12)
-records the engineering diagnostic approval. Both keep the **NO-GO for requesting paired runtime
+records the engineering diagnostic approval. All keep the **NO-GO for requesting paired runtime
 preflight; execution is not authorised**. The seven Task 11 design approvals stand. Earlier
 entries preserve their state at the time.
 
@@ -216,3 +217,24 @@ Scope, AOIs, years, seasons, unified optical–SAR method, both LOK tiles, grid,
 G7 tolerances, independent validation, P1–P9 and G1–G10 are unchanged. No imagery was
 downloaded, staged or processed; no authentication test, provider job or credit consumption
 occurred; no national work was performed.
+
+## Task 16 — local CDSE acquisition pipeline (2026-12-13)
+
+Offline engineering only. The [report](local_cdse_acquisition_pipeline.md) records the package
+in `pilot/acquisition/` and 58 new tests (88 passing). No authentication test, catalogue query,
+imagery download, staging, processing, provider job or credit use occurred.
+
+| Decision | Recorded position |
+|---|---|
+| **Package structure** | Separate `workload`, `auth`, `catalog`, `manifest`, `resources` and `download` modules, importable without network access. |
+| **Discovery contract** | Approved AOIs, both LOK tiles, inclusive 1 Jan–31 Mar / 1 Jul–31 Oct windows and 2018/2025 only; STAC and OData request builders are tested offline. Live field names remain **Catalogue-verified: no**. |
+| **Manifest identity** | Pin exact product ID, baseline/revision, date, tile/orbit, size, endpoint, integrity and status. Version is SHA-256 over identity fields only. Missing, changed or extra products are reported; a changed revision is never adopted silently. |
+| **Local controls** | 20,000,000,000 bytes per cell; 260,000,000,000-byte derived aggregate; one OS-level job lock; bounded retries; pre-write disk check; partial resume; checksum enforcement. **Synthetic-tested only**, not provisioned as a filesystem quota. |
+| **Bounded access** | The downloader streams bytes, not products in memory. OData delivers whole-product ZIPs; S3 `eodata` exposes unpacked objects but needs SigV4 and a range reader, neither implemented. A **full-product S1 staging decision remains open**: bounded scratch → clip → delete, an approved signed S3 object/range reader, or a COG/RTC fallback. |
+| **S3** | `eodata` requires SigV4, which is not implemented. Only supplied HTTPS/presigned assets are accepted; direct `s3://` support is not claimed. |
+| **Blockers** | A unchanged; **B remains blocking** (no provider hard cap, no provisioned quota, no runtime measurement, G4 pending); C unchanged. |
+| **Execution** | Not authorised. No preflight request, download or pilot action follows from Task 16. |
+
+Scope, AOIs, years, seasons, unified optical–SAR method, both LOK tiles, grid, compositing,
+G7 tolerances, independent validation, P1–P9 and G1–G10 are unchanged. No national work was
+performed.

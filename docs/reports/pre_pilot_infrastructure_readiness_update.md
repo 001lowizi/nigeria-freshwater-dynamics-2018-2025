@@ -141,7 +141,27 @@ already tests the binding unknowns; a fallback preflight would be meaningful onl
 recipe re-freeze, and no preflight would close blocker B. The §1 G4 snapshot and its pending
 sign-off are unchanged; this addendum does not authorise execution and consumed no credits.
 
-## 6. Evidence sources (accessed 2026-12-11; Task 15 addendum 2026-12-12)
+## 6. Local acquisition pipeline — Task 16 addendum (2026-12-13)
+
+**Implemented and synthetic-tested only.** The [local CDSE acquisition
+report](local_cdse_acquisition_pipeline.md) records the offline package in
+`pilot/acquisition/`: approved workload constants, STAC/OData request builders and parsers,
+a versioned manifest with revision pinning, the 20 GB cell guard, aggregate ledger, single-job
+lock, retry budget, disk pre-check and a streaming downloader with range resume and checksum
+enforcement. **58 new tests** were added; the suite now has **88 passing tests**.
+
+| Finding | Consequence for readiness |
+|---|---|
+| **[I]** The approved AOIs, tile lists, inclusive windows and 13 cells are encoded and enforced by validation; `PILOT-LOK-2018-DRY` etc. cannot be replaced by another footprint or date. | Discovery and manifest are reproducible offline; no live search was run. |
+| **[I]** The 20 GB cell cap, aggregate ledger, one-job lock and retry limit are executable controls, proven with temporary fixtures and a second OS process. | Blocker B has local code evidence, but **no provisioned filesystem quota and no runtime measurement**; it remains blocking. |
+| **[I]** OData transfers whole-product ZIPs; CDSE S3 `eodata` exposes unpacked objects but needs SigV4 and a range reader, neither implemented. | A **full-product S1 staging decision** is still required: bounded scratch → clip → delete, an approved signed S3 object/range reader, or a COG/RTC fallback route. |
+| **[I]** `eodata` S3 requires SigV4, which is not implemented. | Direct `s3://` download is not claimed; only a supplied HTTPS/presigned asset is accepted. |
+| **[U]** Live catalogue field names, asset names, sizes and checksum availability are unverified. | First authorised catalogue response must confirm them before a manifest is pinned. |
+
+The §1 G4 snapshot and pending sign-off are unchanged. No authentication test, catalogue
+query, imagery download, processing, provider job or credit use occurred.
+
+## 7. Evidence sources (accessed 2026-12-11; Task 15 addendum 2026-12-12; Task 16 addendum 2026-12-13)
 
 - Local Windows read-only storage, presence and Git index/ignore checks (§§1–2).
 - Project: [approval register — prior G2 evidence](researcher_approval_register.md#30-access-test-results-2026-12-11),
@@ -155,3 +175,5 @@ sign-off are unchanged; this addendum does not authorise execution and consumed 
 - Task 15 addendum (accessed 2026-12-12): [alternative platform assessment](alternative_platform_assessment.md)
   and its cited provider documentation (Earth Engine, CDSE quotas/openEO, Planetary Computer,
   Earth Search) plus local OS/cgroup/Slurm and cloud-budget sources.
+- Task 16 addendum (2026-12-13): [local CDSE acquisition pipeline](local_cdse_acquisition_pipeline.md),
+  `pilot/acquisition/` and `tests/test_acquisition_*.py` (offline fixtures only).

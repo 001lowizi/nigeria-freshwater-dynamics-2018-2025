@@ -1,1 +1,1 @@
-"""Offline scoring components for the controlled pilot."""
+"""Offline components for the controlled pilot."""

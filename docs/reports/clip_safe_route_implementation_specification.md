@@ -61,6 +61,16 @@ Disable unbounded read-ahead, per-file VSI caches and implicit retries. Pin memo
 GDAL block/cache and JP2/RTC buffers, cap open files and use one window at a time. Trace byte
 counts, allocation and scratch paths without recording credential-bearing URLs or headers.
 
+**Task 16 acquisition addendum (2026-12-13):** the implemented local downloader in
+`pilot/acquisition/download.py` streams HTTPS assets with a cell/aggregate guard, range resume
+and checksum enforcement, but it does **not** perform the bounded per-object reads required by
+this section. OData delivers whole-product ZIPs; CDSE S3 `eodata` exposes unpacked objects but
+requires SigV4 signing and a range-capable reader, neither of which is implemented. Per-band or
+range-backed reads therefore remain an **unverified asset contract**: the first authorised
+catalogue response must show whether STAC advertises per-band S2 assets, and S1 needs a recorded
+full-product staging decision (bounded scratch → clip → delete), an approved signed S3
+object/range reader, or a COG/RTC fallback. See the [Task 16 report](local_cdse_acquisition_pipeline.md#6-download-path-and-the-bounded-access-question).
+
 ## 3. openEO route — pinned feature-cube export
 
 | Component | Documented support | Actual CDSE setup still to verify |
