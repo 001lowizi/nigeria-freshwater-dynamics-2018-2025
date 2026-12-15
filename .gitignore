@@ -4,3 +4,7 @@
 # Python bytecode and test caches are generated, never committed.
 __pycache__/
 *.py[cod]
+
+# Acquired subsets, staged imagery and ledgers are data, never source: raw
+# or AOI-clipped imagery must not enter history (Task 20 storage rules).
+data/

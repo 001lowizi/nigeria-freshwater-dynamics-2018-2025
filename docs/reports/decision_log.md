@@ -263,3 +263,31 @@ Scope, AOIs, years, seasons, unified optical–SAR method, both LOK tiles, grid,
 G7 tolerances, independent validation, P1–P9 and G1–G10 are unchanged. No imagery was
 downloaded, staged or processed; no authentication test, provider job or credit consumption
 occurred; no national work was performed.
+
+## Task 20 ? first pilot cell: live acquisition and unified processing (2026-12-15)
+
+Live authenticated CDSE S3 acquisition of `PILOT-OBU-2018-DRY` and the approved
+clip-safe processing route. The [report](task20_pilot_cell_acquisition_and_processing.md)
+records 20 objects (107,678,171 bytes read, 107,556,047 bytes staged), six feature
+rasters (24,302,284 bytes) and 67 new tests (203 passing). No credential value was
+printed or committed; no openEO job or credit was used; no second cell or national
+work was performed.
+
+| Decision | Recorded position |
+|---|---|
+| **Live access** | CDSE S3 **is** reachable: a signed `HEAD` returned 200 before acquisition and the server is the authority on key validity; a 401/403 would have stopped the run. Credentials stay in the local `.env` and are recorded by variable name only. |
+| **Exact assets** | Both products pinned from the Task 19 index were proven to exist on S3: `S2B_MSIL2A_20180125T094249_N0500_R036_T32NMM` (2018-01-25) and `S1A_IW_GRDH_1SDV_20180212T174508_..._FC68_COG` (2018-02-12, ascending, R030, VV+VH). Catalogue metadata alone never proved existence; live `Content-Length` matched every pinned size. |
+| **Bounded reads** | 107,678,171 of the 4,000,000,000-byte transfer budget (2.69 %); imagery objects read at 1.5?23.6 %. Tile-granular subsets only; no full scene, no whole-product ZIP retained. |
+| **Transport** | The provider truncates long single streams at unobserved offsets, so range reads are chunked (256 KiB) with prefix resume and a bounded retry budget. Recorded as a provider behaviour, not a silent acceptance of short reads. |
+| **Integrity** | Stated sizes verified against live `Content-Length`; `ETag` recorded as an **opaque provider identity** with `etag_is_multipart: true` (multipart digests are not MD5); SHA-256 computed locally over each retained subset and re-verified before processing. |
+| **Geolocation** | Sentinel-2 windows from the granule GML `asoc` box (JP2 `asoc` and `startPoint` rewritten for the retained block); Sentinel-1 windows from a **bilinear inversion of the 21?10 tiepoint lattice** ? the previous global affine curved by 11 px and would have clipped the AOI's east edge. Live residual 4.05 ? 10??? px. |
+| **Recipe** | DN ? SR applied exactly once with `QUANTIFICATION_VALUE` and `BOA_ADD_OFFSET` decoded from the pinned MTD through the product's own `band_id ? physicalBand` map; SCL 0/1/3/7?11 rejected and class 2 flagged **before** resampling; nearest for the categorical layer; valid-pixel weighted aggregation with a 0.80 joint support floor; NDWI/MNDWI/NDVI on the joint mask with a denominator guard. |
+| **Sentinel-1 radiometry** | ?0 = (DN / ?0-LUT)? (SNAP amplitude branch, constant 1.0), bilinear in original product coordinates, then dB. **Thermal noise not subtracted** and **RTC/gamma0 not executed** (no RTC engine, no DEM): recorded as limitations, never worked around. |
+| **Validation** | Engineering QC only: 20/20 input hashes, 100 % provenance completeness, `GridSpec` contract, joint valid 0.999908 of the AOI. **Scientific validation not performed** ? one cell, one scene, one look; the G7 usable-observation floor is a **report-only flag**, not a pass/fail. |
+| **Storage** | Cell 131,858,331 of 20,000,000,000 bytes (0.66 %); aggregate 131,858,331 of 260,000,000,000 (0.05 %). Every output byte is charged to the guard and ledger before promotion. **No hard filesystem cap exists on this host** ? the fixed-volume option was abandoned by user decision to avoid repeated elevation prompts; this is a documented limitation, not a bypass. |
+| **Blockers** | A unchanged; **B remains blocking** (no provisioned hard control, no provider all-in cap); C unchanged. The RTC/DEM gap is a new *methodology* gap for this cell and is on the next-step list, not silently closed. |
+| **Next step** | Qualify an RTC engine + pinned GLO-30 DEM, acquire the remaining OBU 2018 dry-season observations to reach the floor of 3, implement the paired openEO route and run the G7 comparison ? in that order, then classification, then the next of the 13 cells. |
+
+Scope, AOIs, years, seasons, unified optical?SAR method, both LOK tiles, grid,
+compositing, G7 tolerances, independent validation, P1?P9 and G1?G10 are unchanged.
+No national work was performed.
