@@ -2,8 +2,11 @@
 
 **Scope:** Local assets previously inventoried for possible reuse in the all-Nigeria
 2018–2025 study. Paths in the table are relative to `flood cross river/data/` in
-the sibling project. Numbered source notes below distinguish the current copies
-from the older, larger sibling inventory. Bounds are in longitude/latitude
+the sibling project, except rows added for the pilot cells (Task 21 onward),
+whose paths are relative to this repository (`data/` is gitignored; the
+committed processing manifests carry the hashes). Numbered source notes below
+distinguish the current copies from the older, larger sibling inventory. Bounds
+are in longitude/latitude
 (west, south, east, north) unless otherwise stated. “Candidate” means eligible
 for the stated role after the checks below; it is not a national data clearance.
 
@@ -26,6 +29,7 @@ for the stated role after the checks below; it is not a national data clearance.
 | `raw/admin/grid3_operational_wards_v4_makurdi.geojson` | CIESIN/GRID3, national **v4.0** FeatureServer extract; provider says Benue retains **v1.0** geometry [6] | Makurdi LGA, Benue State only; 11 operational wards. The administrative layer is operational, not gazetted | 2026 v4.0 delivery, using legacy ward geometry of unconfirmed observation date | Vector polygons; no fixed pixel size | WGS 84, EPSG:4326 | CC BY-SA 4.0; credit CIESIN/GRID3 and mark changes | **No.** Makurdi pilot context only. |
 | `raw/groundwater/Water_points_in_Nigeria_-5607678253567755189.geojson`, `Water_points_in_Nigeria_-8965908392333722789.gpkg` and `Water_points_in_Nigeria_-8754067715923038833.csv` | eHealth Africa and Proxy Logics via GRID3 *Water Points in Nigeria*, September 2020 release; no separate version number stated. GPKG layer name and vector footprint match the provider layer metadata [7] | Provider labels coverage incomplete for Nigeria. GeoJSON/GPKG bounds approximately [2.708, 4.330, 11.825, 11.177]; each has 28,967 features. Confirm the CSV duplicates the vector export | 2020 release; collection/survey dates unverified. CSV `timestamp` needs interpretation before use | Point inventory; no grid resolution; positional accuracy unverified | Vectors EPSG:4326; CSV has `x`/`y` but no embedded CRS, so verify against the vector export | GRID3 item grants use, copying, redistribution and adaptation with clear attribution | **No as a complete national layer.** Local/supplementary inventory; absence of a point is not evidence of absence. |
 | `raw/landcover/LCFM_LCM-10_V100_2020_N06E006_MAP.tif` | European Commission JRC/CLMS global 10 m Land Cover Map (VITO processor), **V100**, via WEkEO HDA [8] | One 3° tile [6, 6, 9, 9] | 2020 map | 0.00008333° (nominal 10 m) | WGS 84, EPSG:4326 | CLMS data policy, linked by the CDSE collection; cite CLMS and confirm terms for the local release | **No.** One regional comparison tile for 2020, distinct from ESA WorldCover and from independent reference labels. |
+| `data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM.tif` and its prepared copy `..._DEM_20m_6933_ellipsoidal.tif` (gitignored; sizes and SHA-256 in the Task 21 manifest) | Copernicus DEM GLO-30 COG from the public Copernicus DEM bucket, tile **`N06E008`**, **2021 release** — the approved `2024_1` release is not anonymously obtainable for this AOI, recorded as a documented deviation in `task21_PILOT-OBU-2018-DRY_processing.json` [9] | 1° tile [7.9999, 6.0001, 8.9999, 7.0001]; covers the OBU pilot AOI only | Static surface model (not an annual observation) | 1 arc second (nominal 30 m) source; prepared copy resampled in a single bilinear step onto the frozen 20 m EPSG:6933 pilot lattice | Source WGS 84, EPSG:4326, EGM2008 orthometric heights converted to ellipsoidal (+21.1 to +22.1 m, PROJ `us_nga_egm08_25.tif`); prepared copy EPSG:6933 | Copernicus DEM licence, free for general public with attribution; cite `https://doi.org/10.5270/ESA-c5d3d65` | **No for national use.** Single 1° tile for the OBU 2018 dry pilot cell only; full provenance (URL, ETag, size, SHA-256, NoData, vertical grid, licence) in the Task 21 manifest. |
 
 **ERA5-Land hourly filenames**, grouped by year (month numbers; every file uses the
 Benue request, even where the original provider has a global product):
@@ -82,3 +86,7 @@ it is recorded here as prior provenance, not as an available local asset.
   and [service layer metadata](https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Water_points_in_Nigeria/FeatureServer/0).
 - [8] [CLMS Land Cover 10 m collection metadata](https://stac.dataspace.copernicus.eu/v1/collections/clms_lcm_global_10m_yearly_v1_cog)
   and its linked [CLMS data policy](https://land.copernicus.eu/en/data-policy).
+- [9] [Copernicus DEM public bucket](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E008_00_DEM/)
+  (tile and product XML for `N06E008`), the [Copernicus DEM licence](https://doi.org/10.5270/ESA-c5d3d65),
+  and `docs/datasets/task21_PILOT-OBU-2018-DRY_processing.json` for the recorded
+  sizes, SHA-256, vertical conversion and the `2024_1` deviation note.

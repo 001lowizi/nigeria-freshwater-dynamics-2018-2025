@@ -13,7 +13,24 @@ EPSG:6933 lattice:
                feature rasters under the storage controls and records the
                processing manifest.
 
-No module here performs network access or resolves credentials.
+Task 21 adds the gamma-nought RTC stage for the same cell:
+
+* ``safe_subset`` - synthetic subset SAFE builder: full annotation width,
+               rows cropped to the staged canvas, annotation patched only in
+               ``rtc_safe`` (never on the staged input);
+* ``thermal_noise`` - evidence-based thermal-noise decision and the SNAP
+               ``Sentinel1RemoveThermalNoiseOp`` subtraction semantics
+               (non-calibrated IPF<2.9 branch, floor at 1e-5);
+* ``dem_prep`` - GLO-30 tile preparation onto the frozen lattice with the
+               EGM2008-to-ellipsoidal vertical conversion and the recorded
+               DEM-version deviation;
+* ``rtc`` - ``process_rtc``, the gamma-nought entry point: sarsen terrain
+               correction with frozen parameters, output geometry checks,
+               Task 20 sigma-nought preservation proof and the paired
+               gamma/sigma QC including the orbit-vs-tiepoint frame check.
+
+No module here performs network access or resolves credentials
+(the DEM fetch helper lives in ``pilot.acquisition.dem``).
 """
 
 from pilot.processing.errors import ProcessingError

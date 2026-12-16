@@ -291,3 +291,31 @@ work was performed.
 Scope, AOIs, years, seasons, unified optical?SAR method, both LOK tiles, grid,
 compositing, G7 tolerances, independent validation, P1?P9 and G1?G10 are unchanged.
 No national work was performed.
+
+## Task 21 - gamma-nought RTC with sarsen on the first pilot cell (2026-12-16)
+
+Gamma-nought radiometric terrain correction for `PILOT-OBU-2018-DRY` from the
+pushed Task 20 state, with every Task 20 output preserved. The
+[report](task21_rtc_gamma0_pilot_cell.md) records the sarsen 0.9.6 engine and
+frozen recipe, the public-bucket GLO-30 `N06E008` tile (documented `2024_1`
+deviation), the evidence-based thermal-noise subtraction, three new gamma0
+outputs (3,331,356 bytes) and 38 new tests (241 passing). No credential value
+was printed or committed; no openEO job or credit was used; no second cell or
+national work was performed.
+
+| Decision | Recorded position |
+|---|---|
+| **RTC engine** | **sarsen 0.9.6** (Python API) - the only locally available engine with documented calibration, orbit handling, DEM handling and terrain correction. ESA SNAP (no java/gpt/snappy), pyroSAR (needs SNAP/GAMMA) and the GDAL CLI are absent and recorded as rejected alternatives. `RTC_PARAMETERS` is frozen in `rtc.py` (`gamma_bilinear`, nearest, grouping 3x3, chunks 1024/2048, bound 128, `seed_step=None`) and recorded verbatim in the manifest; all dependency versions are pinned. Orbit state vectors come from the delivered product annotation; no external orbit file. |
+| **DEM** | The approved `2024_1` release is **not anonymously obtainable** for this AOI (public bucket serves the 2021 release; CDSE `2024_1` is Spain-tile infilling; `2023_1` is the restricted-countries release), so the single intersecting public-bucket tile `N06E008` was used with full provenance (URL, licence, 48,848,098 bytes, SHA-256, ETag, NoData, registration note) and the deviation recorded in `dem_prep.py` and the manifest. EGM2008 -> ellipsoidal +21.14 to +22.10 m (PROJ network, `us_nga_egm08_25.tif`); prepared onto the exact frozen lattice in one bilinear step. **Researcher sign-off requested.** |
+| **Thermal noise** | **Subtracted exactly once**, evidence-based: annotation `thermalNoiseCorrectionPerformed=false` (so none was applied on delivery and SNAP's operator refuses already-corrected products - no double-correction risk), IPF `002.84` -> SNAP `Sentinel1RemoveThermalNoiseOp` non-calibrated IPF<2.9 branch (range noiseVector interpolation, linear DN^2 subtraction, floor 1e-5), MPC-0392 reference. `noisePowerCorrectionFactor` recorded but **not** applied (the operator does not use it on this code path). Azimuth time equals the line clock to 4.77e-07 s. |
+| **Synthetic SAFE** | Full product width 25,249, rows cropped to 3,072 at row 0 (subset origin row 0 / col 19,456, verified from GCPs and `block.col0 = 19 x 1024`). Annotation patched **only** in `rtc_safe`, **only** `numberOfLines` 16809 -> 3072 and `productLastLineUtcTime` -> line 3072's clock; staged inputs never modified (tests re-hash them against the recorded pre-patch SHA-256). `manifest.safe` byte-identical. |
+| **Geolocation attribution** | Orbit frame vs tiepoint frame over all 251,275 AOI pixels: azimuth agrees to **0.19 +/- 0.02 lines (~2 m)**; range differs by a two-term model `d_col = 8.58 - 0.1075 * elevation_m` (**r^2 = 0.9935**, zero-height constant 8.32 +/- 0.19 samples) - sarsen's SRGR polynomial has no point-height input so height does not cancel, while the annotation geolocation grid is height-self-consistent. Net pairing uncertainty +/-3 pixels in range. No external ground truth offline: reported as a documented gamma0/sigma0 co-registration uncertainty, not a claim that either frame is wrong; the cross-correlation's +1.3 px row component is not supported by the direct azimuth measurement and is a content-warp artefact. |
+| **QC pairing** | Paired per polarisation against its own band (VV = 1, VH = 2; a band-index bug found in QC and fixed before the final run): 251,275 pairs, mean gamma0-sigma0 **+1.16 dB (VV)** / **+0.32 dB (VH)**, Pearson 0.661 / 0.531, best shift [+1, -2] px for both. Task 20 sigma0 preservation proven by re-hash (`all_preserved: true`). Floors counted, not hidden (VV 22, VH 1,376 px below -60 dB). |
+| **Reproducibility** | Every completed run produced byte-identical outputs (same three SHA-256 values, 48-234 s wall time) and the manifest is regenerated with full input/output hashes each time. |
+| **Storage** | Cell 270,752,821 of 20,000,000,000 bytes (1.35 %); aggregate ledger 184,082,475 of 260,000,000,000 (0.07 %); DEM acquisition charged once (48,892,788). The ledger gained `subtract` so a re-run returns its own previous charge instead of growing usage - repeated runs stayed flat. **No hard filesystem cap exists on this host** (unchanged: elevation prompts avoided by decision); repo-side guards only, recorded as `hard_filesystem_cap_enforced: false`. |
+| **Blockers** | A advances: the RTC/DEM qualification that Task 20 listed as the missing methodology piece now exists **for this one cell** (engine, pinned DEM with documented deviation, gamma0 on the frozen lattice, provenance, 241 tests) - still no paired openEO route, no LOK tile verification, no second cell. **B remains blocking** (no provisioned hard control, no provider all-in cap). C unchanged. |
+| **Next step** | Researcher sign-off on the DEM-version deviation (or an authenticated 2024_1 fetch), then the remaining OBU 2018 dry-season observations to the floor of 3, then the paired openEO route and the G7 comparison - in that order, then classification, then the next of the 13 cells. |
+
+Scope, AOIs, years, seasons, unified optical-SAR method, both LOK tiles, grid,
+compositing, G7 tolerances, independent validation, P1-P9 and G1-G10 are
+unchanged. No second cell was started; no national work was performed.

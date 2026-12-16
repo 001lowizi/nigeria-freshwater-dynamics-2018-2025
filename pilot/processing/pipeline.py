@@ -200,6 +200,7 @@ def _write_raster(
     ledger: AggregateLedger | None,
     gcps: list | None = None,
     gcp_crs: str | None = None,
+    nodata: float | None = None,
 ) -> dict:
     """Write one GeoTIFF, charging its bytes before it is retained."""
     if len(arrays) != len(band_names):
@@ -222,6 +223,8 @@ def _write_raster(
     }
     if crs is not None:
         profile["crs"] = crs
+    if nodata is not None:
+        profile["nodata"] = nodata
     if dtype == "float32":
         profile["predictor"] = 3
     gcps_carried = False

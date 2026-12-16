@@ -149,6 +149,24 @@ class AggregateLedger:
         self._used += nbytes
         self._persist()
 
+    def subtract(self, nbytes: int) -> None:
+        """Return previously charged bytes when a retained file is replaced.
+
+        Re-running a processing stage overwrites its own outputs; without
+        this the ledger would count the same retained bytes once per run.
+        Usage is a *current-state* measure, so the replacement's old size is
+        given back immediately before the new size is charged.
+        """
+        if type(nbytes) is not int or nbytes < 0:
+            raise ValueError("Byte accounting requires a non-negative integer.")
+        if nbytes > self._used:
+            raise ValueError(
+                f"Subtracting {nbytes} bytes would take recorded usage "
+                f"({self._used} bytes) negative."
+            )
+        self._used -= nbytes
+        self._persist()
+
     def account(self, nbytes: int) -> None:
         """Consume a hold first, then account any unreserved remainder."""
         consumed = min(nbytes, self._reserved)
