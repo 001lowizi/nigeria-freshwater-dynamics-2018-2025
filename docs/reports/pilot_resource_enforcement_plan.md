@@ -1,11 +1,17 @@
 # Pilot Resource Enforcement Plan - Tasks 13-14, 16-17
 
-**Date:** 2026-12-12; Task 16 addendum 2026-12-13; Task 17 addendum 2026-12-13.
+**Date:** 2026-12-12; Task 16 addendum 2026-12-13; Task 17 addendum 2026-12-13;
+Task 23 credit-control addendum 2026-12-17.
 **Decision: NOT READY.** No backend
 guarantee has been established that limits total openEO charges for this pilot to **500
 credits**. Keep submission disabled. The approved **20 GB peak per cell** and workload remain
 binding. No account check, quota change, scratch provisioning, job submission or billing
-operation was performed.
+operation was performed **through Task 17**. Task 23 then performed an authenticated,
+read-only account check (`GET /me`, job list `count = 0`), a backend endpoint enumeration and
+a `GET /jobs/{id}/estimate` probe that returned **501 FeatureUnsupported**, plus read-only
+process inspection — still **no job submission, no sync request and no billing operation
+(0 credits)** — and stopped before submission exactly as this plan requires
+([report](task23_paired_route_comparison_controlled_stop.md)).
 
 ## 1. What can enforce a limit
 
@@ -117,7 +123,7 @@ Record non-cell shared charges separately and include them in `S/H/F` (not anoth
 
 | # | Approved cell ID | Job/hold reference | Remaining all-in max (credits) | Held/unposted (credits) | Posted (credits) | Peak staged bytes (both routes) | Disposition / evidence |
 |---|---|---|---|---|---|---|---|
-| 1 | `PILOT-OBU-2018-DRY` | — | — | — | — | — | Pending |
+| 1 | `PILOT-OBU-2018-DRY` | — (no job created) | — (no enforceable max exists: estimate 501, no billing route) | 0 | 0 | 993,471,042 (local route, Tasks 20-22; 0 new in Task 23) | Task 23 2026-12-17: **stopped before submission**; estimate unavailable, balance not API-readable; 0 of 500 credits ([report](task23_paired_route_comparison_controlled_stop.md)) |
 | 2 | `PILOT-OBU-2018-WET` | — | — | — | — | — | Pending |
 | 3 | `PILOT-OBU-2025-DRY` | — | — | — | — | — | Pending |
 | 4 | `PILOT-OBU-2025-WET` | — | — | — | — | — | Pending |
@@ -137,6 +143,14 @@ delta / state / charge components and settlement reference / reserved and measur
 decision`. Summarise each cell from the event lines. Verify aggregate credit arithmetic and
 that every cell independently satisfies the byte ceiling; summing peaks across sequential
 cells is not the per-cell check.
+
+**Event line (append-only), Task 23:** `PILOT-OBU-2018-DRY / openEO / pre-submission credit
+check / 2026-12-17 UTC / estimate-unavailable / local request id n-a / provider job id none /
+enforced all-in maximum: none exists (estimate route 501 FeatureUnsupported, ref
+r-2612172236534ca8931a0afbcffd103b; no billing route advertised) / reservation delta H=0 S=0 /
+state stopped-before-submission / charges none / reserved and measured bytes 0 / decision:
+do not submit - unknown bounds and unreadable balance block submission (gate checklist §2);
+0 of 500 credits consumed`.
 
 **Sources (accessed 2026-12-12):** [CDSE openEO overview and concurrency](https://documentation.dataspace.copernicus.eu/APIs/openEO/openEO.html),
 [credit usage and billing](https://documentation.dataspace.copernicus.eu/APIs/openEO/credit_usage.html),

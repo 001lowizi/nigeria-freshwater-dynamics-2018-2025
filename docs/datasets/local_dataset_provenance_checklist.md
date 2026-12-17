@@ -95,3 +95,10 @@ it is recorded here as prior provenance, not as an available local asset.
   for the four item pins, object lists, byte counts, per-record SHA-256 and product
   identity, and `docs/datasets/task19_stac_candidate_index.json` for the vetted
   candidate shortlist the pins were selected from.
+- [11] `docs/reports/task23_paired_route_comparison_controlled_stop.md` for the Task 23
+  re-verification of all six frozen WindowContract digests (workload manifest, frozen recipe
+  subset, `pilot/scoring.py`, `ENGINEERING_CONFIGURATION_SHA256`, stack manifest and
+  `pilot/agreement.py`) against the paired comparison specification, and for the
+  authenticated backend identity used by the read-only inspection. Task 23 created **no new
+  local asset, raster or manifest** and consumed **0 openEO credits** (no job submitted), so
+  no asset row is added here.

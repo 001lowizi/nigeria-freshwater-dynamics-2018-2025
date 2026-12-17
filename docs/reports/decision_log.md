@@ -351,3 +351,36 @@ Scope, AOIs, years, seasons, unified optical-SAR method, both LOK tiles, grid,
 compositing, G7 tolerances, independent validation, P1-P9 and G1-G10 are
 unchanged. No openEO job or credit was used; no second cell was started; no
 national work was performed.
+
+## Task 23 - paired-route comparison: controlled stop before submission (2026-12-17)
+
+The researcher authorised the paired-route comparison for `PILOT-OBU-2018-DRY`
+only. Starting state was verified (`f018031` = `origin/main`, clean tree), all
+six frozen WindowContract digests were recomputed and matched the specification,
+and openEO authentication succeeded non-interactively from the existing token
+cache (backend: Copernicus Data Space Ecosystem openEO API 1.2.0, currency
+credits; authenticated job list `count = 0`). Free read-only inspection confirmed
+route feasibility (`sar_backscatter` exposes `gamma0-terrain` and an
+`elevation_model` parameter; `load_stac` present; 147 processes). The run then
+**stopped before submission** because no defensible cost estimate exists: the
+backend's `GET /jobs/{id}/estimate` returns **501 FeatureUnsupported**, its 21
+advertised endpoints contain **no billing/balance route**, the provider states
+cost is "not trivial to determine without running the job", the documented
+factors cover only fixed components (batch 2 credits, sync 7 credits), the 10 ha
+example may never be extrapolated (R23), and CDSE's job-configuration docs
+document no `budget`/credit ceiling. Independently, no provider-side control can
+bound or reconcile spend against the 500-credit hard ceiling (blocker B). The
+[report](task23_paired_route_comparison_controlled_stop.md) records the exact
+method and results; the blocker register, enforcement-plan ledger and this log
+carry the same evidence. **0 jobs created or submitted, 0 sync requests, 0 of 500
+credits consumed**; no credential value was printed or committed.
+
+| Decision | Recorded position |
+|---|---|
+| **Stop** | Two recorded stop conditions fired before any submission: (1) credit estimation unavailable/ambiguous/without a defensible upper bound - estimate endpoint 501, no billing route, fixed-only documented factors, forbidden area extrapolation, no `budget` parameter in CDSE docs; (2) no reliable way to prevent/detect budget overrun before further jobs - no provider-enforced allowance, no enforceable per-job maximum, no API-readable balance, local ledger application-level only. Gate checklist §2 ("Unknown bounds or credit balance block job submission") and enforcement plan §1 ("Before any submission") both require exactly this stop. |
+| **Estimate / prior / remaining** | Estimate: **not available** (no defensible per-job or total bound; workload ≥1 and plausibly ≥2 billable runs under the determinism row). Prior consumption: **0 credits** (live job list `count = 0`, corroborated by Tasks 20-22 and the approval register). Remaining: **500 of 500** by project accounting; provider-side balance **unread** (no API endpoint; web portal only) - recorded as unknown, never as zero. |
+| **Authentication** | Non-interactive OIDC refresh from the cached token (device-code fallback bounded to 5 s), `GET /me` 200, backend identity recorded. No token, password or refresh-token value printed, logged or committed. |
+| **Feasibility evidence (free)** | `GET /processes` only: `gamma0-terrain` coefficient + `elevation_model` (DEM identity controllable), `load_stac` for pinned revisions, no built-in `ndwi`/`mndwi` (indices would be arithmetic nodes - graph construction, not a methodology change). No graph was posted; precondition §7.5 graph/options checksum remains for a future authorised execution task. |
+| **G7 status** | All seven rows reported with status: rows 1-4, 6-7 **not evaluated** (no openEO payload, no pair); row 6 local determinism already evidenced in Task 22; row 7 local provenance 60/60 but pair-level 100 % not met; row 5 **deferred** to phase 2 (`PILOT-OBU-2025-DRY` does not exist) - nothing fabricated, no threshold changed. |
+| **Blockers** | **B now has live backend evidence** (501 estimate, no billing endpoint, no documented budget ceiling) and stays blocking; A still has no executed openEO route - permission was granted for this task but the credit controls stopped it first. C unchanged. |
+| **Next step** | Researcher-controlled gate unchanged: B's closure evidence (provider-documented non-overrunning ≤500 allowance or enforceable all-in per-job maxima covering failures/retries/cancel tails, plus a posted-charge reconciliation path) and a defensible cost estimate, before the paired comparison for `PILOT-OBU-2018-DRY` can be executed. |
