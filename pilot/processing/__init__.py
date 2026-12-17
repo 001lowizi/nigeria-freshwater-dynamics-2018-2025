@@ -11,7 +11,16 @@ EPSG:6933 lattice:
 * ``pipeline`` - ``process_cell``, the single entry point that re-verifies
                staged inputs against the acquisition manifest, writes the
                feature rasters under the storage controls and records the
-               processing manifest.
+               processing manifest; ``process_sigma0`` is the radar-only
+               half of the same recipe for one additional datatake (Task 22),
+               so each Sentinel-1 look keeps its preserved sigma nought
+               before the gamma-nought stage runs.
+* ``stack``   - ``process_stack``, the Task 22 multi-acquisition stage: it
+               assembles the approved per-date products of both sensors into
+               the half-month bin composites, evaluates the frozen G7
+               observation-support contract per pixel with the unmodified
+               scoring primitives and records the report-only readiness
+               assessment for the paired-route comparison.
 
 Task 21 adds the gamma-nought RTC stage for the same cell:
 
@@ -46,8 +55,14 @@ from pilot.processing.optical import (
     joint_support,
     parse_s2_scaling,
 )
-from pilot.processing.pipeline import RasterLayer, process_cell, read_raster
+from pilot.processing.pipeline import (
+    RasterLayer,
+    process_cell,
+    process_sigma0,
+    read_raster,
+)
 from pilot.processing.radar import CalibrationGrid, parse_calibration_xml, sigma0_from_dn
+from pilot.processing.stack import half_month_bin, process_stack
 
 __all__ = [
     "CalibrationGrid",
@@ -63,10 +78,13 @@ __all__ = [
     "build_target_grid",
     "compute_indices",
     "dn_to_reflectance",
+    "half_month_bin",
     "joint_support",
     "parse_calibration_xml",
     "parse_s2_scaling",
     "process_cell",
+    "process_sigma0",
+    "process_stack",
     "read_raster",
     "sigma0_from_dn",
 ]

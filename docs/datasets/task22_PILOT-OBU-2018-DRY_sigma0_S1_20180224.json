@@ -1,0 +1,363 @@
+{
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "generated_at_utc": "2026-12-17T01:58:56Z",
+  "inputs": [
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-calibration-vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-calibration-vv.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "2eaa51238479e1f6942d3727741c6cee828603d3e95df881f66e54e09d938fff",
+      "size_bytes": 992911,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/calibration-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-calibration-vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-calibration-vh.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "2b24b579cae3f18d213d870d7ca9c1d044d6629b52453c1bc8618d389b7a8116",
+      "size_bytes": 992911,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/calibration-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-noise-vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-noise-vv.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "8251366af6b87ff635edd9becab3a08ff3b86fdcc3b2269d50f9b15fe6f4a327",
+      "size_bytes": 324255,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/noise-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-noise-vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-noise-vh.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "0bfc87f1e81b77e247c214715d1af6ce3fa6d45c0ff1a39d60e17ca9e88f1db7",
+      "size_bytes": 324255,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/noise-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-product-vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-product-vv.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "496460f9c93a5766aa089fd7d35da665126cba98c4fa376aca327feb93816f8d",
+      "size_bytes": 1588001,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-product-vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-product-vh.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "adc66902875749242d787af542113735840a146e80d60b45ab3886329c0aaf9a",
+      "size_bytes": 1587979,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_measurement",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_vv.tif",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "a6f39057ec927415a35eb96478d2086e6a217dac41f47e4c5cb96f7b5d575136",
+      "size_bytes": 14307825,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/measurement/s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.tiff"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_measurement",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_vh.tif",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "fe493d053d22fc19d44b5b8cc693d0c712bf53a3d276244f653ede8f8c64ed0d",
+      "size_bytes": 12673098,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/measurement/s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.tiff"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "safe_manifest",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "safe_manifest",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_manifest.safe",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "dcfaec289c4c8a5d741abf6c9832518ee793cf010efe92461d739722e65d675d",
+      "size_bytes": 22527,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/manifest.safe"
+    }
+  ],
+  "limitations": [
+    "Radar-only stage: no optical products are written here; the optical chain lives in process_cell and the stack stage.",
+    "Thermal-noise subtraction was not applied (noise annotations staged): double-correction risk is unresolved for this product.",
+    "This manifest covers a single Sentinel-1 datatake: the cell-level G7 usable-observation floor of 3 acquisitions across at least 2 bins per sensor is assessed across all acquired manifests by the stack stage and reported, not passed here.",
+    "A single cell cannot support national accuracy, trend or causal claims; scientific validation awaits reference labels and the second route.",
+    "No hard filesystem cap exists on this host (documented limitation; repo-side guards only)."
+  ],
+  "outputs": [
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": null,
+      "dtype": "float32",
+      "gcps_carried": true,
+      "name": "S1_sigma0_linear.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_sigma0_linear.tif",
+      "sha256": "d8cd4014579f0cc2c7987040bd8ce79a0de275485b7e226924678b2942c5abd7",
+      "size_bytes": 9135417,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": null,
+      "dtype": "float32",
+      "gcps_carried": true,
+      "name": "S1_sigma0_db.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_sigma0_db.tif",
+      "sha256": "c93201d8a452c7b0c6111d2f9e2f0b23c3c91fe3ee09e41d42dc4367dda77f69",
+      "size_bytes": 8503040,
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "qc": {
+    "engineering": {
+      "grid_contract": {
+        "crs": "EPSG:6933",
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "lattice": "integer-metre 20 m edges validated by GridSpec",
+        "passed": true,
+        "resolution_m": 20,
+        "width": 437
+      },
+      "input_integrity": {
+        "acquisition_manifest_sha256": "309bc2e546d881632e521bdb412ab52404d5739d072aff114bab034787699873",
+        "all_sha256_match": true,
+        "recorded_files": 9,
+        "verified_files": 9
+      },
+      "outputs_written": 2,
+      "provenance_completeness_pct": 100.0,
+      "s1_calibration": {
+        "vh": {
+          "aoi_clip": {
+            "col_off": 1141,
+            "height": 1168,
+            "row_off": 849,
+            "staged_shape": [
+              3072,
+              4096
+            ],
+            "width": 1183
+          },
+          "db_stats": {
+            "count": 1381744,
+            "max": 5.548364,
+            "mean": -17.758141,
+            "min": -39.566666,
+            "p50": -17.128572,
+            "std": 4.012416
+          },
+          "lattice": {
+            "line_range": [
+              0.0,
+              17481.0
+            ],
+            "lines": 27,
+            "pixel_range": [
+              0.0,
+              25248.0
+            ],
+            "pixels": 633,
+            "sigma_max": 662.3381,
+            "sigma_min": 558.7558,
+            "units": "DN amplitude"
+          },
+          "linear_stats": {
+            "count": 1381744,
+            "max": 3.587867,
+            "mean": 0.023743,
+            "min": 0.00011,
+            "p50": 0.019371,
+            "std": 0.020995
+          },
+          "origin_col": 20597,
+          "origin_row": 849,
+          "subset_shape": [
+            1168,
+            1183
+          ],
+          "tiepoint_origin_consistent": true
+        },
+        "vv": {
+          "aoi_clip": {
+            "col_off": 1141,
+            "height": 1168,
+            "row_off": 849,
+            "staged_shape": [
+              3072,
+              4096
+            ],
+            "width": 1183
+          },
+          "db_stats": {
+            "count": 1381744,
+            "max": 19.798811,
+            "mean": -11.588527,
+            "min": -33.545467,
+            "p50": -11.095418,
+            "std": 3.741613
+          },
+          "lattice": {
+            "line_range": [
+              0.0,
+              17481.0
+            ],
+            "lines": 27,
+            "pixel_range": [
+              0.0,
+              25248.0
+            ],
+            "pixels": 633,
+            "sigma_max": 662.3381,
+            "sigma_min": 558.7558,
+            "units": "DN amplitude"
+          },
+          "linear_stats": {
+            "count": 1381744,
+            "max": 95.473106,
+            "mean": 0.094946,
+            "min": 0.000442,
+            "p50": 0.077707,
+            "std": 0.179432
+          },
+          "origin_col": 20597,
+          "origin_row": 849,
+          "subset_shape": [
+            1168,
+            1183
+          ],
+          "tiepoint_origin_consistent": true
+        }
+      }
+    },
+    "report_only_flags": {
+      "usable_observations": {
+        "flagged": true,
+        "minimum": 3,
+        "rule": "G7 usable-observation floor: report, do not pass/fail",
+        "s1_looks": 1,
+        "s2_acquisitions": 0,
+        "scope": "records_in_this_manifest"
+      }
+    },
+    "scientific_validation": {
+      "performed": false,
+      "reason": "No reference labels: no accuracy, national or causal claim is made from this radar-only stage; G7 route tolerances require the second route."
+    }
+  },
+  "recipe": {
+    "aoi_bounds_wgs84": [
+      8.284757,
+      6.034714,
+      8.375235,
+      6.125283
+    ],
+    "aoi_mask_rule": "pixel centre inside AOI bounds (positive-area pixels)",
+    "aoi_source": "acquisition_manifest",
+    "s1": {
+      "absolute_calibration_constant": 1.0,
+      "aoi_clip": "the tile-granular staged subset is cropped to the acquisition window covering the approved AOI, and the carried tiepoints are re-expressed in the cropped frame",
+      "formula": "sigma0 = (DN / sigmaNought)^2 ; dB = 10*log10(sigma0)",
+      "lattice_sampling": "bilinear over the calibration vector grid",
+      "output_geometry": "radar ground-range; tiepoints preserved in staged source",
+      "rtc_gamma0": "executed by the separate gamma-nought stage (pilot.processing.rtc.process_rtc) against these preserved outputs",
+      "thermal_noise_note": "Noise annotations are staged but not applied: whether the archived COG already carries noise treatment is not established, and a second correction is forbidden",
+      "thermal_noise_subtracted": false
+    },
+    "target_grid": {
+      "crs": "EPSG:6933",
+      "extent": [
+        799360,
+        768480,
+        808100,
+        779980
+      ],
+      "height": 575,
+      "resolution_m": 20,
+      "transform": [
+        20,
+        0,
+        799360,
+        0,
+        -20,
+        779980
+      ],
+      "width": 437
+    }
+  },
+  "schema_version": 1,
+  "source_acquisition_manifest": {
+    "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S1_20180224.json",
+    "sha256": "309bc2e546d881632e521bdb412ab52404d5739d072aff114bab034787699873"
+  },
+  "stage": "sigma0",
+  "storage": {
+    "aggregate_limit_bytes": 260000000000,
+    "aggregate_used_bytes": 441209864,
+    "cell_total_bytes": 99991266,
+    "hard_filesystem_cap_enforced": false,
+    "note": "No hard filesystem cap exists on this host: the fixed-volume option was abandoned by decision. Enforcement is repo-side (per-cell guard, aggregate ledger, disk-free checks) only.",
+    "per_cell_limit_bytes": 20000000000,
+    "processed_bytes": 17638457,
+    "staged_bytes": 82352809
+  }
+}

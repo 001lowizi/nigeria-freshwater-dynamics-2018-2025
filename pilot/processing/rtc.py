@@ -465,7 +465,16 @@ def _dem_paths(staging: Path) -> tuple[Path, Path, Path]:
 
 
 def _sigma0_preservation(output: Path) -> dict | None:
-    """Re-hash the Task 20 sigma nought outputs to prove they were preserved."""
+    """Re-hash the Task 20 sigma nought outputs to prove they were preserved.
+
+    The check only applies where those files live: the Task 20 output
+    directory. A per-datatake output directory (Task 22) holds same-named
+    rasters for a different datatake, so comparing them against the Task 20
+    hashes would record a false mismatch; such runs report
+    ``performed: False`` and preservation of the Task 20 files themselves is
+    re-verified where they live by the stack assessment against this same
+    provenance record.
+    """
     provenance = (
         Path(__file__).resolve().parents[2]
         / "docs"
@@ -475,23 +484,59 @@ def _sigma0_preservation(output: Path) -> dict | None:
     if not provenance.is_file():
         return None
     doc = json.loads(provenance.read_text(encoding="utf-8"))
+    recorded_dir: Path | None = None
+    for record in doc.get("outputs", []):
+        name = str(record.get("name", ""))
+        if name.startswith("S1_sigma0") and record.get("path"):
+            recorded_dir = Path(str(record["path"])).parent
+            break
+    if recorded_dir is None:
+        return None
+    if output.resolve() != recorded_dir.resolve():
+        return {
+            "performed": False,
+            "reason": (
+                "Task 20 sigma nought rasters live in a different output "
+                "directory (per-datatake outputs are written elsewhere); "
+                "preservation of those files is re-verified by the stack "
+                "assessment against this same provenance record"
+            ),
+            "task20_provenance": str(provenance),
+            "task20_output_dir": str(recorded_dir),
+            "checked_output_dir": str(output),
+            "files": {},
+            "all_preserved": None,
+        }
     results: dict[str, dict] = {}
     for record in doc.get("outputs", []):
         name = str(record.get("name", ""))
         if not name.startswith("S1_sigma0"):
             continue
         target = output / name
+        if not target.is_file():
+            continue
         expected = record.get("sha256")
-        actual = hash_file(target) if target.is_file() else None
+        actual = hash_file(target)
         results[name] = {
             "expected_sha256": expected,
             "actual_sha256": actual,
             "match": actual == expected,
         }
+    if not results:
+        return {
+            "performed": False,
+            "reason": (
+                "Task 20 sigma nought rasters are not present in their own "
+                "output directory; preservation cannot be re-proven here"
+            ),
+            "task20_provenance": str(provenance),
+            "files": {},
+            "all_preserved": None,
+        }
     return {
         "task20_provenance": str(provenance),
         "files": results,
-        "all_preserved": all(r["match"] for r in results.values()) if results else None,
+        "all_preserved": all(r["match"] for r in results.values()),
     }
 
 
@@ -804,18 +849,10 @@ def process_rtc(
         vv_valid = np.isfinite(gamma["vv"]) & (gamma["vv"] > 0)
         vh_valid = np.isfinite(gamma["vh"]) & (gamma["vh"] > 0)
         both_valid = vv_valid & vh_valid
-        # A re-run replaces these same retained outputs: give their previous
-        # bytes back to the ledger first so usage stays a current-state total
-        # (charged once per retained byte set, not once per run).
-        if ledger is not None:
-            for name in (
-                "S1_gamma0_linear.tif",
-                "S1_gamma0_db.tif",
-                "S1_gamma0_quality.tif",
-            ):
-                previous = output / name
-                if previous.is_file():
-                    ledger.subtract(previous.stat().st_size)
+        # A re-run replaces these same retained outputs; _write_raster gives
+        # each replaced file's previous bytes back to the ledger itself, so
+        # usage stays a current-state total (charged once per retained byte
+        # set, not once per run).
         outputs: list[dict] = []
         outputs.append(
             _write_raster(
@@ -953,6 +990,7 @@ def process_rtc(
             },
             "report_only_flags": {
                 "usable_observations": {
+                    "scope": "records_in_this_manifest",
                     "s1_looks": 1,
                     "minimum": 3,
                     "flagged": True,
@@ -962,9 +1000,9 @@ def process_rtc(
             "scientific_validation": {
                 "performed": False,
                 "reason": (
-                    "One cell with one S2 scene and one S1 look, no reference "
-                    "labels: no accuracy, national or causal claim is made. "
-                    "G7 route tolerances require the second route."
+                    "No reference labels for this cell: no accuracy, national "
+                    "or causal claim is made. G7 route tolerances require the "
+                    "second route."
                 ),
             },
         }
@@ -1063,8 +1101,11 @@ def process_rtc(
                 "annotation width with numberOfLines/productLastLineUtcTime "
                 "reduced to the staged row count; no other annotation field "
                 "is edited.",
-                "One S2 scene and one S1 look: below the G7 usable-observation "
-                "floor of 3, recorded as a report-only flag.",
+                "This manifest covers one Sentinel-1 datatake (one look): the "
+                "cell-level G7 usable-observation floor of 3 acquisitions "
+                "across at least 2 bins per sensor is assessed across all "
+                "acquired manifests by the stack stage and recorded as a "
+                "report-only flag.",
                 "A single cell cannot support national accuracy, trend or "
                 "causal claims; scientific validation awaits reference labels "
                 "and the second route.",

@@ -319,3 +319,35 @@ national work was performed.
 Scope, AOIs, years, seasons, unified optical-SAR method, both LOK tiles, grid,
 compositing, G7 tolerances, independent validation, P1-P9 and G1-G10 are
 unchanged. No second cell was started; no national work was performed.
+
+## Task 22 - G7 observation-stack completion for the first pilot cell (2026-12-17)
+
+Four further observations (2 Sentinel-1, 2 Sentinel-2) selected from the Task 19
+index under the frozen per-sensor rules and acquired through the bounded CDSE S3
+pipeline, then processed (sigma-nought, then gamma-nought per new look, then the
+stack) so `PILOT-OBU-2018-DRY` reaches the G7 usable-observation minimum with the
+scorer's own primitives. The [report](task22_obu_2018_dry_observation_completion.md)
+records 40 new objects (222,123,219 bytes read, 221,877,742 staged), six new
+sigma/gamma outputs plus two new per-date optical products, the stack manifest with
+the readiness assessment, 18 new tests (259 passing) and nine new manifests. The
+[paired comparison specification](paired_route_comparison_specification.md) was
+prepared but **not executed**: no openEO job, 0 of 500 credits used. No credential
+value was printed or committed; no second cell or national work was performed.
+
+| Decision | Recorded position |
+|---|---|
+| **Selection** | S1 added `...20180131T174508...2827_COG` and `...20180224T174508...2264_COG` (both ascending R030 core look); S2 added `S2B...20180105...` (1.24 % cloud) and `S2A...20180130...` (10.54 % cloud), both L2A `N0500`/`R036`/`T32NMM` - the same revision as the existing primary, so no duplicate-revision arbitration. With the Task 20 looks (S1 2018-02-12, S2 2018-01-25) the cell reaches S1 3 acquisitions / 3 half-month bins and S2 3 / 2 - both over the frozen floor. Same-look January S1 reserves (01-07, 01-19), extra March passes and the R124 (different-look) 03-15/03-27 candidates were deliberately **not** acquired: support was already met and count minimisation keeps the acquisition bounded; the 2018-02-04 S2 reserve (27.25 % cloud) was left unacquired for the same reason. |
+| **Acquisition** | Four sequential `acquire_cell` runs with explicit lock, ledger and cell guard: 40 objects, 222,123,219 bytes read (5.55 % of the 4 GB run budget) against HEAD-checked pinned sizes, AOI-window range reads only, tile-granular subsets retained, SHA-256 per record; ledger 184,082,475 -> 405,960,217 (+221,877,742, exactly the staged total). No whole-product ZIP, no national acquisition. |
+| **Processing order** | `process_sigma0` first for each new look (original sigma-nought preserved with provenance before any RTC), then `process_rtc` with the Task 21 recipe unchanged (sarsen 0.9.6, frozen `RTC_PARAMETERS`, single thermal-noise subtraction, approved 2021 GLO-30 `N06E008` DEM for this cell only), then `process_stack`. The stack re-hashes the Task 20 sigma-nought outputs as an explicit preservation proof (`all_preserved: true`). |
+| **MAX_PATH workaround** | The nested synthetic SAFE path is 263 characters on this host - over the Windows 260-character limit - so the two RTC runs executed from short working copies `data/rtcw/<label>` holding the same staged bytes and DEM. Inputs are still verified against the original acquisition-manifest records; the deviation is recorded in the report and manifests, not silent. A partial failed-attempt `rtc_safe` (KB-scale, pipeline-generated) remains in cell staging. |
+| **Stack verification design** | All verification (staged inputs, processing outputs, RTC provenance chains, frozen-lattice checks, primary-date read-back) completes **before the first write**; the composite and support computation execute twice and must match element-wise (`determinism.identical: true`); QC counts exclude out-of-window records explicitly (60/60 verified, 0 excluded); a second real run left the aggregate ledger unchanged (delta 0) after `_write_raster` gained replace semantics (a replaced file returns its previous bytes first). |
+| **G7 result** | `cell_ready_for_paired_route_comparison: true` using the unmodified `ObservationSupport`/`PixelFeatures`/`engineering_water_class` primitives (`MIN_ACQUISITIONS=3`, `MIN_BINS=2`, `MAX_BINS=8`): S2 3 acq/2 bins, S1 3 acq/3 bins; per pixel 251,275 in AOI - radar sufficient 100 %, optical sufficient 99.72 %, both 99.72 %; spatial coverage 1.000000 for any date and both sensors; 9 rasters on the frozen lattice; 0 exclusions; usable-observation floor report-only, not flagged. The frozen `FrozenScorer` itself was not executed (no model/calibration artefacts yet) - recorded as such. |
+| **Paired comparison** | Specification only: pinned `WindowContract` digests (workload manifest, frozen recipe subset, `pilot/scoring.py`, `ENGINEERING_CONFIGURATION_SHA256`), the seven frozen G7 tolerances with exact formulas, credit discipline (500-credit hard aggregate, pre-submission estimate, stop conditions) and the phase split - class/mask/index/determinism/provenance now, change >=95 % only after `PILOT-OBU-2025-DRY` exists on both routes. Researcher permission for authenticated openEO access remains a precondition; nothing was submitted. |
+| **Storage** | Cell 993,471,042 of 20,000,000,000 bytes retained (4.97 %); aggregate ledger 469,671,606 of 260,000,000,000 (0.18 %); free disk 133,998,415,872 bytes after the second gamma run (134,218,698,752 at report time). **No hard filesystem cap exists on this host** (unchanged); repo-side guards only, `hard_filesystem_cap_enforced: false`, single-job lock held for every run and released. |
+| **Blockers** | A advances again: the observation stack for the first cell now meets G7 and the paired comparison is fully specified - still no executed openEO route, no LOK verification, no second cell. **B remains blocking** (no provider all-in cap, no hard filesystem control). C unchanged (offline comparator ready; live G7 measurement not performed). |
+| **Next step** | Researcher permission for authenticated openEO access and any chargeable operation, then execute the paired comparison exactly as specified (phase 1), then classification, then the next of the 13 cells - change agreement waits for the 2025 OBU dry cell. |
+
+Scope, AOIs, years, seasons, unified optical-SAR method, both LOK tiles, grid,
+compositing, G7 tolerances, independent validation, P1-P9 and G1-G10 are
+unchanged. No openEO job or credit was used; no second cell was started; no
+national work was performed.

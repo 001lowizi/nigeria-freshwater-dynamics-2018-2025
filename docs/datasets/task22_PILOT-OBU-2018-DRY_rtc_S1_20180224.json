@@ -1,0 +1,1232 @@
+{
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "generated_at_utc": "2026-12-17T02:07:19Z",
+  "inputs": [
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-calibration-vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-calibration-vv.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "2eaa51238479e1f6942d3727741c6cee828603d3e95df881f66e54e09d938fff",
+      "size_bytes": 992911,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/calibration-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-calibration-vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-calibration-vh.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "2b24b579cae3f18d213d870d7ca9c1d044d6629b52453c1bc8618d389b7a8116",
+      "size_bytes": 992911,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/calibration-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-noise-vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-noise-vv.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "8251366af6b87ff635edd9becab3a08ff3b86fdcc3b2269d50f9b15fe6f4a327",
+      "size_bytes": 324255,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/noise-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-noise-vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-noise-vh.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "0bfc87f1e81b77e247c214715d1af6ce3fa6d45c0ff1a39d60e17ca9e88f1db7",
+      "size_bytes": 324255,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/calibration/noise-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-product-vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-product-vv.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "496460f9c93a5766aa089fd7d35da665126cba98c4fa376aca327feb93816f8d",
+      "size_bytes": 1588001,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "schema-product-vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_annotation",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_schema-product-vh.xml",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "adc66902875749242d787af542113735840a146e80d60b45ab3886329c0aaf9a",
+      "size_bytes": 1587979,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/annotation/s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "vv",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_measurement",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_vv.tif",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "a6f39057ec927415a35eb96478d2086e6a217dac41f47e4c5cb96f7b5d575136",
+      "size_bytes": 14307825,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/measurement/s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.tiff"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "vh",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "s1_measurement",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_vh.tif",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "fe493d053d22fc19d44b5b8cc693d0c712bf53a3d276244f653ede8f8c64ed0d",
+      "size_bytes": 12673098,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/measurement/s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.tiff"
+    },
+    {
+      "acquisition_date": "2018-02-24",
+      "asset_key": "safe_manifest",
+      "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+      "kind": "safe_manifest",
+      "path": "data\\interim\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_manifest.safe",
+      "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+      "sensor": "S1",
+      "sha256": "dcfaec289c4c8a5d741abf6c9832518ee793cf010efe92461d739722e65d675d",
+      "size_bytes": 22527,
+      "uri": "s3://eodata/Sentinel-1/SAR/IW_GRDH_1S-COG/2018/02/24/S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE/manifest.safe"
+    }
+  ],
+  "limitations": [
+    "Approved DEM version 2024_1 was not obtainable for this AOI without CDSE authentication; the public-bucket 2021-release GLO-30 tile N06E008 was used instead (documented deviation, see recipe.dem.dem_version).",
+    "Thermal noise is subtracted following ESA SNAP's operator semantics; the annotation noisePowerCorrectionFactor is not applied because ESA's operator does not use it on this code path (documented, not guessed).",
+    "The measurement canvas is a documented subset SAFE: full annotation width with numberOfLines/productLastLineUtcTime reduced to the staged row count; no other annotation field is edited.",
+    "This manifest covers one Sentinel-1 datatake (one look): the cell-level G7 usable-observation floor of 3 acquisitions across at least 2 bins per sensor is assessed across all acquired manifests by the stack stage and recorded as a report-only flag.",
+    "A single cell cannot support national accuracy, trend or causal claims; scientific validation awaits reference labels and the second route.",
+    "No hard filesystem cap exists on this host (documented limitation; repo-side guards only)."
+  ],
+  "outputs": [
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_gamma0_linear.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_gamma0_linear.tif",
+      "sha256": "82dd7a6cb824cc472a311e166d015b33842c9c1847bb8b8b802eb021632befbf",
+      "size_bytes": 1717208,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_gamma0_db.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_gamma0_db.tif",
+      "sha256": "91846ea5be881a75af75cb79224d069090879ba828dc1718b6e1c7bfc1dda840",
+      "size_bytes": 1611628,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_gamma0_quality.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_gamma0_quality.tif",
+      "sha256": "c9f07805ba56893e7ca9b96a313f6302c29dee55b823c0b46a76ccaf128d0284",
+      "size_bytes": 5724,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    }
+  ],
+  "qc": {
+    "comparison": {
+      "aoi_pixels_without_sigma_pair": 1,
+      "displacement": {
+        "best_pearson": 0.75292,
+        "best_shift_px": [
+          0,
+          -2
+        ],
+        "max_shift_searched_px": 3,
+        "note": "integer/sub-pixel shift of paired gamma vs sigma content; pairing uncertainty is the tiepoint leave-one-out error recorded in qc.comparison.sigma_geolocation",
+        "pearson_at_zero_shift": 0.64229,
+        "subpixel_shift_px": [
+          0.446,
+          0.431
+        ],
+        "valid_pairs": 251274
+      },
+      "displacement_vh": {
+        "best_pearson": 0.63169,
+        "best_shift_px": [
+          1,
+          -2
+        ],
+        "max_shift_searched_px": 3,
+        "note": "integer/sub-pixel shift of paired gamma vs sigma content; pairing uncertainty is the tiepoint leave-one-out error recorded in qc.comparison.sigma_geolocation",
+        "pearson_at_zero_shift": 0.54388,
+        "subpixel_shift_px": [
+          -0.479,
+          0.197
+        ],
+        "valid_pairs": 251274
+      },
+      "frame_check": {
+        "attribution": "The elevation term matches an ellipsoid-reference slant->ground conversion: sarsen's SRGR polynomial has no point-height input, so height does not cancel (measured dr/dh ~ -0.72 m/m), while the annotation geolocation grid maps pixel to horizontal position height-self-consistently. The near-constant residual at zero height is the smooth SRGR-vs-geolocation-grid frame offset over this small window. Azimuth agreement is independent of height. This is a documented gamma/sigma co-registration uncertainty in the range direction, not an assertion that either frame is wrong; no external ground truth is available offline.",
+        "azimuth_difference_lines": {
+          "median": 0.1279,
+          "median_m": 1.28,
+          "p10": 0.1011,
+          "p90": 0.1554,
+          "std": 0.0199
+        },
+        "engine": {
+          "measurement_group": "IW/VV",
+          "package": "sarsen"
+        },
+        "method": "same horizontal ground points located by (a) sarsen zero-Doppler orbit simulation + SRGR conversion (the gamma placement chain) and (b) annotation geolocation grid inversion (the sigma frame)",
+        "performed": true,
+        "pixels_compared": 251275,
+        "range_difference_height_model": {
+          "constant_at_zero_height_samples": 8.3294,
+          "constant_at_zero_height_std": 0.1858,
+          "form": "d_col_samples = intercept + slope * elevation_m",
+          "intercept_samples": 8.583,
+          "r_squared": 0.99361,
+          "slope_samples_per_m": -0.10745
+        },
+        "range_difference_samples": {
+          "max_m": 49.35,
+          "median": 3.5856,
+          "median_m": 35.86,
+          "min_m": -59.18,
+          "p10": 0.3403,
+          "p90": 4.5616
+        },
+        "window_origin_col_row": [
+          20597.0,
+          849.0
+        ]
+      },
+      "paired_pixels_in_aoi": 251274,
+      "per_polarisation": {
+        "vh": {
+          "difference_db_stats": {
+            "count": 251274,
+            "max": 20.772319,
+            "mean": 0.44075,
+            "min": -91.232904,
+            "p50": 0.893302,
+            "std": 6.31337
+          },
+          "expected_sign_note": "gamma0 relates to sigma0 by the beta->sigma conversion (~+2.9 dB for this product's sigma/beta LUT ratio) modulated by local terrain slope; the sign and spread are reported, not asserted",
+          "gamma_db_stats": {
+            "count": 251274,
+            "max": 3.265466,
+            "mean": -17.389111,
+            "min": -105.803085,
+            "p50": -16.083137,
+            "std": 7.521112
+          },
+          "median_difference_db": 0.8933,
+          "pearson_r": 0.54388,
+          "sigma_db_stats": {
+            "count": 251274,
+            "max": 2.418443,
+            "mean": -17.829862,
+            "min": -35.190975,
+            "p50": -17.078696,
+            "std": 3.933801
+          }
+        },
+        "vv": {
+          "difference_db_stats": {
+            "count": 251274,
+            "max": 24.443847,
+            "mean": 1.16912,
+            "min": -86.784249,
+            "p50": 1.185615,
+            "std": 3.380642
+          },
+          "expected_sign_note": "gamma0 relates to sigma0 by the beta->sigma conversion (~+2.9 dB for this product's sigma/beta LUT ratio) modulated by local terrain slope; the sign and spread are reported, not asserted",
+          "gamma_db_stats": {
+            "count": 251274,
+            "max": 21.380491,
+            "mean": -10.554788,
+            "min": -104.720619,
+            "p50": -9.977075,
+            "std": 4.210877
+          },
+          "median_difference_db": 1.1856,
+          "pearson_r": 0.64229,
+          "sigma_db_stats": {
+            "count": 251274,
+            "max": 17.041683,
+            "mean": -11.723908,
+            "min": -31.656679,
+            "p50": -11.16488,
+            "std": 3.71067
+          }
+        }
+      },
+      "performed": true,
+      "sigma_bands": {
+        "vh": 2,
+        "vv": 1
+      },
+      "sigma_geolocation": {
+        "degree": 3,
+        "leave_one_out_max_px": [
+          0.02425,
+          0.00483
+        ],
+        "leave_one_out_rms_px": [
+          0.01067,
+          0.00214
+        ],
+        "neighbourhood_deg": [
+          0.6,
+          0.5
+        ],
+        "node_residual_rms_px": [
+          0.00668,
+          0.00134
+        ],
+        "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_sigma0_linear.tif",
+        "points_total": 210,
+        "points_used": 35,
+        "sha256": "d8cd4014579f0cc2c7987040bd8ce79a0de275485b7e226924678b2942c5abd7",
+        "shape": [
+          1168,
+          1183
+        ]
+      },
+      "sigma_window_pixels": [
+        1168,
+        1183
+      ]
+    },
+    "engineering": {
+      "db_percentiles_in_aoi": {
+        "vh": {
+          "p1": -34.4641,
+          "p10": -23.8014,
+          "p25": -19.2649,
+          "p50": -16.0831,
+          "p75": -13.7517,
+          "p90": -11.9199,
+          "p99": -8.9038
+        },
+        "vv": {
+          "p1": -24.0325,
+          "p10": -15.542,
+          "p25": -12.4813,
+          "p50": -9.9771,
+          "p75": -7.8462,
+          "p90": -6.0951,
+          "p99": -2.9425
+        }
+      },
+      "db_stats_in_aoi": {
+        "vh": {
+          "count": 251275,
+          "max": 3.265466,
+          "mean": -17.389087,
+          "min": -105.803085,
+          "p50": -16.083057,
+          "std": 7.521107
+        },
+        "vv": {
+          "count": 251275,
+          "max": 21.380491,
+          "mean": -10.554783,
+          "min": -104.720619,
+          "p50": -9.977067,
+          "std": 4.21087
+        }
+      },
+      "dem": {
+        "dem_version": {
+          "approved_version": "2024_1",
+          "delivered_release": "Copernicus DEM 2021 release (public bucket readme)",
+          "deviation": "Approved DEM version 2024_1 is not obtainable for this AOI without CDSE authentication: the public Copernicus DEM bucket serves the 2021 release (DGED source), the CDSE 2024_1 release covers Spain-tile infilling only (tileVersion updates not applicable to Nigeria) and 2023_1 is the restricted-countries release. The single intersecting tile N06E008 from the public 2021 release was therefore used, byte-verified against the acquisition record; geometry and vertical datum (EGM2008) are identical across these releases for this tile."
+        },
+        "generated_at_utc": "2026-12-17T02:06:42Z",
+        "lattice": {
+          "crs": "EPSG:6933",
+          "extent": [
+            799360,
+            768480,
+            808100,
+            779980
+          ],
+          "height": 575,
+          "resolution_m": 20,
+          "transform": [
+            20,
+            0,
+            799360,
+            0,
+            -20,
+            779980
+          ],
+          "width": 437
+        },
+        "prepared": {
+          "crs": "EPSG:6933",
+          "dtype": "float32",
+          "elevation_stats_m": {
+            "count": 251275,
+            "max": 136.3888,
+            "mean": 53.3217,
+            "min": 34.3008,
+            "p50": 46.4345,
+            "std": 19.3881
+          },
+          "extent": [
+            799360,
+            768480,
+            808100,
+            779980
+          ],
+          "height": 575,
+          "nodata": "nan",
+          "path": "data\\rtcw\\S1_20180224\\dem\\Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+          "resampling": "bilinear (rasterio.warp.reproject, single step)",
+          "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+          "size_bytes": 644787,
+          "transform": [
+            20,
+            0,
+            799360,
+            0,
+            -20,
+            779980
+          ],
+          "width": 437
+        },
+        "source": {
+          "area_or_point": "Point",
+          "elevation_stats_ellipsoidal_m": {
+            "count": 12960000,
+            "max": 1396.0694,
+            "mean": 106.7102,
+            "min": 32.4052,
+            "p50": 96.9188,
+            "std": 66.1547
+          },
+          "elevation_stats_orthometric_m": {
+            "count": 12960000,
+            "max": 1374.4412,
+            "mean": 85.241,
+            "min": 11.1426,
+            "p50": 75.3509,
+            "std": 66.1112
+          },
+          "licence": "Copernicus Contributing Missions data access - Copernicus DEM licence (free for the general public with attribution); cite https://doi.org/10.5270/ESA-c5d3d65",
+          "metadata_path": "data\\rtcw\\S1_20180224\\dem\\Copernicus_DSM_10_N06_00_E008_00.xml",
+          "metadata_sha256": "731da25e53a2f9d72757077fa9eba5d0c7f8d0eb12a6ec2605f854f44a5267bb",
+          "metadata_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E008_00_DEM/Copernicus_DSM_10_N06_00_E008_00.xml",
+          "registration_note": "GDAL corner convention used for the geotransform; the source's AREA_OR_POINT=Point metadata is recorded but no half-pixel shift is applied (identical to how SNAP/sarsen would read the file)",
+          "tile_bounds_wgs84": [
+            7.9998611111111115,
+            6.0001388888888885,
+            8.999861111111112,
+            7.0001388888888885
+          ],
+          "tile_etag": "3a1d09528de8ae1c7bdbd756645baa71",
+          "tile_last_modified": "Mon, 09 May 2022 14:01:27 GMT",
+          "tile_nodata": null,
+          "tile_path": "data\\rtcw\\S1_20180224\\dem\\Copernicus_DSM_COG_10_N06_00_E008_00_DEM.tif",
+          "tile_sha256": "9bd4d4ca9ae712c3a5d46eea4e908fc44883b129438ef1221e230375f1134741",
+          "tile_shape": [
+            3600,
+            3600
+          ],
+          "tile_size_bytes": 48848098,
+          "tile_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E008_00_DEM/Copernicus_DSM_COG_10_N06_00_E008_00_DEM.tif"
+        },
+        "vertical_conversion": {
+          "grid": "us_nga_egm08_25.tif",
+          "network_enabled": true,
+          "operation": "Inverse of WGS 84 to EGM2008 height (1) (with axis order normalized for visualization)",
+          "pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=vgridshift grids=us_nga_egm08_25.tif multiplier=1 step proj=unitconvert xy_in=rad xy_out=deg",
+          "rows_per_chunk": 600,
+          "shift_m": {
+            "max": 22.1002,
+            "mean": 21.4692,
+            "min": 21.1393
+          },
+          "source_crs": "EPSG:4326+3855",
+          "target_crs": "EPSG:4326+4979"
+        },
+        "vertical_grid_cache": {
+          "path": "C:\\Users\\louis\\AppData\\Local\\proj\\cache.db",
+          "present": true,
+          "sha256": "e8c9ace4b54d04ece43c795ccbd568984b4368d54f63855847eb0acb2ae58825",
+          "size_bytes": 454656
+        }
+      },
+      "gamma_linear_notes": {
+        "vh": {
+          "non_finite_linear_pixels": 0,
+          "non_positive_linear_pixels": 0
+        },
+        "vv": {
+          "non_finite_linear_pixels": 0,
+          "non_positive_linear_pixels": 0
+        }
+      },
+      "grid_contract": {
+        "crs": "EPSG:6933",
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "lattice": "integer-metre 20 m edges validated by GridSpec",
+        "output_equals_frozen_lattice": true,
+        "passed": true,
+        "resolution_m": 20,
+        "width": 437
+      },
+      "input_integrity": {
+        "acquisition_manifest_sha256": "309bc2e546d881632e521bdb412ab52404d5739d072aff114bab034787699873",
+        "all_sha256_match": true,
+        "recorded_files": 9,
+        "verified_files": 9
+      },
+      "linear_stats_in_aoi": {
+        "vh": {
+          "count": 251275,
+          "max": 2.121029,
+          "mean": 0.031142,
+          "min": 0.0,
+          "p50": 0.024643,
+          "std": 0.029915
+        },
+        "vv": {
+          "count": 251275,
+          "max": 137.419739,
+          "mean": 0.128097,
+          "min": 0.0,
+          "p50": 0.100529,
+          "std": 0.331345
+        }
+      },
+      "noise_floor_pixels": {
+        "vh": 1094,
+        "vv": 13
+      },
+      "safe_construction": {
+        "annotation_line_clock": {
+          "vh": {
+            "azimuth_time_interval": 0.001487354398728487,
+            "number_of_lines_full": 16808,
+            "number_of_samples": 25249,
+            "patched": true,
+            "product_first_line_utc_time": "2018-02-24T17:45:08.460711",
+            "product_last_line_utc_time": "2018-02-24T17:45:33.458676"
+          },
+          "vv": {
+            "azimuth_time_interval": 0.001487354398728487,
+            "number_of_lines_full": 16808,
+            "number_of_samples": 25249,
+            "patched": true,
+            "product_first_line_utc_time": "2018-02-24T17:45:08.460711",
+            "product_last_line_utc_time": "2018-02-24T17:45:33.458676"
+          }
+        },
+        "annotation_patches": [
+          {
+            "edits": [
+              {
+                "field": "numberOfLines",
+                "from": 16808,
+                "to": 3072
+              },
+              {
+                "field": "productLastLineUtcTime",
+                "from": "2018-02-24T17:45:33.458676",
+                "to": "2018-02-24T17:45:13.028376"
+              }
+            ],
+            "file": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+            "pol": "vh",
+            "reason": "staged subset is the top of the product; the azimuth time axis must stay on the product line clock while matching the canvas row count",
+            "source_sha256": "adc66902875749242d787af542113735840a146e80d60b45ab3886329c0aaf9a"
+          },
+          {
+            "edits": [
+              {
+                "field": "numberOfLines",
+                "from": 16808,
+                "to": 3072
+              },
+              {
+                "field": "productLastLineUtcTime",
+                "from": "2018-02-24T17:45:33.458676",
+                "to": "2018-02-24T17:45:13.028376"
+              }
+            ],
+            "file": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+            "pol": "vv",
+            "reason": "staged subset is the top of the product; the azimuth time axis must stay on the product line clock while matching the canvas row count",
+            "source_sha256": "496460f9c93a5766aa089fd7d35da665126cba98c4fa376aca327feb93816f8d"
+          }
+        ],
+        "canvas_note": "full annotation width, subset rows; noise-corrected amplitude placed at the subset's product offset, nodata 0 elsewhere; pixel/line stay in product frames",
+        "files": [
+          {
+            "kind": "manifest",
+            "name": "manifest.safe",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\manifest.safe",
+            "pol": null,
+            "sha256": "dcfaec289c4c8a5d741abf6c9832518ee793cf010efe92461d739722e65d675d",
+            "size_bytes": 22527
+          },
+          {
+            "kind": "annotation",
+            "name": "s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+            "pol": "vh",
+            "sha256": "682a573d123bf1d92eb10c26dba88249229f82eabe00fa4a2c204db913111d5c",
+            "size_bytes": 1587978
+          },
+          {
+            "kind": "noise",
+            "name": "noise-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\noise-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+            "pol": "vh",
+            "sha256": "0bfc87f1e81b77e247c214715d1af6ce3fa6d45c0ff1a39d60e17ca9e88f1db7",
+            "size_bytes": 324255
+          },
+          {
+            "kind": "calibration",
+            "name": "calibration-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\calibration-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+            "pol": "vh",
+            "sha256": "2b24b579cae3f18d213d870d7ca9c1d044d6629b52453c1bc8618d389b7a8116",
+            "size_bytes": 992911
+          },
+          {
+            "kind": "annotation",
+            "name": "s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+            "pol": "vv",
+            "sha256": "db2d72349bb66a1ed704efde545850526622e47f30ef3dafd0429152bb07cdab",
+            "size_bytes": 1588000
+          },
+          {
+            "kind": "noise",
+            "name": "noise-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\noise-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+            "pol": "vv",
+            "sha256": "8251366af6b87ff635edd9becab3a08ff3b86fdcc3b2269d50f9b15fe6f4a327",
+            "size_bytes": 324255
+          },
+          {
+            "kind": "calibration",
+            "name": "calibration-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\calibration-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+            "pol": "vv",
+            "sha256": "2eaa51238479e1f6942d3727741c6cee828603d3e95df881f66e54e09d938fff",
+            "size_bytes": 992911
+          },
+          {
+            "kind": "measurement",
+            "name": "s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.tiff",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\measurement\\s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.tiff",
+            "pol": "vh",
+            "sha256": "d98f0fdc3b4655fa611e64c900b124ca951d732b891ac1ff8058d52ebc1d499e",
+            "size_bytes": 40149971
+          },
+          {
+            "kind": "measurement",
+            "name": "s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.tiff",
+            "path": "data\\rtcw\\S1_20180224\\rtc_safe\\measurement\\s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.tiff",
+            "pol": "vv",
+            "sha256": "da2758a68f7cfc958774c6e262f78d0857a2b8c9525d1b367700df54acf8239f",
+            "size_bytes": 39744620
+          }
+        ],
+        "manifest_byte_identical_to_staged": true,
+        "manifest_sha256": "dcfaec289c4c8a5d741abf6c9832518ee793cf010efe92461d739722e65d675d",
+        "safe_dir": "data\\rtcw\\S1_20180224\\rtc_safe",
+        "subset_origin_col_row": [
+          19456,
+          0
+        ],
+        "subset_shape": [
+          3072,
+          4096
+        ]
+      },
+      "sarsen_run": {
+        "vh": {
+          "measurement_group": "IW/VH",
+          "output_sha256_sarsen": "9276750c7975ca2cf8387f0a3f2103075fd1d8a372a476d9e51fd15b5895480c",
+          "output_size_bytes_sarsen": 909767,
+          "simulated_sha256": "5ae1a2b9a3d7365892f2bca8530b47eb1d8c12cf8828f78276de9e4d4515a422",
+          "simulated_shape": [
+            575,
+            437
+          ]
+        },
+        "vv": {
+          "measurement_group": "IW/VV",
+          "output_sha256_sarsen": "56b832ca4cf18e77e78903912aeada7e5cc06b5707bbc1fa24beb407c3d214fe",
+          "output_size_bytes_sarsen": 905401,
+          "simulated_sha256": "5ae1a2b9a3d7365892f2bca8530b47eb1d8c12cf8828f78276de9e4d4515a422",
+          "simulated_shape": [
+            575,
+            437
+          ]
+        }
+      },
+      "simulated_beta0_stats": {
+        "vh": {
+          "count": 251275,
+          "max": 2.462629,
+          "mean": 1.106601,
+          "min": 0.206443,
+          "p50": 1.203895,
+          "std": 0.225261
+        },
+        "vv": {
+          "count": 251275,
+          "max": 2.462629,
+          "mean": 1.106601,
+          "min": 0.206443,
+          "p50": 1.203895,
+          "std": 0.225261
+        }
+      },
+      "thermal_noise": {
+        "vh": {
+          "algorithm": "SNAP s1tbx Sentinel1RemoveThermalNoiseOp @ 1daae60d572e3ad0ee98c0ce3538c61ad71d7fa1, non-calibrated IPF<2.9 branch: linear interpolation of the range noiseVector lattice in line and pixel, subtraction in linear DN^2, floor at 1e-5",
+          "annotation_flag": {
+            "ipf_version": null,
+            "noise_power_correction_factors": [
+              4.407748,
+              5.26744,
+              4.213074,
+              4.945781,
+              5.301774,
+              5.407704
+            ],
+            "thermal_noise_correction_performed": false
+          },
+          "azimuth_time_vs_line_clock_max_deviation_s": 4.76837158203125e-07,
+          "dn2_p50_after": 7779.587,
+          "dn2_p50_before": 8100.0,
+          "floor_intensity": 1e-05,
+          "floored_fraction": 0.001201,
+          "floored_pixels": 15116,
+          "lattice": {
+            "line_range": [
+              0.0,
+              16807.0
+            ],
+            "noise_dn2_max": 1803.634,
+            "noise_dn2_min": 0.0,
+            "pixel_lattice_lengths": [
+              635,
+              636
+            ],
+            "pixel_range": [
+              0.0,
+              25248.0
+            ],
+            "units": "linear DN^2",
+            "vectors": 27
+          },
+          "noise_dn2": {
+            "max": 523.104,
+            "min": 311.634,
+            "p50": 337.101
+          },
+          "noise_to_signal_power_p50": 0.043675,
+          "noise_to_signal_power_p90": 0.132314,
+          "origin_col": 19456,
+          "origin_row": 0,
+          "pixels": 12582912
+        },
+        "vv": {
+          "algorithm": "SNAP s1tbx Sentinel1RemoveThermalNoiseOp @ 1daae60d572e3ad0ee98c0ce3538c61ad71d7fa1, non-calibrated IPF<2.9 branch: linear interpolation of the range noiseVector lattice in line and pixel, subtraction in linear DN^2, floor at 1e-5",
+          "annotation_flag": {
+            "ipf_version": null,
+            "noise_power_correction_factors": [
+              5.036025,
+              6.124346,
+              4.89801,
+              5.880067,
+              6.165089,
+              6.584074
+            ],
+            "thermal_noise_correction_performed": false
+          },
+          "azimuth_time_vs_line_clock_max_deviation_s": 4.76837158203125e-07,
+          "dn2_p50_after": 31385.461,
+          "dn2_p50_before": 31684.0,
+          "floor_intensity": 1e-05,
+          "floored_fraction": 4.4e-05,
+          "floored_pixels": 554,
+          "lattice": {
+            "line_range": [
+              0.0,
+              16807.0
+            ],
+            "noise_dn2_max": 1685.51,
+            "noise_dn2_min": 0.0,
+            "pixel_lattice_lengths": [
+              635,
+              636
+            ],
+            "pixel_range": [
+              0.0,
+              25248.0
+            ],
+            "units": "linear DN^2",
+            "vectors": 27
+          },
+          "noise_dn2": {
+            "max": 500.614,
+            "min": 298.283,
+            "p50": 322.206
+          },
+          "noise_to_signal_power_p50": 0.010673,
+          "noise_to_signal_power_p90": 0.027162,
+          "origin_col": 19456,
+          "origin_row": 0,
+          "pixels": 12582912
+        }
+      },
+      "valid_masks": {
+        "aoi_pixels_without_gamma": 0,
+        "both_valid": 251275,
+        "both_valid_in_aoi": 251275,
+        "pixels_in_aoi": 251275,
+        "pixels_total": 251275,
+        "unexpected_nodata_in_aoi": 0,
+        "vh_valid": 251275,
+        "vv_valid": 251275
+      }
+    },
+    "report_only_flags": {
+      "usable_observations": {
+        "flagged": true,
+        "minimum": 3,
+        "rule": "G7 usable-observation floor: report, do not pass/fail",
+        "s1_looks": 1,
+        "scope": "records_in_this_manifest"
+      }
+    },
+    "scientific_validation": {
+      "performed": false,
+      "reason": "No reference labels for this cell: no accuracy, national or causal claim is made. G7 route tolerances require the second route."
+    }
+  },
+  "recipe": {
+    "aoi_bounds_wgs84": [
+      8.284757,
+      6.034714,
+      8.375235,
+      6.125283
+    ],
+    "aoi_source": "acquisition_manifest",
+    "beta_nought": "beta0 = (DN / betaNought)^2 from the delivered calibration annotation (xarray-sentinel calibrate_intensity), after thermal-noise subtraction",
+    "dem": {
+      "dem_version": {
+        "approved_version": "2024_1",
+        "delivered_release": "Copernicus DEM 2021 release (public bucket readme)",
+        "deviation": "Approved DEM version 2024_1 is not obtainable for this AOI without CDSE authentication: the public Copernicus DEM bucket serves the 2021 release (DGED source), the CDSE 2024_1 release covers Spain-tile infilling only (tileVersion updates not applicable to Nigeria) and 2023_1 is the restricted-countries release. The single intersecting tile N06E008 from the public 2021 release was therefore used, byte-verified against the acquisition record; geometry and vertical datum (EGM2008) are identical across these releases for this tile."
+      },
+      "generated_at_utc": "2026-12-17T02:06:42Z",
+      "lattice": {
+        "crs": "EPSG:6933",
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "resolution_m": 20,
+        "transform": [
+          20,
+          0,
+          799360,
+          0,
+          -20,
+          779980
+        ],
+        "width": 437
+      },
+      "prepared": {
+        "crs": "EPSG:6933",
+        "dtype": "float32",
+        "elevation_stats_m": {
+          "count": 251275,
+          "max": 136.3888,
+          "mean": 53.3217,
+          "min": 34.3008,
+          "p50": 46.4345,
+          "std": 19.3881
+        },
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "nodata": "nan",
+        "path": "data\\rtcw\\S1_20180224\\dem\\Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+        "resampling": "bilinear (rasterio.warp.reproject, single step)",
+        "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+        "size_bytes": 644787,
+        "transform": [
+          20,
+          0,
+          799360,
+          0,
+          -20,
+          779980
+        ],
+        "width": 437
+      },
+      "source": {
+        "area_or_point": "Point",
+        "elevation_stats_ellipsoidal_m": {
+          "count": 12960000,
+          "max": 1396.0694,
+          "mean": 106.7102,
+          "min": 32.4052,
+          "p50": 96.9188,
+          "std": 66.1547
+        },
+        "elevation_stats_orthometric_m": {
+          "count": 12960000,
+          "max": 1374.4412,
+          "mean": 85.241,
+          "min": 11.1426,
+          "p50": 75.3509,
+          "std": 66.1112
+        },
+        "licence": "Copernicus Contributing Missions data access - Copernicus DEM licence (free for the general public with attribution); cite https://doi.org/10.5270/ESA-c5d3d65",
+        "metadata_path": "data\\rtcw\\S1_20180224\\dem\\Copernicus_DSM_10_N06_00_E008_00.xml",
+        "metadata_sha256": "731da25e53a2f9d72757077fa9eba5d0c7f8d0eb12a6ec2605f854f44a5267bb",
+        "metadata_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E008_00_DEM/Copernicus_DSM_10_N06_00_E008_00.xml",
+        "registration_note": "GDAL corner convention used for the geotransform; the source's AREA_OR_POINT=Point metadata is recorded but no half-pixel shift is applied (identical to how SNAP/sarsen would read the file)",
+        "tile_bounds_wgs84": [
+          7.9998611111111115,
+          6.0001388888888885,
+          8.999861111111112,
+          7.0001388888888885
+        ],
+        "tile_etag": "3a1d09528de8ae1c7bdbd756645baa71",
+        "tile_last_modified": "Mon, 09 May 2022 14:01:27 GMT",
+        "tile_nodata": null,
+        "tile_path": "data\\rtcw\\S1_20180224\\dem\\Copernicus_DSM_COG_10_N06_00_E008_00_DEM.tif",
+        "tile_sha256": "9bd4d4ca9ae712c3a5d46eea4e908fc44883b129438ef1221e230375f1134741",
+        "tile_shape": [
+          3600,
+          3600
+        ],
+        "tile_size_bytes": 48848098,
+        "tile_url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E008_00_DEM/Copernicus_DSM_COG_10_N06_00_E008_00_DEM.tif"
+      },
+      "vertical_conversion": {
+        "grid": "us_nga_egm08_25.tif",
+        "network_enabled": true,
+        "operation": "Inverse of WGS 84 to EGM2008 height (1) (with axis order normalized for visualization)",
+        "pipeline": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=vgridshift grids=us_nga_egm08_25.tif multiplier=1 step proj=unitconvert xy_in=rad xy_out=deg",
+        "rows_per_chunk": 600,
+        "shift_m": {
+          "max": 22.1002,
+          "mean": 21.4692,
+          "min": 21.1393
+        },
+        "source_crs": "EPSG:4326+3855",
+        "target_crs": "EPSG:4326+4979"
+      },
+      "vertical_grid_cache": {
+        "path": "C:\\Users\\louis\\AppData\\Local\\proj\\cache.db",
+        "present": true,
+        "sha256": "e8c9ace4b54d04ece43c795ccbd568984b4368d54f63855847eb0acb2ae58825",
+        "size_bytes": 454656
+      }
+    },
+    "engine": {
+      "chosen_because": "only locally available engine with documented calibration, orbit handling, DEM handling and terrain correction; ESA SNAP (no java/gpt), pyroSAR (delegates to SNAP/GAMMA) and the GDAL CLI are absent from this workspace",
+      "module_version": "0.9.6",
+      "name": "sarsen",
+      "rejected_alternatives": [
+        "ESA SNAP (no java/gpt/snappy)",
+        "pyroSAR (needs SNAP/GAMMA)",
+        "GDAL CLI (absent)"
+      ],
+      "versions": {
+        "GDAL": "3.12.2",
+        "PROJ": "9.8.1",
+        "dask": "2026.11.0",
+        "flox": "0.11.2",
+        "numpy": "2.5.5",
+        "pyproj": "3.8.0",
+        "rasterio": "1.5.2",
+        "rioxarray": "0.23.0",
+        "sarsen": "0.9.6",
+        "scipy": "1.18.1",
+        "xarray": "2026.12.0",
+        "xarray-sentinel": "0.9.7"
+      }
+    },
+    "gamma0": "gamma0 = beta0 / terrain-simulated beta0 (sarsen gamma_bilinear weights, grouping area factor 3x3)",
+    "orbit_handling": "orbit state vectors taken from the delivered product annotation (IW/orbit group) via xarray-sentinel; no external orbit file is required for GRD RTC",
+    "output_geometry": "EPSG:6933, 20 m north-up square pixels on the frozen lattice (identical to the prepared DEM grid); float32, nodata NaN; measurement interpolation nearest in (azimuth_time, ground_range)",
+    "pixel_spacing_m": 20,
+    "resampling_documented": {
+      "dem_to_lattice": "bilinear (single rasterio.warp.reproject step)",
+      "gamma_weights": "bilinear weighting of simulated gamma areas (sarsen gamma_bilinear)",
+      "measurement_to_lattice": "nearest (xarray interp, sarsen interp_method)",
+      "note": "no other interpolation or smoothing is applied anywhere"
+    },
+    "rtc_parameters": {
+      "chunks": 1024,
+      "correct_radiometry": "gamma_bilinear",
+      "grouping_area_factor": [
+        3.0,
+        3.0
+      ],
+      "interp_method": "nearest",
+      "radiometry_bound": 128,
+      "radiometry_chunks": 2048,
+      "seed_step": null
+    },
+    "safe_construction": {
+      "annotation_patches": [
+        {
+          "edits": [
+            {
+              "field": "numberOfLines",
+              "from": 16808,
+              "to": 3072
+            },
+            {
+              "field": "productLastLineUtcTime",
+              "from": "2018-02-24T17:45:33.458676",
+              "to": "2018-02-24T17:45:13.028376"
+            }
+          ],
+          "file": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+          "pol": "vh",
+          "reason": "staged subset is the top of the product; the azimuth time axis must stay on the product line clock while matching the canvas row count",
+          "source_sha256": "adc66902875749242d787af542113735840a146e80d60b45ab3886329c0aaf9a"
+        },
+        {
+          "edits": [
+            {
+              "field": "numberOfLines",
+              "from": 16808,
+              "to": 3072
+            },
+            {
+              "field": "productLastLineUtcTime",
+              "from": "2018-02-24T17:45:33.458676",
+              "to": "2018-02-24T17:45:13.028376"
+            }
+          ],
+          "file": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+          "pol": "vv",
+          "reason": "staged subset is the top of the product; the azimuth time axis must stay on the product line clock while matching the canvas row count",
+          "source_sha256": "496460f9c93a5766aa089fd7d35da665126cba98c4fa376aca327feb93816f8d"
+        }
+      ],
+      "files": [
+        {
+          "kind": "manifest",
+          "name": "manifest.safe",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\manifest.safe",
+          "pol": null,
+          "sha256": "dcfaec289c4c8a5d741abf6c9832518ee793cf010efe92461d739722e65d675d",
+          "size_bytes": 22527
+        },
+        {
+          "kind": "annotation",
+          "name": "s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+          "pol": "vh",
+          "sha256": "682a573d123bf1d92eb10c26dba88249229f82eabe00fa4a2c204db913111d5c",
+          "size_bytes": 1587978
+        },
+        {
+          "kind": "noise",
+          "name": "noise-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\noise-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+          "pol": "vh",
+          "sha256": "0bfc87f1e81b77e247c214715d1af6ce3fa6d45c0ff1a39d60e17ca9e88f1db7",
+          "size_bytes": 324255
+        },
+        {
+          "kind": "calibration",
+          "name": "calibration-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\calibration-s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.xml",
+          "pol": "vh",
+          "sha256": "2b24b579cae3f18d213d870d7ca9c1d044d6629b52453c1bc8618d389b7a8116",
+          "size_bytes": 992911
+        },
+        {
+          "kind": "annotation",
+          "name": "s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+          "pol": "vv",
+          "sha256": "db2d72349bb66a1ed704efde545850526622e47f30ef3dafd0429152bb07cdab",
+          "size_bytes": 1588000
+        },
+        {
+          "kind": "noise",
+          "name": "noise-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\noise-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+          "pol": "vv",
+          "sha256": "8251366af6b87ff635edd9becab3a08ff3b86fdcc3b2269d50f9b15fe6f4a327",
+          "size_bytes": 324255
+        },
+        {
+          "kind": "calibration",
+          "name": "calibration-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\annotation\\calibration\\calibration-s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.xml",
+          "pol": "vv",
+          "sha256": "2eaa51238479e1f6942d3727741c6cee828603d3e95df881f66e54e09d938fff",
+          "size_bytes": 992911
+        },
+        {
+          "kind": "measurement",
+          "name": "s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.tiff",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\measurement\\s1a-iw-grd-vh-20180224t174508-20180224t174533-020752-023902-002-cog.tiff",
+          "pol": "vh",
+          "sha256": "d98f0fdc3b4655fa611e64c900b124ca951d732b891ac1ff8058d52ebc1d499e",
+          "size_bytes": 40149971
+        },
+        {
+          "kind": "measurement",
+          "name": "s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.tiff",
+          "path": "data\\rtcw\\S1_20180224\\rtc_safe\\measurement\\s1a-iw-grd-vv-20180224t174508-20180224t174533-020752-023902-001-cog.tiff",
+          "pol": "vv",
+          "sha256": "da2758a68f7cfc958774c6e262f78d0857a2b8c9525d1b367700df54acf8239f",
+          "size_bytes": 39744620
+        }
+      ],
+      "manifest_sha256": "dcfaec289c4c8a5d741abf6c9832518ee793cf010efe92461d739722e65d675d",
+      "safe_dir": "data\\rtcw\\S1_20180224\\rtc_safe"
+    },
+    "target_grid": {
+      "crs": "EPSG:6933",
+      "extent": [
+        799360,
+        768480,
+        808100,
+        779980
+      ],
+      "height": 575,
+      "resolution_m": 20,
+      "transform": [
+        20,
+        0,
+        799360,
+        0,
+        -20,
+        779980
+      ],
+      "width": 437
+    },
+    "thermal_noise": {
+      "algorithm": "SNAP s1tbx Sentinel1RemoveThermalNoiseOp @ 1daae60d572e3ad0ee98c0ce3538c61ad71d7fa1, non-calibrated IPF<2.9 branch: linear interpolation of the range noiseVector lattice in line and pixel, subtraction in linear DN^2, floor at 1e-5",
+      "applied": true,
+      "delivered_flag": "thermalNoiseCorrectionPerformed=false (staged annotation)",
+      "double_correction_risk": "none: SNAP Sentinel1RemoveThermalNoiseOp refuses products whose thermalNoiseCorrectionPerformed flag is true; this product's flag is false",
+      "floor_intensity": 1e-05,
+      "ipf_version": "002.84 (TIFFTAG_SOFTWARE of the staged measurement)",
+      "noise_azimuth_vectors": "not present and not applicable (IPF < 2.9)",
+      "noise_power_correction_factor": "recorded from annotation noiseList (6 values) but not applied: ESA's operator does not reference it on this code path",
+      "reference": "MPC-0392 DI-MPC-TN Issue 1.1 (2017-11-28), 'Thermal Denoising of Products Generated by the S-1 IPF', Eq-1 Section 6",
+      "subtraction_required": true
+    }
+  },
+  "schema_version": 1,
+  "sigma0_preservation": {
+    "all_preserved": null,
+    "checked_output_dir": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224",
+    "files": {},
+    "performed": false,
+    "reason": "Task 20 sigma nought rasters live in a different output directory (per-datatake outputs are written elsewhere); preservation of those files is re-verified by the stack assessment against this same provenance record",
+    "task20_output_dir": "data\\processed\\PILOT-OBU-2018-DRY",
+    "task20_provenance": "C:\\Users\\louis\\Downloads\\flood cross river-20261126T084609Z-1-001\\nigeria-freshwater-dynamics-2018-2025\\docs\\datasets\\task20_PILOT-OBU-2018-DRY_processing.json"
+  },
+  "source_acquisition_manifest": {
+    "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S1_20180224.json",
+    "sha256": "309bc2e546d881632e521bdb412ab52404d5739d072aff114bab034787699873"
+  },
+  "stage": "rtc_gamma0",
+  "storage": {
+    "aggregate_limit_bytes": 260000000000,
+    "aggregate_used_bytes": 447877702,
+    "cell_total_bytes": 189053254,
+    "dem_acquisition_bytes": 48892788,
+    "hard_filesystem_cap_enforced": false,
+    "note": "No hard filesystem cap exists on this host: the fixed-volume option was abandoned by decision. Enforcement is repo-side (per-cell guard, aggregate ledger, disk-free checks) only. The per-cell guard covers staging plus outputs; the DEM acquisition bytes are charged to the aggregate ledger once at acquisition (the DEM fetch helper enforces its own byte caps), and this stage charges its outputs once, returning the previous charge when a re-run replaces them.",
+    "per_cell_limit_bytes": 20000000000,
+    "processed_bytes": 20973017,
+    "staged_bytes": 168080237
+  }
+}

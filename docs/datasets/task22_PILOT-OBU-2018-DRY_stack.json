@@ -1,0 +1,1326 @@
+{
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "g7_assessment": {
+    "cell_level": {
+      "S1": {
+        "acquisitions": 3,
+        "bins": 3,
+        "sufficient": true
+      },
+      "S2": {
+        "acquisitions": 3,
+        "bins": 2,
+        "sufficient": true
+      }
+    },
+    "cell_ready_for_paired_route_comparison": true,
+    "claims_made": {
+      "accuracy": false,
+      "causal": false,
+      "national": false,
+      "validation": false
+    },
+    "engineering_water_class": {
+      "codes": {
+        "0": "radar unsupported",
+        "1": "water (VV < -17 dB)",
+        "2": "non_water",
+        "255": "outside AOI (nodata)"
+      },
+      "configuration_sha256": "c072ee6532ded06b20f4fb7a1f0063ccaefd9c74234ea55f36b4b75e56d8f191",
+      "kind": "unfitted diagnostic for route agreement only",
+      "performed": true,
+      "pixels_in_aoi": {
+        "non_water": 232632,
+        "unsupported": 0,
+        "water": 18643
+      }
+    },
+    "exclusions": [],
+    "exclusions_note": "Only in-window acquisitions enter the stack; candidate-level rejections (why other shortlisted products were not selected) are recorded in the Task 19 index and the Task 22 report, not re-derived here.",
+    "frozen_scorer_executed": false,
+    "frozen_scorer_reason": "FrozenScorer requires frozen model and calibration artefacts, which do not exist yet; the observation-support contract and the unfitted engineering diagnostic are evaluated here with the unmodified primitives.",
+    "per_pixel": {
+      "both_sufficient_pixels": 250584,
+      "optical_sufficient_pixels": 250584,
+      "pixels_in_aoi": 251275,
+      "radar_geometry_valid_pixels": 251275,
+      "radar_sufficient_pixels": 251275
+    },
+    "readiness_rule": "both sensors satisfy ObservationSupport(acquisitions >= 3, bins >= 2) at cell level with all engineering checks passing; route agreement against the frozen tolerances is not evaluated here and needs the second route",
+    "scoring_module": "pilot.scoring (unmodified)",
+    "thresholds": {
+      "max_bins": 8,
+      "min_acquisitions": 3,
+      "min_bins": 2
+    },
+    "usable_observations_floor_is_report_only": true
+  },
+  "generated_at_utc": "2026-12-17T02:16:30Z",
+  "limitations": [
+    "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack.",
+    "The G7 usable-observation floor is a report-only flag here; route agreement against the frozen tolerances needs the second route (the paired openEO comparison, next task).",
+    "The engineering water class is an unfitted diagnostic (VV < -17 dB) produced only for route agreement; it is not a validated product.",
+    "Thermal-noise handling and the DEM source are inherited unchanged from the gamma-nought manifests of this cell (documented deviations stay pilot-only for this cell).",
+    "No hard filesystem cap exists on this host (documented limitation; repo-side guards only: per-cell guard, aggregate ledger, single-job lock)."
+  ],
+  "observations": {
+    "S1": {
+      "acquisitions": 3,
+      "bins_used": [
+        [
+          2018,
+          1,
+          1
+        ],
+        [
+          2018,
+          2,
+          0
+        ],
+        [
+          2018,
+          2,
+          1
+        ]
+      ],
+      "distinct_bins": 3,
+      "items": [
+        {
+          "acquisition_date": "2018-01-31",
+          "bin": [
+            2018,
+            1,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180131T174508_20180131T174533_020402_022DCB_2827_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180131T174508_20180131T174533_020402_022DCB_2827_COG"
+        },
+        {
+          "acquisition_date": "2018-02-12",
+          "bin": [
+            2018,
+            2,
+            0
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180212T174508_20180212T174533_020577_02336C_FC68_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180212T174508_20180212T174533_020577_02336C_FC68_COG"
+        },
+        {
+          "acquisition_date": "2018-02-24",
+          "bin": [
+            2018,
+            2,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG"
+        }
+      ],
+      "sufficient": true,
+      "thresholds": {
+        "max_bins": 8,
+        "min_acquisitions": 3,
+        "min_bins": 2
+      }
+    },
+    "S2": {
+      "acquisitions": 3,
+      "bins_used": [
+        [
+          2018,
+          1,
+          0
+        ],
+        [
+          2018,
+          1,
+          1
+        ]
+      ],
+      "distinct_bins": 2,
+      "items": [
+        {
+          "acquisition_date": "2018-01-05",
+          "bin": [
+            2018,
+            1,
+            0
+          ],
+          "identity": {
+            "baseline": "N0500",
+            "cloud_cover": 1.24,
+            "orbit_state": "descending",
+            "processing_version": "05.00",
+            "product_name": "S2B_MSIL2A_20180105T094359_N0500_R036_T32NMM_20230801T191656.SAFE",
+            "relative_orbit": 36,
+            "tile": "T32NMM"
+          },
+          "item_id": "S2B_MSIL2A_20180105T094359_N0500_R036_T32NMM_20230801T191656"
+        },
+        {
+          "acquisition_date": "2018-01-25",
+          "bin": [
+            2018,
+            1,
+            1
+          ],
+          "identity": {
+            "baseline": "N0500",
+            "cloud_cover": 0.24,
+            "orbit_state": "descending",
+            "processing_version": "05.00",
+            "product_name": "S2B_MSIL2A_20180125T094249_N0500_R036_T32NMM_20230806T022639.SAFE",
+            "relative_orbit": 36,
+            "tile": "T32NMM"
+          },
+          "item_id": "S2B_MSIL2A_20180125T094249_N0500_R036_T32NMM_20230806T022639"
+        },
+        {
+          "acquisition_date": "2018-01-30",
+          "bin": [
+            2018,
+            1,
+            1
+          ],
+          "identity": {
+            "baseline": "N0500",
+            "cloud_cover": 10.54,
+            "orbit_state": "descending",
+            "processing_version": "05.00",
+            "product_name": "S2A_MSIL2A_20180130T094231_N0500_R036_T32NMM_20230824T140859.SAFE",
+            "relative_orbit": 36,
+            "tile": "T32NMM"
+          },
+          "item_id": "S2A_MSIL2A_20180130T094231_N0500_R036_T32NMM_20230824T140859"
+        }
+      ],
+      "sufficient": true,
+      "thresholds": {
+        "max_bins": 8,
+        "min_acquisitions": 3,
+        "min_bins": 2
+      }
+    }
+  },
+  "outputs": [
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20180105/S2_reflectance_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_reflectance_20m.tif",
+      "sha256": "b35486fd304f5d56882934d6ff487dbdb74caf1cee876b0ad45fa854eed1495b",
+      "size_bytes": 4446645,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "NDWI",
+        "MNDWI",
+        "NDVI"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20180105/S2_indices_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_indices_20m.tif",
+      "sha256": "5c022c0103159ea0d98261ab9c363f0f800e264b70d74fff1e27260e8133994a",
+      "size_bytes": 2311653,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20180105/S2_valid_fraction_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_valid_fraction_20m.tif",
+      "sha256": "75630d79aea530d4eec3b3974e762429de4b4d7e13beaf4de3d963e68255d2d6",
+      "size_bytes": 25856,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "SCL",
+        "dark_flag",
+        "joint_valid",
+        "in_aoi"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S2_20180105/S2_quality_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_quality_20m.tif",
+      "sha256": "d51ea5f4b666e76f9382e91653097b0af263f887c681b8552b46eaa7f053d721",
+      "size_bytes": 26409,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20180130/S2_reflectance_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_reflectance_20m.tif",
+      "sha256": "c8ba6957cb4af2f148a6675a378e2095c5f33a62a904c8441bd355783ed83d7e",
+      "size_bytes": 4428721,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "NDWI",
+        "MNDWI",
+        "NDVI"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20180130/S2_indices_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_indices_20m.tif",
+      "sha256": "15d00c12c549b157d74a7d534707d502faadf9ac6e6e24ab7e4daf00dd81e99d",
+      "size_bytes": 2242603,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20180130/S2_valid_fraction_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_valid_fraction_20m.tif",
+      "sha256": "52172e1fa2312db6fba99e8cc0fdb4623b77a5cb66cd26c59b65fcd6090db55f",
+      "size_bytes": 20672,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "SCL",
+        "dark_flag",
+        "joint_valid",
+        "in_aoi"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S2_20180130/S2_quality_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_quality_20m.tif",
+      "sha256": "daa8d422d5544c79fdb4ad5e2a68a3bfaa8cadb1c9b5d6193ef6680cc6b7eb22",
+      "size_bytes": 8515,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "NDWI",
+        "MNDWI",
+        "NDVI"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_features_composite_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_features_composite_20m.tif",
+      "sha256": "69c20a3e02b89ca5d9bf09227cc7cf8ed35805240989a663d98769415adbf537",
+      "size_bytes": 6675767,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_gamma0_composite_db.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_gamma0_composite_db.tif",
+      "sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+      "size_bytes": 1590079,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "optical_acquisitions",
+        "optical_bins",
+        "radar_acquisitions",
+        "radar_bins"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "observation_support_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\observation_support_20m.tif",
+      "sha256": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+      "size_bytes": 6444,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "engineering_water_class"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_engineering_water_class_20m.tif",
+      "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_engineering_water_class_20m.tif",
+      "sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+      "size_bytes": 10540,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    }
+  ],
+  "per_date": {
+    "S1": [
+      {
+        "acquisition_date": "2018-01-31",
+        "acquisition_manifest": "docs/datasets/task22_PILOT-OBU-2018-DRY_acquisition_S1_20180131.json",
+        "acquisition_sha256": "35e0187684a7aa177e5c0b51d284a94132243fc7edb3fc9caba5a1f5ecee69d4",
+        "bin": [
+          2018,
+          1,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_rtc_S1_20180131.json",
+          "sha256": "a283b8f85498062b8ec6ba6a65058c2e0778b155cb88afa2f827640c471f2b97"
+        },
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180131T174508_20180131T174533_020402_022DCB_2827_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180131T174508_20180131T174533_020402_022DCB_2827_COG",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_gamma0_linear.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180131\\S1_gamma0_linear.tif",
+            "sha256": "9ac4b2a54c212b5cf9d92a855e9dc9c9f23aa0e4576f03c5303e89d01fc04159",
+            "size_bytes": 1719082,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_gamma0_quality.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180131\\S1_gamma0_quality.tif",
+            "sha256": "c9f07805ba56893e7ca9b96a313f6302c29dee55b823c0b46a76ccaf128d0284",
+            "size_bytes": 5724,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-02-12",
+        "acquisition_manifest": "docs/datasets/task20_PILOT-OBU-2018-DRY_acquisition.json",
+        "acquisition_sha256": "a5c73e5fe393d5e1452d61f262866f8ac51ec65808489389ffbe3ad4663f6269",
+        "bin": [
+          2018,
+          2,
+          0
+        ],
+        "gamma_nought_manifest": {
+          "path": "docs/datasets/task21_PILOT-OBU-2018-DRY_processing.json",
+          "sha256": "319bf51d4f863ce37cd2ffceb2f34cc6a4caa045a2572181d3a9ae90a18dc4a2"
+        },
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180212T174508_20180212T174533_020577_02336C_FC68_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180212T174508_20180212T174533_020577_02336C_FC68_COG",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_gamma0_linear.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_gamma0_linear.tif",
+            "sha256": "d38c7b107f05b9457e7062251fb8becdde65454300e33d5abac8e9b3ec18a3c8",
+            "size_bytes": 1720117,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_gamma0_quality.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_gamma0_quality.tif",
+            "sha256": "c9f07805ba56893e7ca9b96a313f6302c29dee55b823c0b46a76ccaf128d0284",
+            "size_bytes": 5724,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-02-24",
+        "acquisition_manifest": "docs/datasets/task22_PILOT-OBU-2018-DRY_acquisition_S1_20180224.json",
+        "acquisition_sha256": "309bc2e546d881632e521bdb412ab52404d5739d072aff114bab034787699873",
+        "bin": [
+          2018,
+          2,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_rtc_S1_20180224.json",
+          "sha256": "b6730e65862565747bc2ffcb704d53dd39286f7323238fd5a8f0c7246da4ed4b"
+        },
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_gamma0_linear.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_gamma0_linear.tif",
+            "sha256": "82dd7a6cb824cc472a311e166d015b33842c9c1847bb8b8b802eb021632befbf",
+            "size_bytes": 1717208,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_gamma0_quality.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S1_20180224\\S1_gamma0_quality.tif",
+            "sha256": "c9f07805ba56893e7ca9b96a313f6302c29dee55b823c0b46a76ccaf128d0284",
+            "size_bytes": 5724,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      }
+    ],
+    "S2": [
+      {
+        "acquisition_date": "2018-01-05",
+        "acquisition_manifest": "docs/datasets/task22_PILOT-OBU-2018-DRY_acquisition_S2_20180105.json",
+        "acquisition_sha256": "495f81233029fec77bf2545359c6d3cb2459b63c75feeda849fc7c00358cfd43",
+        "bin": [
+          2018,
+          1,
+          0
+        ],
+        "identity": {
+          "baseline": "N0500",
+          "cloud_cover": 1.24,
+          "orbit_state": "descending",
+          "processing_version": "05.00",
+          "product_name": "S2B_MSIL2A_20180105T094359_N0500_R036_T32NMM_20230801T191656.SAFE",
+          "relative_orbit": 36,
+          "tile": "T32NMM"
+        },
+        "item_id": "S2B_MSIL2A_20180105T094359_N0500_R036_T32NMM_20230801T191656",
+        "outputs": [
+          {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_reflectance_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_reflectance_20m.tif",
+            "sha256": "b35486fd304f5d56882934d6ff487dbdb74caf1cee876b0ad45fa854eed1495b",
+            "size_bytes": 4446645,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "NDWI",
+              "MNDWI",
+              "NDVI"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_indices_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_indices_20m.tif",
+            "sha256": "5c022c0103159ea0d98261ab9c363f0f800e264b70d74fff1e27260e8133994a",
+            "size_bytes": 2311653,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_valid_fraction_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_valid_fraction_20m.tif",
+            "sha256": "75630d79aea530d4eec3b3974e762429de4b4d7e13beaf4de3d963e68255d2d6",
+            "size_bytes": 25856,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "SCL",
+              "dark_flag",
+              "joint_valid",
+              "in_aoi"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S2_quality_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180105\\S2_quality_20m.tif",
+            "sha256": "d51ea5f4b666e76f9382e91653097b0af263f887c681b8552b46eaa7f053d721",
+            "size_bytes": 26409,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ],
+        "source": "decoded_in_stack"
+      },
+      {
+        "acquisition_date": "2018-01-25",
+        "acquisition_manifest": "docs/datasets/task20_PILOT-OBU-2018-DRY_acquisition.json",
+        "acquisition_sha256": "a5c73e5fe393d5e1452d61f262866f8ac51ec65808489389ffbe3ad4663f6269",
+        "bin": [
+          2018,
+          1,
+          1
+        ],
+        "identity": {
+          "baseline": "N0500",
+          "cloud_cover": 0.24,
+          "orbit_state": "descending",
+          "processing_version": "05.00",
+          "product_name": "S2B_MSIL2A_20180125T094249_N0500_R036_T32NMM_20230806T022639.SAFE",
+          "relative_orbit": 36,
+          "tile": "T32NMM"
+        },
+        "item_id": "S2B_MSIL2A_20180125T094249_N0500_R036_T32NMM_20230806T022639",
+        "outputs": [
+          {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_reflectance_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_reflectance_20m.tif",
+            "sha256": "6d3d1eebc14efe148e2888a2cbed9fff625a4c58a1e4fad7592cd72761b9a2da",
+            "size_bytes": 4430870,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "NDWI",
+              "MNDWI",
+              "NDVI"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_indices_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_indices_20m.tif",
+            "sha256": "ccdb35498e8db8278726aac528f373828dd39fd11b3bf635446971e9482594f9",
+            "size_bytes": 2246837,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "SCL",
+              "dark_flag",
+              "joint_valid",
+              "in_aoi"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S2_quality_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_quality_20m.tif",
+            "sha256": "989dafcf97b82f541ca96d254c51c5e79059997ba238108a63774c878a182a8f",
+            "size_bytes": 8197,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ],
+        "source": "processed_primary"
+      },
+      {
+        "acquisition_date": "2018-01-30",
+        "acquisition_manifest": "docs/datasets/task22_PILOT-OBU-2018-DRY_acquisition_S2_20180130.json",
+        "acquisition_sha256": "f984903405c13c4c44906ea62fb5e19398139aa421df6f01719f6503215582d4",
+        "bin": [
+          2018,
+          1,
+          1
+        ],
+        "identity": {
+          "baseline": "N0500",
+          "cloud_cover": 10.54,
+          "orbit_state": "descending",
+          "processing_version": "05.00",
+          "product_name": "S2A_MSIL2A_20180130T094231_N0500_R036_T32NMM_20230824T140859.SAFE",
+          "relative_orbit": 36,
+          "tile": "T32NMM"
+        },
+        "item_id": "S2A_MSIL2A_20180130T094231_N0500_R036_T32NMM_20230824T140859",
+        "outputs": [
+          {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_reflectance_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_reflectance_20m.tif",
+            "sha256": "c8ba6957cb4af2f148a6675a378e2095c5f33a62a904c8441bd355783ed83d7e",
+            "size_bytes": 4428721,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "NDWI",
+              "MNDWI",
+              "NDVI"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_indices_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_indices_20m.tif",
+            "sha256": "15d00c12c549b157d74a7d534707d502faadf9ac6e6e24ab7e4daf00dd81e99d",
+            "size_bytes": 2242603,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_valid_fraction_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_valid_fraction_20m.tif",
+            "sha256": "52172e1fa2312db6fba99e8cc0fdb4623b77a5cb66cd26c59b65fcd6090db55f",
+            "size_bytes": 20672,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "SCL",
+              "dark_flag",
+              "joint_valid",
+              "in_aoi"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S2_quality_20m.tif",
+            "path": "data\\processed\\PILOT-OBU-2018-DRY\\S2_20180130\\S2_quality_20m.tif",
+            "sha256": "daa8d422d5544c79fdb4ad5e2a68a3bfaa8cadb1c9b5d6193ef6680cc6b7eb22",
+            "size_bytes": 8515,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ],
+        "source": "decoded_in_stack"
+      }
+    ]
+  },
+  "qc": {
+    "determinism": {
+      "identical": true,
+      "method": "the full composite and support computation executed twice from the identical verified inputs",
+      "performed": true
+    },
+    "grid_consistency": {
+      "all_on_frozen_lattice": true,
+      "aoi_masks_match": true,
+      "expected": {
+        "crs": "EPSG:6933",
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "resolution_m": 20,
+        "transform": [
+          20,
+          0,
+          799360,
+          0,
+          -20,
+          779980
+        ],
+        "width": 437
+      },
+      "files_checked": 9
+    },
+    "input_integrity": {
+      "acquisition_records_excluded_out_of_window": 0,
+      "acquisition_records_included": 60,
+      "acquisition_records_recorded": 60,
+      "acquisition_records_verified": 60,
+      "all_sha256_match": true,
+      "processing_outputs_rehashed": 15
+    },
+    "report_only_flags": {
+      "usable_observations": {
+        "flagged": false,
+        "minimum": 3,
+        "rule": "G7 usable-observation floor: report, do not pass/fail",
+        "s1_looks": 3,
+        "s2_acquisitions": 3,
+        "scope": "cell_observation_stack"
+      }
+    },
+    "scientific_validation": {
+      "performed": false,
+      "reason": "No reference labels: no accuracy, national or causal claim is made from this stack; G7 route tolerances require the second route."
+    },
+    "sigma0_preservation_reverified": {
+      "all_preserved": true,
+      "files": {
+        "S1_sigma0_db.tif": {
+          "actual_sha256": "1f6bf390b9d9114754affe03f6c77a3e3d2199319171848bce57aabecef653df",
+          "match": true,
+          "recorded_sha256": "1f6bf390b9d9114754affe03f6c77a3e3d2199319171848bce57aabecef653df"
+        },
+        "S1_sigma0_linear.tif": {
+          "actual_sha256": "1be1a3b2c59a74ddde5b0e45328615aaf34d5e5fc6f382473173ccb6b729fb64",
+          "match": true,
+          "recorded_sha256": "1be1a3b2c59a74ddde5b0e45328615aaf34d5e5fc6f382473173ccb6b729fb64"
+        }
+      },
+      "note": "re-hashed in this stage: a mismatch raises before any output is written",
+      "performed": true,
+      "source": "docs\\datasets\\task20_PILOT-OBU-2018-DRY_processing.json",
+      "source_sha256": "aab6049f3c26763e84d75c96c78fce358c9e1d41ddab2c6d1c9f7495f324643e"
+    },
+    "spatial_coverage": {
+      "any_optical_date_fraction_of_aoi": 1.0,
+      "any_radar_date_fraction_of_aoi": 1.0,
+      "both_sensors_fraction_of_aoi": 1.0
+    },
+    "valid_masks": {
+      "optical_composite_valid_fraction_of_aoi": 1.0,
+      "per_acquisition": [
+        {
+          "acquisition_date": "2018-01-05",
+          "bin": [
+            2018,
+            1,
+            0
+          ],
+          "item_id": "S2B_MSIL2A_20180105T094359_N0500_R036_T32NMM_20230801T191656",
+          "valid_fraction_of_aoi": 0.997501,
+          "valid_pixels_in_aoi": 250647
+        },
+        {
+          "acquisition_date": "2018-01-25",
+          "bin": [
+            2018,
+            1,
+            1
+          ],
+          "item_id": "S2B_MSIL2A_20180125T094249_N0500_R036_T32NMM_20230806T022639",
+          "valid_fraction_of_aoi": 0.999908,
+          "valid_pixels_in_aoi": 251252
+        },
+        {
+          "acquisition_date": "2018-01-30",
+          "bin": [
+            2018,
+            1,
+            1
+          ],
+          "item_id": "S2A_MSIL2A_20180130T094231_N0500_R036_T32NMM_20230824T140859",
+          "valid_fraction_of_aoi": 0.999682,
+          "valid_pixels_in_aoi": 251195
+        },
+        {
+          "acquisition_date": "2018-01-31",
+          "bin": [
+            2018,
+            1,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180131T174508_20180131T174533_020402_022DCB_2827_COG",
+          "valid_fraction_of_aoi": 1.0,
+          "valid_pixels_in_aoi": 251275
+        },
+        {
+          "acquisition_date": "2018-02-12",
+          "bin": [
+            2018,
+            2,
+            0
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180212T174508_20180212T174533_020577_02336C_FC68_COG",
+          "valid_fraction_of_aoi": 1.0,
+          "valid_pixels_in_aoi": 251275
+        },
+        {
+          "acquisition_date": "2018-02-24",
+          "bin": [
+            2018,
+            2,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG",
+          "valid_fraction_of_aoi": 1.0,
+          "valid_pixels_in_aoi": 251275
+        }
+      ],
+      "pixels_in_aoi": 251275,
+      "radar_composite_valid_fraction_of_aoi": 1.0
+    }
+  },
+  "recipe": {
+    "aoi_bounds_wgs84": [
+      8.284757,
+      6.034714,
+      8.375235,
+      6.125283
+    ],
+    "aoi_mask_rule": "pixel centre inside AOI bounds (positive-area pixels)",
+    "aoi_source": "acquisition_manifests",
+    "compositing": {
+      "across_bins": "equal-weight median over bins with at least one supported acquisition",
+      "in_bin": "median of the supported acquisitions in the bin",
+      "methodology": "docs/reports/unified_optical_sar_methodology_proposal.md sections 2, 4 and 5",
+      "missing": "encoded as NaN in the rasters and counted explicitly in observation_support_20m.tif",
+      "optical": "indices computed per acquisition, then summarised exactly like the bands",
+      "radar": "combined in linear gamma nought and converted to dB once, at the end"
+    },
+    "optical": {
+      "chain": "decode exactly once, SCL mask before resampling, joint valid support >= 0.80, NDWI/MNDWI/NDVI on the jointly valid mask",
+      "new_dates": "decoded by pilot.processing.pipeline._decode_optical in this stage and written as per-date products",
+      "primary_date_source": "docs\\datasets\\task20_PILOT-OBU-2018-DRY_processing.json"
+    },
+    "radar": {
+      "sigma_nought_preservation": "the Task 20 sigma nought outputs are re-hashed in this stage; a mismatch stops the run",
+      "source": "linear gamma nought from the gamma-nought manifests (sarsen RTC with the frozen parameters)"
+    },
+    "target_grid": {
+      "crs": "EPSG:6933",
+      "extent": [
+        799360,
+        768480,
+        808100,
+        779980
+      ],
+      "height": 575,
+      "resolution_m": 20,
+      "transform": [
+        20,
+        0,
+        799360,
+        0,
+        -20,
+        779980
+      ],
+      "width": 437
+    }
+  },
+  "schema_version": 1,
+  "sources": {
+    "acquisition_manifests": [
+      {
+        "path": "docs\\datasets\\task20_PILOT-OBU-2018-DRY_acquisition.json",
+        "records": 20,
+        "sha256": "a5c73e5fe393d5e1452d61f262866f8ac51ec65808489389ffbe3ad4663f6269"
+      },
+      {
+        "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S1_20180131.json",
+        "records": 9,
+        "sha256": "35e0187684a7aa177e5c0b51d284a94132243fc7edb3fc9caba5a1f5ecee69d4"
+      },
+      {
+        "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S1_20180224.json",
+        "records": 9,
+        "sha256": "309bc2e546d881632e521bdb412ab52404d5739d072aff114bab034787699873"
+      },
+      {
+        "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S2_20180105.json",
+        "records": 11,
+        "sha256": "495f81233029fec77bf2545359c6d3cb2459b63c75feeda849fc7c00358cfd43"
+      },
+      {
+        "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S2_20180130.json",
+        "records": 11,
+        "sha256": "f984903405c13c4c44906ea62fb5e19398139aa421df6f01719f6503215582d4"
+      }
+    ],
+    "gamma_nought_manifests": [
+      {
+        "path": "docs/datasets/task21_PILOT-OBU-2018-DRY_processing.json",
+        "s1_items": [
+          "S1A_IW_GRDH_1SDV_20180212T174508_20180212T174533_020577_02336C_FC68_COG"
+        ],
+        "sha256": "319bf51d4f863ce37cd2ffceb2f34cc6a4caa045a2572181d3a9ae90a18dc4a2",
+        "source_acquisition_manifest": {
+          "path": "docs\\datasets\\task20_PILOT-OBU-2018-DRY_acquisition.json",
+          "sha256": "a5c73e5fe393d5e1452d61f262866f8ac51ec65808489389ffbe3ad4663f6269"
+        }
+      },
+      {
+        "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_rtc_S1_20180131.json",
+        "s1_items": [
+          "S1A_IW_GRDH_1SDV_20180131T174508_20180131T174533_020402_022DCB_2827_COG"
+        ],
+        "sha256": "a283b8f85498062b8ec6ba6a65058c2e0778b155cb88afa2f827640c471f2b97",
+        "source_acquisition_manifest": {
+          "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S1_20180131.json",
+          "sha256": "35e0187684a7aa177e5c0b51d284a94132243fc7edb3fc9caba5a1f5ecee69d4"
+        }
+      },
+      {
+        "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_rtc_S1_20180224.json",
+        "s1_items": [
+          "S1A_IW_GRDH_1SDV_20180224T174508_20180224T174533_020752_023902_2264_COG"
+        ],
+        "sha256": "b6730e65862565747bc2ffcb704d53dd39286f7323238fd5a8f0c7246da4ed4b",
+        "source_acquisition_manifest": {
+          "path": "docs\\datasets\\task22_PILOT-OBU-2018-DRY_acquisition_S1_20180224.json",
+          "sha256": "309bc2e546d881632e521bdb412ab52404d5739d072aff114bab034787699873"
+        }
+      }
+    ],
+    "optical_manifest": {
+      "path": "docs\\datasets\\task20_PILOT-OBU-2018-DRY_processing.json",
+      "role": "primary-date optical outputs and Task 20 sigma nought preservation record",
+      "sha256": "aab6049f3c26763e84d75c96c78fce358c9e1d41ddab2c6d1c9f7495f324643e"
+    }
+  },
+  "stage": "observation_stack",
+  "storage": {
+    "aggregate_limit_bytes": 260000000000,
+    "aggregate_used_bytes": 469671606,
+    "cell_total_bytes": 657348620,
+    "hard_filesystem_cap_enforced": false,
+    "note": "No hard filesystem cap exists on this host: the fixed-volume option was abandoned by decision. Enforcement is repo-side (per-cell guard, aggregate ledger, disk-free checks) only.",
+    "per_cell_limit_bytes": 20000000000,
+    "processed_bytes": 91345029,
+    "staged_bytes": 566003591
+  },
+  "window": {
+    "bin_rule": "half-month bins: days 1-15 (half 0) and 16-end (half 1) of each month inside the window",
+    "end_exclusive": "2018-04-01",
+    "end_inclusive": "2018-03-31",
+    "start_inclusive": "2018-01-01"
+  }
+}

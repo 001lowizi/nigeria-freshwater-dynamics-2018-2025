@@ -84,6 +84,7 @@ __all__ = [
     "load_env_credentials",
     "parse_jp2_georef",
     "resolve_asset_pins",
+    "resolve_item_pins",
     "s1_window_from_tiepoints",
     "tiff_block_for_window",
 ]
@@ -200,48 +201,33 @@ def _load_index(index_path: str | Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def resolve_asset_pins(
-    cell_id: str, index_path: str | Path
-) -> tuple[AssetPin, ...]:
-    """Resolve the exact bounded asset set for one approved cell.
-
-    The S2 scene is the tile's ``primary_item_id`` recommendation and the S1
-    product is the anchor datatake from the Task 19 index; only the asset keys
-    required by the approved methodology are selected. OData product ZIPs and
-    thumbnails are never selected.
-    """
-    cell = get_cell(cell_id)  # raises for anything outside the manifest
-    index = _load_index(index_path)
+def _cell_entry(index: dict, cell_id: str) -> dict:
     entry = next(
         (c for c in index.get("cells", []) if c.get("cell_id") == cell_id), None
     )
     if entry is None:
         raise PinResolutionError(f"{cell_id} is not present in the index.")
+    return entry
 
-    # --- S2 primary scene ------------------------------------------------
-    tile = cell.s2_tiles[0]
-    rec = entry.get("s2", {}).get("recommendations", {}).get(tile, {})
-    s2_item_id = rec.get("primary_item_id")
-    if not s2_item_id:
-        raise PinResolutionError(f"No primary S2 item for {cell_id}/{tile}.")
-    s2_item = next(
-        (i for i in entry.get("shortlist", []) if i.get("item_id") == s2_item_id),
-        None,
-    )
-    if s2_item is None:
-        raise PinResolutionError(f"Primary S2 item {s2_item_id} missing from shortlist.")
 
-    # --- S1 anchor datatake ---------------------------------------------
-    anchors = entry.get("s1", {}).get("recommendations", {}).get("anchor_item_ids", [])
-    if not anchors:
-        raise PinResolutionError(f"No S1 anchor datatake for {cell_id}.")
-    s1_item_id = anchors[0]
-    s1_item = next(
-        (i for i in entry.get("shortlist", []) if i.get("item_id") == s1_item_id),
-        None,
+def _shortlist_item(entry: dict, item_id: str, role: str) -> dict:
+    item = next(
+        (i for i in entry.get("shortlist", []) if i.get("item_id") == item_id), None
     )
-    if s1_item is None:
-        raise PinResolutionError(f"S1 anchor {s1_item_id} missing from shortlist.")
+    if item is None:
+        raise PinResolutionError(f"{role} {item_id} missing from shortlist.")
+    return item
+
+
+def _asset_pins_for_item(item: dict, sensor: str) -> list[AssetPin]:
+    """The bounded asset set one shortlisted item contributes.
+
+    Exactly the methodology-required keys for the sensor: the six analysis
+    bands, SCL/CLD, the L2A metadata and the SAFE manifest for Sentinel-2;
+    the noise/calibration/product annotations, the VV/VH measurement and the
+    SAFE manifest for Sentinel-1. OData product ZIPs and thumbnails are never
+    selected.
+    """
 
     def _assets(item: dict) -> dict[str, dict]:
         raw = item.get("assets")
@@ -297,23 +283,127 @@ def resolve_asset_pins(
             )
         )
 
-    for key in S2_BAND_KEYS_10M:
-        add(s2_item, key, "s2_band", "S2", 10)
-    for key in S2_BAND_KEYS_20M:
-        add(s2_item, key, "s2_band", "S2", 20)
-    for key in S2_QA_KEYS_20M:
-        add(s2_item, key, "s2_qa", "S2", 20)
-    for key in S2_METADATA_KEYS:
-        add(s2_item, key, "s2_metadata", "S2", None)
-    add(s2_item, "safe_manifest", "safe_manifest", "S2", None)
+    if sensor == "S2":
+        for key in S2_BAND_KEYS_10M:
+            add(item, key, "s2_band", "S2", 10)
+        for key in S2_BAND_KEYS_20M:
+            add(item, key, "s2_band", "S2", 20)
+        for key in S2_QA_KEYS_20M:
+            add(item, key, "s2_qa", "S2", 20)
+        for key in S2_METADATA_KEYS:
+            add(item, key, "s2_metadata", "S2", None)
+        add(item, "safe_manifest", "safe_manifest", "S2", None)
+    elif sensor == "S1":
+        for key in S1_ANNOTATION_KEYS:
+            add(item, key, "s1_annotation", "S1", None)
+        for key in S1_MEASUREMENT_KEYS:
+            add(item, key, "s1_measurement", "S1", None)
+        add(item, "safe_manifest", "safe_manifest", "S1", None)
+    else:
+        raise PinResolutionError(
+            f"Item {item.get('item_id')} has no recognised sensor: {sensor!r}."
+        )
+    return pins
 
-    for key in S1_ANNOTATION_KEYS:
-        add(s1_item, key, "s1_annotation", "S1", None)
-    for key in S1_MEASUREMENT_KEYS:
-        add(s1_item, key, "s1_measurement", "S1", None)
-    add(s1_item, "safe_manifest", "safe_manifest", "S1", None)
 
-    return tuple(pins)
+def resolve_asset_pins(
+    cell_id: str, index_path: str | Path
+) -> tuple[AssetPin, ...]:
+    """Resolve the exact bounded asset set for one approved cell.
+
+    The S2 scene is the tile's ``primary_item_id`` recommendation and the S1
+    product is the anchor datatake from the Task 19 index; only the asset keys
+    required by the approved methodology are selected. OData product ZIPs and
+    thumbnails are never selected.
+    """
+    cell = get_cell(cell_id)  # raises for anything outside the manifest
+    index = _load_index(index_path)
+    entry = _cell_entry(index, cell_id)
+
+    # --- S2 primary scene ------------------------------------------------
+    tile = cell.s2_tiles[0]
+    rec = entry.get("s2", {}).get("recommendations", {}).get(tile, {})
+    s2_item_id = rec.get("primary_item_id")
+    if not s2_item_id:
+        raise PinResolutionError(f"No primary S2 item for {cell_id}/{tile}.")
+    s2_item = _shortlist_item(entry, s2_item_id, "Primary S2 item")
+
+    # --- S1 anchor datatake ---------------------------------------------
+    anchors = entry.get("s1", {}).get("recommendations", {}).get("anchor_item_ids", [])
+    if not anchors:
+        raise PinResolutionError(f"No S1 anchor datatake for {cell_id}.")
+    s1_item_id = anchors[0]
+    s1_item = _shortlist_item(entry, s1_item_id, "S1 anchor")
+
+    return tuple(
+        _asset_pins_for_item(s2_item, "S2") + _asset_pins_for_item(s1_item, "S1")
+    )
+
+
+def resolve_item_pins(
+    cell_id: str, index_path: str | Path, item_id: str
+) -> tuple[AssetPin, ...]:
+    """Resolve the bounded asset set for one shortlisted item of one cell.
+
+    Only items already vetted into the cell's Task 19 shortlist resolve, and
+    only while they satisfy the frozen per-sensor selection rules: the
+    approved S2 tile and full AOI coverage for optical, the cell's core look
+    (relative orbit and direction) for radar, and sensing inside the approved
+    cell window. The bounded key set is exactly the one ``resolve_asset_pins``
+    uses for that sensor; a different cell's item can never resolve here.
+    """
+    cell = get_cell(cell_id)  # raises for anything outside the manifest
+    index = _load_index(index_path)
+    entry = _cell_entry(index, cell_id)
+    item = _shortlist_item(entry, item_id, "Item")
+
+    if item.get("eligible") is False:
+        raise PinResolutionError(f"Item {item_id} is not eligible for {cell_id}.")
+    sensing = str(item.get("acquisition_date") or item.get("datetime") or "")[:10]
+    if not sensing:
+        raise PinResolutionError(f"Item {item_id} has no sensing date.")
+    if not (cell.start_date.isoformat() <= sensing <= cell.end_date.isoformat()):
+        raise PinResolutionError(
+            f"Item {item_id} sensing date {sensing} is outside the approved "
+            f"{cell.start_date.isoformat()}..{cell.end_date.isoformat()} window "
+            f"for {cell_id}."
+        )
+    coverage = item.get("coverage_fraction")
+    if (
+        isinstance(coverage, (int, float))
+        and not isinstance(coverage, bool)
+        and coverage < 1.0
+    ):
+        raise PinResolutionError(
+            f"Item {item_id} covers only {coverage} of the AOI; full AOI "
+            "coverage is required for the approved observation stack."
+        )
+    sensor = item.get("sensor")
+    if sensor == "S2":
+        tile = item.get("tile")
+        if tile not in cell.s2_tiles:
+            raise PinResolutionError(
+                f"Item {item_id} is on tile {tile!r}, not an approved tile for "
+                f"{cell_id} {cell.s2_tiles}."
+            )
+    elif sensor == "S1":
+        core = (index.get("core_s1_look") or {}).get(cell.aoi) or {}
+        orbit = item.get("relative_orbit")
+        state = str(item.get("orbit_state") or "").lower()
+        if core and (
+            orbit != core.get("relative_orbit")
+            or state != str(core.get("orbit_state") or "").lower()
+        ):
+            raise PinResolutionError(
+                f"Item {item_id} look ({state or '?'} R{orbit}) is not the "
+                f"{cell.aoi} core look ({core.get('orbit_state')} "
+                f"R{core.get('relative_orbit')})."
+            )
+    else:
+        raise PinResolutionError(
+            f"Item {item_id} has no recognised sensor: {sensor!r}."
+        )
+    return tuple(_asset_pins_for_item(item, sensor))
 
 
 # --------------------------------------------------------------------------
@@ -915,15 +1005,26 @@ def acquire_cell(
     metadata_cap_bytes: int = DEFAULT_METADATA_CAP_BYTES,
     transport=None,
     lock_path: str | Path | None = None,
+    pins: tuple[AssetPin, ...] | None = None,
+    guard_dir: str | Path | None = None,
 ) -> dict:
     """Acquire the bounded asset set for one approved cell and stage subsets.
 
     Returns the written manifest. Raises before any write when credentials,
     pins, identity or budgets fail; the single-job lock is always released.
+
+    ``pins`` overrides the default primary/anchor resolution so an additional
+    already-vetted product of the same cell can be staged (Task 22); the pins
+    must come from ``resolve_item_pins``/``resolve_asset_pins``. ``guard_dir``
+    roots the per-cell storage guard at the cell directory when staging goes
+    into a per-product subdirectory, so the 20 GB ceiling keeps counting the
+    whole cell instead of one subdirectory.
     """
     cell = get_cell(cell_id)
     aoi_bounds = tuple(aoi) if aoi is not None else cell.bbox
-    pins = resolve_asset_pins(cell_id, index_path)
+    pins = pins if pins is not None else resolve_asset_pins(cell_id, index_path)
+    if not pins:
+        raise PinResolutionError(f"No bounded asset pins to acquire for {cell_id}.")
     credentials = load_env_credentials(env_path)
 
     staging = Path(staging_dir)
@@ -936,7 +1037,9 @@ def acquire_cell(
         transport if transport is not None else UrllibRangeTransport(timeout=120),
         budget=TransferBudget(transfer_budget_bytes),
     )
-    guard = CellStorageGuard(staging)
+    guard = CellStorageGuard(
+        Path(guard_dir) if guard_dir is not None else staging
+    )
     ledger = AggregateLedger(ledger_path)
     # One cell at a time: the lock lives above the cell directory so a second
     # cell cannot start while this one is mid-flight.
