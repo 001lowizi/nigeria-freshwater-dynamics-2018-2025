@@ -1,0 +1,340 @@
+{
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "classification": {
+    "fit_permitted": false,
+    "outputs": {},
+    "refusal_reasons": [
+      "Independent reference samples: none exist. The repository contains no labelled reference set for the six-class legend (validation_reference_assessment.md); the only external point and polygon assets are approved comparison layers that may never serve as reference. A spatially balanced, independently interpreted sample set matching schema reference_samples_v1 is required before any supervised fit.",
+      "Per-class dry-window evidence: no legend class is supported at pixel level from the single approved dry-season window (A single dry-season window observes standing water and dry-phase surface only; it cannot evidence seasonality, origin, network context or canopy structure, none of which the six legend classes can be defined without.). Unsupported classes: ['1', '2', '3', '4', '5', '6']."
+    ],
+    "withheld": [
+      "pilot_ecosystem_class_20m.tif",
+      "pilot_class_probability_20m.tif",
+      "pilot_class_area_statistics.csv",
+      "pilot_validation_accuracy.json",
+      "preliminary classification map (PNG/PDF)"
+    ]
+  },
+  "decision": {
+    "dry_window_limitation": "A single dry-season window observes standing water and dry-phase surface only; it cannot evidence seasonality, origin, network context or canopy structure, none of which the six legend classes can be defined without.",
+    "evidence": {
+      "cell_id": "PILOT-OBU-2018-DRY",
+      "dry_window_supported_classes": [],
+      "dry_window_unsupported_classes": {
+        "1": "Not separable at pixel level from other standing-water classes with the approved feature stack: the network context layer is missing, so channel form cannot be evidenced per pixel.",
+        "2": "Standing-water form is observable, but natural-vs-reservoir origin cannot be evidenced from the approved features; the origin split needs independent reference evidence.",
+        "3": "Not separable from natural standing water with the approved features: no structure layer exists in the feature stack, so the origin split cannot be evidenced per pixel.",
+        "4": "Herbaceous wetland with no open water in the dry window is indistinguishable from ordinary vegetated land in the approved features; the class needs wet-season and vegetation-structure evidence that is missing here.",
+        "5": "Canopy and hydric context are not observable in the approved feature stack (no land-cover layer), and sub-canopy water is outside C-band capability; pixel-level assignment is unsupported.",
+        "6": "Fundamentally not observable in a single dry-season window: seasonality is the class definition and no wet-season observation exists for this cell/window."
+      },
+      "feature_frame_ready": true,
+      "legend_classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "min_train_samples_per_class": 30,
+      "reference_samples": {
+        "allowed_sources": [
+          "higher_resolution_imagery_interpretation",
+          "published_reference_layer",
+          "independent_hydrography_layer",
+          "field_record",
+          "expert_photo_record"
+        ],
+        "path": "data/reference/PILOT-OBU-2018-DRY/reference_samples.csv",
+        "status": "absent"
+      },
+      "window": "2018-01-01..2018-03-31 (dry season only)"
+    },
+    "fit_permitted": false,
+    "missing_evidence": [
+      "Independent reference samples: none exist. The repository contains no labelled reference set for the six-class legend (validation_reference_assessment.md); the only external point and polygon assets are approved comparison layers that may never serve as reference. A spatially balanced, independently interpreted sample set matching schema reference_samples_v1 is required before any supervised fit.",
+      "Per-class dry-window evidence: no legend class is supported at pixel level from the single approved dry-season window (A single dry-season window observes standing water and dry-phase surface only; it cannot evidence seasonality, origin, network context or canopy structure, none of which the six legend classes can be defined without.). Unsupported classes: ['1', '2', '3', '4', '5', '6']."
+    ],
+    "notes": [
+      "The decision is recorded before any fit; when it refuses, only defensible intermediate layers may be produced and they must not be labelled a classification.",
+      "The openEO paired-route comparison is abandoned; no openEO job is part of this gate."
+    ],
+    "requirements": {
+      "design": "spatially balanced probability sampling within the AOI (e.g. stratified by mapped surface state), interpreted without seeing the classification being validated",
+      "dry_window_limitation": "classes whose defining evidence is absent from the approved dry window (4, 5, 6 and the origin split 2 vs 3) may not be claimed from dry-window interpretation alone",
+      "independence": "no label may be derived from this workflow's outputs; the engineering water class is a diagnostic, never a label",
+      "min_train_per_claimed_class": 30,
+      "min_validation_per_claimed_class": 15,
+      "no_pixel_splits": true,
+      "spatial_separation": "contiguous block partition with a buffer of at least one block width between any training and validation sample"
+    }
+  },
+  "decision_record": {
+    "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_classification_decision.json",
+    "sha256": "670031855292f32b333b343a3cb6b6e0cd7da6b1b453e9543dfb7a421d3e197e",
+    "size_bytes": 6709
+  },
+  "dry_window_limitation": "A single dry-season window observes standing water and dry-phase surface only; it cannot evidence seasonality, origin, network context or canopy structure, none of which the six legend classes can be defined without.",
+  "feature_columns": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12",
+    "NDWI",
+    "MNDWI",
+    "NDVI",
+    "VV_dB",
+    "VH_dB",
+    "elevation_m",
+    "slope_deg",
+    "channel_proximity_m"
+  ],
+  "feature_provenance": {
+    "aoi_pixels": 251275,
+    "cell_id": "PILOT-OBU-2018-DRY",
+    "derived_layers": {
+      "channel_proximity_m": "Euclidean distance to the nearest Sentinel-1 engineering water-class pixel inside the AOI (rasterised channel proxy; may include still water; +/-3 px Sentinel-1 geolocation limitation preserved)",
+      "slope_deg": "numpy gradient of the staged DEM at 20 m spacing"
+    },
+    "excluded_as_predictors": [
+      "optical_acquisitions",
+      "optical_bins",
+      "radar_acquisitions",
+      "radar_bins",
+      "valid_fraction (both dates)",
+      "SCL",
+      "dark_flag",
+      "joint_valid",
+      "in_aoi"
+    ],
+    "excluded_reason": "Frozen methodology: observation support is a gating/evaluation variable, not a predictor.",
+    "feature_columns": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "NDWI",
+      "MNDWI",
+      "NDVI",
+      "VV_dB",
+      "VH_dB",
+      "elevation_m",
+      "slope_deg",
+      "channel_proximity_m"
+    ],
+    "grid": {
+      "aoi_pixels": 251275,
+      "crs": "EPSG:6933",
+      "height": 575,
+      "resolution_m": 20.0,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ],
+      "width": 437
+    },
+    "input_sha256": {
+      "data/processed/PILOT-OBU-2018-DRY/S1_engineering_water_class_20m.tif": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+      "data/processed/PILOT-OBU-2018-DRY/S1_gamma0_composite_db.tif": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+      "data/processed/PILOT-OBU-2018-DRY/S2_20180105/S2_quality_20m.tif": "d51ea5f4b666e76f9382e91653097b0af263f887c681b8552b46eaa7f053d721",
+      "data/processed/PILOT-OBU-2018-DRY/S2_features_composite_20m.tif": "69c20a3e02b89ca5d9bf09227cc7cf8ed35805240989a663d98769415adbf537",
+      "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+      "data\\interim\\PILOT-OBU-2018-DRY\\dem\\Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389"
+    },
+    "missing_features": [
+      {
+        "evidence_needed": "Approved wet-season window(s) for the same cell.",
+        "feature": "seasonal_water_occurrence",
+        "reason": "Permanence needs at least two distinct seasons of valid observation; PILOT-OBU-2018-DRY contains one dry-season window (2018-01-01..2018-03-31) only, so permanence resolves to INSUFFICIENT for every pixel."
+      },
+      {
+        "evidence_needed": "Approved wet-season window(s) for the same cell.",
+        "feature": "wet_season_floodplain_expansion",
+        "reason": "Class 6 (seasonally inundated floodplain) is defined by seasonal expansion/retreat; no wet-season observation exists for this cell/window."
+      },
+      {
+        "evidence_needed": "Independently mapped hydrography (e.g. HydroRIVERS/NIHSA) cleared for use as a feature layer.",
+        "feature": "hydrological_network_context",
+        "reason": "No vector river network or flow-direction layer exists in the repository; channel_proximity_m is only a rasterised proxy derived from the Sentinel-1 water class."
+      },
+      {
+        "evidence_needed": "An approved independent land-cover or canopy layer, or wet-season optical evidence of vegetation type.",
+        "feature": "land_cover_canopy_structure",
+        "reason": "No land-cover/vegetation-structure layer exists in the repository; marsh (4) vs swamp (5) separation and the natural-vs-reservoir origin split both need it."
+      },
+      {
+        "evidence_needed": "Dam/impoundment records or structure mapping.",
+        "feature": "engineered_structure_layer",
+        "reason": "No dam/embankment layer exists in the repository, so class 3 cannot be evidenced against class 2 from imagery alone."
+      },
+      {
+        "evidence_needed": "Blocked development skill evaluation (not run).",
+        "feature": "VV_minus_VH_ratio",
+        "reason": "Frozen rule: the polarisation-ratio derivative is kept only with blocked development skill evidence beyond VV/VH; no such evidence exists for this pilot."
+      },
+      {
+        "evidence_needed": "n/a - excluded by the frozen specification.",
+        "feature": "observation_counts_as_predictors",
+        "reason": "Frozen methodology: eligible/valid acquisition counts, bin counts and the valid-observation fraction are gating and evaluation variables, excluded from the feature columns."
+      },
+      {
+        "evidence_needed": "n/a - excluded by the frozen specification.",
+        "feature": "coherence_and_texture",
+        "reason": "Not in the frozen baseline feature set for this stage."
+      }
+    ],
+    "polarisation_ratio_included": false,
+    "stack_manifest": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+    "stack_manifest_sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7"
+  },
+  "generated_at_utc": "2026-12-19T11:41:29Z",
+  "grid": {
+    "aoi_pixels": 251275,
+    "crs": "EPSG:6933",
+    "height": 575,
+    "resolution_m": 20.0,
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ],
+    "width": 437
+  },
+  "limitations": [
+    "One dry-season window (2018-01-01..2018-03-31): permanence resolves to INSUFFICIENT for every pixel.",
+    "Sentinel-1 geolocation (co-registration up to +/-3 pixels) and C-band sub-canopy limits are preserved as recorded.",
+    "Coastal and saline ecosystems excluded by the frozen protocol.",
+    "No openEO job is created by this stage; the paired-route comparison is abandoned."
+  ],
+  "missing_features": [
+    {
+      "evidence_needed": "Approved wet-season window(s) for the same cell.",
+      "feature": "seasonal_water_occurrence",
+      "reason": "Permanence needs at least two distinct seasons of valid observation; PILOT-OBU-2018-DRY contains one dry-season window (2018-01-01..2018-03-31) only, so permanence resolves to INSUFFICIENT for every pixel."
+    },
+    {
+      "evidence_needed": "Approved wet-season window(s) for the same cell.",
+      "feature": "wet_season_floodplain_expansion",
+      "reason": "Class 6 (seasonally inundated floodplain) is defined by seasonal expansion/retreat; no wet-season observation exists for this cell/window."
+    },
+    {
+      "evidence_needed": "Independently mapped hydrography (e.g. HydroRIVERS/NIHSA) cleared for use as a feature layer.",
+      "feature": "hydrological_network_context",
+      "reason": "No vector river network or flow-direction layer exists in the repository; channel_proximity_m is only a rasterised proxy derived from the Sentinel-1 water class."
+    },
+    {
+      "evidence_needed": "An approved independent land-cover or canopy layer, or wet-season optical evidence of vegetation type.",
+      "feature": "land_cover_canopy_structure",
+      "reason": "No land-cover/vegetation-structure layer exists in the repository; marsh (4) vs swamp (5) separation and the natural-vs-reservoir origin split both need it."
+    },
+    {
+      "evidence_needed": "Dam/impoundment records or structure mapping.",
+      "feature": "engineered_structure_layer",
+      "reason": "No dam/embankment layer exists in the repository, so class 3 cannot be evidenced against class 2 from imagery alone."
+    },
+    {
+      "evidence_needed": "Blocked development skill evaluation (not run).",
+      "feature": "VV_minus_VH_ratio",
+      "reason": "Frozen rule: the polarisation-ratio derivative is kept only with blocked development skill evidence beyond VV/VH; no such evidence exists for this pilot."
+    },
+    {
+      "evidence_needed": "n/a - excluded by the frozen specification.",
+      "feature": "observation_counts_as_predictors",
+      "reason": "Frozen methodology: eligible/valid acquisition counts, bin counts and the valid-observation fraction are gating and evaluation variables, excluded from the feature columns."
+    },
+    {
+      "evidence_needed": "n/a - excluded by the frozen specification.",
+      "feature": "coherence_and_texture",
+      "reason": "Not in the frozen baseline feature set for this stage."
+    }
+  ],
+  "observed_surface_state": {
+    "area_rows": [
+      {
+        "area_km2": 0.0,
+        "area_m2": 0.0,
+        "code": 0,
+        "fraction_of_layer": 0.0,
+        "label": "unsupported_observation",
+        "layer": "observed_dry_surface_state_20m",
+        "pixels": 0
+      },
+      {
+        "area_km2": 7.4572,
+        "area_m2": 7457200.0,
+        "code": 1,
+        "fraction_of_layer": 0.0741936125758631,
+        "label": "observed_open_water",
+        "layer": "observed_dry_surface_state_20m",
+        "pixels": 18643
+      },
+      {
+        "area_km2": 93.0528,
+        "area_m2": 93052800.0,
+        "code": 2,
+        "fraction_of_layer": 0.9258063874241369,
+        "label": "observed_no_open_water",
+        "layer": "observed_dry_surface_state_20m",
+        "pixels": 232632
+      },
+      {
+        "area_km2": 0.0,
+        "area_m2": 0.0,
+        "code": 255,
+        "fraction_of_layer": 0.0,
+        "label": "outside_aoi",
+        "layer": "observed_dry_surface_state_20m",
+        "pixels": 0
+      }
+    ],
+    "counts": {
+      "0": 0,
+      "1": 18643,
+      "2": 232632,
+      "255": 0
+    },
+    "note": "Observed dry-window surface state from the frozen Sentinel-1 engineering class; an intermediate observation layer, never a classification."
+  },
+  "outputs": [
+    {
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_classification_decision.json",
+      "sha256": "670031855292f32b333b343a3cb6b6e0cd7da6b1b453e9543dfb7a421d3e197e",
+      "size_bytes": 6709
+    },
+    {
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_area_statistics.csv",
+      "sha256": "b975f6b3154a2a3f7482fc945a26e847df0a529a6e9578796d89803e06c7c70d",
+      "size_bytes": 397
+    },
+    {
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_20m.tif",
+      "sha256": "37ad04fd44977fc6a06876cf74a85c1d8c54d523b899c75127dc54cd442419e8",
+      "size_bytes": 10539
+    },
+    {
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+      "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e",
+      "size_bytes": 10663093
+    }
+  ],
+  "pixel_area_m2": 400.0,
+  "schema_version": "classification_stage_v1",
+  "stage": "task24_classification",
+  "storage": {
+    "aggregate_used_bytes": 480352344,
+    "cell_used_bytes": 112706505,
+    "staged_cell_bytes": 566003591
+  }
+}

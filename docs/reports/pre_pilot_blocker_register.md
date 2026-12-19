@@ -1,6 +1,6 @@
 # Pre-Pilot Blocker Register
 
-**Updated:** 2026-12-17 (Task 23). **NO-GO for requesting the paired runtime preflight now.**
+**Updated:** 2026-12-19 (Task 24). **NO-GO for requesting the paired runtime preflight now.**
 This register follows the [Task 12 assessment](controlled_pilot_executability_assessment.md#2-blocking-issues),
 [Task 13 preparation](pilot_integration_readiness.md), the
 [Task 15 platform assessment](alternative_platform_assessment.md), the
@@ -38,3 +38,13 @@ re-verified all six frozen digests, inspected route feasibility read-only and
 then stopped before submission because no defensible credit estimate and no
 provider-side bound exist (0 jobs, 0 credits). None of
 these changes the status above.
+
+Task 24 then built the classification stage on top of that evidence without
+touching any blocker: it froze the six-class legend and the 14-feature pipeline,
+recorded that **no independent reference samples exist**, and refused the first
+supervised fit on that gap plus the absence of per-class dry-window evidence
+(0 openEO jobs, 0 credits, no new acquisition). The resulting
+[classification-stage gap](task24_freshwater_classification_pilot.md) - an
+independently interpreted reference set and a wet-season window for the cell -
+is tracked in the Task 24 report and the decision log; it does not close or
+alter A, B or C.

@@ -15,6 +15,21 @@ reference strategy for an optical-only map; the
 [licensing review](../reports/reference_dataset_and_licensing_review.md) records current evidence
 for V1/V2/V5. Task 8 counts and original design context are retained below.
 
+**Task 24 update (2026-12-19):** the classification stage confirmed, by execution, that **no
+reference samples exist** for the six-class legend - no labelled file is present in `data/`,
+`outputs/` or `docs/`, and every external point/polygon asset listed in section 3 remains an
+approved *comparison* layer that may never serve as reference. Nothing was fabricated and no
+model output was used as a label. Task 24 therefore delivers the reproducible schema and
+requirements a future set must satisfy (`reference_samples_v1` in
+`pilot/classification/samples.py`, rendered by `requirements_document()`): spatially balanced
+probability sampling, >= 30 training and >= 15 validation samples per claimed class,
+independent evidence sources only (model/classifier/engineering-class labels rejected),
+no random pixel splits, and a contiguous block-band hold-out with a one-block buffer. The
+pre-fit adequacy decision for `PILOT-OBU-2018-DRY` was **refused** on this gap plus the
+absence of per-class dry-window evidence; see the
+[Task 24 report](../reports/task24_freshwater_classification_pilot.md) and the
+[classification methodology](../reports/classification_methodology.md) section 5.
+
 **Governing rules (already approved):**
 - Primary series = one consistent Sentinel-based methodology for **all eight years, all Nigeria**.
 - **Dynamic World is a comparison dataset only — never independent ground truth** (R4).

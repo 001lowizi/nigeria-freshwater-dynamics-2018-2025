@@ -384,3 +384,40 @@ credits consumed**; no credential value was printed or committed.
 | **G7 status** | All seven rows reported with status: rows 1-4, 6-7 **not evaluated** (no openEO payload, no pair); row 6 local determinism already evidenced in Task 22; row 7 local provenance 60/60 but pair-level 100 % not met; row 5 **deferred** to phase 2 (`PILOT-OBU-2025-DRY` does not exist) - nothing fabricated, no threshold changed. |
 | **Blockers** | **B now has live backend evidence** (501 estimate, no billing endpoint, no documented budget ceiling) and stays blocking; A still has no executed openEO route - permission was granted for this task but the credit controls stopped it first. C unchanged. |
 | **Next step** | Researcher-controlled gate unchanged: B's closure evidence (provider-documented non-overrunning ≤500 allowance or enforceable all-in per-job maxima covering failures/retries/cancel tails, plus a posted-charge reconciliation path) and a defensible cost estimate, before the paired comparison for `PILOT-OBU-2018-DRY` can be executed. |
+
+## Task 24 - scientific classification stage: legend, features and the pre-fit refusal (2026-12-19)
+
+The classification stage ran on `PILOT-OBU-2018-DRY` only, reusing the Task 22
+observation stack and staged DEM with no acquisition, no reprocessing and no
+openEO job (the paired-route comparison stays abandoned). Starting state was
+verified (`f13ec6a` = `origin/main`, clean tree). The stage implements the
+frozen six-class legend with the separate water-permanence attribute and the
+coastal/saline exclusion, a hash-verified 14-feature pipeline on the frozen
+20 m EPSG:6933 lattice with eight explicitly recorded missing features, the
+`reference_samples_v1` schema with independence rules and a blocked,
+buffered spatial partition, the pre-fit adequacy decision, the documented
+Random Forest configuration, tested accuracy metrics and publication map
+rendering ([methodology](classification_methodology.md),
+[report](task24_freshwater_classification_pilot.md)).
+
+The pre-fit decision was taken **before any fit** and **refused** it, for two
+recorded evidence gaps: (1) no independent reference samples exist anywhere in
+the repository (the external point/polygon assets remain approved comparison
+layers only; nothing fabricated, no model output used as a label); (2) no
+legend class is supported at pixel level from a single dry-season window -
+`DRY_WINDOW_PIXEL_LEVEL_SUPPORTED` is empty. The refusal is persisted in
+`pilot_classification_decision.json` before anything is fitted; the class
+raster, probability raster, class statistics, accuracy report and map are
+listed as withheld and were not written.
+
+| Decision | Recorded position |
+|---|---|
+| **Fit or no fit** | **No fit.** `fit_permitted: false` with both reasons recorded verbatim in the decision file and the stage manifest. The fit branch exists and is tested on synthetic fixtures, but was not run on real data; no accuracy value, class area table or map exists and none may be implied. |
+| **Legend** | Six classes (1 river/stream, 2 natural lakes/ponds, 3 reservoirs/impoundments, 4 freshwater marshes, 5 freshwater swamps/vegetated wetlands, 6 seasonally inundated floodplains) frozen with four evidence dimensions each; permanence 1-4 kept as a separate attribute (dry window alone always `INSUFFICIENT`); coastal/saline excluded per the approved protocol; insufficient evidence yields withheld code 0, never a guess. |
+| **Features** | 14 columns (six reflectance, three indices, VV/VH dB, elevation, slope, channel proximity) built only from inputs re-hashed against the stack manifest and checked against the frozen grid; support counts and quality bands excluded as predictors by the frozen rule; eight missing features recorded with the evidence each needs - nothing substituted or imputed. |
+| **Reference samples** | Absent, therefore schema + requirements delivered (`reference_samples_v1`, >= 30 train / >= 15 validation per claimed class, spatially balanced probability sampling, no pixel splits, no model-derived labels) plus a contiguous block-band hold-out with a one-block buffer (seed 20180331) that refuses leaking or unscoreable splits. |
+| **Intermediate product** | Observed dry-window surface state (frozen Sentinel-1 engineering class) with area statistics: 18,643 px observed open water (7.4572 km2, 7.42 %), 232,632 px observed no open water (93.0528 km2, 92.58 %), 0 unsupported, over 251,275 AOI pixels (100.51 km2). Labelled an observation layer everywhere; never a classification. |
+| **Storage** | Stage outputs charged to the per-cell guard and aggregate ledger under the single-job lock with replace semantics (re-run ledger delta 0, tested): aggregate 480,352,344 of 260,000,000,000 bytes (0.18 %), cell 112,706,505 of 20,000,000,000 bytes (0.56 %). |
+| **Tests** | 319 tests OK (4 matplotlib skips, additionally run green under the project venv); 60 new tests covering class codes, nodata, grid alignment, raster validity, reproducibility, area arithmetic, schema/partition/evaluation/adequacy/model refusals and both runner branches. |
+| **Blockers** | A, B, C unchanged and untouched (0 openEO jobs, 0 credits). New classification-stage gap recorded for the researcher: independent reference samples and a wet-season window are both required before any supervised pilot fit. |
+| **Next step** | Researcher decides on the reference-interpretation campaign and the wet-season window for the cell, or on a narrower second-tier claim the dry window can support. No national expansion; no further classification work in this task. |
