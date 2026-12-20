@@ -123,6 +123,22 @@ the later limited G2 evidence.
   account/processing requires login.
 - **Sentinel Hub:** `/api/v1/process` — 401 Bearer token required.
 - **CDS:** ERA5-Land catalogue reachable; authenticated access untested.
+- **Task 25 OBU wet-season re-check (2026-12-19, anonymous STAC only):** the recorded
+  Task 19 candidate set for `PILOT-OBU-2018-WET` (window 2018-07-01..2018-10-31, OBU AOI)
+  was re-queried and returned **identical item-ID sets** — 23 Sentinel-1 IW GRD ascending
+  R030 candidates and 23 Sentinel-2 L2A T32NMM candidates
+  ([inventory](task25_PILOT-OBU-2018-WET_candidate_inventory.json)). All required assets
+  are listed for every candidate. **Local verification: 0 downloaded, 0 verified**; no
+  scene is assumed present. **0 Sentinel-2 scenes meet the <= 40 % cloud planning limit**
+  (lowest 57.97 %, 2018-10-27, evidence fallback only). The vetted 11-product shortlist
+  (10 S1 core looks + 1 S2 fallback) is recorded in the
+  [manual-download register](task25_PILOT-OBU-2018-WET_manual_download_register.md) for
+  **manual researcher download**; no automatic download, no authenticated call and no
+  openEO job was made in Task 25. Local verification/ingestion is
+  `python -m pilot.acquisition.manual_ingest --verify|--stage`; reference-sample
+  collection is specified in
+  [the workflow](../reports/task25_reference_sample_collection_workflow.md) with a
+  header-only [template](task25_reference_register_template.csv).
 
 ---
 

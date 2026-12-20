@@ -1,0 +1,208 @@
+{
+  "adequacy": {
+    "dry_window_limitation": "A single dry-season window observes standing water and dry-phase surface only; it cannot evidence seasonality, origin, network context or canopy structure, none of which the six legend classes can be defined without.",
+    "evidence": {
+      "cell_id": "PILOT-OBU-2018-DRY",
+      "dry_window_supported_classes": [],
+      "dry_window_unsupported_classes": {
+        "1": "Not separable at pixel level from other standing-water classes with the approved feature stack: the network context layer is missing, so channel form cannot be evidenced per pixel.",
+        "2": "Standing-water form is observable, but natural-vs-reservoir origin cannot be evidenced from the approved features; the origin split needs independent reference evidence.",
+        "3": "Not separable from natural standing water with the approved features: no structure layer exists in the feature stack, so the origin split cannot be evidenced per pixel.",
+        "4": "Herbaceous wetland with no open water in the dry window is indistinguishable from ordinary vegetated land in the approved features; the class needs wet-season and vegetation-structure evidence that is missing here.",
+        "5": "Canopy and hydric context are not observable in the approved feature stack (no land-cover layer), and sub-canopy water is outside C-band capability; pixel-level assignment is unsupported.",
+        "6": "Fundamentally not observable in a single dry-season window: seasonality is the class definition and no wet-season observation exists for this cell/window."
+      },
+      "feature_frame_ready": true,
+      "legend_classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "min_train_samples_per_class": 30,
+      "reference_samples": {
+        "allowed_sources": [
+          "higher_resolution_imagery_interpretation",
+          "published_reference_layer",
+          "independent_hydrography_layer",
+          "field_record",
+          "expert_photo_record"
+        ],
+        "path": "data/reference/PILOT-OBU-2018-DRY/reference_samples.csv",
+        "status": "absent"
+      },
+      "window": "2018-01-01..2018-03-31 (dry season only)"
+    },
+    "fit_permitted": false,
+    "missing_evidence": [
+      "Independent reference samples: none exist. The repository contains no labelled reference set for the six-class legend (validation_reference_assessment.md); the only external point and polygon assets are approved comparison layers that may never serve as reference. A spatially balanced, independently interpreted sample set matching schema reference_samples_v1 is required before any supervised fit.",
+      "Per-class dry-window evidence: no legend class is supported at pixel level from the single approved dry-season window (A single dry-season window observes standing water and dry-phase surface only; it cannot evidence seasonality, origin, network context or canopy structure, none of which the six legend classes can be defined without.). Unsupported classes: ['1', '2', '3', '4', '5', '6']."
+    ],
+    "notes": [
+      "The decision is recorded before any fit; when it refuses, only defensible intermediate layers may be produced and they must not be labelled a classification.",
+      "The openEO paired-route comparison is abandoned; no openEO job is part of this gate."
+    ],
+    "requirements": {
+      "design": "spatially balanced probability sampling within the AOI (e.g. stratified by mapped surface state), interpreted without seeing the classification being validated",
+      "dry_window_limitation": "classes whose defining evidence is absent from the approved dry window (4, 5, 6 and the origin split 2 vs 3) may not be claimed from dry-window interpretation alone",
+      "independence": "no label may be derived from this workflow's outputs; the engineering water class is a diagnostic, never a label",
+      "min_train_per_claimed_class": 30,
+      "min_validation_per_claimed_class": 15,
+      "no_pixel_splits": true,
+      "spatial_separation": "contiguous block partition with a buffer of at least one block width between any training and validation sample"
+    }
+  },
+  "cell_id": "PILOT-OBU-2018-WET",
+  "classes": [
+    {
+      "claimable": false,
+      "code": 1,
+      "dry_window_support": "Not separable at pixel level from other standing-water classes with the approved feature stack: the network context layer is missing, so channel form cannot be evidenced per pixel.",
+      "gaps": [
+        "wet-season observations missing: the defining temporal evidence for this class cannot be evaluated",
+        "independent reference evidence below the frozen minimums (30 train / 15 validation per claimed class)"
+      ],
+      "name": "River and stream ecosystems",
+      "reference_rows": 0,
+      "reference_status": "none",
+      "reliability_20m": "limited: channels narrower than the 20 m pixel mix with banks and vegetation, and the network-context evidence the class definition requires is absent from the feature stack (legend: satellite_features, dry_window_support)",
+      "wet_evidence_provides": "Present through the observed window with stage and width varying with discharge; a single dry-season window records the low-flow channel only and cannot show the wet-season envelope.",
+      "wet_observations": "missing"
+    },
+    {
+      "claimable": false,
+      "code": 2,
+      "dry_window_support": "Standing-water form is observable, but natural-vs-reservoir origin cannot be evidenced from the approved features; the origin split needs independent reference evidence.",
+      "gaps": [
+        "wet-season observations missing: the defining temporal evidence for this class cannot be evaluated",
+        "independent reference evidence below the frozen minimums (30 train / 15 validation per claimed class)"
+      ],
+      "name": "Natural lakes and ponds",
+      "reference_rows": 0,
+      "reference_status": "none",
+      "reliability_20m": "surface state is observable for water wider than a pixel, but the natural-versus-reservoir origin split is not evidenced by any 20 m feature in the approved stack (legend: dry_window_support)",
+      "wet_evidence_provides": "Water present across observed seasons; natural ponds may contract but retain a persistent core. Dry-window presence alone does not establish natural origin.",
+      "wet_observations": "missing"
+    },
+    {
+      "claimable": false,
+      "code": 3,
+      "dry_window_support": "Not separable from natural standing water with the approved features: no structure layer exists in the feature stack, so the origin split cannot be evidenced per pixel.",
+      "gaps": [
+        "wet-season observations missing: the defining temporal evidence for this class cannot be evaluated",
+        "independent reference evidence below the frozen minimums (30 train / 15 validation per claimed class)"
+      ],
+      "name": "Reservoirs and artificial freshwater impoundments",
+      "reference_rows": 0,
+      "reference_status": "none",
+      "reliability_20m": "surface state is observable, but the engineered structure that defines the class is not present as a feature layer and cannot be inferred per pixel at 20 m (legend: dry_window_support)",
+      "wet_evidence_provides": "Level managed through the year; drawdown exposes former submerged terrain. Dry-season presence is common but not sufficient to establish artificial origin.",
+      "wet_observations": "missing"
+    },
+    {
+      "claimable": false,
+      "code": 4,
+      "dry_window_support": "Herbaceous wetland with no open water in the dry window is indistinguishable from ordinary vegetated land in the approved features; the class needs wet-season and vegetation-structure evidence that is missing here.",
+      "gaps": [
+        "wet-season observations missing: the defining temporal evidence for this class cannot be evaluated",
+        "independent reference evidence below the frozen minimums (30 train / 15 validation per claimed class)"
+      ],
+      "name": "Freshwater marshes",
+      "reference_rows": 0,
+      "reference_status": "none",
+      "reliability_20m": "low: mixed water-vegetation pixels at 20 m carry the same dry-window index response as floodplain vegetation, and the class needs vegetation-structure plus wet-season evidence that is missing (legend: satellite_features, dry_window_support)",
+      "wet_evidence_provides": "Seasonal inundation with a dry-phase contraction; vegetation persists while open water comes and goes. Hydroperiod evidence across seasons is required \u2014 a dry window does not erase a verified wetland type, nor can it confirm one.",
+      "wet_observations": "missing"
+    },
+    {
+      "claimable": false,
+      "code": 5,
+      "dry_window_support": "Canopy and hydric context are not observable in the approved feature stack (no land-cover layer), and sub-canopy water is outside C-band capability; pixel-level assignment is unsupported.",
+      "gaps": [
+        "wet-season observations missing: the defining temporal evidence for this class cannot be evaluated",
+        "independent reference evidence below the frozen minimums (30 train / 15 validation per claimed class)"
+      ],
+      "name": "Freshwater swamps and vegetated wetlands",
+      "reference_rows": 0,
+      "reference_status": "none",
+      "reliability_20m": "low: C-band cannot reliably detect water beneath dense vegetation (risk R9) and no land-cover layer evidences woody canopy at 20 m (legend: dry_window_support)",
+      "wet_evidence_provides": "Vegetation state persistent across the window; inundation under canopy cannot be confirmed or denied by the approved sensors (risk R9: C-band cannot reliably detect flooding beneath dense vegetation).",
+      "wet_observations": "missing"
+    },
+    {
+      "claimable": false,
+      "code": 6,
+      "dry_window_support": "Fundamentally not observable in a single dry-season window: seasonality is the class definition and no wet-season observation exists for this cell/window.",
+      "gaps": [
+        "wet-season observations missing: the defining temporal evidence for this class cannot be evaluated",
+        "independent reference evidence below the frozen minimums (30 train / 15 validation per claimed class)"
+      ],
+      "name": "Seasonally inundated freshwater floodplains",
+      "reference_rows": 0,
+      "reference_status": "none",
+      "reliability_20m": "not observable without wet-season observation: seasonality is the class definition and adjacency to the drainage network is decisive, neither of which a single dry window observes (legend: temporal_observations, dry_window_support)",
+      "wet_evidence_provides": "The defining evidence is seasonal expansion and retreat, which requires wet-season observation. The approved window contains dry-season observations only.",
+      "wet_observations": "missing"
+    }
+  ],
+  "dry_window_limitation": "A single dry-season window observes standing water and dry-phase surface only; it cannot evidence seasonality, origin, network context or canopy structure, none of which the six legend classes can be defined without.",
+  "fit_permitted": false,
+  "min_distinct_seasons_for_permanence": 2,
+  "more_seasonal_observations_needed": true,
+  "observation_gaps": [
+    "wet-season products: 0 of 11 verified locally; the approved wet window (2018-07-01..2018-10-31) has no observations yet, so permanence can never exceed INSUFFICIENT (2 distinct seasons required) and class 6 stays unobservable",
+    "optical cloud shortfall: no vetted wet-season Sentinel-2 scene is at or below the 40 % planning limit (lowest 57.97 %, 2018-10-27), so the registered S2 scene is evidence-only; additional low-cloud wet-season optical scenes would reduce reliance on one cloudy scene"
+  ],
+  "observations": {
+    "dry_window": {
+      "detail": "12/12 frozen stack outputs verified (Task 24)",
+      "pixel_level_supported_classes": [],
+      "status": "complete",
+      "window": "2018-01-01..2018-03-31"
+    },
+    "grid": {
+      "crs": "EPSG:6933",
+      "frozen": true,
+      "resolution_m": 20
+    },
+    "wet_window": {
+      "products_required": 11,
+      "products_verified": 0,
+      "sentinel_1_core_looks_required": 10,
+      "sentinel_2_at_or_below_cloud_limit": 0,
+      "sentinel_2_scenes_required": 1,
+      "status": "missing",
+      "window": "2018-07-01..2018-10-31"
+    }
+  },
+  "reference": {
+    "classes_meeting_minimums": [],
+    "decisions": {
+      "exclude": 0,
+      "include": 0,
+      "unrecognised": 0
+    },
+    "minimum_train": 30,
+    "minimum_validation": 15,
+    "minimums": {},
+    "partitions": {
+      "buffer": 0,
+      "excluded": 0,
+      "train": 0,
+      "unassigned": 0,
+      "validation": 0
+    },
+    "rows_total": 0,
+    "status": "none"
+  },
+  "schema_version": "classification_readiness_v1",
+  "scientific_gaps": [
+    "no independent reference samples exist for any of the six classes (register empty; minimums unmet everywhere)",
+    "the single approved dry window supports no class at pixel level (frozen DRY_WINDOW_PIXEL_LEVEL_SUPPORTED is empty)",
+    "the origin split (class 2 versus class 3) needs structure evidence that no layer in the approved feature stack carries",
+    "sub-canopy water (class 5 context) is outside C-band capability (risk R9) and cannot be confirmed or denied by these sensors",
+    "permanence versus ecosystem type must stay separate claims: persistence alone never establishes type (frozen exclusion rule 3)"
+  ]
+}
