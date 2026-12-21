@@ -1,0 +1,66 @@
+{
+  "crs_note": "WGS 84 (EPSG:4326) longitude/latitude degrees; RFC 7946 GeoJSON, no projected CRS member.",
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              8.284757,
+              6.034714
+            ],
+            [
+              8.375235,
+              6.034714
+            ],
+            [
+              8.375235,
+              6.125283
+            ],
+            [
+              8.284757,
+              6.125283
+            ],
+            [
+              8.284757,
+              6.034714
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "properties": {
+        "aoi": "OBU",
+        "area_km2": 100.51,
+        "area_pixels": 251275,
+        "bounds_wgs84": [
+          8.284757,
+          6.034714,
+          8.375235,
+          6.125283
+        ],
+        "cell_id": "PILOT-OBU-2018-DRY",
+        "data_period": "2018-01-01 to 2018-03-31 (dry season, inclusive)",
+        "grid_crs": "EPSG:6933",
+        "grid_height": 575,
+        "grid_transform": [
+          20.0,
+          0.0,
+          799360.0,
+          0.0,
+          -20.0,
+          779980.0
+        ],
+        "grid_width": 437,
+        "name": "OBU approved pilot AOI (axis-aligned WGS 84 bounds)",
+        "note": "Polygon is the approved axis-aligned WGS 84 AOI bounding box of the OBU pilot cell. In EPSG:6933 the frozen 20 m lattice of 437 x 575 px covers the same AOI. The AOI is the extent of the delivered pilot grid (no land/water boundary or administrative status implied).",
+        "pixel_area_m2": 400.0,
+        "resolution_m": 20.0,
+        "role": "Task 26 Map A/B/C study-area boundary companion"
+      },
+      "type": "Feature"
+    }
+  ],
+  "name": "PILOT-OBU-2018-DRY_aoi_boundary",
+  "type": "FeatureCollection"
+}

@@ -1,0 +1,906 @@
+{
+  "anchor_s1": "S1_20180904",
+  "aoi": "OBU",
+  "cell_id": "PILOT-OBU-2018-WET",
+  "classification_note": "No classification step is included. The Task 24 supervised fit is refused (no independent reference samples; no legend class supported at pixel level from the dry window alone), and pilot/classification/features.py still targets the dry-season stack manifest and cell. A wet-season classification attempt is a separate authorised task and must not be inferred from this workflow.",
+  "dem_policy": "No new DEM is acquired. Each RTC step copies the verified dry-season GLO-30 directory data/interim/PILOT-OBU-2018-DRY/dem/ unchanged into data/rtcw/<label>/dem/.",
+  "primary_optical": "S2_20181027",
+  "products": [
+    {
+      "acquisition_date": "2018-07-06",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+      "expected_total_bytes": 1247854547,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+      "label": "S1_20180706",
+      "product_name": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180706.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180706",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-07-18",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+      "expected_total_bytes": 1261237985,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+      "label": "S1_20180718",
+      "product_name": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180718.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180718",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-07-30",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+      "expected_total_bytes": 1250626915,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+      "label": "S1_20180730",
+      "product_name": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180730.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180730",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-08-11",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+      "expected_total_bytes": 1248540728,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+      "label": "S1_20180811",
+      "product_name": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180811.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180811",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-08-23",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+      "expected_total_bytes": 1252352189,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+      "label": "S1_20180823",
+      "product_name": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180823.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180823",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-09-04",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+      "expected_total_bytes": 1251472030,
+      "is_anchor": true,
+      "item_id": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+      "label": "S1_20180904",
+      "product_name": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage); anchor (datatake nearest the window midpoint)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180904.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180904",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "anchor S1 look (paired with the S2 fallback)"
+    },
+    {
+      "acquisition_date": "2018-09-16",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+      "expected_total_bytes": 1249956893,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+      "label": "S1_20180916",
+      "product_name": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180916.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180916",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-09-28",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+      "expected_total_bytes": 1251927103,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+      "label": "S1_20180928",
+      "product_name": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180928.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180928",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-10-10",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+      "expected_total_bytes": 1248652682,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+      "label": "S1_20181010",
+      "product_name": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181010.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20181010",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-10-22",
+      "cloud_cover_percent": null,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG",
+      "expected_total_bytes": 1245841771,
+      "is_anchor": false,
+      "item_id": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG",
+      "label": "S1_20181022",
+      "product_name": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG.SAFE.zip",
+      "register_role": "S1 core look (ascending R030, full AOI coverage)",
+      "sensor": "S1",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181022.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20181022",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "additional S1 look (sigma nought then gamma nought RTC)"
+    },
+    {
+      "acquisition_date": "2018-10-27",
+      "cloud_cover_percent": 57.97,
+      "download_dir": "data/downloads/PILOT-OBU-2018-WET/S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+      "expected_total_bytes": 549835277,
+      "is_anchor": false,
+      "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+      "label": "S2_20181027",
+      "product_name": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459.SAFE",
+      "register_role": "S2 core-look optical fallback",
+      "sensor": "S2",
+      "staged": false,
+      "staged_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S2_20181027.json",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S2_20181027",
+      "verdict": "not_downloaded",
+      "verified": false,
+      "workflow_role": "primary optical (S2 fallback; cloudy evidence-only scene)"
+    }
+  ],
+  "register": "docs/datasets/task25_PILOT-OBU-2018-WET_manual_download_register.md",
+  "s1_looks_chronological": [
+    "S1_20180706",
+    "S1_20180718",
+    "S1_20180730",
+    "S1_20180811",
+    "S1_20180823",
+    "S1_20180904",
+    "S1_20180916",
+    "S1_20180928",
+    "S1_20181010",
+    "S1_20181022"
+  ],
+  "schema_version": "1.0",
+  "step_count": 24,
+  "steps": [
+    {
+      "blocked_by": [],
+      "call": "pilot.acquisition.manual_ingest.verify_downloads",
+      "depends_on": [],
+      "description": "Run manual_ingest.verify_downloads offline over data/downloads/PILOT-OBU-2018-WET and write docs/datasets/task25_PILOT-OBU-2018-WET_ingestion_verification.json. --run refuses before any processing unless all registered products verify.",
+      "id": "verify",
+      "order": 1,
+      "outputs": [
+        "docs/datasets/task25_PILOT-OBU-2018-WET_ingestion_verification.json"
+      ],
+      "ready": true,
+      "stage": "verification",
+      "status": "pending",
+      "title": "Verify manual downloads"
+    },
+    {
+      "blocked_by": [
+        "verify"
+      ],
+      "call": "pilot.acquisition.manual_ingest.stage_verified",
+      "depends_on": [
+        "verify"
+      ],
+      "description": "Run manual_ingest.stage_verified for every verified product not yet staged: AOI-clipped subsets only under data/interim/PILOT-OBU-2018-WET/<label>/ and per-product acquisition manifests task25_PILOT-OBU-2018-WET_acquisition_<label>.json.",
+      "id": "stage",
+      "order": 2,
+      "outputs": [
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180706.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180718.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180730.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180811.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180823.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180904.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180916.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180928.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181010.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181022.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S2_20181027.json"
+      ],
+      "ready": false,
+      "stage": "staging",
+      "status": "pending",
+      "title": "Stage AOI-clipped subsets"
+    },
+    {
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.wet_workflow.build_primary_acquisition_manifest",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Merge the staged records of S2_20181027 (S2 fallback) and S1_20180904 (anchor S1) unchanged into docs/datasets/task26_PILOT-OBU-2018-WET_acquisition_primary.json, mirroring the Task 20 primary-pair combined manifest.",
+      "id": "primary_manifest",
+      "inputs": [
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S2_20181027.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180904.json"
+      ],
+      "order": 3,
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_acquisition_primary.json"
+      ],
+      "ready": false,
+      "stage": "manifest",
+      "status": "pending",
+      "title": "Build combined primary-pair acquisition manifest"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task26_PILOT-OBU-2018-WET_acquisition_primary.json",
+      "blocked_by": [
+        "primary_manifest"
+      ],
+      "call": "pilot.processing.pipeline.process_cell",
+      "depends_on": [
+        "primary_manifest"
+      ],
+      "description": "Approved process_cell recipe on the combined primary manifest: S2 L2A reflectance, NDWI/MNDWI/NDVI and anchor S1 sigma nought into data/processed/PILOT-OBU-2018-WET/primary/.",
+      "id": "process_cell",
+      "order": 4,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/primary",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_processing.json",
+        "data/processed/PILOT-OBU-2018-WET/primary/S2_reflectance_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/primary/S2_indices_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/primary/S2_valid_fraction_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/primary/S2_quality_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/primary/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/primary/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_processing.json",
+      "ready": false,
+      "stage": "optical_and_anchor_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET",
+      "status": "pending",
+      "title": "Process S2 fallback + anchor S1 sigma nought (process_cell)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task26_PILOT-OBU-2018-WET_acquisition_primary.json",
+      "blocked_by": [
+        "process_cell"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "process_cell"
+      ],
+      "description": "Copy the staged S1_20180904 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180904/, then run process_rtc on the combined primary manifest into primary/ (preserves the anchor sigma nought rasters written by process_cell).",
+      "id": "rtc_S1_20180904",
+      "order": 5,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/primary",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180904.json",
+        "data/processed/PILOT-OBU-2018-WET/primary/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/primary/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/primary/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180904.json",
+      "ready": false,
+      "stage": "anchor_rtc",
+      "staging_dir": "data/rtcw/S1_20180904",
+      "status": "pending",
+      "title": "Gamma-nought RTC for anchor look S1_20180904"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180706.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20180706 manifest into data/processed/PILOT-OBU-2018-WET/S1_20180706/.",
+      "id": "sigma0_S1_20180706",
+      "order": 6,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180706",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180706.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180706.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180706",
+      "status": "pending",
+      "title": "Sigma nought for S1_20180706 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180706.json",
+      "blocked_by": [
+        "sigma0_S1_20180706"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20180706"
+      ],
+      "description": "Copy the staged S1_20180706 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180706/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20180706/.",
+      "id": "rtc_S1_20180706",
+      "order": 7,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180706",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180706.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180706.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20180706",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20180706 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180718.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20180718 manifest into data/processed/PILOT-OBU-2018-WET/S1_20180718/.",
+      "id": "sigma0_S1_20180718",
+      "order": 8,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180718",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180718.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180718.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180718",
+      "status": "pending",
+      "title": "Sigma nought for S1_20180718 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180718.json",
+      "blocked_by": [
+        "sigma0_S1_20180718"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20180718"
+      ],
+      "description": "Copy the staged S1_20180718 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180718/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20180718/.",
+      "id": "rtc_S1_20180718",
+      "order": 9,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180718",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180718.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180718.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20180718",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20180718 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180730.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20180730 manifest into data/processed/PILOT-OBU-2018-WET/S1_20180730/.",
+      "id": "sigma0_S1_20180730",
+      "order": 10,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180730",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180730.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180730.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180730",
+      "status": "pending",
+      "title": "Sigma nought for S1_20180730 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180730.json",
+      "blocked_by": [
+        "sigma0_S1_20180730"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20180730"
+      ],
+      "description": "Copy the staged S1_20180730 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180730/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20180730/.",
+      "id": "rtc_S1_20180730",
+      "order": 11,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180730",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180730.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180730.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20180730",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20180730 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180811.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20180811 manifest into data/processed/PILOT-OBU-2018-WET/S1_20180811/.",
+      "id": "sigma0_S1_20180811",
+      "order": 12,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180811",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180811.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180811.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180811",
+      "status": "pending",
+      "title": "Sigma nought for S1_20180811 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180811.json",
+      "blocked_by": [
+        "sigma0_S1_20180811"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20180811"
+      ],
+      "description": "Copy the staged S1_20180811 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180811/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20180811/.",
+      "id": "rtc_S1_20180811",
+      "order": 13,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180811",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180811.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180811.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20180811",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20180811 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180823.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20180823 manifest into data/processed/PILOT-OBU-2018-WET/S1_20180823/.",
+      "id": "sigma0_S1_20180823",
+      "order": 14,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180823",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180823.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180823.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180823",
+      "status": "pending",
+      "title": "Sigma nought for S1_20180823 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180823.json",
+      "blocked_by": [
+        "sigma0_S1_20180823"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20180823"
+      ],
+      "description": "Copy the staged S1_20180823 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180823/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20180823/.",
+      "id": "rtc_S1_20180823",
+      "order": 15,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180823",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180823.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180823.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20180823",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20180823 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180916.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20180916 manifest into data/processed/PILOT-OBU-2018-WET/S1_20180916/.",
+      "id": "sigma0_S1_20180916",
+      "order": 16,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180916",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180916.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180916.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180916",
+      "status": "pending",
+      "title": "Sigma nought for S1_20180916 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180916.json",
+      "blocked_by": [
+        "sigma0_S1_20180916"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20180916"
+      ],
+      "description": "Copy the staged S1_20180916 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180916/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20180916/.",
+      "id": "rtc_S1_20180916",
+      "order": 17,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180916",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180916.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180916.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20180916",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20180916 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180928.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20180928 manifest into data/processed/PILOT-OBU-2018-WET/S1_20180928/.",
+      "id": "sigma0_S1_20180928",
+      "order": 18,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180928",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180928.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20180928.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20180928",
+      "status": "pending",
+      "title": "Sigma nought for S1_20180928 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180928.json",
+      "blocked_by": [
+        "sigma0_S1_20180928"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20180928"
+      ],
+      "description": "Copy the staged S1_20180928 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20180928/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20180928/.",
+      "id": "rtc_S1_20180928",
+      "order": 19,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20180928",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180928.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180928.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20180928",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20180928 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181010.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20181010 manifest into data/processed/PILOT-OBU-2018-WET/S1_20181010/.",
+      "id": "sigma0_S1_20181010",
+      "order": 20,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20181010",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20181010.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20181010.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20181010",
+      "status": "pending",
+      "title": "Sigma nought for S1_20181010 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181010.json",
+      "blocked_by": [
+        "sigma0_S1_20181010"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20181010"
+      ],
+      "description": "Copy the staged S1_20181010 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20181010/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20181010/.",
+      "id": "rtc_S1_20181010",
+      "order": 21,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20181010",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20181010.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20181010.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20181010",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20181010 (process_rtc)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181022.json",
+      "blocked_by": [
+        "stage"
+      ],
+      "call": "pilot.processing.pipeline.process_sigma0",
+      "depends_on": [
+        "stage"
+      ],
+      "description": "Run process_sigma0 on the staged S1_20181022 manifest into data/processed/PILOT-OBU-2018-WET/S1_20181022/.",
+      "id": "sigma0_S1_20181022",
+      "order": 22,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20181022",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20181022.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_sigma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_sigma0_db.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_sigma0_S1_20181022.json",
+      "ready": false,
+      "stage": "s1_sigma0",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET/S1_20181022",
+      "status": "pending",
+      "title": "Sigma nought for S1_20181022 (process_sigma0)"
+    },
+    {
+      "acquisition_manifest": "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181022.json",
+      "blocked_by": [
+        "sigma0_S1_20181022"
+      ],
+      "call": "pilot.processing.rtc.process_rtc",
+      "dem_source": "data/interim/PILOT-OBU-2018-DRY/dem",
+      "depends_on": [
+        "sigma0_S1_20181022"
+      ],
+      "description": "Copy the staged S1_20181022 SAFE subset and the verified dry-season DEM into data/rtcw/S1_20181022/, then run process_rtc into data/processed/PILOT-OBU-2018-WET/S1_20181022/.",
+      "id": "rtc_S1_20181022",
+      "order": 23,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET/S1_20181022",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20181022.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_quality.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20181022.json",
+      "ready": false,
+      "stage": "s1_rtc",
+      "staging_dir": "data/rtcw/S1_20181022",
+      "status": "pending",
+      "title": "Gamma-nought RTC for S1_20181022 (process_rtc)"
+    },
+    {
+      "acquisition_manifests": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_acquisition_primary.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180706.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180718.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180730.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180811.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180823.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180916.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20180928.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181010.json",
+        "docs/datasets/task25_PILOT-OBU-2018-WET_acquisition_S1_20181022.json"
+      ],
+      "blocked_by": [
+        "primary_manifest",
+        "rtc_S1_20180904",
+        "rtc_S1_20180706",
+        "rtc_S1_20180718",
+        "rtc_S1_20180730",
+        "rtc_S1_20180811",
+        "rtc_S1_20180823",
+        "rtc_S1_20180916",
+        "rtc_S1_20180928",
+        "rtc_S1_20181010",
+        "rtc_S1_20181022"
+      ],
+      "call": "pilot.processing.stack.process_stack",
+      "depends_on": [
+        "primary_manifest",
+        "rtc_S1_20180904",
+        "rtc_S1_20180706",
+        "rtc_S1_20180718",
+        "rtc_S1_20180730",
+        "rtc_S1_20180811",
+        "rtc_S1_20180823",
+        "rtc_S1_20180916",
+        "rtc_S1_20180928",
+        "rtc_S1_20181010",
+        "rtc_S1_20181022"
+      ],
+      "description": "Run process_stack with the combined primary manifest plus the 9 other staged S1 manifests, the primary process_cell manifest as optical_manifest and all 10 RTC manifests; writes the frozen composites/support rasters and docs/datasets/task26_PILOT-OBU-2018-WET_stack.json. This is where the workflow stops.",
+      "id": "stack",
+      "optical_manifest": "docs/datasets/task26_PILOT-OBU-2018-WET_processing.json",
+      "order": 24,
+      "output_dir": "data/processed/PILOT-OBU-2018-WET",
+      "outputs": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_stack.json",
+        "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_engineering_water_class_20m.tif"
+      ],
+      "provenance_path": "docs/datasets/task26_PILOT-OBU-2018-WET_stack.json",
+      "ready": false,
+      "rtc_manifests": [
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180706.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180718.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180730.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180811.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180823.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180904.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180916.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20180928.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20181010.json",
+        "docs/datasets/task26_PILOT-OBU-2018-WET_rtc_S1_20181022.json"
+      ],
+      "stage": "observation_stack",
+      "staging_dir": "data/interim/PILOT-OBU-2018-WET",
+      "status": "pending",
+      "title": "Assemble the wet-season observation stack (process_stack)"
+    }
+  ],
+  "steps_complete": 0,
+  "stopped_at": "verified observation stack (data/processed/PILOT-OBU-2018-WET); classification fit is not part of this workflow",
+  "storage_note": "Raw downloads in data/downloads/PILOT-OBU-2018-WET/ are temporary and deleted after staging; staged subsets live in data/interim/PILOT-OBU-2018-WET/<label>/; outputs live in data/processed/PILOT-OBU-2018-WET/; RTC staging copies live in data/rtcw/. All are gitignored.",
+  "task": "Task 26 \u2014 wet-season processing workflow preparation",
+  "totals": {
+    "expected_total_bytes": 13058298120,
+    "not_verified": 11,
+    "products": 11,
+    "staged": 0,
+    "verified": 0,
+    "verified_expected_bytes": 0
+  },
+  "verification_report": "docs/datasets/task25_PILOT-OBU-2018-WET_ingestion_verification.json",
+  "window": {
+    "bin_rule": "half-month bins: days 1-15 (half 0) and 16-end (half 1) of each month inside the window (frozen process_stack rule)",
+    "end_inclusive": "2018-10-31",
+    "start_inclusive": "2018-07-01"
+  },
+  "workflow_status": "waiting_for_manual_download"
+}

@@ -1,0 +1,1571 @@
+{
+  "all_checks_passed": true,
+  "aoi": "OBU",
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "checks": [
+    {
+      "detail": "observed_dry_surface_water_area_statistics.csv rows=4 layer=observed_dry_surface_state_20m; rows match the recomputed raster statistics and the Task 24 CSV values exactly",
+      "name": "observed_area_statistics_csv_matches_recomputed_and_task24_values",
+      "passed": true
+    },
+    {
+      "detail": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif band MNDWI vs data/processed/PILOT-OBU-2018-DRY/S2_features_composite_20m.tif band MNDWI",
+      "name": "feature_stack_MNDWI_matches_S2_composite",
+      "passed": true
+    },
+    {
+      "detail": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif band NDVI vs data/processed/PILOT-OBU-2018-DRY/S2_features_composite_20m.tif band NDVI",
+      "name": "feature_stack_NDVI_matches_S2_composite",
+      "passed": true
+    },
+    {
+      "detail": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif band VV_dB vs data/processed/PILOT-OBU-2018-DRY/S1_gamma0_composite_db.tif band VV",
+      "name": "feature_stack_VV_dB_matches_S1_composite",
+      "passed": true
+    },
+    {
+      "detail": "observed_dry_surface_water_20m.tif: 0 differing pixels",
+      "name": "observed_geotiff_pixels_identical_to_task24_raster",
+      "passed": true
+    },
+    {
+      "detail": "EPSG:6933 437x575 (20.0, 0.0, 799360.0, 0.0, -20.0, 779980.0)",
+      "name": "observed_geotiff_on_frozen_grid",
+      "passed": true
+    },
+    {
+      "detail": "descriptions=['observed_surface_state']",
+      "name": "observed_geotiff_band_description",
+      "passed": true
+    },
+    {
+      "detail": "0 -> rgba(200, 85, 61, 255); 1 -> rgba(31, 111, 180, 255); 2 -> rgba(230, 224, 205, 255); 255 -> rgba(255, 255, 255, 0)",
+      "name": "observed_geotiff_colormap_matches_legend",
+      "passed": true
+    },
+    {
+      "detail": "tags=['AOI', 'AREA_OR_POINT', 'CELL_ID', 'DATA_PERIOD', 'GRID_NOTE', 'LAYER', 'LEGEND_0', 'LEGEND_1', 'LEGEND_2', 'LEGEND_255', 'MAP_PRODUCT', 'NOTE', 'SOURCE_RASTER', 'SOURCE_SHA256', 'TITLE', 'VALUES_NOTE']",
+      "name": "observed_geotiff_tags",
+      "passed": true
+    },
+    {
+      "detail": "descriptions=['observed_surface_state', 'MNDWI', 'NDVI', 'VV_dB', 'elevation_m', 'optical_acquisitions']",
+      "name": "overview_geotiff_band_descriptions",
+      "passed": true
+    },
+    {
+      "detail": "EPSG:6933 437x575 (20.0, 0.0, 799360.0, 0.0, -20.0, 779980.0)",
+      "name": "overview_geotiff_on_frozen_grid",
+      "passed": true
+    },
+    {
+      "detail": "dtypes=['float32'] nodata=nan",
+      "name": "overview_geotiff_dtype_float32_nodata_nan",
+      "passed": true
+    },
+    {
+      "detail": "map_B_feature_overview_20m.tif: 6 bands x 575 x 437",
+      "name": "overview_geotiff_values_identical_to_sources",
+      "passed": true
+    },
+    {
+      "detail": "band 1 observed_surface_state equals the Task 24 observed-state codes",
+      "name": "overview_geotiff_observed_band_matches_raster_codes",
+      "passed": true
+    },
+    {
+      "detail": "bounds_wgs84=[8.284757, 6.034714, 8.375235, 6.125283]",
+      "name": "aoi_geojson_ring_matches_approved_bounds",
+      "passed": true
+    },
+    {
+      "detail": "area_pixels=251275 area_km2=100.51",
+      "name": "aoi_geojson_area_and_grid_metadata",
+      "passed": true
+    },
+    {
+      "detail": "0=unsupported_observation present=False px=0; 1=observed_open_water present=True px=18643; 2=observed_no_open_water present=True px=232632; 255=outside_aoi present=False px=0",
+      "name": "map_A_legend_codes_and_counts_match_raster_statistics",
+      "passed": true
+    },
+    {
+      "detail": "observed codes=[0, 1, 2, 255]; optical counts={1: 40, 2: 651, 3: 250584}",
+      "name": "map_B_legend_matches_raster_codes_and_statistics",
+      "passed": true
+    },
+    {
+      "detail": "rows=['MNDWI', 'NDVI', 'VV_dB', 'elevation_m', 'optical_acquisitions']; optical value_counts='1=40; 2=651; 3=250584'",
+      "name": "map_B_feature_summary_rows_match_layers",
+      "passed": true
+    }
+  ],
+  "generated_on": "2026-12-21",
+  "gis_outputs": {
+    "aoi_boundary_geojson": {
+      "area_km2": 100.51,
+      "bounds_wgs84": [
+        8.284757,
+        6.034714,
+        8.375235,
+        6.125283
+      ],
+      "crs": "EPSG:4326",
+      "features": 1,
+      "record": {
+        "path": "outputs/maps/PILOT-OBU-2018-DRY/PILOT-OBU-2018-DRY_aoi_boundary.geojson",
+        "sha256": "6fa9a42e40426c2c06baeca5ccf7345db6a6e543fd53d23f697e3dae738567a9",
+        "size_bytes": 1795
+      }
+    },
+    "feature_overview_geotiff": {
+      "band_units": {
+        "MNDWI": "dimensionless",
+        "NDVI": "dimensionless",
+        "VV_dB": "dB (gamma-nought)",
+        "elevation_m": "m above ellipsoid",
+        "observed_surface_state": "code (1=observed_open_water, 2=observed_no_open_water; float32 for stacking)",
+        "optical_acquisitions": "count (Sentinel-2 acquisitions per pixel, 1-3)"
+      },
+      "bands": [
+        "observed_surface_state",
+        "MNDWI",
+        "NDVI",
+        "VV_dB",
+        "elevation_m",
+        "optical_acquisitions"
+      ],
+      "grid": {
+        "band_descriptions": [
+          "observed_surface_state",
+          "MNDWI",
+          "NDVI",
+          "VV_dB",
+          "elevation_m",
+          "optical_acquisitions"
+        ],
+        "block_shapes": [
+          [
+            1,
+            437
+          ],
+          [
+            1,
+            437
+          ],
+          [
+            1,
+            437
+          ],
+          [
+            1,
+            437
+          ],
+          [
+            1,
+            437
+          ],
+          [
+            1,
+            437
+          ]
+        ],
+        "bounds": [
+          799360.0,
+          768480.0,
+          808100.0,
+          779980.0
+        ],
+        "crs": "EPSG:6933",
+        "dtype": "float32",
+        "height": 575,
+        "nodata": "NaN",
+        "transform": [
+          20.0,
+          0.0,
+          799360.0,
+          0.0,
+          -20.0,
+          779980.0
+        ],
+        "width": 437
+      },
+      "note": "Observed surface water plus existing Task 22/24 supporting layers (MNDWI, NDVI, Sentinel-1 VV, elevation, optical support). Context only; NOT a validated classification. The Task 24 supervised fit was refused.",
+      "record": {
+        "path": "outputs/maps/PILOT-OBU-2018-DRY/map_B_feature_overview_20m.tif",
+        "sha256": "04b13877688f91ee9a1dbbdaa3ab0797285b31a79129f4137cd2dd4cbcd306c5",
+        "size_bytes": 3697230
+      },
+      "tags": {
+        "AOI": "OBU",
+        "AREA_OR_POINT": "Area",
+        "BANDS": "1 observed_surface_state | 2 MNDWI | 3 NDVI | 4 VV_dB | 5 elevation_m | 6 optical_acquisitions",
+        "CELL_ID": "PILOT-OBU-2018-DRY",
+        "DATA_PERIOD": "2018-01-01 to 2018-03-31 (dry season, inclusive)",
+        "GRID_NOTE": "437 x 575 px, 20 m x 20 m, EPSG:6933; frozen pilot lattice (Task 22).",
+        "MAP_PRODUCT": "Task 26 — Map B companion raster (observed surface water + supported feature overview)",
+        "NOTE": "Observed surface water plus existing Task 22/24 supporting layers (MNDWI, NDVI, Sentinel-1 VV, elevation, optical support). Context only; NOT a validated classification. The Task 24 supervised fit was refused.",
+        "SOURCE_OBSERVED": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_20m.tif",
+        "SOURCE_STACK": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+        "SOURCE_SUPPORT": "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif",
+        "TITLE": "Observed surface water and supporting features — Obubra pilot cell (OBU), Nigeria",
+        "UNITS": "1 code (1=observed_open_water, 2=observed_no_open_water) | 2 dimensionless | 3 dimensionless | 4 dB | 5 m above ellipsoid | 6 count (1-3)"
+      },
+      "values_identical_to_sources": true
+    },
+    "map_B_feature_summary_statistics_csv": {
+      "record": {
+        "path": "outputs/maps/PILOT-OBU-2018-DRY/map_B_feature_summary_statistics.csv",
+        "sha256": "0e0600c78292b8fa265237faf2a4b0a666f9bdf0eaddad6aced988f4457c47dc",
+        "size_bytes": 1015
+      },
+      "rows": [
+        {
+          "band": "MNDWI",
+          "displayed_as": "diverging (red–blue, 0 centred)",
+          "key": "MNDWI",
+          "max": 0.211,
+          "mean": -0.372,
+          "median": -0.3979,
+          "min": -0.6194,
+          "p02": -0.4571,
+          "p98": 0.0472,
+          "source_layer": "S2_features_composite_20m.tif (band 8)",
+          "stretch": "2nd-98th percentile (clipped)",
+          "units": "dimensionless",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "NDVI",
+          "displayed_as": "sequential (yellow–green)",
+          "key": "NDVI",
+          "max": 0.5917,
+          "mean": 0.3261,
+          "median": 0.3481,
+          "min": -0.1051,
+          "p02": -0.0014,
+          "p98": 0.51,
+          "source_layer": "S2_features_composite_20m.tif (band 9)",
+          "stretch": "2nd-98th percentile (clipped)",
+          "units": "dimensionless",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "VV",
+          "displayed_as": "sequential (black–white)",
+          "key": "VV_dB",
+          "max": 19.916,
+          "mean": -10.8885,
+          "median": -10.1192,
+          "min": -39.3158,
+          "p02": -22.4631,
+          "p98": -5.153,
+          "source_layer": "S1_gamma0_composite_db.tif (band 1)",
+          "stretch": "2nd-98th percentile (clipped)",
+          "units": "dB",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "elevation_m",
+          "displayed_as": "sequential (terrain)",
+          "key": "elevation_m",
+          "max": 136.3888,
+          "mean": 53.3217,
+          "median": 46.4345,
+          "min": 34.3008,
+          "p02": 35.2922,
+          "p98": 119.9831,
+          "source_layer": "Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+          "stretch": "full min-max",
+          "units": "m",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "optical_acquisitions",
+          "displayed_as": "discrete (1/2/3 acquisitions per pixel)",
+          "key": "optical_acquisitions",
+          "max": 3.0,
+          "mean": 2.9971,
+          "median": 3.0,
+          "min": 1.0,
+          "p02": 3.0,
+          "p98": 3.0,
+          "source_layer": "observation_support_20m.tif (band 1)",
+          "stretch": "discrete classes (no stretch)",
+          "units": "count",
+          "valid_pixels": 251275,
+          "value_counts": "1=40; 2=651; 3=250584"
+        }
+      ],
+      "value_counts_optical_acquisitions": {
+        "1": 40,
+        "2": 651,
+        "3": 250584
+      }
+    },
+    "observed_area_statistics_csv": {
+      "layer": "observed_dry_surface_state_20m",
+      "matches_task24_csv_values": true,
+      "record": {
+        "path": "outputs/maps/PILOT-OBU-2018-DRY/observed_dry_surface_water_area_statistics.csv",
+        "sha256": "1e021a05268a0173db06a451b9f1cbd2235ac4a45cd26bfcc40685f1bee8c51f",
+        "size_bytes": 387
+      },
+      "rows": [
+        {
+          "area_km2": 0.0,
+          "area_m2": 0.0,
+          "code": 0,
+          "fraction_of_layer": 0.0,
+          "label": "unsupported_observation",
+          "layer": "observed_dry_surface_state_20m",
+          "pixels": 0
+        },
+        {
+          "area_km2": 7.4572,
+          "area_m2": 7457200.0,
+          "code": 1,
+          "fraction_of_layer": 0.0741936125758631,
+          "label": "observed_open_water",
+          "layer": "observed_dry_surface_state_20m",
+          "pixels": 18643
+        },
+        {
+          "area_km2": 93.0528,
+          "area_m2": 93052800.0,
+          "code": 2,
+          "fraction_of_layer": 0.9258063874241369,
+          "label": "observed_no_open_water",
+          "layer": "observed_dry_surface_state_20m",
+          "pixels": 232632
+        },
+        {
+          "area_km2": 0.0,
+          "area_m2": 0.0,
+          "code": 255,
+          "fraction_of_layer": 0.0,
+          "label": "outside_aoi",
+          "layer": "observed_dry_surface_state_20m",
+          "pixels": 0
+        }
+      ],
+      "schema": [
+        "layer",
+        "code",
+        "label",
+        "pixels",
+        "area_m2",
+        "area_km2",
+        "fraction_of_layer"
+      ],
+      "task24_source_csv": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_area_statistics.csv",
+        "sha256": "b975f6b3154a2a3f7482fc945a26e847df0a529a6e9578796d89803e06c7c70d"
+      }
+    },
+    "observed_surface_water_geotiff": {
+      "colormap": {
+        "entries": {
+          "0": {
+            "hex": "#c8553d",
+            "label": "unsupported_observation",
+            "rgba": [
+              200,
+              85,
+              61,
+              255
+            ]
+          },
+          "1": {
+            "hex": "#1f6fb4",
+            "label": "observed_open_water",
+            "rgba": [
+              31,
+              111,
+              180,
+              255
+            ]
+          },
+          "2": {
+            "hex": "#e6e0cd",
+            "label": "observed_no_open_water",
+            "rgba": [
+              230,
+              224,
+              205,
+              255
+            ]
+          },
+          "255": {
+            "hex": "#ffffff",
+            "label": "outside_aoi",
+            "rgba": [
+              255,
+              255,
+              255,
+              0
+            ]
+          }
+        },
+        "note": "Codes 1 and 2 carry the Map A legend colours (opaque alpha 255); code 0 is opaque; code 255 is nodata and stored transparent (alpha 0). Unused palette entries are (0, 0, 0, 0)."
+      },
+      "grid": {
+        "band_descriptions": [
+          "observed_surface_state"
+        ],
+        "block_shapes": [
+          [
+            18,
+            437
+          ]
+        ],
+        "bounds": [
+          799360.0,
+          768480.0,
+          808100.0,
+          779980.0
+        ],
+        "crs": "EPSG:6933",
+        "dtype": "uint8",
+        "height": 575,
+        "nodata": 255,
+        "transform": [
+          20.0,
+          0.0,
+          799360.0,
+          0.0,
+          -20.0,
+          779980.0
+        ],
+        "width": 437
+      },
+      "record": {
+        "path": "outputs/maps/PILOT-OBU-2018-DRY/observed_dry_surface_water_20m.tif",
+        "sha256": "466c272106d4a07463028d934d1f9e76c2726b62ae0199a051d1397165d06376",
+        "size_bytes": 14088
+      },
+      "source_raster": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_20m.tif",
+      "source_sha256": "37ad04fd44977fc6a06876cf74a85c1d8c54d523b899c75127dc54cd442419e8",
+      "tags": {
+        "AOI": "OBU",
+        "AREA_OR_POINT": "Area",
+        "CELL_ID": "PILOT-OBU-2018-DRY",
+        "DATA_PERIOD": "2018-01-01 to 2018-03-31 (dry season, inclusive)",
+        "GRID_NOTE": "437 x 575 px, 20 m x 20 m, EPSG:6933; frozen pilot lattice (Task 22).",
+        "LAYER": "observed_dry_surface_state_20m",
+        "LEGEND_0": "0 = unsupported_observation (0 px in this raster)",
+        "LEGEND_1": "1 = observed_open_water",
+        "LEGEND_2": "2 = observed_no_open_water",
+        "LEGEND_255": "255 = outside_aoi (nodata; 0 px in this raster)",
+        "MAP_PRODUCT": "Task 26 — Map A companion raster (observed dry-season surface water)",
+        "NOTE": "Observed dry-season surface water from the frozen Sentinel-1 gamma-nought engineering water class. NOT a six-class classification; no ecosystem labels, reference samples, accuracy values or national results.",
+        "SOURCE_RASTER": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_20m.tif",
+        "SOURCE_SHA256": "37ad04fd44977fc6a06876cf74a85c1d8c54d523b899c75127dc54cd442419e8",
+        "TITLE": "Observed 2018 dry-season surface water — Obubra pilot cell (OBU), Nigeria",
+        "VALUES_NOTE": "Pixel values are identical to the verified Task 24 observed-state raster; only palette and tags were added."
+      },
+      "values_identical_to_source": true
+    }
+  },
+  "grid": {
+    "aoi_area_km2": 100.51,
+    "aoi_bounds_wgs84": [
+      8.284757,
+      6.034714,
+      8.375235,
+      6.125283
+    ],
+    "aoi_pixels": 251275,
+    "bounds_projected": [
+      799360.0,
+      768480.0,
+      808100.0,
+      779980.0
+    ],
+    "crs": "EPSG:6933",
+    "data_period": "2018-01-01 to 2018-03-31 (dry season, inclusive)",
+    "height": 575,
+    "pixel_area_m2": 400.0,
+    "resolution_m": 20.0,
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ],
+    "width": 437
+  },
+  "inputs_verification": {
+    "checks_passed": 45,
+    "checks_total": 45,
+    "classification_fit_permitted": false,
+    "classification_manifest": {
+      "path": "docs/datasets/task24_PILOT-OBU-2018-DRY_classification.json",
+      "sha256": "55c919d794c5f6dbe0b864c68e4737eabe6c05de1b0393603306b5b265ee4c50"
+    },
+    "inputs": [
+      {
+        "actual_sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+        "expected_sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+        "match": true,
+        "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+        "present": true,
+        "size_bytes": 644787,
+        "source": "task24 feature_provenance"
+      },
+      {
+        "actual_sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+        "expected_sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_engineering_water_class_20m.tif",
+        "present": true,
+        "size_bytes": 10540,
+        "source": "task24 feature_provenance"
+      },
+      {
+        "actual_sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+        "expected_sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_gamma0_composite_db.tif",
+        "present": true,
+        "size_bytes": 1590079,
+        "source": "task24 feature_provenance"
+      },
+      {
+        "actual_sha256": "5c022c0103159ea0d98261ab9c363f0f800e264b70d74fff1e27260e8133994a",
+        "expected_sha256": "5c022c0103159ea0d98261ab9c363f0f800e264b70d74fff1e27260e8133994a",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180105/S2_indices_20m.tif",
+        "present": true,
+        "size_bytes": 2311653,
+        "source": "task22_stack.outputs"
+      },
+      {
+        "actual_sha256": "d51ea5f4b666e76f9382e91653097b0af263f887c681b8552b46eaa7f053d721",
+        "expected_sha256": "d51ea5f4b666e76f9382e91653097b0af263f887c681b8552b46eaa7f053d721",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180105/S2_quality_20m.tif",
+        "present": true,
+        "size_bytes": 26409,
+        "source": "task24 feature_provenance"
+      },
+      {
+        "actual_sha256": "b35486fd304f5d56882934d6ff487dbdb74caf1cee876b0ad45fa854eed1495b",
+        "expected_sha256": "b35486fd304f5d56882934d6ff487dbdb74caf1cee876b0ad45fa854eed1495b",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180105/S2_reflectance_20m.tif",
+        "present": true,
+        "size_bytes": 4446645,
+        "source": "task22_stack.outputs"
+      },
+      {
+        "actual_sha256": "75630d79aea530d4eec3b3974e762429de4b4d7e13beaf4de3d963e68255d2d6",
+        "expected_sha256": "75630d79aea530d4eec3b3974e762429de4b4d7e13beaf4de3d963e68255d2d6",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180105/S2_valid_fraction_20m.tif",
+        "present": true,
+        "size_bytes": 25856,
+        "source": "task22_stack.outputs"
+      },
+      {
+        "actual_sha256": "15d00c12c549b157d74a7d534707d502faadf9ac6e6e24ab7e4daf00dd81e99d",
+        "expected_sha256": "15d00c12c549b157d74a7d534707d502faadf9ac6e6e24ab7e4daf00dd81e99d",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180130/S2_indices_20m.tif",
+        "present": true,
+        "size_bytes": 2242603,
+        "source": "task22_stack.outputs"
+      },
+      {
+        "actual_sha256": "daa8d422d5544c79fdb4ad5e2a68a3bfaa8cadb1c9b5d6193ef6680cc6b7eb22",
+        "expected_sha256": "daa8d422d5544c79fdb4ad5e2a68a3bfaa8cadb1c9b5d6193ef6680cc6b7eb22",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180130/S2_quality_20m.tif",
+        "present": true,
+        "size_bytes": 8515,
+        "source": "task22_stack.outputs"
+      },
+      {
+        "actual_sha256": "c8ba6957cb4af2f148a6675a378e2095c5f33a62a904c8441bd355783ed83d7e",
+        "expected_sha256": "c8ba6957cb4af2f148a6675a378e2095c5f33a62a904c8441bd355783ed83d7e",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180130/S2_reflectance_20m.tif",
+        "present": true,
+        "size_bytes": 4428721,
+        "source": "task22_stack.outputs"
+      },
+      {
+        "actual_sha256": "52172e1fa2312db6fba99e8cc0fdb4623b77a5cb66cd26c59b65fcd6090db55f",
+        "expected_sha256": "52172e1fa2312db6fba99e8cc0fdb4623b77a5cb66cd26c59b65fcd6090db55f",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_20180130/S2_valid_fraction_20m.tif",
+        "present": true,
+        "size_bytes": 20672,
+        "source": "task22_stack.outputs"
+      },
+      {
+        "actual_sha256": "69c20a3e02b89ca5d9bf09227cc7cf8ed35805240989a663d98769415adbf537",
+        "expected_sha256": "69c20a3e02b89ca5d9bf09227cc7cf8ed35805240989a663d98769415adbf537",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/S2_features_composite_20m.tif",
+        "present": true,
+        "size_bytes": 6675767,
+        "source": "task24 feature_provenance"
+      },
+      {
+        "actual_sha256": "37ad04fd44977fc6a06876cf74a85c1d8c54d523b899c75127dc54cd442419e8",
+        "expected_sha256": "37ad04fd44977fc6a06876cf74a85c1d8c54d523b899c75127dc54cd442419e8",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_20m.tif",
+        "present": true,
+        "size_bytes": 10539,
+        "source": "task24_classification.outputs"
+      },
+      {
+        "actual_sha256": "b975f6b3154a2a3f7482fc945a26e847df0a529a6e9578796d89803e06c7c70d",
+        "expected_sha256": "b975f6b3154a2a3f7482fc945a26e847df0a529a6e9578796d89803e06c7c70d",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_area_statistics.csv",
+        "present": true,
+        "size_bytes": 397,
+        "source": "task24_classification.outputs"
+      },
+      {
+        "actual_sha256": "670031855292f32b333b343a3cb6b6e0cd7da6b1b453e9543dfb7a421d3e197e",
+        "expected_sha256": "670031855292f32b333b343a3cb6b6e0cd7da6b1b453e9543dfb7a421d3e197e",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_classification_decision.json",
+        "present": true,
+        "size_bytes": 6709,
+        "source": "task24_classification.outputs"
+      },
+      {
+        "actual_sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e",
+        "expected_sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+        "present": true,
+        "size_bytes": 10663093,
+        "source": "task24_classification.outputs"
+      },
+      {
+        "actual_sha256": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+        "expected_sha256": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+        "match": true,
+        "path": "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif",
+        "present": true,
+        "size_bytes": 6444,
+        "source": "task24 feature_provenance"
+      }
+    ],
+    "observed_raster": {
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_20m.tif",
+      "sha256": "37ad04fd44977fc6a06876cf74a85c1d8c54d523b899c75127dc54cd442419e8",
+      "size_bytes": 10539
+    },
+    "passed": true,
+    "raster_grids_on_frozen_lattice": true,
+    "stack_manifest": {
+      "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+      "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7"
+    },
+    "statistics_match_task24_csv": true
+  },
+  "layer_sources": {
+    "MNDWI": {
+      "band": "MNDWI (band 8 of 14)",
+      "dtype": "float32",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif"
+    },
+    "NDVI": {
+      "band": "NDVI (band 9 of 14)",
+      "dtype": "float32",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif"
+    },
+    "VV_dB": {
+      "band": "VV_dB (band 10 of 14)",
+      "dtype": "float32",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif"
+    },
+    "elevation_m": {
+      "band": "elevation_m (band 12 of 14)",
+      "dtype": "float32",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif"
+    },
+    "observed_surface_state": {
+      "band": "observed_surface_state (band 1)",
+      "dtype": "uint8",
+      "nodata": 255,
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/observed_dry_surface_state_20m.tif"
+    },
+    "optical_acquisitions": {
+      "band": "optical_acquisitions (band 1 of 4)",
+      "dtype": "uint8",
+      "path": "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif"
+    }
+  },
+  "limitations": [
+    "One dry-season window (2018-01-01..2018-03-31): permanence resolves to INSUFFICIENT for every pixel.",
+    "Sentinel-1 geolocation (co-registration up to +/-3 pixels) and C-band sub-canopy limits are preserved as recorded.",
+    "Coastal and saline ecosystems excluded by the frozen protocol.",
+    "No openEO job is created by this stage; the paired-route comparison is abandoned.",
+    "Map A shows observed 2018 dry-season surface water only; it is not a six-class ecosystem classification.",
+    "Map B panels are existing observed or computed Task 22/24 layers shown as context only; the Task 24 supervised fit was refused and no validated classification, accuracy value or permanence product exists.",
+    "Map C is a location reference built from Natural Earth v5.1.2 generalised geometry; boundaries and names are cartographic reference only and carry no surface-water data.",
+    "Sentinel-1 geolocation co-registration uncertainty up to ±3 px (about 60 m) and C-band sub-canopy limits apply to the observed-state layer.",
+    "Single-cell pilot (OBU, 100.510 km², one dry-season window): no national or regional inference is supported."
+  ],
+  "map_products": {
+    "A": {
+      "crs": "EPSG:6933",
+      "data_period": "2018-01-01 to 2018-03-31 (dry season, inclusive)",
+      "dpi": 300,
+      "extent_projected": [
+        799360.0,
+        768480.0,
+        808100.0,
+        779980.0
+      ],
+      "extent_wgs84": [
+        8.284757,
+        6.034714,
+        8.375235,
+        6.125283
+      ],
+      "files": {
+        "pdf": {
+          "path": "outputs/maps/PILOT-OBU-2018-DRY/map_A_observed_dry_surface_water.pdf",
+          "sha256": "26294a7b091506c94bded9b64e3fef55721aee5ac0098ea10259e497e542bcb0",
+          "size_bytes": 43713
+        },
+        "png": {
+          "path": "outputs/maps/PILOT-OBU-2018-DRY/map_A_observed_dry_surface_water.png",
+          "sha256": "2a16dfa3c8911851ef81ed8ee875191a5980b1f090612b3306b6c5cc5c4e31f2",
+          "size_bytes": 987667
+        }
+      },
+      "graticule": {
+        "crs": "EPSG:6933",
+        "lat_ticks": [
+          6.04,
+          6.06,
+          6.08,
+          6.1,
+          6.12
+        ],
+        "lon_ticks": [
+          8.3,
+          8.32,
+          8.34,
+          8.36
+        ],
+        "step_deg": 0.02
+      },
+      "kicker": "MAP A  ·  OBSERVED DRY-SEASON SURFACE WATER (NOT A SIX-CLASS CLASSIFICATION)",
+      "legend": [
+        {
+          "area_km2": 0.0,
+          "code": 0,
+          "colour_hex": "#c8553d",
+          "description": "Unsupported observation (no valid observation)",
+          "fraction_of_layer": 0.0,
+          "label": "unsupported_observation",
+          "pixels": 0,
+          "present_in_raster": false
+        },
+        {
+          "area_km2": 7.4572,
+          "code": 1,
+          "colour_hex": "#1f6fb4",
+          "description": "Observed open water",
+          "fraction_of_layer": 0.0741936125758631,
+          "label": "observed_open_water",
+          "pixels": 18643,
+          "present_in_raster": true
+        },
+        {
+          "area_km2": 93.0528,
+          "code": 2,
+          "colour_hex": "#e6e0cd",
+          "description": "Observed no open water",
+          "fraction_of_layer": 0.9258063874241369,
+          "label": "observed_no_open_water",
+          "pixels": 232632,
+          "present_in_raster": true
+        },
+        {
+          "area_km2": 0.0,
+          "code": 255,
+          "colour_hex": "#ffffff",
+          "description": "Outside the pilot AOI",
+          "fraction_of_layer": 0.0,
+          "label": "outside_aoi",
+          "pixels": 0,
+          "present_in_raster": false
+        }
+      ],
+      "map": "A",
+      "north_arrow": true,
+      "notes": [
+        "Observed dry-season surface water only — NOT a six-class ecosystem classification. No ecosystem labels, reference samples, accuracy assessment or national results are implied.",
+        "The Task 24 supervised fit was refused before fitting (no independent reference samples; one dry-season window cannot evidence the six legend classes): no class raster, probability raster or accuracy figure exists.",
+        "Single dry-season window: standing water is observed; water permanence resolves to INSUFFICIENT for every pixel.",
+        "The frozen Sentinel-1 engineering class is a radar water proxy, not a ground-truthed shoreline. Co-registration uncertainty up to ±3 px (about 60 m) and C-band sub-canopy limits apply.",
+        "Codes 0 (unsupported_observation) and 255 (outside_aoi) have 0 pixels: every grid pixel lies inside the approved OBU AOI."
+      ],
+      "role": "Observed 2018 dry-season surface-water distribution (Map A)",
+      "scale_bar": {
+        "kind": "projected_metres",
+        "label": "2 km",
+        "length_data_units": 2000.0,
+        "segments": 2
+      },
+      "subtitle": "PILOT-OBU-2018-DRY  ·  Sentinel-1 observed surface state  ·  data period 2018-01-01 to 2018-03-31 (dry season)  ·  20 m grid, EPSG:6933",
+      "title": "Observed dry-season surface water — Obubra pilot cell (OBU), Nigeria"
+    },
+    "B": {
+      "crs": "EPSG:6933",
+      "data_period": "2018-01-01 to 2018-03-31 (dry season, inclusive)",
+      "dpi": 300,
+      "extent_projected": [
+        799360.0,
+        768480.0,
+        808100.0,
+        779980.0
+      ],
+      "extent_wgs84": [
+        8.284757,
+        6.034714,
+        8.375235,
+        6.125283
+      ],
+      "feature_clip_notes": [
+        "MNDWI: clipped below -0.46 (data min -0.619); clipped above 0.05 (data max 0.211).",
+        "NDVI: clipped below -0.01 (data min -0.105); clipped above 0.51 (data max 0.592).",
+        "VV_dB: clipped below -22.47 (data min -39.316); clipped above -5.15 (data max 19.916)."
+      ],
+      "feature_summary_rows": [
+        {
+          "band": "MNDWI",
+          "displayed_as": "diverging (red–blue, 0 centred)",
+          "key": "MNDWI",
+          "max": 0.211,
+          "mean": -0.372,
+          "median": -0.3979,
+          "min": -0.6194,
+          "p02": -0.4571,
+          "p98": 0.0472,
+          "source_layer": "S2_features_composite_20m.tif (band 8)",
+          "stretch": "2nd-98th percentile (clipped)",
+          "units": "dimensionless",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "NDVI",
+          "displayed_as": "sequential (yellow–green)",
+          "key": "NDVI",
+          "max": 0.5917,
+          "mean": 0.3261,
+          "median": 0.3481,
+          "min": -0.1051,
+          "p02": -0.0014,
+          "p98": 0.51,
+          "source_layer": "S2_features_composite_20m.tif (band 9)",
+          "stretch": "2nd-98th percentile (clipped)",
+          "units": "dimensionless",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "VV",
+          "displayed_as": "sequential (black–white)",
+          "key": "VV_dB",
+          "max": 19.916,
+          "mean": -10.8885,
+          "median": -10.1192,
+          "min": -39.3158,
+          "p02": -22.4631,
+          "p98": -5.153,
+          "source_layer": "S1_gamma0_composite_db.tif (band 1)",
+          "stretch": "2nd-98th percentile (clipped)",
+          "units": "dB",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "elevation_m",
+          "displayed_as": "sequential (terrain)",
+          "key": "elevation_m",
+          "max": 136.3888,
+          "mean": 53.3217,
+          "median": 46.4345,
+          "min": 34.3008,
+          "p02": 35.2922,
+          "p98": 119.9831,
+          "source_layer": "Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+          "stretch": "full min-max",
+          "units": "m",
+          "valid_pixels": 251275,
+          "value_counts": ""
+        },
+        {
+          "band": "optical_acquisitions",
+          "displayed_as": "discrete (1/2/3 acquisitions per pixel)",
+          "key": "optical_acquisitions",
+          "max": 3.0,
+          "mean": 2.9971,
+          "median": 3.0,
+          "min": 1.0,
+          "p02": 3.0,
+          "p98": 3.0,
+          "source_layer": "observation_support_20m.tif (band 1)",
+          "stretch": "discrete classes (no stretch)",
+          "units": "count",
+          "valid_pixels": 251275,
+          "value_counts": "1=40; 2=651; 3=250584"
+        }
+      ],
+      "files": {
+        "pdf": {
+          "path": "outputs/maps/PILOT-OBU-2018-DRY/map_B_surface_water_feature_overview.pdf",
+          "sha256": "3f6c1bd9d5ec670697a741f65add22c5b08c3ad41b21ab82e5bd3bd2bc2a2507",
+          "size_bytes": 494197
+        },
+        "png": {
+          "path": "outputs/maps/PILOT-OBU-2018-DRY/map_B_surface_water_feature_overview.png",
+          "sha256": "73bde4d12b0e2a62415190bc450694b916192d9d325d38796ef5c3988d152912",
+          "size_bytes": 3356840
+        }
+      },
+      "graticule": {
+        "crs": "EPSG:6933",
+        "panels": {
+          "MNDWI": {
+            "crs": "EPSG:6933",
+            "lat_ticks": [
+              6.04,
+              6.06,
+              6.08,
+              6.1,
+              6.12
+            ],
+            "lon_ticks": [
+              8.3,
+              8.32,
+              8.34,
+              8.36
+            ],
+            "step_deg": 0.02
+          },
+          "NDVI": {
+            "crs": "EPSG:6933",
+            "lat_ticks": [
+              6.04,
+              6.06,
+              6.08,
+              6.1,
+              6.12
+            ],
+            "lon_ticks": [
+              8.3,
+              8.32,
+              8.34,
+              8.36
+            ],
+            "step_deg": 0.02
+          },
+          "VV_dB": {
+            "crs": "EPSG:6933",
+            "lat_ticks": [
+              6.04,
+              6.06,
+              6.08,
+              6.1,
+              6.12
+            ],
+            "lon_ticks": [
+              8.3,
+              8.32,
+              8.34,
+              8.36
+            ],
+            "step_deg": 0.02
+          },
+          "elevation_m": {
+            "crs": "EPSG:6933",
+            "lat_ticks": [
+              6.04,
+              6.06,
+              6.08,
+              6.1,
+              6.12
+            ],
+            "lon_ticks": [
+              8.3,
+              8.32,
+              8.34,
+              8.36
+            ],
+            "step_deg": 0.02
+          },
+          "observed_surface_state": {
+            "crs": "EPSG:6933",
+            "lat_ticks": [
+              6.04,
+              6.06,
+              6.08,
+              6.1,
+              6.12
+            ],
+            "lon_ticks": [
+              8.3,
+              8.32,
+              8.34,
+              8.36
+            ],
+            "step_deg": 0.02
+          },
+          "optical_acquisitions": {
+            "crs": "EPSG:6933",
+            "lat_ticks": [
+              6.04,
+              6.06,
+              6.08,
+              6.1,
+              6.12
+            ],
+            "lon_ticks": [
+              8.3,
+              8.32,
+              8.34,
+              8.36
+            ],
+            "step_deg": 0.02
+          }
+        },
+        "step_deg": 0.02
+      },
+      "kicker": "MAP B  ·  SURFACE WATER + SUPPORTING FEATURE OVERVIEW (SUPPORTED DATA ONLY)",
+      "legend": {
+        "continuous": {
+          "MNDWI": {
+            "cmap": "RdBu",
+            "stretch": "robust",
+            "vmax_data": 0.2110351324081421,
+            "vmax_display": 0.05,
+            "vmin_data": -0.6193927526473999,
+            "vmin_display": -0.46
+          },
+          "NDVI": {
+            "cmap": "YlGn",
+            "stretch": "robust",
+            "vmax_data": 0.5916537642478943,
+            "vmax_display": 0.51,
+            "vmin_data": -0.10514116287231445,
+            "vmin_display": -0.01
+          },
+          "VV_dB": {
+            "cmap": "Greys_r",
+            "stretch": "robust",
+            "vmax_data": 19.915996551513672,
+            "vmax_display": -5.15,
+            "vmin_data": -39.31584548950195,
+            "vmin_display": -22.47
+          },
+          "elevation_m": {
+            "cmap": "terrain",
+            "stretch": "full",
+            "vmax_data": 136.38876342773438,
+            "vmax_display": 136.39,
+            "vmin_data": 34.30084228515625,
+            "vmin_display": 34.3
+          }
+        },
+        "observed_surface_state": [
+          {
+            "area_km2": 0.0,
+            "code": 0,
+            "colour_hex": "#c8553d",
+            "description": "Unsupported observation (no valid observation)",
+            "fraction_of_layer": 0.0,
+            "label": "unsupported_observation",
+            "pixels": 0,
+            "present_in_raster": false
+          },
+          {
+            "area_km2": 7.4572,
+            "code": 1,
+            "colour_hex": "#1f6fb4",
+            "description": "Observed open water",
+            "fraction_of_layer": 0.0741936125758631,
+            "label": "observed_open_water",
+            "pixels": 18643,
+            "present_in_raster": true
+          },
+          {
+            "area_km2": 93.0528,
+            "code": 2,
+            "colour_hex": "#e6e0cd",
+            "description": "Observed no open water",
+            "fraction_of_layer": 0.9258063874241369,
+            "label": "observed_no_open_water",
+            "pixels": 232632,
+            "present_in_raster": true
+          },
+          {
+            "area_km2": 0.0,
+            "code": 255,
+            "colour_hex": "#ffffff",
+            "description": "Outside the pilot AOI",
+            "fraction_of_layer": 0.0,
+            "label": "outside_aoi",
+            "pixels": 0,
+            "present_in_raster": false
+          }
+        ],
+        "optical_acquisitions": [
+          {
+            "acquisitions": 1,
+            "colour_hex": "#fdd9b5",
+            "pixels": 40
+          },
+          {
+            "acquisitions": 2,
+            "colour_hex": "#f39a55",
+            "pixels": 651
+          },
+          {
+            "acquisitions": 3,
+            "colour_hex": "#c2511d",
+            "pixels": 250584
+          }
+        ]
+      },
+      "map": "B",
+      "north_arrow": true,
+      "notes": [
+        "Layers  Observed surface water (a): frozen Sentinel-1 gamma-nought engineering water class, 3 ascending R030 looks (2018-01-31, 2018-02-12, 2018-02-24). MNDWI (b) and NDVI (c): Sentinel-2 L2A median composite of 3 dates (2018-01-05, 2018-01-25, 2018-01-30). VV (d): Sentinel-1 gamma-nought composite. Elevation (e): Copernicus GLO-30 DEM (2021 release, pilot-only approved deviation) on the frozen lattice. Support (f): observation_support_20m.tif.",
+        "Grid and period  All panels: 437 × 575 px, 20 m × 20 m, EPSG:6933; approved OBU AOI (251,275 px = 100.510 km²); data period 2018-01-01 to 2018-03-31 (dry season, inclusive). Inputs SHA-256 re-verified against the Task 22 stack and Task 24 classification manifests; Task 26 cartography, no reprocessing.",
+        "Context only — NOT a validated classification  The panels are observed or computed inputs from the Task 22 observation stack and 14-band feature stack (pilot_feature_stack_20m.tif). The Task 24 supervised fit was refused: no ecosystem labels, reference samples, accuracy values, water permanence or national results are implied.",
+        "Limitations  Single dry-season window. Sentinel-1 co-registration uncertainty up to ±3 px (~60 m) and C-band sub-canopy limits apply. MNDWI/NDVI/VV panels show a 2nd–98th percentile stretch and clip outliers (MNDWI -0.619 to 0.211; NDVI -0.105 to 0.592; VV -39.32 to 19.92 dB). Optical support is 3 acquisitions on 250,584 px, 2 on 651 px and 1 on 40 px; low-support pixels are retained and shown, never filled.",
+        "Cartography: Task 26 · 2026-12-21. Data: Copernicus Sentinel-1 / Sentinel-2 (2018) via CDSE; DEM: Copernicus GLO-30. Coordinates: WGS 84; graticule labels in decimal degrees. Single-cell pilot — no national or regional inference."
+      ],
+      "panels": [
+        "observed_surface_state",
+        "MNDWI",
+        "NDVI",
+        "VV_dB",
+        "elevation_m",
+        "optical_acquisitions"
+      ],
+      "role": "Observed surface water plus supported-feature overview (Map B)",
+      "scale_bar": {
+        "kind": "projected_metres",
+        "label": "2 km",
+        "length_data_units": 2000.0,
+        "segments": 2
+      },
+      "subtitle": "PILOT-OBU-2018-DRY  ·  Task 22 observation-stack layers on the frozen 20 m EPSG:6933 grid  ·  data period 2018-01-01 to 2018-03-31 (dry season)  ·  not a classification",
+      "title": "Observed surface water and supporting features — Obubra pilot cell (OBU), Nigeria"
+    },
+    "C": {
+      "aoi_bounds_wgs84": [
+        8.284757,
+        6.034714,
+        8.375235,
+        6.125283
+      ],
+      "assets": {
+        "all_verified": true,
+        "assets": [
+          {
+            "name": "nigeria_admin0_50m.geojson",
+            "path": "pilot/cartography/assets/natural_earth/nigeria_admin0_50m.geojson",
+            "pinned_in_provenance": true,
+            "role": "Nigeria national outline (admin-0)",
+            "sha256": "d0b5a03f2ab72736f84e617f430a0914ff894c494924ddb352eb86f58a57e248",
+            "size_bytes": 9210,
+            "source_layer": "ne_50m_admin_0_countries",
+            "source_url": null
+          },
+          {
+            "name": "nigeria_admin1_10m.geojson",
+            "path": "pilot/cartography/assets/natural_earth/nigeria_admin1_10m.geojson",
+            "pinned_in_provenance": true,
+            "role": "Nigeria states (admin-1), Cross River State highlighted",
+            "sha256": "a641e3d1a2736eda5e3ade72e7215cc80b2941e47e19aa2eecad108d6653f75d",
+            "size_bytes": 163596,
+            "source_layer": "ne_10m_admin_1_states_provinces",
+            "source_url": null
+          },
+          {
+            "name": "west_africa_admin0_50m.geojson",
+            "path": "pilot/cartography/assets/natural_earth/west_africa_admin0_50m.geojson",
+            "pinned_in_provenance": true,
+            "role": "Neighbouring countries around Nigeria",
+            "sha256": "a45245fdf47df5741ac4092182e3e2071828a47bc95d1d1c3624938f24478181",
+            "size_bytes": 89681,
+            "source_layer": "ne_50m_admin_0_countries",
+            "source_url": null
+          },
+          {
+            "name": "west_africa_rivers_50m.geojson",
+            "path": "pilot/cartography/assets/natural_earth/west_africa_rivers_50m.geojson",
+            "pinned_in_provenance": true,
+            "role": "Major rivers (Niger, Benue and neighbours)",
+            "sha256": "9d5b744d12da9b5bb903de4642409c03dfcc70cc8464c7678b6ae3f47226a52f",
+            "size_bytes": 11126,
+            "source_layer": "ne_50m_rivers_lake_centerlines",
+            "source_url": null
+          },
+          {
+            "name": "west_africa_lakes_50m.geojson",
+            "path": "pilot/cartography/assets/natural_earth/west_africa_lakes_50m.geojson",
+            "pinned_in_provenance": true,
+            "role": "Lakes and reservoirs (Lake Chad, Kainji Reservoir)",
+            "sha256": "55ae153d41bb58ec837bea259a245f0f4b75bb6f0413ba8f93bf38982caa8aa7",
+            "size_bytes": 2228,
+            "source_layer": "ne_50m_lakes",
+            "source_url": null
+          },
+          {
+            "name": "africa_admin0_50m.geojson",
+            "path": "pilot/cartography/assets/natural_earth/africa_admin0_50m.geojson",
+            "pinned_in_provenance": true,
+            "role": "Africa regional context",
+            "sha256": "56d20c30d08d1899d0323a79911cf30032dd97c7abffc96424d3187c52a6f572",
+            "size_bytes": 342218,
+            "source_layer": "ne_50m_admin_0_countries",
+            "source_url": null
+          }
+        ],
+        "dataset": "Natural Earth",
+        "license": "Public domain (Natural Earth, naturalearthdata.com)",
+        "provenance_path": "pilot/cartography/assets/natural_earth/PROVENANCE.json",
+        "provenance_sha256": "0010bb2c8e303452f03be672f00e39662d1c611758bb0c02ba5ba89850f2cdff",
+        "tag": null,
+        "version": "v5.1.2"
+      },
+      "crs": "EPSG:4326",
+      "data_period": null,
+      "dpi": 300,
+      "files": {
+        "pdf": {
+          "path": "outputs/maps/PILOT-OBU-2018-DRY/map_C_nigeria_study_area_location.pdf",
+          "sha256": "6e53710a1ae18b84e7d5e6e6c11867c3485e7cf1c54393e2c03aa3cec75317db",
+          "size_bytes": 356884
+        },
+        "png": {
+          "path": "outputs/maps/PILOT-OBU-2018-DRY/map_C_nigeria_study_area_location.png",
+          "sha256": "c061219bc53e37379c5f737ab818f1362ccf7cdff6470f4067272b2c049de4f2",
+          "size_bytes": 1468121
+        }
+      },
+      "kicker": "MAP C  ·  STUDY-AREA LOCATION — OBU PILOT CELL, CROSS RIVER STATE, NIGERIA (LOCATION REFERENCE ONLY)",
+      "legend": [
+        {
+          "key": "nigeria",
+          "label": "Nigeria (national outline)"
+        },
+        {
+          "key": "cross_river",
+          "label": "Cross River State"
+        },
+        {
+          "key": "other_states",
+          "label": "Other Nigerian states"
+        },
+        {
+          "key": "neighbours",
+          "label": "Neighbouring countries"
+        },
+        {
+          "key": "water",
+          "label": "Rivers and lakes"
+        },
+        {
+          "key": "obu",
+          "label": "OBU pilot cell (approved AOI)"
+        }
+      ],
+      "location_reference_only": true,
+      "map": "C",
+      "notes": [
+        "Location reference only — no surface-water, observed-state or classification data are shown here. The observed 2018 dry-season surface-water map for this cell is Map A (separate sheet).",
+        "OBU AOI (red): 8.284757–8.375235°E, 6.034714–6.125283°N — approved bounds of the frozen 20 m EPSG:6933 pilot grid (251,275 px = 100.510 km²); about 10 km across.",
+        "Base geometry: Natural Earth v5.1.2 (public domain), pinned extracts with SHA-256 provenance; boundaries and names are cartographic reference only, not an authoritative delimitation."
+      ],
+      "panels": {
+        "africa": {
+          "extent_wgs84": [
+            -19.0,
+            53.0,
+            -36.0,
+            38.0
+          ],
+          "graticule": {
+            "crs": "EPSG:4326",
+            "lat_ticks": [
+              -30.0,
+              -20.0,
+              -10.0,
+              0.0,
+              10.0,
+              20.0,
+              30.0
+            ],
+            "lon_ticks": [
+              -20.0,
+              -10.0,
+              0.0,
+              10.0,
+              20.0,
+              30.0,
+              40.0,
+              50.0
+            ]
+          },
+          "north_arrow": true,
+          "scale_bar": {
+            "kind": "geographic_geodesic",
+            "label": "2000 km",
+            "length_data_units": 18.034477234076547,
+            "metres_per_degree_lon": 110898.6955397274,
+            "reference_latitude_deg": 5.0,
+            "segments": 2
+          },
+          "title": "Africa — regional context"
+        },
+        "cross_river": {
+          "extent_wgs84": [
+            7.62,
+            9.74,
+            4.45,
+            7.14
+          ],
+          "graticule": {
+            "crs": "EPSG:4326",
+            "lat_ticks": [
+              4.5,
+              5.0,
+              5.5,
+              6.0,
+              6.5,
+              7.0
+            ],
+            "lon_ticks": [
+              8.0,
+              8.5,
+              9.0,
+              9.5
+            ]
+          },
+          "north_arrow": true,
+          "obu_marker": {
+            "aoi_bounds_wgs84": [
+              8.284757,
+              6.034714,
+              8.375235,
+              6.125283
+            ],
+            "marker_half_height_deg": 0.04528449999999973,
+            "marker_half_width_deg": 0.045238999999999585,
+            "minimum_visual_size_deg": 0.085
+          },
+          "scale_bar": {
+            "kind": "geographic_geodesic",
+            "label": "50 km",
+            "length_data_units": 0.4514534683233766,
+            "metres_per_degree_lon": 110753.38547224306,
+            "reference_latitude_deg": 5.8,
+            "segments": 2
+          },
+          "title": "Cross River State — OBU pilot cell location"
+        },
+        "nigeria": {
+          "extent_wgs84": [
+            2.45,
+            14.95,
+            3.9,
+            14.15
+          ],
+          "graticule": {
+            "crs": "EPSG:4326",
+            "lat_ticks": [
+              4.0,
+              6.0,
+              8.0,
+              10.0,
+              12.0,
+              14.0
+            ],
+            "lon_ticks": [
+              3.0,
+              5.0,
+              7.0,
+              9.0,
+              11.0,
+              13.0
+            ]
+          },
+          "north_arrow": true,
+          "obu_marker": {
+            "aoi_bounds_wgs84": [
+              8.284757,
+              6.034714,
+              8.375235,
+              6.125283
+            ],
+            "marker_half_height_deg": 0.04528449999999973,
+            "marker_half_width_deg": 0.045238999999999585,
+            "minimum_visual_size_deg": 0.085
+          },
+          "scale_bar": {
+            "kind": "geographic_geodesic",
+            "label": "200 km",
+            "length_data_units": 1.8164518324859835,
+            "metres_per_degree_lon": 110104.76381654524,
+            "reference_latitude_deg": 8.5,
+            "segments": 2
+          },
+          "title": "Nigeria — national context and OBU pilot cell location"
+        }
+      },
+      "role": "Nigeria / Cross River State / Africa study-area location map (Map C)",
+      "subtitle": "Location reference only — no surface-water, observed-state or classification data are shown on this map  ·  Natural Earth v5.1.2 base geometry  ·  WGS 84 (EPSG:4326)",
+      "surface_water_data_shown": false,
+      "title": "Study-area location — Obubra pilot cell (OBU), Cross River State, Nigeria"
+    }
+  },
+  "natural_earth": {
+    "all_verified": true,
+    "assets": [
+      {
+        "name": "nigeria_admin0_50m.geojson",
+        "path": "pilot/cartography/assets/natural_earth/nigeria_admin0_50m.geojson",
+        "pinned_in_provenance": true,
+        "role": "Nigeria national outline (admin-0)",
+        "sha256": "d0b5a03f2ab72736f84e617f430a0914ff894c494924ddb352eb86f58a57e248",
+        "size_bytes": 9210,
+        "source_layer": "ne_50m_admin_0_countries",
+        "source_url": null
+      },
+      {
+        "name": "nigeria_admin1_10m.geojson",
+        "path": "pilot/cartography/assets/natural_earth/nigeria_admin1_10m.geojson",
+        "pinned_in_provenance": true,
+        "role": "Nigeria states (admin-1), Cross River State highlighted",
+        "sha256": "a641e3d1a2736eda5e3ade72e7215cc80b2941e47e19aa2eecad108d6653f75d",
+        "size_bytes": 163596,
+        "source_layer": "ne_10m_admin_1_states_provinces",
+        "source_url": null
+      },
+      {
+        "name": "west_africa_admin0_50m.geojson",
+        "path": "pilot/cartography/assets/natural_earth/west_africa_admin0_50m.geojson",
+        "pinned_in_provenance": true,
+        "role": "Neighbouring countries around Nigeria",
+        "sha256": "a45245fdf47df5741ac4092182e3e2071828a47bc95d1d1c3624938f24478181",
+        "size_bytes": 89681,
+        "source_layer": "ne_50m_admin_0_countries",
+        "source_url": null
+      },
+      {
+        "name": "west_africa_rivers_50m.geojson",
+        "path": "pilot/cartography/assets/natural_earth/west_africa_rivers_50m.geojson",
+        "pinned_in_provenance": true,
+        "role": "Major rivers (Niger, Benue and neighbours)",
+        "sha256": "9d5b744d12da9b5bb903de4642409c03dfcc70cc8464c7678b6ae3f47226a52f",
+        "size_bytes": 11126,
+        "source_layer": "ne_50m_rivers_lake_centerlines",
+        "source_url": null
+      },
+      {
+        "name": "west_africa_lakes_50m.geojson",
+        "path": "pilot/cartography/assets/natural_earth/west_africa_lakes_50m.geojson",
+        "pinned_in_provenance": true,
+        "role": "Lakes and reservoirs (Lake Chad, Kainji Reservoir)",
+        "sha256": "55ae153d41bb58ec837bea259a245f0f4b75bb6f0413ba8f93bf38982caa8aa7",
+        "size_bytes": 2228,
+        "source_layer": "ne_50m_lakes",
+        "source_url": null
+      },
+      {
+        "name": "africa_admin0_50m.geojson",
+        "path": "pilot/cartography/assets/natural_earth/africa_admin0_50m.geojson",
+        "pinned_in_provenance": true,
+        "role": "Africa regional context",
+        "sha256": "56d20c30d08d1899d0323a79911cf30032dd97c7abffc96424d3187c52a6f572",
+        "size_bytes": 342218,
+        "source_layer": "ne_50m_admin_0_countries",
+        "source_url": null
+      }
+    ],
+    "dataset": "Natural Earth",
+    "license": "Public domain (Natural Earth, naturalearthdata.com)",
+    "provenance_path": "pilot/cartography/assets/natural_earth/PROVENANCE.json",
+    "provenance_sha256": "0010bb2c8e303452f03be672f00e39662d1c611758bb0c02ba5ba89850f2cdff",
+    "version": "v5.1.2"
+  },
+  "obs_counts": {
+    "0": 0,
+    "1": 18643,
+    "2": 232632,
+    "255": 0
+  },
+  "observed_statistics": [
+    {
+      "area_km2": 0.0,
+      "area_m2": 0.0,
+      "code": 0,
+      "fraction_of_layer": 0.0,
+      "label": "unsupported_observation",
+      "layer": "observed_dry_surface_state_20m",
+      "pixels": 0
+    },
+    {
+      "area_km2": 7.4572,
+      "area_m2": 7457200.0,
+      "code": 1,
+      "fraction_of_layer": 0.0741936125758631,
+      "label": "observed_open_water",
+      "layer": "observed_dry_surface_state_20m",
+      "pixels": 18643
+    },
+    {
+      "area_km2": 93.0528,
+      "area_m2": 93052800.0,
+      "code": 2,
+      "fraction_of_layer": 0.9258063874241369,
+      "label": "observed_no_open_water",
+      "layer": "observed_dry_surface_state_20m",
+      "pixels": 232632
+    },
+    {
+      "area_km2": 0.0,
+      "area_m2": 0.0,
+      "code": 255,
+      "fraction_of_layer": 0.0,
+      "label": "outside_aoi",
+      "layer": "observed_dry_surface_state_20m",
+      "pixels": 0
+    }
+  ],
+  "schema_version": "1.0",
+  "software": {
+    "matplotlib": "3.10.9",
+    "numpy": "2.2.6",
+    "pyproj": "3.7.1",
+    "python": "3.10.11",
+    "rasterio": "1.4.4"
+  },
+  "statement": "Observed 2018 dry-season surface-water map products for the OBU pilot cell. No acquisition, reprocessing or classification was performed; all inputs were re-verified by SHA-256.",
+  "task": "Task 26 — Produce the First Freshwater Research Maps",
+  "tool": "pilot.cartography.run"
+}

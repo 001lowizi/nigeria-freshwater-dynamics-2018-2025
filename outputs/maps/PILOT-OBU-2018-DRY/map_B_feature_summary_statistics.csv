@@ -1,0 +1,6 @@
+key,band,units,source_layer,displayed_as,stretch,min,p02,median,p98,max,mean,valid_pixels,value_counts
+MNDWI,MNDWI,dimensionless,S2_features_composite_20m.tif (band 8),"diverging (red–blue, 0 centred)",2nd-98th percentile (clipped),-0.6194,-0.4571,-0.3979,0.0472,0.211,-0.372,251275,
+NDVI,NDVI,dimensionless,S2_features_composite_20m.tif (band 9),sequential (yellow–green),2nd-98th percentile (clipped),-0.1051,-0.0014,0.3481,0.51,0.5917,0.3261,251275,
+VV_dB,VV,dB,S1_gamma0_composite_db.tif (band 1),sequential (black–white),2nd-98th percentile (clipped),-39.3158,-22.4631,-10.1192,-5.153,19.916,-10.8885,251275,
+elevation_m,elevation_m,m,Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif,sequential (terrain),full min-max,34.3008,35.2922,46.4345,119.9831,136.3888,53.3217,251275,
+optical_acquisitions,optical_acquisitions,count,observation_support_20m.tif (band 1),discrete (1/2/3 acquisitions per pixel),discrete classes (no stretch),1.0,3.0,3.0,3.0,3.0,2.9971,251275,1=40; 2=651; 3=250584

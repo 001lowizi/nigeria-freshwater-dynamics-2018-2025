@@ -1,0 +1,5 @@
+layer,code,label,pixels,area_m2,area_km2,fraction_of_layer
+observed_dry_surface_state_20m,0,unsupported_observation,0,0.0,0.0,0.0
+observed_dry_surface_state_20m,1,observed_open_water,18643,7457200.0,7.4572,0.0741936125758631
+observed_dry_surface_state_20m,2,observed_no_open_water,232632,93052800.0,93.0528,0.9258063874241369
+observed_dry_surface_state_20m,255,outside_aoi,0,0.0,0.0,0.0
