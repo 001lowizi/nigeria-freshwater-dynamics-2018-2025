@@ -1,0 +1,401 @@
+{
+  "all_offline_gates_passed": true,
+  "all_passed": true,
+  "all_remote_gates_passed": true,
+  "billable_operations_not_performed": [
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "purpose": "create one openEO batch job for a remote step (s2_fallback or s1_stack)"
+    },
+    {
+      "method": "POST",
+      "path": "/jobs/{job_id}/results",
+      "purpose": "start the created batch job (remote processing on CDSE)"
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/{job_id}/results",
+      "purpose": "download the AOI-clipped derived GTiff export of the finished job"
+    }
+  ],
+  "cell_id": "PILOT-OBU-2018-WET",
+  "failed_gates": [],
+  "gates": [
+    {
+      "category": "offline",
+      "detail": {
+        "products": 11,
+        "register": "docs/datasets/task25_PILOT-OBU-2018-WET_manual_download_register.md",
+        "s1_looks": 10,
+        "s2_scenes": 1,
+        "substitution_refused": true
+      },
+      "id": "register_pins",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "all_pinned_dates_in_window": true,
+        "aoi_pixels": 251275,
+        "grid": {
+          "crs": "EPSG:6933",
+          "extent": [
+            799360,
+            768480,
+            808100,
+            779980
+          ],
+          "height": 575,
+          "resolution_m": 20,
+          "transform": [
+            20,
+            0,
+            799360,
+            0,
+            -20,
+            779980
+          ],
+          "width": 437
+        },
+        "s1_distinct_bins": 8,
+        "s2_expected_bins": 1,
+        "window": [
+          "2018-07-01",
+          "2018-10-31"
+        ]
+      },
+      "id": "frozen_grid_and_window",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "s1_stack": {
+          "failed_checks": [],
+          "graph_sha256": "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+          "node_count": 5,
+          "passed": true
+        },
+        "s2_fallback": {
+          "failed_checks": [],
+          "graph_sha256": "b3d22b2bb832a2765c4d54605bfd28f0f31d6c7283beef6b0af9fbe7744c05c9",
+          "node_count": 18,
+          "passed": true
+        }
+      },
+      "id": "process_graphs",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "manifest": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+        "mismatches": [],
+        "outputs_checked": 12,
+        "outputs_matching": 12
+      },
+      "id": "dry_outputs_unchanged",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "configured_variable_names": [
+          "CDSE_EMAIL",
+          "CDSE_PASSWORD",
+          "CDSE_S3_ACCESS_KEY",
+          "CDSE_S3_EXPIRES_AT",
+          "CDSE_S3_SECRET_KEY",
+          "CDSE_USERNAME"
+        ],
+        "env_file_present": true,
+        "values_read_or_returned": false
+      },
+      "id": "credentials_configured_names_only",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "data_ignored": true,
+        "env_ignored": true,
+        "outputs_not_ignored": true
+      },
+      "id": "gitignore_rules",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "aggregate_available_bytes": 259519647656,
+        "aggregate_limit_bytes": 260000000000,
+        "aggregate_used_bytes": 480352344,
+        "processed_dir_bytes": 0,
+        "single_job_lock_present": false,
+        "state_active_job": null
+      },
+      "id": "storage_and_lock",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "operations_requiring_approval": [
+          {
+            "method": "POST",
+            "path": "/jobs",
+            "purpose": "create one openEO batch job for a remote step (s2_fallback or s1_stack)"
+          },
+          {
+            "method": "POST",
+            "path": "/jobs/{job_id}/results",
+            "purpose": "start the created batch job (remote processing on CDSE)"
+          },
+          {
+            "method": "GET",
+            "path": "/jobs/{job_id}/results",
+            "purpose": "download the AOI-clipped derived GTiff export of the finished job"
+          }
+        ],
+        "refuses_without_approve_remote": true,
+        "remote_calls_made_during_refusal": 0
+      },
+      "id": "approval_gate_self_test",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "active_job": null,
+        "state_exists": false,
+        "state_file": "data/openeo/PILOT-OBU-2018-WET/state.json"
+      },
+      "id": "state_readable",
+      "passed": true
+    },
+    {
+      "category": "remote",
+      "detail": {
+        "account_field_names": [
+          "info",
+          "name",
+          "user_id"
+        ],
+        "authenticated": true
+      },
+      "id": "remote_account",
+      "passed": true
+    },
+    {
+      "category": "remote",
+      "detail": {
+        "active_jobs": [],
+        "jobs_created_by_preflight": 0,
+        "rule": "one active remote job at a time",
+        "total_jobs": 0
+      },
+      "id": "remote_single_active_job",
+      "passed": true
+    },
+    {
+      "category": "remote",
+      "detail": {
+        "SENTINEL1_GRD": {
+          "bands_present": 4,
+          "has_raster_bands_summary": false,
+          "missing_bands": [],
+          "temporal_extent_present": true
+        },
+        "SENTINEL2_L2A": {
+          "bands_present": 25,
+          "has_raster_bands_summary": true,
+          "missing_bands": [],
+          "temporal_extent_present": true
+        }
+      },
+      "id": "remote_collections",
+      "passed": true
+    },
+    {
+      "category": "remote",
+      "detail": {
+        "missing": [],
+        "process_count": 147,
+        "required": [
+          "load_collection",
+          "apply",
+          "resample_spatial",
+          "filter_bbox",
+          "rename_labels",
+          "merge_cubes",
+          "save_result",
+          "eq",
+          "or",
+          "not",
+          "and",
+          "is_valid",
+          "if",
+          "sar_backscatter"
+        ]
+      },
+      "id": "remote_processes",
+      "passed": true
+    },
+    {
+      "category": "remote",
+      "detail": {
+        "gtiff_supported": true,
+        "output_formats": [
+          "CSV",
+          "CovJSON",
+          "GTiff",
+          "GeoJSON",
+          "JSON",
+          "PNG",
+          "Parquet",
+          "Zarr",
+          "netCDF"
+        ]
+      },
+      "id": "remote_file_formats",
+      "passed": true
+    },
+    {
+      "category": "remote",
+      "detail": {
+        "creates_job": false,
+        "graphs": {
+          "s1_stack": {
+            "errors": [],
+            "valid": true
+          },
+          "s2_fallback": {
+            "errors": [],
+            "valid": true
+          }
+        },
+        "submitting": false
+      },
+      "id": "remote_graph_validation",
+      "passed": true
+    },
+    {
+      "category": "remote",
+      "detail": {
+        "items": [
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+            "label": "S1_20180706",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+            "label": "S1_20180718",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+            "label": "S1_20180730",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+            "label": "S1_20180811",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+            "label": "S1_20180823",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+            "label": "S1_20180904",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+            "label": "S1_20180916",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+            "label": "S1_20180928",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+            "label": "S1_20181010",
+            "passed": true
+          },
+          {
+            "asset_count": 11,
+            "failed": [],
+            "item_id": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG",
+            "label": "S1_20181022",
+            "passed": true
+          },
+          {
+            "asset_count": 47,
+            "failed": [],
+            "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+            "label": "S2_20181027",
+            "passed": true
+          }
+        ],
+        "total": 11,
+        "verified": 11
+      },
+      "id": "remote_stac_items",
+      "passed": true
+    }
+  ],
+  "gates_passed": 16,
+  "gates_total": 16,
+  "generated_at_utc": "2026-12-22T08:53:13Z",
+  "jobs_created": 0,
+  "limitations": [
+    "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack; observed water is not a validated ecosystem classification and the six-class legend is unchanged.",
+    "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
+    "Sentinel-2 L2A reflectance scaling/offset and PB 05.00 handling are the backend collection's own; the local XML-derived scaling chain is not re-executed.",
+    "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until a job actually runs; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
+    "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
+    "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
+    "The wet-season classification fit is not part of Task 27; existing classification and mapping modules remain dry-season pinned and are not silently re-targeted.",
+    "No hard filesystem cap exists on this host; repo-side guards only (per-cell guard, aggregate ledger, single-job lock)."
+  ],
+  "mode": "offline+remote_readonly",
+  "remote_readonly": {
+    "account_ok": true,
+    "jobs_created": 0,
+    "performed": true,
+    "post_validation_calls": 2,
+    "submission_performed": false
+  },
+  "remote_submission_authorised": false,
+  "schema_version": "1.0",
+  "submission_performed": false,
+  "task": "Task 27 - direct CDSE openEO wet-season processing workflow"
+}

@@ -1,0 +1,1862 @@
+{
+  "aoi": "OBU",
+  "aoi_bounds_wgs84": [
+    8.284757,
+    6.034714,
+    8.375235,
+    6.125283
+  ],
+  "approval": {
+    "billable_operations": [
+      {
+        "method": "POST",
+        "path": "/jobs",
+        "purpose": "create one openEO batch job for a remote step (s2_fallback or s1_stack)"
+      },
+      {
+        "method": "POST",
+        "path": "/jobs/{job_id}/results",
+        "purpose": "start the created batch job (remote processing on CDSE)"
+      },
+      {
+        "method": "GET",
+        "path": "/jobs/{job_id}/results",
+        "purpose": "download the AOI-clipped derived GTiff export of the finished job"
+      }
+    ],
+    "estimate_endpoint_note": "Task 23 recorded that /jobs/{id}/estimate returns 501 FeatureUnsupported and no documented per-job credit ceiling exists; no cost estimation is performed here.",
+    "flag": "--approve-remote",
+    "non_billable_operations": [
+      {
+        "method": "GET",
+        "path": "/me",
+        "purpose": "read-only account check"
+      },
+      {
+        "method": "GET",
+        "path": "/jobs",
+        "purpose": "read-only single-active-job check"
+      },
+      {
+        "method": "GET",
+        "path": "/collections/{id}",
+        "purpose": "read-only collection metadata check"
+      },
+      {
+        "method": "GET",
+        "path": "/processes",
+        "purpose": "read-only process catalog check"
+      },
+      {
+        "method": "GET",
+        "path": "/file_formats",
+        "purpose": "read-only GTiff output format check"
+      },
+      {
+        "method": "POST",
+        "path": "/validation",
+        "purpose": "non-submitting process graph validation (creates no job)"
+      },
+      {
+        "method": "GET",
+        "path": "STAC item",
+        "purpose": "read-only item identity verification"
+      }
+    ],
+    "refusal_rule": "--run without --approve-remote raises RemoteApprovalRequired before any network call, before any state write and before any job creation.",
+    "required": true
+  },
+  "cell_id": "PILOT-OBU-2018-WET",
+  "classification_note": "No classification step is included. The six-class legend is unchanged, observed water is not a validated ecosystem classification, no labels or accuracy figures are fabricated, and Dynamic World is not used as ground truth. pilot/classification/features.py remains dry-season pinned; wet stack layout and manifest are compatible with the classification/mapping contract and that compatibility is verified explicitly by verify_feature_compatibility().",
+  "expected_exports": {
+    "s1_stack": {
+      "acquisition_dates": [
+        "2018-07-06",
+        "2018-07-18",
+        "2018-07-30",
+        "2018-08-11",
+        "2018-08-23",
+        "2018-09-04",
+        "2018-09-16",
+        "2018-09-28",
+        "2018-10-10",
+        "2018-10-22"
+      ],
+      "backscatter": {
+        "coefficient": "gamma0-terrain",
+        "elevation_model": "COPERNICUS_30",
+        "noise_removal": true,
+        "resample": {
+          "align": "upper-left",
+          "method": "bilinear",
+          "projection": 6933,
+          "resolution": 20
+        }
+      },
+      "band_names": [
+        "VV",
+        "VH"
+      ],
+      "clip": "exact frozen EPSG:6933 extent (AOI boundary rectangle)",
+      "collection": "SENTINEL1_GRD",
+      "common_properties": {
+        "platform": "sentinel-1a",
+        "processing:version": "01.00",
+        "product:type": "IW_GRDH_1S",
+        "sar:instrument_mode": "IW",
+        "sat:orbit_state": "ascending",
+        "sat:relative_orbit": 30
+      },
+      "graph_sha256": "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+      "grid": {
+        "crs": "EPSG:6933",
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "resolution_m": 20,
+        "transform": [
+          20,
+          0,
+          799360,
+          0,
+          -20,
+          779980
+        ],
+        "width": 437
+      },
+      "item_ids": [
+        "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+        "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+        "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+        "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+        "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+        "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+        "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+        "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+        "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+        "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG"
+      ],
+      "raster_count": 10,
+      "step": "s1_stack",
+      "temporal_extent": [
+        "2018-07-01",
+        "2018-11-01"
+      ]
+    },
+    "s2_fallback": {
+      "acquisition_dates": [
+        "2018-10-27"
+      ],
+      "band_names": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "SCL",
+        "valid_fraction"
+      ],
+      "clip": "exact frozen EPSG:6933 extent (AOI boundary rectangle)",
+      "collection": "SENTINEL2_L2A",
+      "common_properties": {
+        "grid:code": "MGRS-32NMM",
+        "platform": "sentinel-2a",
+        "processing:version": "05.00",
+        "product:type": "S2MSI2A",
+        "sat:orbit_state": "descending",
+        "sat:relative_orbit": 36
+      },
+      "graph_sha256": "b3d22b2bb832a2765c4d54605bfd28f0f31d6c7283beef6b0af9fbe7744c05c9",
+      "grid": {
+        "crs": "EPSG:6933",
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "resolution_m": 20,
+        "transform": [
+          20,
+          0,
+          799360,
+          0,
+          -20,
+          779980
+        ],
+        "width": 437
+      },
+      "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+      "raster_count": 1,
+      "step": "s2_fallback",
+      "temporal_extent": [
+        "2018-10-27",
+        "2018-10-28"
+      ]
+    }
+  },
+  "expected_stack_outputs": {
+    "files": [
+      "S1_20180706/S1_gamma0_linear.tif",
+      "S1_20180706/S1_gamma0_db.tif",
+      "S1_20180706/S1_gamma0_quality.tif",
+      "S1_20180718/S1_gamma0_linear.tif",
+      "S1_20180718/S1_gamma0_db.tif",
+      "S1_20180718/S1_gamma0_quality.tif",
+      "S1_20180730/S1_gamma0_linear.tif",
+      "S1_20180730/S1_gamma0_db.tif",
+      "S1_20180730/S1_gamma0_quality.tif",
+      "S1_20180811/S1_gamma0_linear.tif",
+      "S1_20180811/S1_gamma0_db.tif",
+      "S1_20180811/S1_gamma0_quality.tif",
+      "S1_20180823/S1_gamma0_linear.tif",
+      "S1_20180823/S1_gamma0_db.tif",
+      "S1_20180823/S1_gamma0_quality.tif",
+      "S1_20180904/S1_gamma0_linear.tif",
+      "S1_20180904/S1_gamma0_db.tif",
+      "S1_20180904/S1_gamma0_quality.tif",
+      "S1_20180916/S1_gamma0_linear.tif",
+      "S1_20180916/S1_gamma0_db.tif",
+      "S1_20180916/S1_gamma0_quality.tif",
+      "S1_20180928/S1_gamma0_linear.tif",
+      "S1_20180928/S1_gamma0_db.tif",
+      "S1_20180928/S1_gamma0_quality.tif",
+      "S1_20181010/S1_gamma0_linear.tif",
+      "S1_20181010/S1_gamma0_db.tif",
+      "S1_20181010/S1_gamma0_quality.tif",
+      "S1_20181022/S1_gamma0_linear.tif",
+      "S1_20181022/S1_gamma0_db.tif",
+      "S1_20181022/S1_gamma0_quality.tif",
+      "S2_20181027/S2_reflectance_20m.tif",
+      "S2_20181027/S2_indices_20m.tif",
+      "S2_20181027/S2_valid_fraction_20m.tif",
+      "S2_20181027/S2_quality_20m.tif",
+      "S2_features_composite_20m.tif",
+      "S1_gamma0_composite_db.tif",
+      "observation_support_20m.tif",
+      "S1_engineering_water_class_20m.tif"
+    ],
+    "manifest": "docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json",
+    "raster_count": 38,
+    "root": "data/processed/PILOT-OBU-2018-WET"
+  },
+  "frozen_grid": {
+    "aoi_mask_rule": "pixel centre inside AOI bounds (positive-area pixels)",
+    "aoi_pixels": 251275,
+    "crs": "EPSG:6933",
+    "extent": [
+      799360,
+      768480,
+      808100,
+      779980
+    ],
+    "height": 575,
+    "resolution_m": 20,
+    "transform": [
+      20,
+      0,
+      799360,
+      0,
+      -20,
+      779980
+    ],
+    "width": 437
+  },
+  "generated_at_utc": "2026-12-22T08:52:26Z",
+  "legend_unchanged": true,
+  "limitations": [
+    "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack; observed water is not a validated ecosystem classification and the six-class legend is unchanged.",
+    "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
+    "Sentinel-2 L2A reflectance scaling/offset and PB 05.00 handling are the backend collection's own; the local XML-derived scaling chain is not re-executed.",
+    "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until a job actually runs; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
+    "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
+    "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
+    "The wet-season classification fit is not part of Task 27; existing classification and mapping modules remain dry-season pinned and are not silently re-targeted.",
+    "No hard filesystem cap exists on this host; repo-side guards only (per-cell guard, aggregate ledger, single-job lock)."
+  ],
+  "products": {
+    "S1": [
+      {
+        "absolute_orbit": 22677,
+        "acquisition_date": "2018-07-06",
+        "expected_total_bytes": 1247854547,
+        "item_id": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+        "label": "S1_20180706",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "21b54513-9e0e-4103-8663-687a318978ab",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG"
+      },
+      {
+        "absolute_orbit": 22852,
+        "acquisition_date": "2018-07-18",
+        "expected_total_bytes": 1261237985,
+        "item_id": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+        "label": "S1_20180718",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "88eea4b9-5ef5-48ee-a3c8-c45bfbae5886",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG"
+      },
+      {
+        "absolute_orbit": 23027,
+        "acquisition_date": "2018-07-30",
+        "expected_total_bytes": 1250626915,
+        "item_id": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+        "label": "S1_20180730",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "6c334ac5-9f66-41e9-8e93-433d66dab537",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG"
+      },
+      {
+        "absolute_orbit": 23202,
+        "acquisition_date": "2018-08-11",
+        "expected_total_bytes": 1248540728,
+        "item_id": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+        "label": "S1_20180811",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "20faac86-ae89-4c3b-9575-2c8af472f174",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG"
+      },
+      {
+        "absolute_orbit": 23377,
+        "acquisition_date": "2018-08-23",
+        "expected_total_bytes": 1252352189,
+        "item_id": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+        "label": "S1_20180823",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "68e79f21-c45d-4db5-b049-1a0445a63b73",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG"
+      },
+      {
+        "absolute_orbit": 23552,
+        "acquisition_date": "2018-09-04",
+        "expected_total_bytes": 1251472030,
+        "item_id": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+        "label": "S1_20180904",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "a139b8f1-b038-4c41-b499-025cfdae27d7",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG"
+      },
+      {
+        "absolute_orbit": 23727,
+        "acquisition_date": "2018-09-16",
+        "expected_total_bytes": 1249956893,
+        "item_id": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+        "label": "S1_20180916",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "e3cff257-2776-48e3-b397-ec2b667e81c0",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG"
+      },
+      {
+        "absolute_orbit": 23902,
+        "acquisition_date": "2018-09-28",
+        "expected_total_bytes": 1251927103,
+        "item_id": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+        "label": "S1_20180928",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "72b72bc1-c207-42bd-87b0-dff6e6247aa9",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG"
+      },
+      {
+        "absolute_orbit": 24077,
+        "acquisition_date": "2018-10-10",
+        "expected_total_bytes": 1248652682,
+        "item_id": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+        "label": "S1_20181010",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "8cee5945-5666-4468-b952-a7a6cd857ba0",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG"
+      },
+      {
+        "absolute_orbit": 24252,
+        "acquisition_date": "2018-10-22",
+        "expected_total_bytes": 1245841771,
+        "item_id": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG",
+        "label": "S1_20181022",
+        "openeo_collection": "SENTINEL1_GRD",
+        "orbit_state": "ascending",
+        "platform": "sentinel-1a",
+        "polarisations": [
+          "VV",
+          "VH"
+        ],
+        "processing_version": "01.00",
+        "product_name": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG.SAFE.zip",
+        "product_type": "IW_GRDH_1S",
+        "product_uuid": "b0b150b5-09f7-4448-bd82-f29c3af686f1",
+        "relative_orbit": 30,
+        "sensor": "S1",
+        "stac_collection": "sentinel-1-grd",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG"
+      }
+    ],
+    "S2": [
+      {
+        "absolute_orbit": 17479,
+        "acquisition_date": "2018-10-27",
+        "cloud_cover_percent": 57.97,
+        "expected_total_bytes": 549835277,
+        "grid_code": "MGRS-32NMM",
+        "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+        "label": "S2_20181027",
+        "openeo_collection": "SENTINEL2_L2A",
+        "orbit_state": "descending",
+        "platform": "sentinel-2a",
+        "polarisations": [],
+        "processing_version": "05.00",
+        "product_name": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459.SAFE",
+        "product_type": "S2MSI2A",
+        "product_uuid": "d8c3aadf-57f0-4678-afbe-b455b9d71564",
+        "relative_orbit": 36,
+        "sensor": "S2",
+        "stac_collection": "sentinel-2-l2a",
+        "stac_item_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+        "tile": "T32NMM"
+      }
+    ],
+    "count": 11,
+    "register": "docs/datasets/task25_PILOT-OBU-2018-WET_manual_download_register.md",
+    "substitution_rule": "Pinned item ids, uuids, dates, platform, orbit state, relative orbit, tile, processing version and bands are frozen in the module; any drift or substitution raises ProductMismatchError before a graph is built."
+  },
+  "remote_step_ids": [
+    "s2_fallback",
+    "s1_stack"
+  ],
+  "route": {
+    "active_jobs": "at most one remote batch job at a time, sequential steps",
+    "backend": "Copernicus Data Space Ecosystem openEO API",
+    "backend_url": "https://openeo.dataspace.copernicus.eu/openeo/1.2/",
+    "export_policy": "Only AOI-clipped derived GeoTIFFs leave the backend (exact frozen EPSG:6933 extent, 437x575, 20 m); no full Sentinel scene is downloaded.",
+    "name": "direct_cdse_openeo"
+  },
+  "schema_version": "1.0",
+  "state": {
+    "exports_dir": "data/openeo/PILOT-OBU-2018-WET/exports",
+    "logs_dir": "data/openeo/PILOT-OBU-2018-WET/logs",
+    "one_active_job": "Enforced by state (active_job), the SingleJobLock at data/single_job.lock and a remote GET /jobs active-status check before any POST /jobs.",
+    "state_file": "data/openeo/PILOT-OBU-2018-WET/state.json"
+  },
+  "step_count": 5,
+  "steps": [
+    {
+      "billable": false,
+      "depends_on": [],
+      "description": "Offline gates: pinned register vs frozen pins, frozen grid/AOI, graphs and hashes, dry outputs unchanged, credential variable names present, storage guards, and a self-test that --run without --approve-remote refuses with zero remote calls. Remote gate: authenticated GET /me, GET /jobs, collection/process/file-format metadata, 11 STAC items and non-submitting POST /validation only.",
+      "id": "preflight",
+      "kind": "local_plus_readonly_remote",
+      "order": 1,
+      "outputs": [
+        "data/openeo/PILOT-OBU-2018-WET/preflight.json"
+      ],
+      "read_only_remote_checks": [
+        {
+          "method": "GET",
+          "path": "/me",
+          "purpose": "read-only account check"
+        },
+        {
+          "method": "GET",
+          "path": "/jobs",
+          "purpose": "read-only single-active-job check"
+        },
+        {
+          "method": "GET",
+          "path": "/collections/{id}",
+          "purpose": "read-only collection metadata check"
+        },
+        {
+          "method": "GET",
+          "path": "/processes",
+          "purpose": "read-only process catalog check"
+        },
+        {
+          "method": "GET",
+          "path": "/file_formats",
+          "purpose": "read-only GTiff output format check"
+        },
+        {
+          "method": "POST",
+          "path": "/validation",
+          "purpose": "non-submitting process graph validation (creates no job)"
+        },
+        {
+          "method": "GET",
+          "path": "STAC item",
+          "purpose": "read-only item identity verification"
+        }
+      ],
+      "requires_remote_execution": false,
+      "stage": "remote_preflight",
+      "status": "pending",
+      "title": "Offline gates plus read-only remote preflight (no job submission)"
+    },
+    {
+      "approval_required": true,
+      "collection": "SENTINEL2_L2A",
+      "depends_on": [
+        "preflight"
+      ],
+      "description": "Create and start ONE openEO batch job on SENTINEL2_L2A pinned to S2A 2018-10-27 (descending R036, tile T32NMM, product:type S2MSI2A, processing:version 05.00): B02/B03/B04/B08 averaged to 20 m, B11/B12 averaged to 20 m, SCL nearest, accepted-SCL valid fraction averaged, all clipped to the frozen EPSG:6933 extent; save_result GTiff. Requires --approve-remote (POST /jobs, POST /jobs/{id}/results, result download).",
+      "expected_exports": {
+        "acquisition_dates": [
+          "2018-10-27"
+        ],
+        "band_names": [
+          "B02",
+          "B03",
+          "B04",
+          "B08",
+          "B11",
+          "B12",
+          "SCL",
+          "valid_fraction"
+        ],
+        "clip": "exact frozen EPSG:6933 extent (AOI boundary rectangle)",
+        "collection": "SENTINEL2_L2A",
+        "common_properties": {
+          "grid:code": "MGRS-32NMM",
+          "platform": "sentinel-2a",
+          "processing:version": "05.00",
+          "product:type": "S2MSI2A",
+          "sat:orbit_state": "descending",
+          "sat:relative_orbit": 36
+        },
+        "graph_sha256": "b3d22b2bb832a2765c4d54605bfd28f0f31d6c7283beef6b0af9fbe7744c05c9",
+        "grid": {
+          "crs": "EPSG:6933",
+          "extent": [
+            799360,
+            768480,
+            808100,
+            779980
+          ],
+          "height": 575,
+          "resolution_m": 20,
+          "transform": [
+            20,
+            0,
+            799360,
+            0,
+            -20,
+            779980
+          ],
+          "width": 437
+        },
+        "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+        "raster_count": 1,
+        "step": "s2_fallback",
+        "temporal_extent": [
+          "2018-10-27",
+          "2018-10-28"
+        ]
+      },
+      "graph": {
+        "load_s2_reflectance_10m": {
+          "arguments": {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08"
+            ],
+            "id": "SENTINEL2_L2A",
+            "properties": {
+              "grid:code": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "MGRS-32NMM"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "platform": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "sentinel-2a"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "processing:version": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "05.00"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "product:type": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "S2MSI2A"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:orbit_state": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "descending"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:relative_orbit": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": 36
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              }
+            },
+            "spatial_extent": {
+              "crs": 4326,
+              "east": 8.375235,
+              "north": 6.125283,
+              "south": 6.034714,
+              "west": 8.284757
+            },
+            "temporal_extent": [
+              "2018-10-27",
+              "2018-10-28"
+            ]
+          },
+          "process_id": "load_collection"
+        },
+        "load_s2_reflectance_20m": {
+          "arguments": {
+            "bands": [
+              "B11",
+              "B12"
+            ],
+            "id": "SENTINEL2_L2A",
+            "properties": {
+              "grid:code": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "MGRS-32NMM"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "platform": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "sentinel-2a"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "processing:version": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "05.00"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "product:type": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "S2MSI2A"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:orbit_state": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "descending"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:relative_orbit": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": 36
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              }
+            },
+            "spatial_extent": {
+              "crs": 4326,
+              "east": 8.375235,
+              "north": 6.125283,
+              "south": 6.034714,
+              "west": 8.284757
+            },
+            "temporal_extent": [
+              "2018-10-27",
+              "2018-10-28"
+            ]
+          },
+          "process_id": "load_collection"
+        },
+        "load_s2_scl_near": {
+          "arguments": {
+            "bands": [
+              "SCL"
+            ],
+            "id": "SENTINEL2_L2A",
+            "properties": {
+              "grid:code": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "MGRS-32NMM"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "platform": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "sentinel-2a"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "processing:version": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "05.00"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "product:type": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "S2MSI2A"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:orbit_state": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "descending"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:relative_orbit": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": 36
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              }
+            },
+            "spatial_extent": {
+              "crs": 4326,
+              "east": 8.375235,
+              "north": 6.125283,
+              "south": 6.034714,
+              "west": 8.284757
+            },
+            "temporal_extent": [
+              "2018-10-27",
+              "2018-10-28"
+            ]
+          },
+          "process_id": "load_collection"
+        },
+        "load_s2_scl_validity": {
+          "arguments": {
+            "bands": [
+              "SCL"
+            ],
+            "id": "SENTINEL2_L2A",
+            "properties": {
+              "grid:code": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "MGRS-32NMM"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "platform": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "sentinel-2a"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "processing:version": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "05.00"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "product:type": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "S2MSI2A"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:orbit_state": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "descending"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:relative_orbit": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": 36
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              }
+            },
+            "spatial_extent": {
+              "crs": 4326,
+              "east": 8.375235,
+              "north": 6.125283,
+              "south": 6.034714,
+              "west": 8.284757
+            },
+            "temporal_extent": [
+              "2018-10-27",
+              "2018-10-28"
+            ]
+          },
+          "process_id": "load_collection"
+        },
+        "merge_reflectance": {
+          "arguments": {
+            "cube1": {
+              "from_node": "s2_reflectance_10m_clipped"
+            },
+            "cube2": {
+              "from_node": "s2_reflectance_20m_clipped"
+            }
+          },
+          "process_id": "merge_cubes"
+        },
+        "merge_with_scl": {
+          "arguments": {
+            "cube1": {
+              "from_node": "merge_reflectance"
+            },
+            "cube2": {
+              "from_node": "s2_scl_near_clipped"
+            }
+          },
+          "process_id": "merge_cubes"
+        },
+        "merge_with_valid_fraction": {
+          "arguments": {
+            "cube1": {
+              "from_node": "merge_with_scl"
+            },
+            "cube2": {
+              "from_node": "s2_valid_fraction_named"
+            }
+          },
+          "process_id": "merge_cubes"
+        },
+        "s2_reflectance_10m_clipped": {
+          "arguments": {
+            "data": {
+              "from_node": "s2_reflectance_10m_resampled"
+            },
+            "extent": {
+              "crs": 6933,
+              "east": 808100.0,
+              "north": 779980.0,
+              "south": 768480.0,
+              "west": 799360.0
+            }
+          },
+          "process_id": "filter_bbox"
+        },
+        "s2_reflectance_10m_resampled": {
+          "arguments": {
+            "align": "upper-left",
+            "data": {
+              "from_node": "load_s2_reflectance_10m"
+            },
+            "method": "average",
+            "projection": 6933,
+            "resolution": 20
+          },
+          "process_id": "resample_spatial"
+        },
+        "s2_reflectance_20m_clipped": {
+          "arguments": {
+            "data": {
+              "from_node": "s2_reflectance_20m_resampled"
+            },
+            "extent": {
+              "crs": 6933,
+              "east": 808100.0,
+              "north": 779980.0,
+              "south": 768480.0,
+              "west": 799360.0
+            }
+          },
+          "process_id": "filter_bbox"
+        },
+        "s2_reflectance_20m_resampled": {
+          "arguments": {
+            "align": "upper-left",
+            "data": {
+              "from_node": "load_s2_reflectance_20m"
+            },
+            "method": "average",
+            "projection": 6933,
+            "resolution": 20
+          },
+          "process_id": "resample_spatial"
+        },
+        "s2_scl_near_clipped": {
+          "arguments": {
+            "data": {
+              "from_node": "s2_scl_near_resampled"
+            },
+            "extent": {
+              "crs": 6933,
+              "east": 808100.0,
+              "north": 779980.0,
+              "south": 768480.0,
+              "west": 799360.0
+            }
+          },
+          "process_id": "filter_bbox"
+        },
+        "s2_scl_near_resampled": {
+          "arguments": {
+            "align": "upper-left",
+            "data": {
+              "from_node": "load_s2_scl_near"
+            },
+            "method": "near",
+            "projection": 6933,
+            "resolution": 20
+          },
+          "process_id": "resample_spatial"
+        },
+        "s2_valid_fraction_clipped": {
+          "arguments": {
+            "data": {
+              "from_node": "s2_valid_fraction_resampled"
+            },
+            "extent": {
+              "crs": 6933,
+              "east": 808100.0,
+              "north": 779980.0,
+              "south": 768480.0,
+              "west": 799360.0
+            }
+          },
+          "process_id": "filter_bbox"
+        },
+        "s2_valid_fraction_named": {
+          "arguments": {
+            "data": {
+              "from_node": "s2_valid_fraction_clipped"
+            },
+            "dimension": "bands",
+            "source": [
+              "SCL"
+            ],
+            "target": [
+              "valid_fraction"
+            ]
+          },
+          "process_id": "rename_labels"
+        },
+        "s2_valid_fraction_resampled": {
+          "arguments": {
+            "align": "upper-left",
+            "data": {
+              "from_node": "s2_validity_mask"
+            },
+            "method": "average",
+            "projection": 6933,
+            "resolution": 20
+          },
+          "process_id": "resample_spatial"
+        },
+        "s2_validity_mask": {
+          "arguments": {
+            "data": {
+              "from_node": "load_s2_scl_validity"
+            },
+            "process": {
+              "process_graph": {
+                "accepted": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "is_valid1"
+                    },
+                    "y": {
+                      "from_node": "not_rejected"
+                    }
+                  },
+                  "process_id": "and"
+                },
+                "eq1": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 0
+                  },
+                  "process_id": "eq"
+                },
+                "eq2": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 1
+                  },
+                  "process_id": "eq"
+                },
+                "eq3": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 3
+                  },
+                  "process_id": "eq"
+                },
+                "eq4": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 7
+                  },
+                  "process_id": "eq"
+                },
+                "eq5": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 8
+                  },
+                  "process_id": "eq"
+                },
+                "eq6": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 9
+                  },
+                  "process_id": "eq"
+                },
+                "eq7": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 10
+                  },
+                  "process_id": "eq"
+                },
+                "eq8": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 11
+                  },
+                  "process_id": "eq"
+                },
+                "eq9": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    },
+                    "y": 255
+                  },
+                  "process_id": "eq"
+                },
+                "if1": {
+                  "arguments": {
+                    "accept": 1.0,
+                    "reject": 0.0,
+                    "value": {
+                      "from_node": "accepted"
+                    }
+                  },
+                  "process_id": "if",
+                  "result": true
+                },
+                "is_valid1": {
+                  "arguments": {
+                    "x": {
+                      "from_parameter": "x"
+                    }
+                  },
+                  "process_id": "is_valid"
+                },
+                "not_rejected": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or9"
+                    }
+                  },
+                  "process_id": "not"
+                },
+                "or2": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "eq1"
+                    },
+                    "y": {
+                      "from_node": "eq2"
+                    }
+                  },
+                  "process_id": "or"
+                },
+                "or3": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or2"
+                    },
+                    "y": {
+                      "from_node": "eq3"
+                    }
+                  },
+                  "process_id": "or"
+                },
+                "or4": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or3"
+                    },
+                    "y": {
+                      "from_node": "eq4"
+                    }
+                  },
+                  "process_id": "or"
+                },
+                "or5": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or4"
+                    },
+                    "y": {
+                      "from_node": "eq5"
+                    }
+                  },
+                  "process_id": "or"
+                },
+                "or6": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or5"
+                    },
+                    "y": {
+                      "from_node": "eq6"
+                    }
+                  },
+                  "process_id": "or"
+                },
+                "or7": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or6"
+                    },
+                    "y": {
+                      "from_node": "eq7"
+                    }
+                  },
+                  "process_id": "or"
+                },
+                "or8": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or7"
+                    },
+                    "y": {
+                      "from_node": "eq8"
+                    }
+                  },
+                  "process_id": "or"
+                },
+                "or9": {
+                  "arguments": {
+                    "x": {
+                      "from_node": "or8"
+                    },
+                    "y": {
+                      "from_node": "eq9"
+                    }
+                  },
+                  "process_id": "or"
+                }
+              }
+            }
+          },
+          "process_id": "apply"
+        },
+        "save_result_s2": {
+          "arguments": {
+            "data": {
+              "from_node": "merge_with_valid_fraction"
+            },
+            "format": "GTiff"
+          },
+          "process_id": "save_result",
+          "result": true
+        }
+      },
+      "graph_sha256": "b3d22b2bb832a2765c4d54605bfd28f0f31d6c7283beef6b0af9fbe7744c05c9",
+      "id": "s2_fallback",
+      "kind": "remote_job",
+      "one_active_job": true,
+      "order": 2,
+      "outputs": [
+        "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback"
+      ],
+      "process_ids": [
+        "and",
+        "apply",
+        "eq",
+        "filter_bbox",
+        "if",
+        "is_valid",
+        "load_collection",
+        "merge_cubes",
+        "not",
+        "or",
+        "rename_labels",
+        "resample_spatial",
+        "save_result"
+      ],
+      "requires_remote_execution": true,
+      "result_nodes": [
+        "save_result_s2"
+      ],
+      "stage": "remote_batch_job",
+      "status": "pending",
+      "title": "Remote batch job: S2 fallback 2018-10-27 export (8 AOI-clipped bands)"
+    },
+    {
+      "approval_required": true,
+      "collection": "SENTINEL1_GRD",
+      "depends_on": [
+        "s2_fallback"
+      ],
+      "description": "After s2_fallback is complete and its export is accepted, create and start ONE openEO batch job on SENTINEL1_GRD pinned to the 10 ascending R030 IW_GRDH_1S looks (2018-07-01..2018-11-01 left-closed): sar_backscatter gamma0-terrain with COPERNICUS_30 and noise_removal, bilinear resample to 20 m EPSG:6933, exact AOI clip, save_result GTiff (one file per date). Requires --approve-remote.",
+      "expected_exports": {
+        "acquisition_dates": [
+          "2018-07-06",
+          "2018-07-18",
+          "2018-07-30",
+          "2018-08-11",
+          "2018-08-23",
+          "2018-09-04",
+          "2018-09-16",
+          "2018-09-28",
+          "2018-10-10",
+          "2018-10-22"
+        ],
+        "backscatter": {
+          "coefficient": "gamma0-terrain",
+          "elevation_model": "COPERNICUS_30",
+          "noise_removal": true,
+          "resample": {
+            "align": "upper-left",
+            "method": "bilinear",
+            "projection": 6933,
+            "resolution": 20
+          }
+        },
+        "band_names": [
+          "VV",
+          "VH"
+        ],
+        "clip": "exact frozen EPSG:6933 extent (AOI boundary rectangle)",
+        "collection": "SENTINEL1_GRD",
+        "common_properties": {
+          "platform": "sentinel-1a",
+          "processing:version": "01.00",
+          "product:type": "IW_GRDH_1S",
+          "sar:instrument_mode": "IW",
+          "sat:orbit_state": "ascending",
+          "sat:relative_orbit": 30
+        },
+        "graph_sha256": "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+        "grid": {
+          "crs": "EPSG:6933",
+          "extent": [
+            799360,
+            768480,
+            808100,
+            779980
+          ],
+          "height": 575,
+          "resolution_m": 20,
+          "transform": [
+            20,
+            0,
+            799360,
+            0,
+            -20,
+            779980
+          ],
+          "width": 437
+        },
+        "item_ids": [
+          "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+          "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+          "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+          "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+          "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+          "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+          "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+          "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+          "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+          "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG"
+        ],
+        "raster_count": 10,
+        "step": "s1_stack",
+        "temporal_extent": [
+          "2018-07-01",
+          "2018-11-01"
+        ]
+      },
+      "graph": {
+        "load_s1_grd": {
+          "arguments": {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "id": "SENTINEL1_GRD",
+            "properties": {
+              "platform": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "sentinel-1a"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "processing:version": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "01.00"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "product:type": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "IW_GRDH_1S"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sar:instrument_mode": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "IW"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:orbit_state": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": "ascending"
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              },
+              "sat:relative_orbit": {
+                "process_graph": {
+                  "eq1": {
+                    "arguments": {
+                      "x": {
+                        "from_parameter": "value"
+                      },
+                      "y": 30
+                    },
+                    "process_id": "eq",
+                    "result": true
+                  }
+                }
+              }
+            },
+            "spatial_extent": {
+              "crs": 4326,
+              "east": 8.375235,
+              "north": 6.125283,
+              "south": 6.034714,
+              "west": 8.284757
+            },
+            "temporal_extent": [
+              "2018-07-01",
+              "2018-11-01"
+            ]
+          },
+          "process_id": "load_collection"
+        },
+        "s1_clipped": {
+          "arguments": {
+            "data": {
+              "from_node": "s1_resampled"
+            },
+            "extent": {
+              "crs": 6933,
+              "east": 808100.0,
+              "north": 779980.0,
+              "south": 768480.0,
+              "west": 799360.0
+            }
+          },
+          "process_id": "filter_bbox"
+        },
+        "s1_resampled": {
+          "arguments": {
+            "align": "upper-left",
+            "data": {
+              "from_node": "s1_sar_backscatter"
+            },
+            "method": "bilinear",
+            "projection": 6933,
+            "resolution": 20
+          },
+          "process_id": "resample_spatial"
+        },
+        "s1_sar_backscatter": {
+          "arguments": {
+            "coefficient": "gamma0-terrain",
+            "data": {
+              "from_node": "load_s1_grd"
+            },
+            "elevation_model": "COPERNICUS_30",
+            "noise_removal": true
+          },
+          "process_id": "sar_backscatter"
+        },
+        "save_result_s1": {
+          "arguments": {
+            "data": {
+              "from_node": "s1_clipped"
+            },
+            "format": "GTiff"
+          },
+          "process_id": "save_result",
+          "result": true
+        }
+      },
+      "graph_sha256": "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+      "id": "s1_stack",
+      "kind": "remote_job",
+      "one_active_job": true,
+      "order": 3,
+      "outputs": [
+        "data/openeo/PILOT-OBU-2018-WET/exports/s1_stack"
+      ],
+      "process_ids": [
+        "eq",
+        "filter_bbox",
+        "load_collection",
+        "resample_spatial",
+        "sar_backscatter",
+        "save_result"
+      ],
+      "requires_remote_execution": true,
+      "result_nodes": [
+        "save_result_s1"
+      ],
+      "stage": "remote_batch_job",
+      "status": "pending",
+      "title": "Remote batch job: S1 ascending R030 stack export (10 dates, VV/VH)"
+    },
+    {
+      "billable": false,
+      "depends_on": [
+        "s2_fallback",
+        "s1_stack"
+      ],
+      "description": "Local: re-run the frozen export validation for both accepted attempt directories, re-hash every file, compare against the recorded per-file SHA-256 and write data/openeo/PILOT-OBU-2018-WET/validation.json. A drift or missing export stops the workflow before assembly.",
+      "id": "validate_exports",
+      "kind": "local",
+      "order": 4,
+      "outputs": [
+        "data/openeo/PILOT-OBU-2018-WET/validation.json"
+      ],
+      "requires_remote_execution": false,
+      "stage": "local_export_validation",
+      "status": "pending",
+      "title": "Re-validate and re-hash every accepted export"
+    },
+    {
+      "billable": false,
+      "depends_on": [
+        "validate_exports"
+      ],
+      "description": "Local: apply the frozen quality masks, indices, half-month-bin compositing, radar linear-then-dB conversion, G7 support contract and unfitted engineering water class to the validated exports; write the per-date/per-look rasters, the four top-level stack outputs and docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json.",
+      "id": "assemble",
+      "kind": "local",
+      "order": 5,
+      "outputs": [
+        "docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_linear.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_quality.tif",
+        "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_reflectance_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_indices_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_valid_fraction_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+        "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+        "data/processed/PILOT-OBU-2018-WET/S1_engineering_water_class_20m.tif"
+      ],
+      "requires_remote_execution": false,
+      "stage": "local_observation_stack",
+      "status": "pending",
+      "title": "Assemble the frozen wet-season observation stack and manifest"
+    }
+  ],
+  "stopped_at": "verified wet-season observation stack (data/processed/PILOT-OBU-2018-WET) plus its manifest; wet-season classification is not part of Task 27",
+  "task": "Task 27 - direct CDSE openEO wet-season processing workflow",
+  "window": {
+    "bin_rule": "half-month bins: days 1-15 (half 0) and 16-end (half 1) of each month inside the window",
+    "end_exclusive": "2018-11-01",
+    "end_inclusive": "2018-10-31",
+    "start_inclusive": "2018-07-01"
+  }
+}
