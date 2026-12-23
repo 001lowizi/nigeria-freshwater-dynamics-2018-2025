@@ -534,14 +534,15 @@ class PinAndGraphTests(unittest.TestCase):
             self.assertEqual(entry["graph_sha256"], self.steps[step_id]["graph_sha256"])
             self.assertEqual(entry["result_nodes"], ["save_result_" + ("s2" if step_id == "s2_fallback" else "s1")])
         s2 = g1["s2_fallback"]
-        # Every load is pinned to the S2 collection, AOI bounds and 2018-10-27 left-closed day.
+        # Every load is pinned to the S2 collection, the frozen EPSG:6933
+        # lattice extent (Task 29 target grid) and 2018-10-27 left-closed day.
         loads = [n for n in s2.values() if n["process_id"] == "load_collection"]
         self.assertEqual(len(loads), 4)
         for node in loads:
             args = node["arguments"]
             self.assertEqual(args["id"], "SENTINEL2_L2A")
             self.assertEqual(args["temporal_extent"], ["2018-10-27", "2018-10-28"])
-            self.assertEqual(args["spatial_extent"], {"west": 8.284757, "south": 6.034714, "east": 8.375235, "north": 6.125283, "crs": 4326})
+            self.assertEqual(args["spatial_extent"], {"west": 799360.0, "south": 768480.0, "east": 808100.0, "north": 779980.0, "crs": 6933})
             self.assertEqual(set(args["properties"]), set(ow.S2_PROPERTIES))
         loaded = sorted({b for n in loads for b in n["arguments"]["bands"]})
         self.assertEqual(loaded, ["B02", "B03", "B04", "B08", "B11", "B12", "SCL"])
@@ -581,6 +582,175 @@ class PinAndGraphTests(unittest.TestCase):
         self.assertEqual(set(s1_load["properties"]), set(ow.S1_PROPERTIES))
         self.assertEqual(s1_load["properties"]["processing:version"]["process_graph"]["eq1"]["arguments"]["y"], "01.00")
         self.assertEqual(s1_load["properties"]["sat:relative_orbit"]["process_graph"]["eq1"]["arguments"]["y"], 30)
+
+    def test_s2_graph_explicit_target_grid_before_resampling(self) -> None:
+        """Task 29 grid fix: the frozen extent+CRS is requested at load time.
+
+        The Task 28 backend log proved the load layout is anchored at the raw
+        reprojected WGS84 AOI corner (799365.3857125767, 779974.5040824267),
+        which is off the frozen lattice by 0.73 px and forced the writer to
+        realign to (799345.3857125767, 779994.5040824267) -> 438x576.  The
+        revised graph must therefore request the already grid-aligned frozen
+        extent in EPSG:6933 before any resampling, then clip exactly.
+        """
+        s2 = ow.build_s2_graph()
+        loads = [n for n in s2.values() if n["process_id"] == "load_collection"]
+        self.assertEqual(len(loads), 4)
+        for node in loads:
+            extent = node["arguments"]["spatial_extent"]
+            self.assertEqual(extent, ow._grid_extent_6933())
+            self.assertEqual(extent["crs"], ow.TARGET_EPSG)
+            self.assertEqual(
+                (extent["west"], extent["south"], extent["east"], extent["north"]),
+                ow.GRID_EXTENT,
+            )
+            # The requested extent is exactly the frozen lattice: integer
+            # pixel offsets at the target resolution, no reprojection residue.
+            west, south, east, north = ow.GRID_EXTENT
+            self.assertEqual((east - west) / ow.RESOLUTION_M, ow.GRID_WIDTH)
+            self.assertEqual((north - south) / ow.RESOLUTION_M, ow.GRID_HEIGHT)
+            self.assertEqual(west % ow.RESOLUTION_M, 0.0)
+            self.assertEqual(north % ow.RESOLUTION_M, 0.0)
+        # Exact extent filtering still runs after resample_spatial.
+        resamples = [n for n in s2.values() if n["process_id"] == "resample_spatial"]
+        clips = [n for n in s2.values() if n["process_id"] == "filter_bbox"]
+        self.assertEqual(len(resamples), 4)
+        self.assertEqual(len(clips), 4)
+        for node in clips:
+            self.assertEqual(node["arguments"]["extent"], ow._grid_extent_6933())
+        # Frozen lattice constants are self-consistent with the transform.
+        self.assertEqual((ow.GRID_TRANSFORM[0], ow.GRID_TRANSFORM[4]), (20.0, -20.0))
+        self.assertEqual((ow.GRID_TRANSFORM[2], ow.GRID_TRANSFORM[5]), (ow.GRID_EXTENT[0], ow.GRID_EXTENT[3]))
+        self.assertEqual(ow.GRID_WIDTH * ow.RESOLUTION_M, ow.GRID_EXTENT[2] - ow.GRID_EXTENT[0])
+        self.assertEqual(ow.GRID_HEIGHT * ow.RESOLUTION_M, ow.GRID_EXTENT[3] - ow.GRID_EXTENT[1])
+        self.assertEqual(ow.TARGET_CRS, "EPSG:6933")
+        # The S1 graph keeps its Task 27 WGS84 load extent (unchanged scope).
+        s1 = ow.build_s1_graph()
+        self.assertEqual(
+            s1["load_s1_grd"]["arguments"]["spatial_extent"], ow._spatial_extent_wgs84()
+        )
+        self.assertEqual(s1["load_s1_grd"]["arguments"]["spatial_extent"]["crs"], 4326)
+
+    def test_s2_graph_metadata_scaling_chain_and_categorical_paths(self) -> None:
+        """Task 29 scaling fix: (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE.
+
+        Constants come from the pinned product's MTD_MSIL2A.xml (PB 05.00):
+        BOA_ADD_OFFSET = -1000 for bands 0..12, BOA_QUANTIFICATION_VALUE =
+        10000.  The chain must sit between the reflectance merge and the SCL
+        merge so SCL codes and valid_fraction fractions stay unscaled.
+        """
+        s2 = ow.build_s2_graph()
+        scaled = s2["s2_reflectance_scaled"]
+        # The scaling is one apply() callback over the merged reflectance cube
+        # (top-level add/divide on a data cube fails the CDSE dry-run
+        # validator with "Datatype unknown"; see the Task 29 report).
+        self.assertEqual(scaled["process_id"], "apply")
+        self.assertEqual(scaled["arguments"]["data"], {"from_node": "merge_reflectance"})
+        inner = scaled["arguments"]["process"]["process_graph"]
+        self.assertEqual(sorted(inner), ["offset1", "scale1"])
+        offset = inner["offset1"]
+        divide = inner["scale1"]
+        self.assertEqual(offset["process_id"], "add")
+        self.assertEqual(offset["arguments"]["x"], {"from_parameter": "x"})
+        self.assertEqual(offset["arguments"]["y"], ow.S2_BOA_ADD_OFFSET)
+        self.assertEqual(divide["process_id"], "divide")
+        self.assertEqual(divide["arguments"]["x"], {"from_node": "offset1"})
+        self.assertEqual(divide["arguments"]["y"], ow.S2_BOA_QUANTIFICATION_VALUE)
+        self.assertTrue(divide.get("result"))
+        # No cube-level arithmetic node exists anywhere in the S2 graph.
+        self.assertFalse(
+            any(n.get("process_id") in ("add", "subtract", "multiply", "divide") for n in s2.values())
+        )
+        # Exactly two apply() nodes: the validity mask (SCL load) and scaling.
+        applies = {nid: n for nid, n in s2.items() if n["process_id"] == "apply"}
+        self.assertEqual(sorted(applies), ["s2_reflectance_scaled", "s2_validity_mask"])
+        self.assertEqual(
+            applies["s2_validity_mask"]["arguments"]["data"],
+            {"from_node": "load_s2_scl_validity"},
+        )
+        validity_inner = applies["s2_validity_mask"]["arguments"]["process"]["process_graph"]
+        self.assertFalse(
+            any(
+                n.get("process_id") in ("add", "subtract", "multiply", "divide")
+                for n in validity_inner.values()
+            )
+        )
+        # Only the six reflectance bands flow through the scaling node.
+        self.assertEqual(s2["merge_with_scl"]["arguments"]["cube1"], {"from_node": "s2_reflectance_scaled"})
+        self.assertEqual(s2["merge_with_scl"]["arguments"]["cube2"], {"from_node": "s2_scl_near_clipped"})
+        self.assertEqual(
+            s2["merge_with_valid_fraction"]["arguments"]["cube2"],
+            {"from_node": "s2_valid_fraction_named"},
+        )
+        # Categorical SCL uses nearest-neighbour resampling; the fraction uses
+        # average; reflectance uses average for the 10 m -> 20 m reduction.
+        methods = {
+            n["arguments"]["data"]["from_node"]: n["arguments"]["method"]
+            for n in s2.values()
+            if n["process_id"] == "resample_spatial"
+        }
+        self.assertEqual(
+            methods,
+            {
+                "load_s2_reflectance_10m": "average",
+                "load_s2_reflectance_20m": "average",
+                "load_s2_scl_near": "near",
+                "s2_validity_mask": "average",
+            },
+        )
+        # SCL codes stay categorical: the SCL branch ends at the unscaled
+        # nearest-neighbour clip and is merged after the scaling apply().
+        self.assertEqual(s2["s2_scl_near_clipped"]["arguments"]["data"], {"from_node": "s2_scl_near_resampled"})
+        self.assertEqual(s2["s2_scl_near_resampled"]["arguments"]["method"], "near")
+        # S1 graph has no arithmetic scaling nodes at all.
+        s1 = ow.build_s1_graph()
+        self.assertFalse(any(n["process_id"] in ("add", "divide") for n in s1.values()))
+        # The structural audit accepts the revised graphs and records new checks.
+        audit = ow.graph_audit(ow.build_graphs())
+        self.assertTrue(audit["s2_fallback"]["passed"], audit["s2_fallback"]["checks"])
+        self.assertTrue(audit["s2_fallback"]["checks"]["s2_reflectance_scaling"])
+        self.assertTrue(audit["s2_fallback"]["checks"]["s2_scl_unscaled"])
+        self.assertTrue(audit["s2_fallback"]["checks"]["s2_validity_mask_categorical"])
+        self.assertTrue(audit["s2_fallback"]["checks"]["s2_valid_fraction_apply"])
+        self.assertTrue(audit["s1_stack"]["passed"], audit["s1_stack"]["checks"])
+        self.assertNotEqual(
+            audit["s2_fallback"]["graph_sha256"],
+            "b3d22b2bb832a2765c4d54605bfd28f0f31d6c7283beef6b0af9fbe7744c05c9",
+        )
+        self.assertEqual(
+            audit["s1_stack"]["graph_sha256"],
+            "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+        )
+
+    def test_s2_scaling_formula_matches_product_metadata(self) -> None:
+        """(DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE from MTD_MSIL2A.xml."""
+        self.assertEqual(
+            ow.S2_MTD_SHA256,
+            "c78fdd25860ac2d70becaf0aee3f2c1f7a188ab50f8f136050e8961699a28a1b",
+        )
+        self.assertEqual(ow.S2_BOA_QUANTIFICATION_VALUE, 10000.0)
+        self.assertEqual(ow.S2_BOA_ADD_OFFSET, -1000.0)
+        self.assertEqual(ow.S2_PROPERTIES["processing:version"], "05.00")
+
+        def to_reflectance(dn: float) -> float:
+            return (dn + ow.S2_BOA_ADD_OFFSET) / ow.S2_BOA_QUANTIFICATION_VALUE
+
+        # Representative raw DN values observed in the rejected Task 28 export
+        # (band1 min 247, scene min 87, scene max 10800) and the offset anchor.
+        self.assertAlmostEqual(to_reflectance(87), -0.0913, places=4)
+        self.assertAlmostEqual(to_reflectance(247), -0.0753, places=4)
+        self.assertAlmostEqual(to_reflectance(1000), 0.0, places=9)
+        self.assertAlmostEqual(to_reflectance(10800), 0.98, places=9)
+        # The metadata-derived envelope accepts the correct conversion.
+        self.assertGreaterEqual(-0.0913, ow.S2_REFLECTANCE_MIN)
+        self.assertLessEqual(0.98, ow.S2_REFLECTANCE_MAX)
+        # ... but rejects every plausible wrong conversion for this scene.
+        unscaled_max = 10800.0
+        self.assertGreater(unscaled_max, 2.0)  # Task 28 failure case 2
+        self.assertGreater(10800.0 / 10000.0, ow.S2_REFLECTANCE_MAX)  # divide-by-10000 only
+        self.assertGreater((10800.0 + 1000.0) / 10000.0, ow.S2_REFLECTANCE_MAX)  # flipped offset
+        self.assertGreater((87.0 + 1000.0) / 10000.0, 0.0)  # flipped offset never goes negative
+        self.assertLess(to_reflectance(87.0), 0.0)  # correct conversion does
 
     def test_stac_item_verification(self) -> None:
         for pin in ow.PINNED_PRODUCTS:
@@ -695,6 +865,120 @@ class ExportValidationTests(unittest.TestCase):
                 directory = self._custom_s2(name, mutate)
                 with self.assertRaises(ow.ExportValidationError):
                     ow.validate_s2_export(directory)
+
+    def test_task28_grid_mismatch_failure_case_is_rejected(self) -> None:
+        """Reproduce Task 28 failure case 1: the realigned 438x576 export.
+
+        Exact geometry of both rejected attempt exports: shape 576x438 and
+        transform origin (799345.3857125767, 779994.5040824267), i.e. the
+        snapped grid the backend wrote when the load layout was anchored on
+        the reprojected WGS84 AOI corner instead of the frozen lattice.
+        """
+        directory = self.dir / "task28_grid"
+        bad_shape = (ow.GRID_HEIGHT + 1, ow.GRID_WIDTH + 1)
+        refl = np.full((6, *bad_shape), 0.05, dtype=np.float64)
+        scl = np.full(bad_shape, 4, dtype=np.float64)
+        frac = np.full(bad_shape, 1.0, dtype=np.float32)
+        snapped = Affine(20.0, 0.0, 799345.3857125767, 0.0, -20.0, 779994.5040824267)
+        _write_tif(
+            directory / "openEO_2018-10-27Z.tif",
+            [refl[i] for i in range(6)] + [scl, frac],
+            dtype="float32",
+            transform=snapped,
+        )
+        with self.assertRaises(ow.ExportValidationError) as ctx:
+            ow.validate_s2_export(directory)
+        message = str(ctx.exception)
+        self.assertIn("shape (576, 438) != frozen (575, 437)", message)
+        self.assertIn("799345.3857125767", message)
+        self.assertIn("779994.5040824267", message)
+        self.assertIn("799360.0", message)
+
+    def test_task28_unscaled_dn_failure_case_is_rejected(self) -> None:
+        """Reproduce Task 28 failure case 2: reflectance exported as raw DN."""
+
+        def raw_dn(arrays: list[np.ndarray]) -> None:
+            for index in range(6):
+                finite = np.isfinite(arrays[index])
+                dn = np.clip(np.rint(arrays[index] * 10000.0 + 1000.0), 0, 10800.0)
+                arrays[index] = np.where(finite, dn, np.nan)
+
+        directory = self._custom_s2("task28_unscaled_dn", raw_dn)
+        with self.assertRaises(ow.ExportValidationError) as ctx:
+            ow.validate_s2_export(directory)
+        self.assertIn("scaling not applied", str(ctx.exception))
+
+    def test_offset_corrected_scaling_envelope_rejects_wrong_conversions(self) -> None:
+        # (a) divide-by-10000 without the -1000 offset: the observed scene
+        # peak DN 10800 gives 1.08 > 1.05 and is rejected.
+        def divide_only(arrays: list[np.ndarray]) -> None:
+            for index in range(6):
+                finite = np.isfinite(arrays[index])
+                dn = np.clip(np.rint(arrays[index] * 10000.0 + 1000.0), 0, 10800.0)
+                wrong = dn / 10000.0
+                coords = np.argwhere(finite)
+                wrong[coords[0][0], coords[0][1]] = 10800.0 / 10000.0
+                arrays[index] = np.where(finite, wrong, np.nan)
+
+        directory = self._custom_s2("divide_only", divide_only)
+        with self.assertRaises(ow.ExportValidationError) as ctx:
+            ow.validate_s2_export(directory)
+        self.assertIn("offset-corrected range", str(ctx.exception))
+
+        # (b) sign-flipped offset (DN + 1000)/10000 instead of (DN - 1000):
+        # the observed scene peak DN 10800 gives 1.18 > 1.05 and the water end
+        # never goes negative, unlike the correct conversion.
+        def flipped_offset(arrays: list[np.ndarray]) -> None:
+            for index in range(6):
+                finite = np.isfinite(arrays[index])
+                dn = np.clip(np.rint(arrays[index] * 10000.0 + 1000.0), 0, 10800.0)
+                wrong = (dn + 1000.0) / 10000.0
+                coords = np.argwhere(finite)
+                wrong[coords[0][0], coords[0][1]] = (10800.0 + 1000.0) / 10000.0
+                arrays[index] = np.where(finite, wrong, np.nan)
+
+        directory = self._custom_s2("flipped_offset", flipped_offset)
+        with self.assertRaises(ow.ExportValidationError) as ctx:
+            ow.validate_s2_export(directory)
+        self.assertIn("offset-corrected range", str(ctx.exception))
+
+        # (c) the metadata-derived conversion of the same DN round-trips into
+        # the accepted envelope and passes every other check.
+        def correct_offset(arrays: list[np.ndarray]) -> None:
+            for index in range(6):
+                finite = np.isfinite(arrays[index])
+                dn = np.clip(np.rint(arrays[index] * 10000.0 + 1000.0), 0, 10800.0)
+                converted = (dn + ow.S2_BOA_ADD_OFFSET) / ow.S2_BOA_QUANTIFICATION_VALUE
+                arrays[index] = np.where(finite, converted, np.nan)
+
+        directory = self._custom_s2("correct_offset", correct_offset)
+        report = ow.validate_s2_export(directory)
+        self.assertTrue(report["valid"])
+        scaling = report["stats"]["reflectance_scaling"]
+        self.assertEqual(scaling["boa_add_offset"], ow.S2_BOA_ADD_OFFSET)
+        self.assertEqual(
+            scaling["boa_quantification_value"], ow.S2_BOA_QUANTIFICATION_VALUE
+        )
+
+    @unittest.skipUnless(
+        (REPO_ROOT / "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback").is_dir(),
+        "real Task 28 rejected exports are gitignored data/",
+    )
+    def test_real_task28_rejected_exports_fail_validation(self) -> None:
+        root = REPO_ROOT / "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback"
+        seen = 0
+        for attempt in ("attempt_1_rejected", "attempt_2_rejected"):
+            directory = root / attempt
+            if not directory.is_dir():
+                continue
+            seen += 1
+            with self.subTest(attempt=attempt):
+                with self.assertRaises(ow.ExportValidationError) as ctx:
+                    ow.validate_s2_export(directory)
+                message = str(ctx.exception)
+                self.assertIn("shape (576, 438) != frozen (575, 437)", message)
+                self.assertIn("799345.3857125767", message)
+        self.assertGreaterEqual(seen, 1)
 
     def test_s2_extra_file_and_stac_integrity_checks(self) -> None:
         directory = self.dir / "two_tifs"

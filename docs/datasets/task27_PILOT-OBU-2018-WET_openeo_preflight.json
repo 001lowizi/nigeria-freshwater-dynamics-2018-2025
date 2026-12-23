@@ -80,8 +80,8 @@
         },
         "s2_fallback": {
           "failed_checks": [],
-          "graph_sha256": "b3d22b2bb832a2765c4d54605bfd28f0f31d6c7283beef6b0af9fbe7744c05c9",
-          "node_count": 18,
+          "graph_sha256": "5112f2eb7aa933e7880b9f99ebef6fd147ebfe17ddd1c915dcbf715d1bbf85bd",
+          "node_count": 19,
           "passed": true
         }
       },
@@ -169,7 +169,7 @@
       "category": "offline",
       "detail": {
         "active_job": null,
-        "state_exists": false,
+        "state_exists": true,
         "state_file": "data/openeo/PILOT-OBU-2018-WET/state.json"
       },
       "id": "state_readable",
@@ -194,7 +194,7 @@
         "active_jobs": [],
         "jobs_created_by_preflight": 0,
         "rule": "one active remote job at a time",
-        "total_jobs": 0
+        "total_jobs": 2
       },
       "id": "remote_single_active_job",
       "passed": true
@@ -231,6 +231,8 @@
           "rename_labels",
           "merge_cubes",
           "save_result",
+          "add",
+          "divide",
           "eq",
           "or",
           "not",
@@ -372,14 +374,14 @@
   ],
   "gates_passed": 16,
   "gates_total": 16,
-  "generated_at_utc": "2026-12-22T08:53:13Z",
+  "generated_at_utc": "2026-12-23T09:18:55Z",
   "jobs_created": 0,
   "limitations": [
     "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack; observed water is not a validated ecosystem classification and the six-class legend is unchanged.",
     "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
-    "Sentinel-2 L2A reflectance scaling/offset and PB 05.00 handling are the backend collection's own; the local XML-derived scaling chain is not re-executed.",
+    "Sentinel-2 L2A reflectance scaling is executed explicitly in the graph as (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE with BOA_ADD_OFFSET = -1000 and BOA_QUANTIFICATION_VALUE = 10000 taken from the pinned product's own MTD_MSIL2A.xml (processing baseline 05.00); a plain divide-by-10000 would be wrong for this product and is rejected by export validation.",
     "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
-    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until a job actually runs; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until an approved job actually runs: the graph now requests the frozen extent in EPSG:6933 before any resampling so the backend grid is anchored on the frozen origin by construction, but only a real export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
     "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
     "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
     "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",

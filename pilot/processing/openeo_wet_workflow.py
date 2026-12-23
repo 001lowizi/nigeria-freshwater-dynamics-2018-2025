@@ -166,6 +166,26 @@ S2_REFLECTANCE_COUNT = 6
 S2_TOTAL_BANDS = 8
 S1_TOTAL_BANDS = 2
 
+#: Sentinel-2 L2A reflectance scaling read from the pinned product's own
+#: MTD_MSIL2A.xml (item ``S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459``,
+#: processing baseline 05.00, metadata file sha256 ``S2_MTD_SHA256``):
+#: ``reflectance = (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE`` with
+#: ``BOA_QUANTIFICATION_VALUE = 10000`` and ``BOA_ADD_OFFSET = -1000`` for
+#: every band 0..12.  Dividing by 10000 alone is wrong for this product: it
+#: shifts every reflectance value by +0.1 (a plain DN export is off by ~0.1
+#: plus an order of magnitude).
+S2_MTD_SHA256 = "c78fdd25860ac2d70becaf0aee3f2c1f7a188ab50f8f136050e8961699a28a1b"
+S2_BOA_QUANTIFICATION_VALUE = 10000.0
+S2_BOA_ADD_OFFSET = -1000.0
+#: Offset-corrected physical-reflectance envelope enforced by export
+#: validation.  DN >= 0 maps to >= -0.1, and this pinned scene's raw DN
+#: range 87..10800 maps to [-0.0913, 0.98]; the bounds keep margin around
+#: both while still rejecting the Task 28 failure modes: unscaled DN
+#: (87..10800), a plain divide-by-10000 (max 1.08) and a sign-flipped
+#: offset (min 0.1087, max 1.18).
+S2_REFLECTANCE_MIN = -0.15
+S2_REFLECTANCE_MAX = 1.05
+
 #: SCL codes rejected by the frozen optical chain plus the null code (255).
 #: The valid-fraction graph uses this same set so the exported fraction agrees
 #: with the local ``optical.joint_support`` mask.
@@ -178,6 +198,8 @@ GRAPH_PROCESS_IDS = (
     "rename_labels",
     "merge_cubes",
     "save_result",
+    "add",
+    "divide",
     "eq",
     "or",
     "not",
@@ -288,9 +310,9 @@ PINNED_PRODUCTS: tuple[dict[str, Any], ...] = tuple(_s1_pins()) + (_s2_pin(),)
 LIMITATIONS: tuple[str, ...] = (
     "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack; observed water is not a validated ecosystem classification and the six-class legend is unchanged.",
     "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
-    "Sentinel-2 L2A reflectance scaling/offset and PB 05.00 handling are the backend collection's own; the local XML-derived scaling chain is not re-executed.",
+    "Sentinel-2 L2A reflectance scaling is executed explicitly in the graph as (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE with BOA_ADD_OFFSET = -1000 and BOA_QUANTIFICATION_VALUE = 10000 taken from the pinned product's own MTD_MSIL2A.xml (processing baseline 05.00); a plain divide-by-10000 would be wrong for this product and is rejected by export validation.",
     "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
-    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until a job actually runs; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until an approved job actually runs: the graph now requests the frozen extent in EPSG:6933 before any resampling so the backend grid is anchored on the frozen origin by construction, but only a real export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
     "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
     "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
     "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
@@ -807,10 +829,55 @@ def _valid_fraction_process_graph() -> dict[str, Any]:
     return {"process_graph": inner}
 
 
+def _reflectance_scaling_process_graph() -> dict[str, Any]:
+    """apply() callback: ``(DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE``.
+
+    Constants come from the pinned product's own MTD_MSIL2A.xml (processing
+    baseline 05.00, ``S2_MTD_SHA256``): BOA_ADD_OFFSET = -1000 and
+    BOA_QUANTIFICATION_VALUE = 10000 for every band.  The two nodes are kept
+    as the literal formula (add offset first, then divide) inside an
+    ``apply`` callback because the CDSE graph validator's dry-run rejects
+    top-level ``add``/``divide`` on a data cube ("Datatype unknown"); the
+    per-pixel ``apply`` path is the one the validity mask already uses.
+    """
+    return {
+        "process_graph": {
+            "offset1": {
+                "process_id": "add",
+                "arguments": {"x": {"from_parameter": "x"}, "y": S2_BOA_ADD_OFFSET},
+            },
+            "scale1": {
+                "process_id": "divide",
+                "arguments": {"x": _from("offset1"), "y": S2_BOA_QUANTIFICATION_VALUE},
+                "result": True,
+            },
+        }
+    }
+
+
 def build_s2_graph() -> dict[str, Any]:
-    """Flat process graph for the S2 fallback export (8 bands, 2018-10-27)."""
+    """Flat process graph for the S2 fallback export (8 bands, 2018-10-27).
+
+    Target-grid strategy (Task 29): every ``load_collection`` already
+    requests the frozen 437x575 EPSG:6933 lattice extent, so the backend
+    lays the cube out on the frozen grid *before* any resampling - the
+    requested extent is never reprojected, which is what anchored the
+    Task 28 export on the fractional origin (799345.3857, 779994.5041).
+    ``resample_spatial`` then only pins projection/resolution/alignment and
+    ``filter_bbox`` performs the exact extent crop on an already
+    grid-aligned cube, so the writer never has to realign unaligned bounds.
+
+    Reflectance scaling: raw DN is converted with the pinned product's own
+    metadata formula ``(DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE``
+    inside one ``apply`` callback over the merged six-band reflectance cube;
+    SCL and valid_fraction take no arithmetic path, and the categorical
+    (nearest) / fractional (average) resampling of the Task 27 graph is
+    preserved.  (The callback is required because the CDSE validator's
+    dry-run rejects top-level ``add``/``divide`` on a data cube with
+    "Datatype unknown"; see ``_reflectance_scaling_process_graph``.)
+    """
     graph: dict[str, Any] = {}
-    spatial = _spatial_extent_wgs84()
+    spatial = _grid_extent_6933()
     temporal = list(S2_TEMPORAL_EXTENT)
     properties = _properties_graph(S2_PROPERTIES)
     bbox = _grid_extent_6933()
@@ -878,9 +945,19 @@ def build_s2_graph() -> dict[str, Any]:
         "process_id": "merge_cubes",
         "arguments": {"cube1": _from(clip_10m), "cube2": _from(clip_20m)},
     }
+    # DN -> reflectance from the pinned MTD_MSIL2A.xml: (DN + BOA_ADD_OFFSET)
+    # / BOA_QUANTIFICATION_VALUE.  Applied once, per pixel, to the six merged
+    # reflectance bands only; SCL and valid_fraction bypass this node.
+    graph["s2_reflectance_scaled"] = {
+        "process_id": "apply",
+        "arguments": {
+            "data": _from("merge_reflectance"),
+            "process": _reflectance_scaling_process_graph(),
+        },
+    }
     graph["merge_with_scl"] = {
         "process_id": "merge_cubes",
-        "arguments": {"cube1": _from("merge_reflectance"), "cube2": _from(clip_scl)},
+        "arguments": {"cube1": _from("s2_reflectance_scaled"), "cube2": _from(clip_scl)},
     }
     graph["merge_with_valid_fraction"] = {
         "process_id": "merge_cubes",
@@ -2082,6 +2159,17 @@ def validate_s2_export(
             f"{label}: reflectance values [{finite_values.min():.4f}, {finite_values.max():.4f}] "
             "fall outside the accepted physical range [-0.5, 2.0] (scaling not applied?)."
         )
+    if (
+        float(finite_values.min()) < S2_REFLECTANCE_MIN
+        or float(finite_values.max()) > S2_REFLECTANCE_MAX
+    ):
+        raise ExportValidationError(
+            f"{label}: reflectance values [{finite_values.min():.4f}, {finite_values.max():.4f}] "
+            f"fall outside the metadata-derived offset-corrected range "
+            f"[{S2_REFLECTANCE_MIN}, {S2_REFLECTANCE_MAX}] for "
+            f"(DN + {S2_BOA_ADD_OFFSET:g}) / {S2_BOA_QUANTIFICATION_VALUE:g} "
+            "(wrong DN->reflectance conversion?)."
+        )
     scl_rounded = np.rint(scl_raw)
     if float(np.max(np.abs(scl_raw - scl_rounded))) > 1e-3:
         raise ExportValidationError(f"{label}: SCL band is not integer-valued.")
@@ -2144,6 +2232,15 @@ def validate_s2_export(
             "valid_fraction_min": round(float(np.clip(fraction, 0.0, 1.0).min()), 6),
             "valid_fraction_max": round(float(np.clip(fraction, 0.0, 1.0).max()), 6),
             "reflectance_finite_fraction_of_grid": round(float(finite_reflectance.mean()), 6),
+            "reflectance_min": round(float(finite_values.min()), 6),
+            "reflectance_max": round(float(finite_values.max()), 6),
+            "reflectance_scaling": {
+                "formula": "(DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE",
+                "boa_add_offset": S2_BOA_ADD_OFFSET,
+                "boa_quantification_value": S2_BOA_QUANTIFICATION_VALUE,
+                "processing_baseline": "05.00",
+                "mtd_sha256": S2_MTD_SHA256,
+            },
         },
         "warnings": warnings,
     }
@@ -2395,7 +2492,8 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
             for node in loads
         )
         checks["load_spatial_pinned"] = bool(loads) and all(
-            node["arguments"].get("spatial_extent") == _spatial_extent_wgs84()
+            node["arguments"].get("spatial_extent")
+            == (_grid_extent_6933() if step_id == "s2_fallback" else _spatial_extent_wgs84())
             for node in loads
         )
         checks["load_temporal_pinned"] = bool(loads) and all(
@@ -2430,7 +2528,79 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
                 "arguments"
             ].get("target") == ["valid_fraction"]
             applies = [node for node in graph.values() if node.get("process_id") == "apply"]
-            checks["s2_valid_fraction_apply"] = len(applies) == 1
+            # apply() is used for exactly two per-pixel callbacks: the
+            # accepted-SCL validity mask over the SCL load, and the
+            # reflectance scaling over the merged six-band reflectance cube.
+            validity_applies = [
+                node
+                for node in applies
+                if node["arguments"].get("data") == _from("load_s2_scl_validity")
+            ]
+            scaling_applies = [
+                node
+                for node in applies
+                if node["arguments"].get("data") == _from("merge_reflectance")
+            ]
+            checks["s2_valid_fraction_apply"] = (
+                len(applies) == 2 and len(validity_applies) == 1
+            )
+            valid_inner = (
+                validity_applies[0]["arguments"].get("process", {}).get("process_graph", {})
+                if validity_applies
+                else {}
+            )
+            checks["s2_validity_mask_categorical"] = (
+                {node.get("process_id") for node in valid_inner.values()}
+                <= {"eq", "or", "not", "and", "is_valid", "if"}
+                and sum(1 for node in valid_inner.values() if node.get("process_id") == "eq")
+                == len(VALID_FRACTION_REJECTED_SCL)
+                and valid_inner.get("if1", {}).get("arguments", {}).get("accept") == 1.0
+                and valid_inner.get("if1", {}).get("arguments", {}).get("reject") == 0.0
+            )
+            # Metadata-derived DN -> reflectance scaling: exactly one apply()
+            # over the merged reflectance cube whose callback is the literal
+            # MTD formula add(x, BOA_ADD_OFFSET) -> divide(offset, BOA_QUANTIFICATION_VALUE),
+            # feeding merge_with_scl cube1; no top-level arithmetic node exists
+            # (the CDSE dry-run validator rejects cube-level add/divide with
+            # "Datatype unknown"), so SCL / valid_fraction cannot be scaled.
+            merge_with_scl = graph.get("merge_with_scl", {})
+            scaling_inner = (
+                scaling_applies[0]["arguments"].get("process", {}).get("process_graph", {})
+                if scaling_applies
+                else {}
+            )
+            scaling_adds = [
+                node for node in scaling_inner.values() if node.get("process_id") == "add"
+            ]
+            scaling_divides = [
+                node for node in scaling_inner.values() if node.get("process_id") == "divide"
+            ]
+            top_level_arithmetic = [
+                node
+                for node in graph.values()
+                if node.get("process_id") in ("add", "subtract", "multiply", "divide")
+            ]
+            checks["s2_reflectance_scaling"] = (
+                len(scaling_applies) == 1
+                and len(scaling_inner) == 2
+                and len(scaling_adds) == 1
+                and len(scaling_divides) == 1
+                and scaling_adds[0]["arguments"].get("x") == {"from_parameter": "x"}
+                and scaling_adds[0]["arguments"].get("y") == S2_BOA_ADD_OFFSET
+                and scaling_divides[0]["arguments"].get("x") == _from("offset1")
+                and scaling_divides[0]["arguments"].get("y") == S2_BOA_QUANTIFICATION_VALUE
+                and scaling_divides[0].get("result") is True
+                and not top_level_arithmetic
+                and merge_with_scl.get("arguments", {}).get("cube1")
+                == _from("s2_reflectance_scaled")
+            )
+            # Categorical/fraction contract: SCL keeps its nearest-neighbour
+            # clip and joins the merge unscaled; valid_fraction keeps its
+            # averaged clip and the single apply() callback.
+            checks["s2_scl_unscaled"] = (
+                merge_with_scl.get("arguments", {}).get("cube2")
+                == _from("s2_scl_near_clipped")
+            )
         else:
             methods = {node["arguments"].get("method") for node in resamples}
             checks["s1_resample_bilinear"] = methods == {"bilinear"}
