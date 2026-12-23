@@ -1,8 +1,8 @@
 # Progress report - Nigeria freshwater dynamics 2018-2025
 
-**As of:** 2026-12-22 (Task 27)
+**As of:** 2026-12-23 (Task 28)
 **Repository:** `001lowizi/nigeria-freshwater-dynamics-2018-2025` (branch `main`)
-**Current scope:** first freshwater research maps for `PILOT-OBU-2018-DRY` and prepared wet-season processing workflows (manual local route + direct CDSE openEO route)
+**Current scope:** first freshwater research maps for `PILOT-OBU-2018-DRY` and the executed (stopped) direct CDSE openEO wet-season run
 **Classification state:** **not fitted** - pre-fit refusal stands (Task 24); no classification raster exists.
 
 ## 1. Status at a glance
@@ -17,9 +17,10 @@
 | `PILOT-OBU-2018-WET` preparation and reference workflow (Task 25) | Complete - **stopped after preparation**; 11 products registered for manual download, 0 downloaded | `docs/reports/task25_obu_wet_season_data_preparation.md` |
 | First freshwater research maps and wet-season processing workflow (Task 26) | Complete - **3 map sheets (A, B, C) + GIS companions + statistics; wet workflow prepared, not run** | `docs/reports/task26_freshwater_research_maps.md`, `outputs/maps/PILOT-OBU-2018-DRY/map_products_manifest.json` |
 | Direct CDSE openEO wet-season workflow (Task 27) | Complete - **implemented, 33 offline tests, 16/16 read-only preflight gates; 0 remote jobs submitted, 0 credits** | `docs/reports/task27_openeo_wet_workflow.md`, `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_plan.json`, `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_preflight.json` |
+| Executed direct openEO wet-season run (Task 28) | **STOPPED on export validation** - approved command run verbatim; 2 S2 jobs `finished` at CDSE, both exports rejected (grid mismatch); `s1_stack` never started; **0/38 rasters, no wet stack manifest** | `docs/reports/task28_wet_season_execution_stop.md`, `data/openeo/PILOT-OBU-2018-WET/state.json` (gitignored) |
 | Wet-season download and local ingestion | **Waiting on researcher** (manual download of 11 products) | `docs/datasets/task25_PILOT-OBU-2018-WET_manual_download_register.md`, `docs/datasets/task26_PILOT-OBU-2018-WET_wet_workflow_plan.json` |
 | Independent reference-sample collection | **Not started** - workflow and header-only template ready; 0 samples | `docs/reports/task25_reference_sample_collection_workflow.md` |
-| Wet-season processing | **Prepared, not run** - local manual route (`pilot/processing/wet_workflow.py`, 24 steps, refuses while 0/11 verified) and direct openEO route (`pilot/processing/openeo_wet_workflow.py`, 5 steps, refuses without `--approve-remote`) | `docs/reports/task26_freshwater_research_maps.md`, `docs/reports/task27_openeo_wet_workflow.md` |
+| Wet-season processing | **Run attempted and STOPPED (Task 28)** - local manual route still prepared, not run (0/11 downloaded); direct openEO route executed but S2 export rejected by the frozen grid contract, 0/38 rasters | `docs/reports/task28_wet_season_execution_stop.md`, `docs/reports/task27_openeo_wet_workflow.md` |
 | Wet-season classification fit | **Not authorised / not ready** | `docs/reports/task25_classification_readiness_assessment.md` |
 
 ## 2. Pilot observations
@@ -27,7 +28,7 @@
 | Window | Cell | Products | State |
 |---|---|---|---|
 | Dry 2018-01-01..2018-03-31 | `PILOT-OBU-2018-DRY` | Acquired, RTC'd and stacked (12/12 outputs SHA-256 verified) | Complete; frozen 437x575 grid, EPSG:6933, 20 m, AOI 251,275 px |
-| Wet 2018-07-01..2018-10-31 | `PILOT-OBU-2018-WET` | 11 registered (10 Sentinel-1 core looks ascending R030 + 1 Sentinel-2 fallback), 0 verified locally | Missing - manual download or approved direct openEO run required |
+| Wet 2018-07-01..2018-10-31 | `PILOT-OBU-2018-WET` | 11 registered (10 Sentinel-1 core looks ascending R030 + 1 Sentinel-2 fallback), 0 verified locally; direct openEO run executed 2026-12-23 and **stopped** after 2 rejected S2 exports | **Blocked** - export rejected by frozen grid contract; researcher decision required |
 
 - Wet-season Sentinel-2 availability: 23 candidates, **0 at or below the 40 % cloud planning limit**; lowest 57.97 % (2018-10-27) registered as an evidence-only fallback.
 - Permanence needs at least **2 distinct seasons** (frozen `MIN_DISTINCT_SEASONS = 2`); with the wet window absent it stays `INSUFFICIENT`.
@@ -55,25 +56,35 @@
 - The wet stack manifest `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json` is written only by a real `assemble` after accepted exports; it is intentionally absent.
 - Backend differences (single accepted-SCL fraction replicated across bands, backend S2 scaling, backend `sar_backscatter` with `COPERNICUS_30` not byte-identical to local `sarsen`/GLO-30 RTC, lattice alignment unverified until a real job runs) are recorded as explicit limitations. The S2 usable-observation floor remains unmet (1 acquisition / 1 bin, 57.97 % cloud) and is report-only; no wet classification is included.
 
+## 5a. Executed openEO run - stopped (Task 28, 2026-12-23)
+
+- The researcher-approved command `..\.venv\Scripts\python.exe -m pilot.processing.openeo_wet_workflow --run --approve-remote` was executed **exactly as written**. Preflight passed (9/9 offline gates).
+- Two sequential `s2_fallback` jobs were created and both reached `finished` at CDSE: `j-26122306273047e48d56bcd259ee186e` (attempt 1) and `j-26122306290040b4b1c2bb9a7aefb70f` (attempt 2), same graph SHA-256 `b3d22b2bb832a276`. **No `s1_stack` job was ever created** (backend: total 2, active 0 after the run).
+- Both exports (3,206,963 bytes each, byte-identical SHA-256 `8800b838…`) were **rejected by the frozen grid contract**: `shape (576, 438) != frozen (575, 437); transform [...] != frozen [20, 0, 799360, 0, -20, 779980]` - origin offset 14.61 m east / 14.50 m north (0.73 px), because backend `resample_spatial(..., align="upper-left")` anchors to the reprojected native MGRS extent, which does not contain the frozen lattice origin. Quarantined under `data/openeo/.../exports/s2_fallback/attempt_{1,2}_rejected/`.
+- A second, independent violation would have rejected any grid-aligned export next: reflectance arrives as unscaled L2A DN (87..10800) instead of physical `[-0.5, 2.0]`.
+- Resume verified: re-running the command raises `RemoteJobFailed: ... exhausted 2 attempt(s)` after a read-only `GET /jobs` - **no third job created**.
+- Outcome: **0/38 rasters**, `data/processed/PILOT-OBU-2018-WET/` absent, `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json` absent, `validate_exports`/`assemble` pending. Dry outputs unchanged (143/143 baseline, 12/12 dry stack), ledger unchanged at 480,352,344 bytes, no credentials printed or staged. Full evidence: [Task 28 report](task28_wet_season_execution_stop.md).
+
 ## 6. Resources and controls
 
 | Item | State |
 |---|---|
-| Aggregate storage ledger | 480,352,344 of 260,000,000,000 bytes (0.18 %) - unchanged by Tasks 26-27 |
+| Aggregate storage ledger | 480,352,344 of 260,000,000,000 bytes (0.18 %) - unchanged by Tasks 26-28 (rejected exports sit in gitignored `data/openeo/`, outside the ledger) |
 | Per-cell guard | 20 GB per cell; single-job lock `data/single_job.lock` (absent; no active job) |
-| openEO credits | 0 used of 500; no jobs submitted; Task 27 preflight was read-only (non-submitting `POST /validation` only); no billing investigation or cost estimation |
+| openEO credits | 2 S2 batch jobs submitted and finished on 2026-12-23 (Task 28, researcher-approved); no S1 job; no billing investigation or cost estimation |
 | Credentials | Present only in gitignored `.env`; never printed or committed; openEO auth uses the local OIDC refresh-token cache |
 | Git | Code, tests, docs, Natural Earth extracts and map outputs only; `data/` and `.env` ignored; `outputs/` tracked |
 
 ## 7. Test state
 
-- Full suite: **481 tests OK, 5 matplotlib/render skips** (system Python 3.12) - 448 pre-Task-27 + 33 added in Task 27 (`tests/test_openeo_wet_workflow.py`). The map render/rebuild test skips where matplotlib is absent.
+- Full suite after the Task 28 run: **481 tests OK, 5 matplotlib/render skips** (system Python 3.12) - unchanged from the Task 27 baseline; Task 28 changed no code, only documents.
 - Project venv (Python 3.10): 70 targeted tests OK (`test_openeo_wet_workflow` 33 + `test_wet_workflow` 19 + `test_map_products` 18, including the render/rebuild witness). The pre-existing RTC engine-version pin test fails in the venv only because `sarsen`/`xarray-sentinel` are not installed there (environment, not code).
 
 ## 8. Open items and next actions
 
-1. **Researcher (choice of route):** either (a) manually download the 11 registered wet-season products into `data/downloads/PILOT-OBU-2018-WET/<item_id>/` following the register and run `python -m pilot.processing.wet_workflow --run` (equivalently `python -m pilot.acquisition.manual_ingest --verify` then `--stage`), or (b) explicitly approve the billable direct openEO run `..\.venv\Scripts\python.exe -m pilot.processing.openeo_wet_workflow --run --approve-remote` (`POST /jobs`, `POST /jobs/{job_id}/results`, `GET /jobs/{job_id}/results` for `s2_fallback` and `s1_stack`). Both stop at the verified wet-season observation stack; no full Sentinel scene is downloaded.
-2. **Researcher:** start the independent reference-sample campaign using the workflow document and header-only template; no samples may be model-derived.
-3. **Later authorised task:** after a wet-season stack exists (and, if both routes are run, a separate decision on any route comparison), re-run the readiness assessment and decide separately on any wet-season classification work.
-4. **Before any fit:** wet window verified, >= 2 classes meeting the reference minimums, and remaining structural gaps (origin split, sub-canopy water) addressed or explicitly scoped out.
-5. No national, LOK or NGU acquisition until the pilot gates pass.
+1. **Researcher (blocking decision after Task 28):** the direct openEO run stopped because the backend cannot place pixels on the frozen 437x575 EPSG:6933 lattice with the frozen graph (`align="upper-left"` anchors to the native MGRS reprojection), and reflectance arrives unscaled (DN 87..10800 vs accepted `[-0.5, 2.0]`). Choose an explicitly approved remedy: (a) pin the grid inside the graph (changes graph SHA-256), (b) add a documented local regrid/scaling step (changes the export contract), or (c) fall back to the Task 26 manual-download route (13 GB, `python -m pilot.processing.wet_workflow --run`). Do not re-run the current command - the attempt budget is exhausted and both attempts were byte-identical.
+2. **Researcher:** the manual route remains available independently: download the 11 registered products into `data/downloads/PILOT-OBU-2018-WET/<item_id>/` and run `python -m pilot.processing.wet_workflow --run`.
+3. **Researcher:** start the independent reference-sample campaign using the workflow document and header-only template; no samples may be model-derived.
+4. **Later authorised task:** after a wet-season stack exists (and, if both routes are run, a separate decision on any route comparison), re-run the readiness assessment and decide separately on any wet-season classification work.
+5. **Before any fit:** wet window verified, >= 2 classes meeting the reference minimums, and remaining structural gaps (origin split, sub-canopy water) addressed or explicitly scoped out.
+6. No national, LOK or NGU acquisition until the pilot gates pass.
