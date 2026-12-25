@@ -107,7 +107,7 @@
         "sat:orbit_state": "ascending",
         "sat:relative_orbit": 30
       },
-      "graph_sha256": "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+      "graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
       "grid": {
         "crs": "EPSG:6933",
         "extent": [
@@ -268,14 +268,14 @@
     ],
     "width": 437
   },
-  "generated_at_utc": "2026-12-23T09:18:34Z",
+  "generated_at_utc": "2026-12-25T02:22:21Z",
   "legend_unchanged": true,
   "limitations": [
     "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack; observed water is not a validated ecosystem classification and the six-class legend is unchanged.",
     "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
     "Sentinel-2 L2A reflectance scaling is executed explicitly in the graph as (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE with BOA_ADD_OFFSET = -1000 and BOA_QUANTIFICATION_VALUE = 10000 taken from the pinned product's own MTD_MSIL2A.xml (processing baseline 05.00); a plain divide-by-10000 would be wrong for this product and is rejected by export validation.",
     "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
-    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until an approved job actually runs: the graph now requests the frozen extent in EPSG:6933 before any resampling so the backend grid is anchored on the frozen origin by construction, but only a real export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is verified empirically for Sentinel-2 only (Task 30 accepted export: EPSG:6933, 437x575, transform (20, 0, 799360, 0, -20, 779980)); the Sentinel-1 graph has requested the frozen extent in EPSG:6933 since Task 31 so the backend grid is anchored on the frozen origin by construction, but only an approved Sentinel-1 export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
     "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
     "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
     "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
@@ -1541,7 +1541,7 @@
         "save_result_s2"
       ],
       "stage": "remote_batch_job",
-      "status": "failed",
+      "status": "complete",
       "title": "Remote batch job: S2 fallback 2018-10-27 export (8 AOI-clipped bands)"
     },
     {
@@ -1589,7 +1589,7 @@
           "sat:orbit_state": "ascending",
           "sat:relative_orbit": 30
         },
-        "graph_sha256": "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+        "graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
         "grid": {
           "crs": "EPSG:6933",
           "extent": [
@@ -1724,11 +1724,11 @@
               }
             },
             "spatial_extent": {
-              "crs": 4326,
-              "east": 8.375235,
-              "north": 6.125283,
-              "south": 6.034714,
-              "west": 8.284757
+              "crs": 6933,
+              "east": 808100.0,
+              "north": 779980.0,
+              "south": 768480.0,
+              "west": 799360.0
             },
             "temporal_extent": [
               "2018-07-01",
@@ -1786,7 +1786,7 @@
           "result": true
         }
       },
-      "graph_sha256": "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+      "graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
       "id": "s1_stack",
       "kind": "remote_job",
       "one_active_job": true,
@@ -1807,7 +1807,7 @@
         "save_result_s1"
       ],
       "stage": "remote_batch_job",
-      "status": "pending",
+      "status": "failed",
       "title": "Remote batch job: S1 ascending R030 stack export (10 dates, VV/VH)"
     },
     {

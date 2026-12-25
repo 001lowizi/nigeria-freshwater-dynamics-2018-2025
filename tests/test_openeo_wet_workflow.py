@@ -624,12 +624,16 @@ class PinAndGraphTests(unittest.TestCase):
         self.assertEqual(ow.GRID_WIDTH * ow.RESOLUTION_M, ow.GRID_EXTENT[2] - ow.GRID_EXTENT[0])
         self.assertEqual(ow.GRID_HEIGHT * ow.RESOLUTION_M, ow.GRID_EXTENT[3] - ow.GRID_EXTENT[1])
         self.assertEqual(ow.TARGET_CRS, "EPSG:6933")
-        # The S1 graph keeps its Task 27 WGS84 load extent (unchanged scope).
+        # The S1 graph was repaired in Task 31 (covered by
+        # test_s1_graph_loads_frozen_epsg6933_extent): it requests the same
+        # frozen extent, so no WGS84 load anchor remains in either graph.
         s1 = ow.build_s1_graph()
         self.assertEqual(
+            s1["load_s1_grd"]["arguments"]["spatial_extent"], ow._grid_extent_6933()
+        )
+        self.assertNotEqual(
             s1["load_s1_grd"]["arguments"]["spatial_extent"], ow._spatial_extent_wgs84()
         )
-        self.assertEqual(s1["load_s1_grd"]["arguments"]["spatial_extent"]["crs"], 4326)
 
     def test_s2_graph_metadata_scaling_chain_and_categorical_paths(self) -> None:
         """Task 29 scaling fix: (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE.
@@ -719,7 +723,123 @@ class PinAndGraphTests(unittest.TestCase):
         )
         self.assertEqual(
             audit["s1_stack"]["graph_sha256"],
+            "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
+        )
+
+    def test_s1_graph_loads_frozen_epsg6933_extent(self) -> None:
+        """Task 31 S1 grid fix: load_s1_grd requests the frozen EPSG:6933 extent.
+
+        The Task 30 run showed the S1 export is 437x575 in EPSG:6933 but at the
+        reprojected WGS84 AOI origin (799365.3857125767, 779974.5040824267),
+        +5.3857 m east / -5.4959 m south of the frozen lattice, because the
+        load anchored on the WGS84 AOI extent.  The frozen extent in the target
+        CRS reprojects to itself, so requesting it makes the layout anchor
+        exactly the frozen origin (799360.0, 779980.0) - as proved for S2 in
+        Task 30.  All pinned S1 processing is preserved (5-node chain).
+        """
+        s1 = ow.build_s1_graph()
+        load = s1["load_s1_grd"]
+        self.assertEqual(load["process_id"], "load_collection")
+        extent = load["arguments"]["spatial_extent"]
+        self.assertEqual(
+            extent,
+            {
+                "west": 799360.0,
+                "south": 768480.0,
+                "east": 808100.0,
+                "north": 779980.0,
+                "crs": 6933,
+            },
+        )
+        self.assertEqual(extent, ow._grid_extent_6933())
+        self.assertEqual(extent["crs"], ow.TARGET_EPSG)
+        self.assertNotEqual(extent, ow._spatial_extent_wgs84())
+        self.assertEqual(
+            (extent["west"], extent["south"], extent["east"], extent["north"]),
+            ow.GRID_EXTENT,
+        )
+        # No WGS84 extent remains as an anchor anywhere in the S1 graph.
+        shown = json.dumps(s1)
+        self.assertNotIn('"crs": 4326', shown)
+        self.assertNotIn("8.284757", shown)
+        self.assertNotIn("6.034714", shown)
+        # Exact grid arithmetic: 437 x 575 at 20 m from the frozen origin.
+        west, south, east, north = ow.GRID_EXTENT
+        self.assertEqual((east - west) / ow.RESOLUTION_M, ow.GRID_WIDTH)
+        self.assertEqual((north - south) / ow.RESOLUTION_M, ow.GRID_HEIGHT)
+        self.assertEqual((ow.GRID_WIDTH, ow.GRID_HEIGHT), (437, 575))
+        self.assertEqual(west % ow.RESOLUTION_M, 0.0)
+        self.assertEqual(north % ow.RESOLUTION_M, 0.0)
+        self.assertEqual(
+            ow.GRID_TRANSFORM, (20.0, 0.0, 799360.0, 0.0, -20.0, 779980.0)
+        )
+        self.assertEqual(ow.TARGET_CRS, "EPSG:6933")
+        # Pinned S1 chain, resample, clip and save are preserved (5 nodes).
+        self.assertEqual(
+            sorted(s1),
+            [
+                "load_s1_grd",
+                "s1_clipped",
+                "s1_resampled",
+                "s1_sar_backscatter",
+                "save_result_s1",
+            ],
+        )
+        self.assertEqual(
+            s1["s1_sar_backscatter"]["arguments"],
+            {
+                "data": {"from_node": "load_s1_grd"},
+                "coefficient": "gamma0-terrain",
+                "elevation_model": "COPERNICUS_30",
+                "noise_removal": True,
+            },
+        )
+        resample = s1["s1_resampled"]["arguments"]
+        self.assertEqual(resample["projection"], 6933)
+        self.assertEqual(resample["resolution"], 20)
+        self.assertEqual(resample["method"], "bilinear")
+        self.assertEqual(resample["align"], "upper-left")
+        self.assertEqual(s1["s1_clipped"]["arguments"]["extent"], ow._grid_extent_6933())
+        self.assertEqual(s1["save_result_s1"]["arguments"]["format"], "GTiff")
+        self.assertTrue(s1["save_result_s1"].get("result"))
+        # Pinned ten ascending R030 acquisitions, dates, constraints and bands.
+        args = load["arguments"]
+        self.assertEqual(args["id"], "SENTINEL1_GRD")
+        self.assertEqual(args["temporal_extent"], ["2018-07-01", "2018-11-01"])
+        self.assertEqual(args["bands"], ["VV", "VH"])
+        self.assertEqual(args["properties"], ow._properties_graph(ow.S1_PROPERTIES))
+        self.assertEqual(ow.S1_PROPERTIES["sat:orbit_state"], "ascending")
+        self.assertEqual(ow.S1_PROPERTIES["sat:relative_orbit"], 30)
+        s1_pins = [p for p in ow.PINNED_PRODUCTS if p["sensor"] == "S1"]
+        self.assertEqual(len(s1_pins), 10)
+        self.assertEqual(
+            [p["acquisition_date"] for p in s1_pins],
+            list(ow.S1_EXPECTED_DATES),
+        )
+        self.assertTrue(all(p["orbit_state"] == "ascending" for p in s1_pins))
+        self.assertTrue(all(p["relative_orbit"] == 30 for p in s1_pins))
+        # Structural audit: the frozen extent check passes and the hash is
+        # the recalculated Task 31 hash (was da527911...b8cc).
+        audit = ow.graph_audit(ow.build_graphs())
+        self.assertTrue(audit["s1_stack"]["passed"], audit["s1_stack"]["checks"])
+        self.assertTrue(audit["s1_stack"]["passed"])
+        self.assertTrue(audit["s1_stack"]["checks"]["load_spatial_pinned"])
+        self.assertTrue(audit["s1_stack"]["checks"]["s1_load_frozen_extent_6933"])
+        self.assertTrue(audit["s1_stack"]["checks"]["s1_resample_bilinear"])
+        self.assertTrue(audit["s1_stack"]["checks"]["s1_sar_backscatter_pinned"])
+        self.assertTrue(audit["s1_stack"]["checks"]["clip_frozen_extent"])
+        self.assertEqual(
+            audit["s1_stack"]["graph_sha256"],
+            "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
+        )
+        self.assertNotEqual(
+            audit["s1_stack"]["graph_sha256"],
             "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
+        )
+        # The Sentinel-2 graph is untouched by Task 31.
+        self.assertEqual(
+            ow.canonical_graph_sha256(ow.build_s2_graph()),
+            "5112f2eb7aa933e7880b9f99ebef6fd147ebfe17ddd1c915dcbf715d1bbf85bd",
         )
 
     def test_s2_scaling_formula_matches_product_metadata(self) -> None:

@@ -312,7 +312,7 @@ LIMITATIONS: tuple[str, ...] = (
     "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
     "Sentinel-2 L2A reflectance scaling is executed explicitly in the graph as (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE with BOA_ADD_OFFSET = -1000 and BOA_QUANTIFICATION_VALUE = 10000 taken from the pinned product's own MTD_MSIL2A.xml (processing baseline 05.00); a plain divide-by-10000 would be wrong for this product and is rejected by export validation.",
     "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
-    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is unverified until an approved job actually runs: the graph now requests the frozen extent in EPSG:6933 before any resampling so the backend grid is anchored on the frozen origin by construction, but only a real export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is verified empirically for Sentinel-2 only (Task 30 accepted export: EPSG:6933, 437x575, transform (20, 0, 799360, 0, -20, 779980)); the Sentinel-1 graph has requested the frozen extent in EPSG:6933 since Task 31 so the backend grid is anchored on the frozen origin by construction, but only an approved Sentinel-1 export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
     "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
     "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
     "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
@@ -536,6 +536,13 @@ def frozen_geometry() -> tuple[Any, Any]:
 
 
 def _spatial_extent_wgs84() -> dict[str, Any]:
+    """Approved AOI extent in WGS84 (pin/bbox coverage checks only).
+
+    Both openEO graphs request the frozen target extent via
+    ``_grid_extent_6933()`` at ``load_collection`` time since Task 31 so the
+    backend anchors its layout on the frozen 20 m lattice; this WGS84 extent
+    is no longer used as a load anchor.
+    """
     west, south, east, north = AOI_WGS84
     return {"west": west, "south": south, "east": east, "north": north, "crs": 4326}
 
@@ -975,13 +982,29 @@ def build_s2_graph() -> dict[str, Any]:
 
 
 def build_s1_graph() -> dict[str, Any]:
-    """Flat process graph for the S1 ascending R030 stack (VV/VH, 10 dates)."""
+    """Flat process graph for the S1 ascending R030 stack (VV/VH, 10 dates).
+
+    Target-grid strategy (Task 31): ``load_s1_grd`` requests the frozen
+    437x575 EPSG:6933 extent (same extent as the Sentinel-2 loads), so the
+    backend anchors the layout exactly on the frozen north-west corner
+    ``(799360.0, 779980.0)`` by identity reprojection.  The Task 30 run
+    showed that requesting the WGS84 AOI extent instead anchors the layout
+    on its reprojected corner ``(799365.3857125767, 779974.5040824267)`` and
+    the written export is shifted +5.3857 m east / -5.4959 m south of the
+    frozen lattice.  ``sar_backscatter``, ``resample_spatial`` (bilinear,
+    EPSG:6933, 20 m, upper-left) and the exact ``filter_bbox`` are unchanged;
+    the ten pinned ascending R030 looks, dates, VV/VH bands and RTC
+    parameters are untouched.
+    """
     graph: dict[str, Any] = {
         "load_s1_grd": {
             "process_id": "load_collection",
             "arguments": {
                 "id": OPENEO_S1_COLLECTION,
-                "spatial_extent": _spatial_extent_wgs84(),
+                # Frozen target extent in EPSG:6933 (never the WGS84 AOI):
+                # the requested corner is the layout anchor, so it must be
+                # the frozen origin (Task 31, after the Task 30 rejection).
+                "spatial_extent": _grid_extent_6933(),
                 "temporal_extent": list(S1_TEMPORAL_EXTENT),
                 "bands": list(S1_EXPORT_BANDS),
                 "properties": _properties_graph(S1_PROPERTIES),
@@ -2491,9 +2514,13 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
             node["arguments"].get("properties") == _properties_graph(expected_props)
             for node in loads
         )
+        # Both remote graphs request the frozen EPSG:6933 target extent at
+        # load time (S2 since Task 29, S1 since Task 31).  The frozen extent in
+        # the target CRS reprojects to itself, so the backend layout anchor is
+        # exactly the frozen north-west corner (799360, 779980); the WGS84 AOI
+        # extent must never be used as a load anchor (Task 28/30 failures).
         checks["load_spatial_pinned"] = bool(loads) and all(
-            node["arguments"].get("spatial_extent")
-            == (_grid_extent_6933() if step_id == "s2_fallback" else _spatial_extent_wgs84())
+            node["arguments"].get("spatial_extent") == _grid_extent_6933()
             for node in loads
         )
         checks["load_temporal_pinned"] = bool(loads) and all(
@@ -2612,6 +2639,18 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
                 and sar[0]["arguments"].get("elevation_model") == "COPERNICUS_30"
                 and sar[0]["arguments"].get("noise_removal") is True
                 for _ in (0,)
+            )
+            # Task 31: the single S1 load requests the frozen EPSG:6933
+            # extent - never the WGS84 AOI extent - so the backend layout
+            # anchor is exactly the frozen origin and the Task 30 shifted
+            # transform (799365.3857125767, 779974.5040824267) cannot recur.
+            s1_load = graph.get("load_s1_grd", {})
+            checks["s1_load_frozen_extent_6933"] = (
+                s1_load.get("process_id") == "load_collection"
+                and s1_load.get("arguments", {}).get("spatial_extent")
+                == _grid_extent_6933()
+                and s1_load.get("arguments", {}).get("spatial_extent")
+                != _spatial_extent_wgs84()
             )
         clips = [node for node in graph.values() if node.get("process_id") == "filter_bbox"]
         checks["clip_frozen_extent"] = bool(clips) and all(
