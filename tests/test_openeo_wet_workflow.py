@@ -250,6 +250,7 @@ class StubAdapter(ow.RemoteAdapter):
         self.root = root
         self.variants = dict(variants)
         self.calls: list[str] = []
+        self.validated_steps: list[str] = []
         self.jobs: dict[str, dict] = {}
         self.existing_jobs: list[dict] = []
         self._next_id = 1
@@ -257,14 +258,30 @@ class StubAdapter(ow.RemoteAdapter):
         self.fail_next_create = int(variants.get("fail_next_create", 0))
         self.fail_next_start = int(variants.get("fail_next_start", 0))
         self.pending_forever = bool(variants.get("pending_forever", False))
+        self.pending_on_step = variants.get("pending_on_step")
         self.finish_on_resume = False
         self.max_active_jobs_seen = 0
         self.download_count = 0
         self.s2_variants: list[dict] = list(variants.get("s2_variants", []))
         self.s1_variants: list[dict] = list(variants.get("s1_variants", []))
+        self.s1_variants_by_step: dict[str, list[dict]] = {
+            key: list(value)
+            for key, value in (variants.get("s1_variants_by_step") or {}).items()
+        }
         self.remote_validate_errors: list[dict] = []
         self.account_ok = True
         self.stac_mutator = None
+
+    @staticmethod
+    def _step_for_graph(graph: dict) -> str:
+        sha = ow.canonical_graph_sha256(graph)
+        if sha == ow.canonical_graph_sha256(ow.build_s2_graph()):
+            return "s2_fallback"
+        for day in ow.S1_EXPECTED_DATES:
+            step_id = ow.s1_step_id(day)
+            if sha == ow.canonical_graph_sha256(ow.build_s1_date_graph(day)):
+                return step_id
+        return "s1_stack"
 
     # -- read-only ---------------------------------------------------------
     def preflight_account(self) -> dict:
@@ -308,7 +325,8 @@ class StubAdapter(ow.RemoteAdapter):
 
     def validate_graph(self, graph: dict) -> list[dict]:
         self.calls.append("validate_graph")
-        step = "s2_fallback" if ow.canonical_graph_sha256(graph) == ow.canonical_graph_sha256(ow.build_s2_graph()) else "s1_stack"
+        step = self._step_for_graph(graph)
+        self.validated_steps.append(step)
         if step in self.validation_errors:
             return list(self.validation_errors[step])
         return list(self.remote_validate_errors)
@@ -330,9 +348,10 @@ class StubAdapter(ow.RemoteAdapter):
         if self.fail_next_create > 0:
             self.fail_next_create -= 1
             raise ow.RemoteBackendError("POST /jobs failed: simulated backend error")
-        step = "s2_fallback" if ow.canonical_graph_sha256(graph) == ow.canonical_graph_sha256(ow.build_s2_graph()) else "s1_stack"
+        step = self._step_for_graph(graph)
         job_id = f"stub-job-{self._next_id}"
         self._next_id += 1
+        sticky = self.pending_forever or step == self.pending_on_step
         self.jobs[job_id] = {
             "id": job_id,
             "step": step,
@@ -340,7 +359,7 @@ class StubAdapter(ow.RemoteAdapter):
             "title": title,
             "description": description,
             "graph": graph,
-            "queue": ["running"] if self.pending_forever else ["running", "finished"],
+            "queue": ["running"] if sticky else ["running", "finished"],
             "attempt": len([j for j in self.jobs.values() if j["step"] == step]) + 1,
         }
         self.max_active_jobs_seen = max(self.max_active_jobs_seen, self._active_count())
@@ -360,7 +379,8 @@ class StubAdapter(ow.RemoteAdapter):
         job = self.jobs[job_id]
         if job["status"] == "created":
             return {"id": job_id, "status": "created"}
-        if self.pending_forever and not self.finish_on_resume:
+        sticky = self.pending_forever or job["step"] == self.pending_on_step
+        if sticky and not self.finish_on_resume:
             job["status"] = "running"
             self.max_active_jobs_seen = max(self.max_active_jobs_seen, self._active_count())
             return {"id": job_id, "status": "running"}
@@ -378,6 +398,7 @@ class StubAdapter(ow.RemoteAdapter):
         if (
             not job["queue"]
             and not self.pending_forever
+            and job["step"] != self.pending_on_step
             and job["status"] in ("queued", "running")
         ):
             job["status"] = "finished"
@@ -397,6 +418,18 @@ class StubAdapter(ow.RemoteAdapter):
         if job["step"] == "s2_fallback":
             variant = self.s2_variants.pop(0) if len(self.s2_variants) > 1 else (self.s2_variants[0] if self.s2_variants else {})
             write_s2_export(target, **variant)
+        elif job["step"] in ow.S1_DAY_BY_STEP_ID:
+            day = ow.S1_DAY_BY_STEP_ID[job["step"]]
+            by_step = self.s1_variants_by_step.get(job["step"])
+            if by_step:
+                variant = by_step.pop(0) if len(by_step) > 1 else dict(by_step[0])
+            elif self.s1_variants:
+                variant = self.s1_variants.pop(0) if len(self.s1_variants) > 1 else dict(self.s1_variants[0])
+            else:
+                variant = {}
+            variant = dict(variant)
+            variant["dates"] = [day]
+            write_s1_export(target, **variant)
         else:
             variant = self.s1_variants.pop(0) if len(self.s1_variants) > 1 else (self.s1_variants[0] if self.s1_variants else {})
             write_s1_export(target, **variant)
@@ -502,23 +535,59 @@ class PinAndGraphTests(unittest.TestCase):
         self.assertEqual(len(ow.verify_register_products([dict(s) for s in self.specs])), 11)
 
     def test_plan_shape_and_expected_contracts(self) -> None:
-        self.assertEqual(
-            [s["id"] for s in self.plan["steps"]],
-            ["preflight", "s2_fallback", "s1_stack", "validate_exports", "assemble"],
-        )
-        self.assertEqual(self.plan["remote_step_ids"], ["s2_fallback", "s1_stack"])
+        expected_steps = ["preflight", "s2_fallback"] + [
+            ow.s1_step_id(day) for day in ow.S1_EXPECTED_DATES
+        ] + ["validate_exports", "assemble"]
+        self.assertEqual([s["id"] for s in self.plan["steps"]], expected_steps)
+        self.assertEqual(len(self.plan["steps"]), 14)
+        self.assertEqual(self.plan["step_count"], 14)
+        self.assertEqual(self.plan["remote_step_ids"], list(ow.REMOTE_STEP_IDS))
+        self.assertEqual(len(self.plan["remote_step_ids"]), 11)
+        self.assertEqual(self.plan["remote_step_ids"][0], "s2_fallback")
+        self.assertNotIn("s1_stack", self.plan["remote_step_ids"])
         self.assertEqual(self.plan["frozen_grid"]["extent"], list(ow.GRID_EXTENT))
         self.assertEqual(self.plan["frozen_grid"]["aoi_pixels"], 251275)
         self.assertEqual(self.plan["expected_stack_outputs"]["raster_count"], 38)
         self.assertEqual(len(set(self.plan["expected_stack_outputs"]["files"])), 38)
-        for step_id in ("s2_fallback", "s1_stack"):
+        self.assertEqual(
+            sorted(self.plan["expected_exports"]),
+            sorted(["s2_fallback"] + list(ow.S1_DATE_STEP_IDS)),
+        )
+        for step_id in ow.REMOTE_STEP_IDS:
             step = self.steps[step_id]
             self.assertTrue(step["requires_remote_execution"])
             self.assertTrue(step["approval_required"])
             self.assertTrue(step["one_active_job"])
             self.assertEqual(step["outputs"], [f"{ow.EXPORTS_REL}/{step_id}"])
-        self.assertEqual(self.steps["s1_stack"]["depends_on"], ["s2_fallback"])
+            self.assertEqual(step["expected_exports"]["graph_sha256"], step["graph_sha256"])
+        previous = "s2_fallback"
+        for day in ow.S1_EXPECTED_DATES:
+            step_id = ow.s1_step_id(day)
+            step = self.steps[step_id]
+            self.assertEqual(step["depends_on"], [previous])
+            self.assertEqual(step["expected_exports"]["acquisition_dates"], [day])
+            self.assertEqual(
+                step["expected_exports"]["temporal_extent"], ow.s1_date_temporal_extent(day)
+            )
+            self.assertEqual(step["expected_exports"]["item_ids"], [step["expected_exports"]["item_id"]])
+            previous = step_id
+        self.assertEqual(
+            self.steps["validate_exports"]["depends_on"],
+            ["s2_fallback"] + list(ow.S1_DATE_STEP_IDS),
+        )
         self.assertEqual(self.steps["assemble"]["depends_on"], ["validate_exports"])
+        # Legacy 10-date graph is recorded as an audit reference only.
+        self.assertEqual(
+            self.plan["graph_register"]["s1_stack"]["role"],
+            "legacy_10_date_reference_not_submitted",
+        )
+        self.assertEqual(
+            self.plan["graph_register"]["s1_stack"]["graph_sha256"],
+            ow.LEGACY_S1_GRAPH_SHA256,
+        )
+        self.assertEqual(
+            self.plan["legacy_s1_reference"]["graph_sha256"], ow.LEGACY_S1_GRAPH_SHA256
+        )
         self.assertEqual(self.plan["approval"]["flag"], "--approve-remote")
         self.assertEqual(len(self.plan["approval"]["billable_operations"]), 3)
         self.assertFalse(self.plan["legend_unchanged"] is False)
@@ -529,10 +598,23 @@ class PinAndGraphTests(unittest.TestCase):
         self.assertEqual(g1, g2)
         self.assertEqual(ow.canonical_graph_sha256(g1["s2_fallback"]), ow.canonical_graph_sha256(g2["s2_fallback"]))
         audit = ow.graph_audit(g1)
+        self.assertEqual(sorted(audit), sorted(ow.REMOTE_STEP_IDS))
         for step_id, entry in audit.items():
             self.assertTrue(entry["passed"], entry["checks"])
             self.assertEqual(entry["graph_sha256"], self.steps[step_id]["graph_sha256"])
             self.assertEqual(entry["result_nodes"], ["save_result_" + ("s2" if step_id == "s2_fallback" else "s1")])
+            self.assertTrue(entry["checks"]["load_temporal_pinned"])
+        for day in ow.S1_EXPECTED_DATES:
+            step_id = ow.s1_step_id(day)
+            self.assertTrue(audit[step_id]["checks"]["s1_single_date_window"])
+            self.assertEqual(audit[step_id]["acquisition_date"], day)
+            self.assertEqual(audit[step_id]["temporal_extent"], [day, ow.s1_date_temporal_extent(day)[1]])
+        # The legacy 10-date graph is audited separately and never submitted.
+        legacy = ow.graph_audit({"s1_stack": ow.build_s1_graph()})["s1_stack"]
+        self.assertTrue(legacy["passed"], legacy["checks"])
+        self.assertTrue(legacy["checks"]["s1_legacy_full_window"])
+        self.assertEqual(legacy["graph_sha256"], ow.LEGACY_S1_GRAPH_SHA256)
+        self.assertNotIn("s1_stack", g1)
         s2 = g1["s2_fallback"]
         # Every load is pinned to the S2 collection, the frozen EPSG:6933
         # lattice extent (Task 29 target grid) and 2018-10-27 left-closed day.
@@ -563,7 +645,7 @@ class PinAndGraphTests(unittest.TestCase):
             self.assertIn(f'"y": {code}', inner)
         self.assertIn('"y": 255', inner)
         self.assertEqual(set(ow.VALID_FRACTION_REJECTED_SCL), set(optical.REJECT_SCL) | {optical.SCL_NULL})
-        s1 = g1["s1_stack"]
+        s1 = g1[ow.s1_step_id(ow.S1_EXPECTED_DATES[0])]
         sar = [n for n in s1.values() if n["process_id"] == "sar_backscatter"]
         self.assertEqual(len(sar), 1)
         self.assertEqual(
@@ -577,11 +659,18 @@ class PinAndGraphTests(unittest.TestCase):
         )
         s1_load = s1["load_s1_grd"]["arguments"]
         self.assertEqual(s1_load["id"], "SENTINEL1_GRD")
-        self.assertEqual(s1_load["temporal_extent"], ["2018-07-01", "2018-11-01"])
+        self.assertEqual(s1_load["temporal_extent"], [ow.S1_EXPECTED_DATES[0], "2018-07-07"])
         self.assertEqual(s1_load["bands"], ["VV", "VH"])
         self.assertEqual(set(s1_load["properties"]), set(ow.S1_PROPERTIES))
         self.assertEqual(s1_load["properties"]["processing:version"]["process_graph"]["eq1"]["arguments"]["y"], "01.00")
         self.assertEqual(s1_load["properties"]["sat:relative_orbit"]["process_graph"]["eq1"]["arguments"]["y"], 30)
+        # Legacy graph keeps the full-season window and the frozen hash.
+        legacy_s1 = ow.build_s1_graph()
+        self.assertEqual(
+            legacy_s1["load_s1_grd"]["arguments"]["temporal_extent"],
+            list(ow.S1_TEMPORAL_EXTENT),
+        )
+        self.assertEqual(ow.canonical_graph_sha256(legacy_s1), ow.LEGACY_S1_GRAPH_SHA256)
 
     def test_s2_graph_explicit_target_grid_before_resampling(self) -> None:
         """Task 29 grid fix: the frozen extent+CRS is requested at load time.
@@ -716,13 +805,16 @@ class PinAndGraphTests(unittest.TestCase):
         self.assertTrue(audit["s2_fallback"]["checks"]["s2_scl_unscaled"])
         self.assertTrue(audit["s2_fallback"]["checks"]["s2_validity_mask_categorical"])
         self.assertTrue(audit["s2_fallback"]["checks"]["s2_valid_fraction_apply"])
-        self.assertTrue(audit["s1_stack"]["passed"], audit["s1_stack"]["checks"])
+        for step_id in ow.S1_DATE_STEP_IDS:
+            self.assertTrue(audit[step_id]["passed"], audit[step_id]["checks"])
         self.assertNotEqual(
             audit["s2_fallback"]["graph_sha256"],
             "b3d22b2bb832a2765c4d54605bfd28f0f31d6c7283beef6b0af9fbe7744c05c9",
         )
+        legacy_audit = ow.graph_audit({"s1_stack": ow.build_s1_graph()})["s1_stack"]
+        self.assertTrue(legacy_audit["passed"], legacy_audit["checks"])
         self.assertEqual(
-            audit["s1_stack"]["graph_sha256"],
+            legacy_audit["graph_sha256"],
             "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
         )
 
@@ -818,25 +910,37 @@ class PinAndGraphTests(unittest.TestCase):
         )
         self.assertTrue(all(p["orbit_state"] == "ascending" for p in s1_pins))
         self.assertTrue(all(p["relative_orbit"] == 30 for p in s1_pins))
-        # Structural audit: the frozen extent check passes and the hash is
-        # the recalculated Task 31 hash (was da527911...b8cc).
+        # Structural audit: every per-date graph passes the frozen checks with
+        # its own single-day window; the legacy graph keeps its frozen hash.
         audit = ow.graph_audit(ow.build_graphs())
-        self.assertTrue(audit["s1_stack"]["passed"], audit["s1_stack"]["checks"])
-        self.assertTrue(audit["s1_stack"]["passed"])
-        self.assertTrue(audit["s1_stack"]["checks"]["load_spatial_pinned"])
-        self.assertTrue(audit["s1_stack"]["checks"]["s1_load_frozen_extent_6933"])
-        self.assertTrue(audit["s1_stack"]["checks"]["s1_resample_bilinear"])
-        self.assertTrue(audit["s1_stack"]["checks"]["s1_sar_backscatter_pinned"])
-        self.assertTrue(audit["s1_stack"]["checks"]["clip_frozen_extent"])
+        self.assertEqual(sorted(audit), sorted(ow.REMOTE_STEP_IDS))
+        for day in ow.S1_EXPECTED_DATES:
+            step_id = ow.s1_step_id(day)
+            entry = audit[step_id]
+            self.assertTrue(entry["passed"], entry["checks"])
+            self.assertTrue(entry["checks"]["load_spatial_pinned"])
+            self.assertTrue(entry["checks"]["s1_load_frozen_extent_6933"])
+            self.assertTrue(entry["checks"]["s1_resample_bilinear"])
+            self.assertTrue(entry["checks"]["s1_sar_backscatter_pinned"])
+            self.assertTrue(entry["checks"]["clip_frozen_extent"])
+            self.assertTrue(entry["checks"]["s1_single_date_window"])
+            self.assertEqual(entry["temporal_extent"], [day, ow.s1_date_temporal_extent(day)[1]])
+            self.assertEqual(entry["graph_sha256"], self.steps[step_id]["graph_sha256"])
+        self.assertNotEqual(
+            audit[ow.s1_step_id(ow.S1_EXPECTED_DATES[0])]["graph_sha256"],
+            ow.LEGACY_S1_GRAPH_SHA256,
+        )
+        legacy_audit = ow.graph_audit({"s1_stack": ow.build_s1_graph()})["s1_stack"]
+        self.assertTrue(legacy_audit["passed"], legacy_audit["checks"])
         self.assertEqual(
-            audit["s1_stack"]["graph_sha256"],
+            legacy_audit["graph_sha256"],
             "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
         )
         self.assertNotEqual(
-            audit["s1_stack"]["graph_sha256"],
+            legacy_audit["graph_sha256"],
             "da5279110b5fc460650d3a8f70a901d3c9d5c2b98bc8347b25f3ede7c55ab8cc",
         )
-        # The Sentinel-2 graph is untouched by Task 31.
+        # The Sentinel-2 graph is untouched by Task 31/34.
         self.assertEqual(
             ow.canonical_graph_sha256(ow.build_s2_graph()),
             "5112f2eb7aa933e7880b9f99ebef6fd147ebfe17ddd1c915dcbf715d1bbf85bd",
@@ -871,6 +975,99 @@ class PinAndGraphTests(unittest.TestCase):
         self.assertGreater((10800.0 + 1000.0) / 10000.0, ow.S2_REFLECTANCE_MAX)  # flipped offset
         self.assertGreater((87.0 + 1000.0) / 10000.0, 0.0)  # flipped offset never goes negative
         self.assertLess(to_reflectance(87.0), 0.0)  # correct conversion does
+
+    def test_task34_per_date_graphs_keep_frozen_s1_contract(self) -> None:
+        """Each of the ten per-date graphs is the frozen S1 chain for one date only."""
+        self.assertEqual(
+            list(ow.S1_EXPECTED_DATES),
+            [
+                "2018-07-06", "2018-07-18", "2018-07-30", "2018-08-11", "2018-08-23",
+                "2018-09-04", "2018-09-16", "2018-09-28", "2018-10-10", "2018-10-22",
+            ],
+        )
+        self.assertEqual(len(ow.S1_DATE_STEP_IDS), 10)
+        self.assertEqual(len(set(ow.S1_DATE_STEP_IDS)), 10)
+        legacy = ow.build_s1_graph()
+        graphs = ow.build_graphs()
+        hashes: set[str] = set()
+        for day in ow.S1_EXPECTED_DATES:
+            step_id = ow.s1_step_id(day)
+            self.assertEqual(step_id, "s1_" + day.replace("-", ""))
+            self.assertEqual(ow.S1_DAY_BY_STEP_ID[step_id], day)
+            self.assertEqual(ow.s1_date_step_map()[day], step_id)
+            graph = graphs[step_id]
+            self.assertEqual(graph, ow.build_s1_date_graph(day))
+            self.assertEqual(len(graph), 5)
+            self.assertEqual(
+                sorted(graph),
+                ["load_s1_grd", "s1_clipped", "s1_resampled", "s1_sar_backscatter", "save_result_s1"],
+            )
+            self.assertEqual(ow._graph_result_nodes(graph), ["save_result_s1"])
+            load = graph["load_s1_grd"]["arguments"]
+            self.assertEqual(load["id"], "SENTINEL1_GRD")
+            # Left-closed single-day window [day, day+1).
+            self.assertEqual(load["temporal_extent"], [day, ow.s1_date_temporal_extent(day)[1]])
+            start, end = load["temporal_extent"]
+            from datetime import date as _date, timedelta as _timedelta
+            self.assertEqual(_date.fromisoformat(start), _date.fromisoformat(day))
+            self.assertEqual(_date.fromisoformat(end) - _date.fromisoformat(start), _timedelta(days=1))
+            # Exact ascending R030 Sentinel-1A property filters, identical to legacy.
+            self.assertEqual(load["properties"], legacy["load_s1_grd"]["arguments"]["properties"])
+            self.assertEqual(load["properties"], ow._properties_graph(ow.S1_PROPERTIES))
+            self.assertEqual(
+                ow.S1_PROPERTIES,
+                {
+                    "platform": "sentinel-1a",
+                    "sat:orbit_state": "ascending",
+                    "sat:relative_orbit": 30,
+                    "sar:instrument_mode": "IW",
+                    "product:type": "IW_GRDH_1S",
+                    "processing:version": "01.00",
+                },
+            )
+            self.assertEqual(load["bands"], ["VV", "VH"])
+            # Exact frozen EPSG:6933 extent before RTC and resampling.
+            self.assertEqual(
+                load["spatial_extent"],
+                {"west": 799360.0, "south": 768480.0, "east": 808100.0, "north": 779980.0, "crs": 6933},
+            )
+            self.assertEqual(load["spatial_extent"], ow._grid_extent_6933())
+            self.assertEqual(load["spatial_extent"], legacy["load_s1_grd"]["arguments"]["spatial_extent"])
+            # Identical RTC, resampling and clip nodes.
+            for node_id in ("s1_sar_backscatter", "s1_resampled", "s1_clipped", "save_result_s1"):
+                self.assertEqual(graph[node_id], legacy[node_id], (day, node_id))
+            self.assertEqual(
+                graph["s1_sar_backscatter"]["arguments"],
+                {
+                    "data": {"from_node": "load_s1_grd"},
+                    "coefficient": "gamma0-terrain",
+                    "elevation_model": "COPERNICUS_30",
+                    "noise_removal": True,
+                },
+            )
+            self.assertEqual(graph["s1_resampled"]["arguments"]["projection"], 6933)
+            self.assertEqual(graph["s1_resampled"]["arguments"]["resolution"], 20)
+            self.assertEqual(graph["s1_resampled"]["arguments"]["method"], "bilinear")
+            self.assertEqual(graph["s1_clipped"]["arguments"]["extent"], ow._grid_extent_6933())
+            self.assertEqual(graph["save_result_s1"]["arguments"]["format"], "GTiff")
+            sha = ow.canonical_graph_sha256(graph)
+            self.assertEqual(sha, self.steps[step_id]["graph_sha256"])
+            self.assertEqual(sha, self.plan["graph_register"][step_id]["graph_sha256"])
+            hashes.add(sha)
+            # Graphs differ from each other and from the legacy graph only by temporal extent.
+            for node_id in graph:
+                if node_id == "load_s1_grd":
+                    self.assertEqual(graph[node_id]["arguments"]["properties"], legacy[node_id]["arguments"]["properties"])
+                else:
+                    self.assertEqual(graph[node_id], legacy[node_id])
+        self.assertEqual(len(hashes), 10)
+        self.assertNotIn(ow.LEGACY_S1_GRAPH_SHA256, hashes)
+        self.assertEqual(ow.canonical_graph_sha256(legacy), ow.LEGACY_S1_GRAPH_SHA256)
+        self.assertEqual(ow.canonical_graph_sha256(graphs["s2_fallback"]), ow.S2_GRAPH_SHA256)
+        # Unpinned or malformed dates are refused.
+        for bad in ("2018-07-07", "2018-11-03", "2018-7-6", "", None):
+            with self.assertRaises((ValueError, KeyError, TypeError)):
+                ow.build_s1_date_graph(bad)  # type: ignore[arg-type]
 
     def test_stac_item_verification(self) -> None:
         for pin in ow.PINNED_PRODUCTS:
@@ -1196,6 +1393,136 @@ class ExportValidationTests(unittest.TestCase):
             ow.validate_s1_export(directory)
 
 
+    def test_s1_single_date_export_valid_and_date_sources(self) -> None:
+        day = ow.S1_EXPECTED_DATES[0]
+        directory = self.dir / "s1_single_ok"
+        write_s1_export(directory, dates=[day], descriptors=["VV", "VH"])
+        report = ow.validate_s1_single_export(directory, day)
+        self.assertTrue(report["valid"])
+        self.assertEqual(report["step"], "s1_20180706")
+        self.assertEqual(report["kind"], "s1_single_date_export")
+        self.assertEqual(report["acquisition_date"], day)
+        self.assertEqual(report["dates"], [day])
+        self.assertEqual(len(report["files"]), 1)
+        self.assertEqual(report["files"][0]["acquisition_date"], day)
+        self.assertEqual(report["files"][0]["date_source"], "stac_asset_metadata")
+        self.assertEqual(report["band_names_source"], "geotiff_band_descriptions")
+        self.assertEqual(report["stats"], {"looks": 1, "dates": [day], "distinct_half_month_bins": 1})
+        self.assertEqual(
+            ow.validate_export_dir("s1_20180706", directory)["acquisition_date"], day
+        )
+        # Without STAC metadata the date resolves from the file name.
+        directory2 = self.dir / "s1_single_filename"
+        write_s1_export(directory2, dates=[day], write_stac=False)
+        report2 = ow.validate_s1_single_export(directory2, day)
+        self.assertTrue(report2["valid"])
+        self.assertEqual(report2["files"][0]["date_source"], "filename")
+        self.assertEqual(report2["band_names_source"], "band_order_assumption")
+        self.assertIsNone(report2["stac_metadata_file"])
+        self.assertTrue(any("STAC job result metadata absent" in w for w in report2["warnings"]))
+        # A single-file STAC item whose top-level properties carry the date.
+        directory3 = self.dir / "s1_single_top_props"
+        paths = write_s1_export(directory3, dates=[day], write_stac=False)
+        meta = {
+            "type": "Feature",
+            "id": "stub-s1-single",
+            "properties": {"datetime": f"{day}T17:45:13Z"},
+            "assets": {paths[0].name: {"href": paths[0].name}},
+        }
+        (directory3 / "job-results.json").write_text(json.dumps(meta), encoding="utf-8")
+        report3 = ow.validate_s1_single_export(directory3, day)
+        self.assertTrue(report3["valid"])
+        self.assertEqual(report3["files"][0]["date_source"], "stac_item_properties")
+
+    def test_s1_single_date_export_rejections(self) -> None:
+        day = ow.S1_EXPECTED_DATES[0]
+        # Unpinned expected date.
+        directory = self.dir / "s1_single_ok_ref"
+        write_s1_export(directory, dates=[day])
+        with self.assertRaisesRegex(ow.ExportValidationError, "not one of the ten pinned"):
+            ow.validate_s1_single_export(directory, "2018-07-07")
+        # Missing file.
+        empty = self.dir / "s1_single_empty"
+        empty.mkdir()
+        with self.assertRaisesRegex(ow.ExportValidationError, "expected exactly 1 GeoTIFF"):
+            ow.validate_s1_single_export(empty, day)
+        # Two files (e.g. an accidental second look) are rejected.
+        two = self.dir / "s1_single_two"
+        write_s1_export(two, dates=[day])
+        shutil.copy2(
+            two / S1_FILENAME_TEMPLATE.format(date=day),
+            two / S1_FILENAME_TEMPLATE.format(date=ow.S1_EXPECTED_DATES[1]),
+        )
+        with self.assertRaisesRegex(ow.ExportValidationError, "expected exactly 1 GeoTIFF"):
+            ow.validate_s1_single_export(two, day)
+        # Substituted date: the export belongs to another pinned day.
+        wrong_day = self.dir / "s1_single_wrong_day"
+        write_s1_export(wrong_day, dates=[ow.S1_EXPECTED_DATES[1]])
+        with self.assertRaisesRegex(ow.ExportValidationError, "!= pinned"):
+            ow.validate_s1_single_export(wrong_day, day)
+        # STAC date disagrees with the requested pinned date.
+        stac_wrong = self.dir / "s1_single_stac_wrong"
+        write_s1_export(stac_wrong, dates=[day], stac_dates={day: "2018-07-07T17:45:13Z"})
+        with self.assertRaisesRegex(ow.ExportValidationError, "!= pinned"):
+            ow.validate_s1_single_export(stac_wrong, day)
+        # Grid / CRS / descriptors / dtype / values / STAC integrity.
+        for name, kwargs in (
+            ("wrong_crs", {"crs": "EPSG:4326"}),
+            ("wrong_transform", {"transform": Affine(20.0, 0.0, 799370.0, 0.0, -20.0, 779980.0)}),
+            ("wrong_descriptions", {"descriptors": ["VH", "VV"]}),
+        ):
+            directory = self.dir / f"s1_single_{name}"
+            write_s1_export(directory, dates=[day], **kwargs)
+            with self.assertRaises(ow.ExportValidationError):
+                ow.validate_s1_single_export(directory, day)
+        # Non-positive / non-finite gamma nought.
+        directory = self.dir / "s1_single_zero"
+        paths = write_s1_export(directory, dates=[day])
+        vv, vh = _synthetic_s1_arrays(0)
+        _write_tif(paths[0], [np.zeros(SHAPE, dtype=np.float32), vh], dtype="float32", nodata=float("nan"))
+        with self.assertRaisesRegex(ow.ExportValidationError, "no finite positive"):
+            ow.validate_s1_single_export(directory, day)
+        directory = self.dir / "s1_single_inf"
+        paths = write_s1_export(directory, dates=[day])
+        vv, vh = _synthetic_s1_arrays(0)
+        vv[5, 5] = np.inf
+        _write_tif(paths[0], [vv, vh], dtype="float32", nodata=float("nan"))
+        with self.assertRaisesRegex(ow.ExportValidationError, "inf"):
+            ow.validate_s1_single_export(directory, day)
+        # Integer dtype is not linear gamma nought float.
+        directory = self.dir / "s1_single_int"
+        write_s1_export(directory, dates=[day])
+        paths = sorted(directory.glob("*.tif"))
+        vv, vh = _synthetic_s1_arrays(0)
+        _write_tif(
+            paths[0],
+            [
+                (np.nan_to_num(np.clip(vv, 0, 1), nan=0.0) * 1000).astype(np.int16),
+                (np.nan_to_num(np.clip(vh, 0, 1), nan=0.0) * 1000).astype(np.int16),
+            ],
+            dtype="int16",
+        )
+        with self.assertRaisesRegex(ow.ExportValidationError, "floating-point"):
+            ow.validate_s1_single_export(directory, day)
+        # STAC size and checksum mismatches are rejected.
+        for field, value in (("file:size", 1), ("file:checksum", "sha256:" + "0" * 64)):
+            directory = self.dir / f"s1_single_stac_{field.replace(':', '_')}"
+            write_s1_export(directory, dates=[day])
+            meta_path = directory / "job-results.json"
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            name = next(iter(meta["assets"]))
+            meta["assets"][name][field] = value
+            meta_path.write_text(json.dumps(meta), encoding="utf-8")
+            with self.assertRaises(ow.ExportValidationError):
+                ow.validate_s1_single_export(directory, day)
+        # Unknown step ids are refused.
+        with self.assertRaisesRegex(ow.ExportValidationError, "Unknown remote step id"):
+            ow.validate_export_dir("s1_20180707", directory)
+        # The legacy validator still requires the full ten-file set.
+        with self.assertRaisesRegex(ow.ExportValidationError, "expected 10 GeoTIFFs"):
+            ow.validate_s1_export(directory)
+
+
 class PreflightAndApprovalTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = tempfile.TemporaryDirectory()
@@ -1210,7 +1537,7 @@ class PreflightAndApprovalTests(unittest.TestCase):
         self.assertTrue(report["all_passed"], report["failed_gates"])
         self.assertTrue(report["all_offline_gates_passed"])
         self.assertIsNone(report["all_remote_gates_passed"])
-        self.assertEqual(report["gates_total"], 9)
+        self.assertEqual(report["gates_total"], 10)
         self.assertEqual(report["jobs_created"], 0)
         self.assertFalse(report["submission_performed"])
         self.assertEqual(
@@ -1219,6 +1546,7 @@ class PreflightAndApprovalTests(unittest.TestCase):
                 "register_pins",
                 "frozen_grid_and_window",
                 "process_graphs",
+                "legacy_s1_reference",
                 "dry_outputs_unchanged",
                 "credentials_configured_names_only",
                 "gitignore_rules",
@@ -1227,6 +1555,13 @@ class PreflightAndApprovalTests(unittest.TestCase):
                 "state_readable",
             ],
         )
+        legacy_gate = next(g for g in report["gates"] if g["id"] == "legacy_s1_reference")
+        self.assertTrue(legacy_gate["passed"])
+        self.assertEqual(legacy_gate["detail"]["graph_sha256"], ow.LEGACY_S1_GRAPH_SHA256)
+        self.assertFalse(legacy_gate["detail"]["submitted"])
+        self.assertEqual(legacy_gate["detail"]["role"], "legacy_10_date_reference_not_submitted")
+        graphs_gate = next(g for g in report["gates"] if g["id"] == "process_graphs")
+        self.assertEqual(sorted(graphs_gate["detail"]), sorted(ow.REMOTE_STEP_IDS))
         self.assertTrue(out.is_file())
         self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["all_passed"], True)
         self.assertFalse((self.root / ow.OPENEO_DIR_REL).exists())
@@ -1257,19 +1592,24 @@ class PreflightAndApprovalTests(unittest.TestCase):
         report_real = ow.run_preflight(self.root, remote=False, specs=_real_specs())
         self.assertTrue(report_real["all_passed"], report_real["failed_gates"])
 
-    def test_remote_preflight_is_read_only_and_validates_both_graphs(self) -> None:
+    def test_remote_preflight_is_read_only_and_validates_active_graphs(self) -> None:
         stub = StubAdapter(self.root)
         out = self.root / ow.PREFLIGHT_REL
         report = ow.run_preflight(self.root, remote=True, adapter=stub, write_path=out)
         self.assertTrue(report["all_passed"], report["failed_gates"])
         self.assertEqual(report["mode"], "offline+remote_readonly")
-        self.assertEqual(report["gates_total"], 16)
-        self.assertEqual(report["remote_readonly"]["post_validation_calls"], 2)
+        self.assertEqual(report["gates_total"], 17)
+        self.assertEqual(report["remote_readonly"]["post_validation_calls"], 11)
+        self.assertEqual(report["remote_readonly"]["active_graphs_validated"], list(ow.REMOTE_STEP_IDS))
+        self.assertFalse(report["remote_readonly"]["legacy_s1_graph_submitted"])
         self.assertEqual(report["jobs_created"], 0)
         self.assertFalse(report["submission_performed"])
         for forbidden in ("create_job", "start_job", "download_results"):
             self.assertNotIn(forbidden, stub.calls)
-        self.assertEqual(stub.calls.count("validate_graph"), 2)
+        self.assertEqual(stub.calls.count("validate_graph"), 11)
+        graph_gate = next(g for g in report["gates"] if g["id"] == "remote_graph_validation")
+        self.assertEqual(sorted(graph_gate["detail"]["graphs"]), sorted(ow.REMOTE_STEP_IDS))
+        self.assertNotIn("s1_stack", graph_gate["detail"]["graphs"])
         self.assertEqual(sum(1 for c in stub.calls if c.startswith("stac:")), 11)
         self.assertEqual(sum(1 for c in stub.calls if c.startswith("describe_collection:")), 2)
         stac_gate = next(g for g in report["gates"] if g["id"] == "remote_stac_items")
@@ -1374,45 +1714,74 @@ class EndToEndStubTests(unittest.TestCase):
     def test_run_completes_sequential_single_active_jobs(self) -> None:
         self.assertTrue(self.result["ok"])
         self.assertEqual(self.stub.max_active_jobs_seen, 1)
-        self.assertEqual(self.stub.calls.count("create_job"), 2)
-        self.assertEqual(self.stub.calls.count("start_job:stub-job-1"), 1)
-        self.assertEqual(self.stub.calls.count("start_job:stub-job-2"), 1)
-        self.assertEqual(self.stub.calls.count("download_results:stub-job-1"), 1)
-        self.assertEqual(self.stub.calls.count("download_results:stub-job-2"), 1)
+        # One S2 job + ten sequential single-date S1 jobs.
+        self.assertEqual(self.stub.calls.count("create_job"), 11)
+        self.assertEqual(len(self.stub.jobs), 11)
+        expected_job_ids = ["stub-job-1"] + [f"stub-job-{i}" for i in range(2, 12)]
+        for job_id in expected_job_ids:
+            self.assertEqual(self.stub.calls.count(f"start_job:{job_id}"), 1)
+            self.assertEqual(self.stub.calls.count(f"download_results:{job_id}"), 1)
         idx = lambda c: self.stub.calls.index(c)
         self.assertLess(idx("create_job"), idx("start_job:stub-job-1"))
         self.assertLess(idx("start_job:stub-job-1"), idx("download_results:stub-job-1"))
-        self.assertLess(idx("download_results:stub-job-1"), self.stub.calls.index("create_job", idx("create_job") + 1))
+        # Each job is created, started, downloaded and validated before the next job.
+        previous_download = idx("download_results:stub-job-1")
+        for i, job_id in enumerate(expected_job_ids[1:], start=1):
+            created = self.stub.calls.index("create_job", previous_download + 1)
+            started = idx(f"start_job:{job_id}")
+            downloaded = idx(f"download_results:{job_id}")
+            self.assertLess(previous_download, created)
+            self.assertLess(created, started)
+            self.assertLess(started, downloaded)
+            previous_download = downloaded
+        # Job -> step mapping: S2 first, then the ten pinned dates in order.
+        jobs_by_step = {job["step"]: job_id for job_id, job in self.stub.jobs.items()}
+        self.assertEqual(jobs_by_step["s2_fallback"], "stub-job-1")
+        for index, day in enumerate(ow.S1_EXPECTED_DATES):
+            step_id = ow.s1_step_id(day)
+            self.assertEqual(jobs_by_step[step_id], f"stub-job-{index + 2}")
+            self.assertEqual(self.result["steps"][step_id]["job_id"], f"stub-job-{index + 2}")
+            self.assertEqual(self.stub.jobs[f"stub-job-{index + 2}"]["attempt"], 1)
+            # Every per-date job carries only that date's graph and its own marker.
+            job = self.stub.jobs[f"stub-job-{index + 2}"]
+            self.assertEqual(job["graph"], ow.build_s1_date_graph(day))
+            self.assertIn(f"task27:{ow.CELL_ID}:{step_id}:", job["description"])
+            self.assertIn(ow.canonical_graph_sha256(ow.build_s1_date_graph(day))[:16], job["description"])
         self.assertEqual(self.result["steps"]["s2_fallback"]["job_id"], "stub-job-1")
-        self.assertEqual(self.result["steps"]["s1_stack"]["job_id"], "stub-job-2")
+        self.assertNotIn("s1_stack", self.result["steps"])
+        self.assertNotIn("s1_stack", self.stub.jobs.values())
         self.assertFalse((self.root / ow.LOCK_REL).exists())
         self.assertIsNone(self.state["active_job"])
         self.assertTrue(self.state["remote_execution_approved"])
-        for step_id in ("preflight", "s2_fallback", "s1_stack", "validate_exports", "assemble"):
+        for step_id in (
+            ["preflight", "s2_fallback"]
+            + [ow.s1_step_id(day) for day in ow.S1_EXPECTED_DATES]
+            + ["validate_exports", "assemble"]
+        ):
             self.assertEqual(self.state["steps"][step_id]["status"], "complete", step_id)
+        self.assertNotIn("s1_stack", self.state["steps"])
+        self.assertEqual(self.state["schema_version"], ow.STATE_SCHEMA_VERSION)
         ops = [(op["method"], op["path"]) for op in self.state["remote_operations"]]
-        self.assertEqual(
-            ops,
-            [
-                ("POST", "/jobs"),
-                ("POST", "/jobs/stub-job-1/results"),
-                ("GET", "/jobs/stub-job-1/results"),
-                ("POST", "/jobs"),
-                ("POST", "/jobs/stub-job-2/results"),
-                ("GET", "/jobs/stub-job-2/results"),
-            ],
-        )
+        expected_ops: list[tuple[str, str]] = []
+        for job_id in expected_job_ids:
+            expected_ops.extend(
+                [
+                    ("POST", "/jobs"),
+                    ("POST", f"/jobs/{job_id}/results"),
+                    ("GET", f"/jobs/{job_id}/results"),
+                ]
+            )
+        self.assertEqual(ops, expected_ops)
         events = [entry["event"] for entry in self.state["history"] if entry["step"] == "s2_fallback"]
         for event in ("job_created", "job_started", "export_accepted"):
             self.assertIn(event, events)
         # Per-step logs exist for every attempt and carry no credentials.
-        for step_id, attempt in (
-            ("preflight", 1),
-            ("s2_fallback", 1),
-            ("s1_stack", 1),
-            ("validate_exports", 1),
-            ("assemble", 1),
-        ):
+        log_steps = (
+            [("preflight", 1), ("s2_fallback", 1)]
+            + [(ow.s1_step_id(day), 1) for day in ow.S1_EXPECTED_DATES]
+            + [("validate_exports", 1), ("assemble", 1)]
+        )
+        for step_id, attempt in log_steps:
             log = self.root / ow.LOGS_REL / f"{step_id}_attempt_{attempt}.log"
             self.assertTrue(log.is_file(), log)
             text = log.read_text(encoding="ascii")
@@ -1421,6 +1790,23 @@ class EndToEndStubTests(unittest.TestCase):
             self.assertNotIn("stub-refresh-token-value", (self.root / ow.STATE_REL).read_text(encoding="utf-8"))
         self.assertIn("backend-log [info] stub backend log for stub-job-1",
                       (self.root / ow.LOGS_REL / "s2_fallback_attempt_1.log").read_text(encoding="ascii"))
+        # Each date's accepted export was validated immediately and has its own validation.json.
+        for day in ow.S1_EXPECTED_DATES:
+            step_id = ow.s1_step_id(day)
+            st = self.state["steps"][step_id]
+            self.assertEqual(st["attempts"], 1)
+            self.assertEqual(st["accepted_dir"], f"{ow.EXPORTS_REL}/{step_id}/attempt_1")
+            accepted = self.root / st["accepted_dir"]
+            self.assertTrue((accepted / "validation.json").is_file())
+            self.assertEqual(st["validation"]["dates"], [day])
+            self.assertEqual(len(st["validation"]["files"]), 1)
+            self.assertEqual(st["job_history"][-1]["status"], "finished")
+            self.assertEqual(
+                st["job_history"][-1]["files"], [st["validation"]["files"][0]["name"]]
+            )
+            self.assertEqual(
+                [h["status"] for h in st["job_history"]], ["finished"]
+            )
 
     def test_manifest_schema_and_outputs(self) -> None:
         m = self.manifest
@@ -1548,7 +1934,11 @@ class EndToEndStubTests(unittest.TestCase):
         s1 = m["per_date"]["S1"]
         self.assertEqual(len(s1), 10)
         self.assertEqual([e["acquisition_date"] for e in s1], list(ow.S1_EXPECTED_DATES))
-        for entry in s1:
+        per_date_graph_shas = {
+            day: ow.canonical_graph_sha256(ow.build_s1_date_graph(day))
+            for day in ow.S1_EXPECTED_DATES
+        }
+        for index, entry in enumerate(s1):
             self.assertEqual(
                 sorted(entry.keys()),
                 sorted([
@@ -1557,8 +1947,10 @@ class EndToEndStubTests(unittest.TestCase):
                     "acquisition_sha256", "openeo_job_id", "graph_sha256",
                 ]),
             )
-            self.assertEqual(entry["openeo_job_id"], "stub-job-2")
-            self.assertEqual(entry["graph_sha256"], ow.canonical_graph_sha256(ow.build_s1_graph()))
+            # Every look carries its own single-date job and per-date graph hash.
+            self.assertEqual(entry["openeo_job_id"], f"stub-job-{index + 2}")
+            self.assertEqual(entry["graph_sha256"], per_date_graph_shas[entry["acquisition_date"]])
+            self.assertNotEqual(entry["graph_sha256"], ow.LEGACY_S1_GRAPH_SHA256)
             self.assertEqual(len(entry["outputs_used"]), 2)
             self.assertEqual(
                 [rec["name"].split("/")[-1] for rec in entry["outputs_used"]],
@@ -1566,6 +1958,15 @@ class EndToEndStubTests(unittest.TestCase):
             )
             gamma = self.root / entry["gamma_nought_manifest"]["path"]
             self.assertEqual(_sha256(gamma), entry["gamma_nought_manifest"]["sha256"])
+            self.assertEqual(
+                entry["acquisition_manifest"],
+                f"{ow.EXPORTS_REL}/{ow.s1_step_id(entry['acquisition_date'])}/attempt_1/validation.json",
+            )
+            self.assertEqual(entry["gamma_nought_manifest"]["path"], entry["acquisition_manifest"])
+        self.assertEqual(len({e["openeo_job_id"] for e in s1}), 10)
+        self.assertEqual(len({e["graph_sha256"] for e in s1}), 10)
+        # Per-date validation.json files are distinct and hash-consistent.
+        self.assertEqual(len({e["acquisition_sha256"] for e in s1}), 10)
 
         qc = m["qc"]
         for key in (
@@ -1581,13 +1982,86 @@ class EndToEndStubTests(unittest.TestCase):
         self.assertTrue(qc["report_only_flags"]["usable_observations"]["flagged"])
         self.assertFalse(qc["scientific_validation"]["performed"])
         self.assertEqual(qc["openeo_exports"]["s2_job_id"], "stub-job-1")
-        self.assertEqual(qc["openeo_exports"]["s1_job_id"], "stub-job-2")
+        self.assertEqual(
+            qc["openeo_exports"]["s1_job_ids"],
+            {ow.s1_step_id(day): f"stub-job-{index + 2}" for index, day in enumerate(ow.S1_EXPECTED_DATES)},
+        )
+        self.assertEqual(
+            qc["openeo_exports"]["s1_graph_sha256s"],
+            {ow.s1_step_id(day): per_date_graph_shas[day] for day in ow.S1_EXPECTED_DATES},
+        )
+        self.assertEqual(
+            qc["openeo_exports"]["s1_legacy_reference_graph_sha256"], ow.LEGACY_S1_GRAPH_SHA256
+        )
+        self.assertTrue(qc["openeo_exports"]["s1_jobs_sequential_single_active"])
+        self.assertNotIn("s1_job_id", qc["openeo_exports"])
+        self.assertEqual(
+            sorted(qc["input_integrity"]["stac_metadata_files"]),
+            sorted(["s2_fallback"] + list(ow.S1_DATE_STEP_IDS)),
+        )
+        self.assertEqual(
+            sorted(qc["input_integrity"]["band_names_source"]),
+            sorted(["s2_fallback"] + list(ow.S1_DATE_STEP_IDS)),
+        )
         self.assertEqual(qc["valid_masks"]["pixels_in_aoi"], 251275)
 
         sources = m["sources"]
         self.assertEqual(sources["route"], "direct_cdse_openeo")
         self.assertEqual(sources["exports"]["s2_fallback"]["job_id"], "stub-job-1")
         self.assertEqual(len(sources["exports"]["s1_stack"]["files"]), 10)
+        self.assertEqual(sources["exports"]["s1_stack"]["kind"], "aggregate_of_ten_per_date_exports")
+        self.assertEqual(
+            sources["exports"]["s1_stack"]["combined_view"], ow.S1_ACCEPTED_VIEW_REL
+        )
+        self.assertEqual(
+            sources["exports"]["s1_stack"]["per_date_steps"], list(ow.S1_DATE_STEP_IDS)
+        )
+        self.assertEqual(
+            sources["exports"]["s1_stack"]["legacy_reference_graph_sha256"],
+            ow.LEGACY_S1_GRAPH_SHA256,
+        )
+        self.assertEqual(
+            sorted(sources["exports"]["s1_per_date"]), sorted(ow.S1_DATE_STEP_IDS)
+        )
+        for index, day in enumerate(ow.S1_EXPECTED_DATES):
+            step_id = ow.s1_step_id(day)
+            entry = sources["exports"]["s1_per_date"][step_id]
+            self.assertEqual(entry["job_id"], f"stub-job-{index + 2}")
+            self.assertEqual(entry["attempt"], 1)
+            self.assertEqual(entry["graph_sha256"], per_date_graph_shas[day])
+            self.assertEqual(entry["accepted_dir"], f"{ow.EXPORTS_REL}/{step_id}/attempt_1")
+            self.assertEqual(entry["files"][0]["acquisition_date"], day)
+            self.assertEqual(entry["validation"]["path"], f"{ow.EXPORTS_REL}/{step_id}/attempt_1/validation.json")
+            self.assertTrue((self.root / entry["validation"]["path"]).is_file())
+        # Combined accepted view: ten byte-identical copies matching per-date digests.
+        view = self.root / ow.S1_ACCEPTED_VIEW_REL
+        view_files = sorted(view.glob("*.tif"))
+        self.assertEqual(len(view_files), 10)
+        validation_report = json.loads((self.root / ow.VALIDATION_REL).read_text(encoding="utf-8"))
+        self.assertTrue(validation_report["all_valid"])
+        self.assertTrue(validation_report["s1_aggregate"]["valid"])
+        self.assertEqual(validation_report["s1_aggregate"]["looks"], 10)
+        self.assertEqual(
+            sorted(validation_report["s1_aggregate"]["dates"]), sorted(ow.S1_EXPECTED_DATES)
+        )
+        self.assertEqual(len(validation_report["s1_aggregate"]["per_date"]), 10)
+        self.assertEqual(
+            sorted(validation_report["steps"]),
+            sorted(["s2_fallback"] + list(ow.S1_DATE_STEP_IDS)),
+        )
+        for item in validation_report["s1_aggregate"]["per_date"]:
+            day = item["acquisition_date"]
+            step_id = ow.s1_step_id(day)
+            accepted_file = self.root / f"{ow.EXPORTS_REL}/{step_id}/attempt_1" / item["source_file"]
+            view_file = view / item["view_file"]
+            self.assertTrue(view_file.is_file())
+            self.assertEqual(_sha256(view_file), item["sha256"])
+            self.assertEqual(_sha256(view_file), _sha256(accepted_file))
+            self.assertEqual(item["step_id"], step_id)
+            self.assertEqual(item["graph_sha256"], per_date_graph_shas[day])
+            self.assertEqual(
+                item["job_id"], sources["exports"]["s1_per_date"][step_id]["job_id"]
+            )
         storage = m["storage"]
         self.assertEqual(
             sorted(storage.keys()),
@@ -1738,14 +2212,15 @@ class EndToEndStubTests(unittest.TestCase):
         )
         self.assertTrue(result2["ok"])
         self.assertEqual(self.stub.calls, calls_before)  # no remote call at all
-        self.assertEqual(self.stub.calls.count("create_job"), 2)
+        self.assertEqual(self.stub.calls.count("create_job"), 11)
         manifest2 = json.loads((self.root / ow.STACK_MANIFEST_REL).read_text(encoding="utf-8"))
         self.assertEqual({rec["name"]: rec["sha256"] for rec in manifest2["outputs"]}, hashes_before)
         ledger_after = json.loads((self.root / ow.LEDGER_REL).read_text(encoding="utf-8"))["used_bytes"]
         self.assertEqual(ledger_after, ledger_before)
         state = json.loads((self.root / ow.STATE_REL).read_text(encoding="utf-8"))
         self.assertEqual(state["steps"]["s2_fallback"]["attempts"], 1)
-        self.assertEqual(state["steps"]["s1_stack"]["attempts"], 1)
+        for day in ow.S1_EXPECTED_DATES:
+            self.assertEqual(state["steps"][ow.s1_step_id(day)]["attempts"], 1)
         self.assertEqual(state["steps"]["assemble"]["attempts"], 2)
 
 
@@ -1790,7 +2265,10 @@ class ResumeAndGateTests(unittest.TestCase):
         self.assertEqual(state["active_job"]["step"], "s2_fallback")
         self.assertEqual(state["steps"]["s2_fallback"]["status"], "running")
         self.assertEqual(state["steps"]["s2_fallback"]["attempts"], 1)
-        self.assertEqual(state["steps"]["s1_stack"]["status"], "pending")
+        self.assertEqual(state["steps"][ow.s1_step_id(ow.S1_EXPECTED_DATES[0])]["status"], "pending")
+        for day in ow.S1_EXPECTED_DATES:
+            self.assertEqual(state["steps"][ow.s1_step_id(day)]["status"], "pending")
+            self.assertEqual(state["steps"][ow.s1_step_id(day)]["attempts"], 0)
         self.assertFalse((self.root / ow.LOCK_REL).exists())
         self.assertFalse((self.root / ow.PROCESSED_REL).exists())
         self.assertEqual(stub.calls.count("create_job"), 1)
@@ -1799,12 +2277,13 @@ class ResumeAndGateTests(unittest.TestCase):
         self.assertFalse(status["completed"])
         self.assertEqual(status["active_job"]["job_id"], "stub-job-1")
         self.assertIn("resume", status["next_action"])
+        self.assertEqual(len(status["steps"]), 14)
 
         # Resume: the active remote job is adopted by its description marker.
         stub.pending_forever = False
         result = self._run(stub)
         self.assertTrue(result["ok"], result)
-        self.assertEqual(stub.calls.count("create_job"), 2)  # s2 (adopted, not recreated) + s1
+        self.assertEqual(stub.calls.count("create_job"), 11)  # s2 adopted + ten per-date S1 jobs
         self.assertEqual(stub.calls.count("start_job:stub-job-1"), 1)
         self.assertEqual(stub.calls.count("download_results:stub-job-1"), 1)
         self.assertEqual(stub.max_active_jobs_seen, 1)
@@ -1813,7 +2292,10 @@ class ResumeAndGateTests(unittest.TestCase):
         self.assertTrue(state["steps"]["s2_fallback"]["adopted"])
         self.assertEqual(state["steps"]["s2_fallback"]["job_id"], "stub-job-1")
         self.assertEqual(state["steps"]["s2_fallback"]["attempts"], 1)
-        self.assertEqual(state["steps"]["s1_stack"]["job_id"], "stub-job-2")
+        for index, day in enumerate(ow.S1_EXPECTED_DATES):
+            self.assertEqual(
+                state["steps"][ow.s1_step_id(day)]["job_id"], f"stub-job-{index + 2}"
+            )
         events = [e["event"] for e in state["history"] if e["step"] == "s2_fallback"]
         self.assertIn("adopted_active_remote_job", events)
         self.assertIn("job_created", events)
@@ -1834,7 +2316,7 @@ class ResumeAndGateTests(unittest.TestCase):
         # Resume against the same backend state: the created job is started, not recreated.
         result = self._run(stub, specs=_real_specs())
         self.assertTrue(result["ok"])
-        self.assertEqual(stub.calls.count("create_job"), 2)  # s2 job kept + s1 job
+        self.assertEqual(stub.calls.count("create_job"), 11)  # s2 job kept + ten per-date jobs
         self.assertEqual(stub.calls.count("start_job:stub-job-1"), 2)  # one failed, one succeeded
         state = self._state()
         self.assertEqual(state["steps"]["s2_fallback"]["job_id"], "stub-job-1")
@@ -1862,7 +2344,11 @@ class ResumeAndGateTests(unittest.TestCase):
 
     def test_state_active_job_for_other_step_and_local_lock_block_run(self) -> None:
         state = ow.load_state(self.root)
-        state["active_job"] = {"step": "s1_stack", "job_id": "other-step-job", "status": "running"}
+        state["active_job"] = {
+            "step": ow.s1_step_id(ow.S1_EXPECTED_DATES[4]),
+            "job_id": "other-step-job",
+            "status": "running",
+        }
         ow.save_state(self.root, state)
         stub = StubAdapter(self.root)
         with self.assertRaises(ow.ActiveJobError):
@@ -1884,10 +2370,15 @@ class ResumeAndGateTests(unittest.TestCase):
         stub = StubAdapter(self.root, fail_first_job_step="s2_fallback")
         result = self._run(stub, max_attempts=2)
         self.assertTrue(result["ok"], result)
-        self.assertEqual(stub.calls.count("create_job"), 3)  # s2 attempt 1 (error), s2 attempt 2, s1
+        self.assertEqual(stub.calls.count("create_job"), 12)  # s2 error, s2 retry, ten per-date S1
         self.assertEqual(result["steps"]["s2_fallback"]["attempts"], 2)
         self.assertEqual(result["steps"]["s2_fallback"]["job_id"], "stub-job-2")
-        self.assertEqual(result["steps"]["s1_stack"]["job_id"], "stub-job-3")
+        self.assertEqual(
+            result["steps"][ow.s1_step_id(ow.S1_EXPECTED_DATES[0])]["job_id"], "stub-job-3"
+        )
+        self.assertEqual(
+            result["steps"][ow.s1_step_id(ow.S1_EXPECTED_DATES[-1])]["job_id"], "stub-job-12"
+        )
         state = self._state()
         history = state["steps"]["s2_fallback"]["job_history"]
         self.assertEqual([h["status"] for h in history], ["error", "finished"])
@@ -1919,7 +2410,7 @@ class ResumeAndGateTests(unittest.TestCase):
         self.assertEqual(s2_state["rejected_dir"], f"{ow.EXPORTS_REL}/s2_fallback/attempt_1_rejected")
         rejected = self.root / s2_state["rejected_dir"]
         self.assertTrue(rejected.is_dir())
-        self.assertEqual(stub.calls.count("create_job"), 3)
+        self.assertEqual(stub.calls.count("create_job"), 12)  # 2 S2 attempts + ten S1 dates
         history = s2_state["job_history"]
         self.assertEqual([h["status"] for h in history], ["rejected", "finished"])
         self.assertIn("transform", history[0]["error"])
@@ -1944,7 +2435,9 @@ class ResumeAndGateTests(unittest.TestCase):
         state = self._state()
         self.assertEqual(state["steps"]["s2_fallback"]["status"], "failed")
         self.assertEqual(state["steps"]["s2_fallback"]["attempts"], 1)
-        self.assertEqual(state["steps"]["s1_stack"]["status"], "pending")
+        for day in ow.S1_EXPECTED_DATES:
+            self.assertEqual(state["steps"][ow.s1_step_id(day)]["status"], "pending")
+            self.assertEqual(state["steps"][ow.s1_step_id(day)]["attempts"], 0)
         rejected = self.root / ow.EXPORTS_REL / "s2_fallback" / "attempt_1_rejected"
         self.assertTrue(rejected.is_dir())
         self.assertFalse((self.root / ow.EXPORTS_REL / "s2_fallback" / "attempt_1").exists())
@@ -1953,6 +2446,633 @@ class ResumeAndGateTests(unittest.TestCase):
         self.assertIsNone(state["active_job"])
         self.assertEqual(stub.calls.count("create_job"), 1)
         self.assertEqual(stub.calls.count("download_results:stub-job-1"), 1)
+
+
+def _install_legacy_state(root: Path) -> dict:
+    """Write a Task 33-style state.json with the legacy failed s1_stack record."""
+    legacy = {
+        "status": "failed",
+        "attempts": 4,
+        "last_error": "remote job j-legacy-4 ended with status error",
+        "job_history": [
+            {"attempt": 1, "job_id": "j-legacy-1", "status": "rejected", "error": "grid mismatch"},
+            {"attempt": 2, "job_id": "j-legacy-2", "status": "rejected", "error": "grid mismatch"},
+            {"attempt": 3, "job_id": "j-legacy-3", "status": "rejected", "error": "grid mismatch"},
+            {"attempt": 4, "job_id": "j-legacy-4", "status": "error", "error": "remote job ended with status error"},
+        ],
+        "rejected_dir": f"{ow.EXPORTS_REL}/s1_stack/attempt_3_rejected",
+        "failed_at_utc": "2026-12-24T00:00:00Z",
+    }
+    for attempt in (1, 2, 3):
+        directory = root / ow.EXPORTS_REL / "s1_stack" / f"attempt_{attempt}_rejected"
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "legacy_marker.txt").write_text(
+            f"legacy rejected attempt {attempt}\n", encoding="ascii"
+        )
+    state = {
+        "schema_version": "1.0",
+        "cell_id": ow.CELL_ID,
+        "task": ow.TASK,
+        "created_at_utc": "2026-12-20T00:00:00Z",
+        "updated_at_utc": "2026-12-24T00:00:00Z",
+        "steps": {
+            "preflight": {"status": "complete", "attempts": 1},
+            "s2_fallback": {"status": "pending", "attempts": 0},
+            "s1_stack": legacy,
+            "validate_exports": {"status": "pending", "attempts": 0},
+            "assemble": {"status": "pending", "attempts": 0},
+        },
+        "active_job": None,
+        "remote_operations": [],
+        "remote_execution_approved": False,
+        "history": [],
+    }
+    path = root / ow.STATE_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+    return state
+
+
+class Task34PerDateWorkflowTests(unittest.TestCase):
+    """Task 34: ten sequential single-date S1 jobs with per-date state."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = _make_fixture_root(Path(self.tmp.name))
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def _run(self, stub, **kwargs):
+        params = dict(
+            approve_remote=True,
+            adapter=stub,
+            poll_interval=0.0,
+            sleep=lambda _s: None,
+        )
+        params.update(kwargs)
+        return ow.run_wet_openeo(self.root, **params)
+
+    def _state(self) -> dict:
+        return json.loads((self.root / ow.STATE_REL).read_text(encoding="utf-8"))
+
+    def _install_accepted(self, state: dict, step_id: str, *, job_id: str) -> dict:
+        directory = self.root / ow.EXPORTS_REL / step_id / "attempt_1"
+        if step_id == "s2_fallback":
+            write_s2_export(directory, descriptors=list(ow.S2_EXPORT_BANDS))
+            validation = ow.validate_s2_export(directory)
+        else:
+            day = ow.S1_DAY_BY_STEP_ID[step_id]
+            write_s1_export(directory, dates=[day], descriptors=["VV", "VH"])
+            validation = ow.validate_s1_single_export(directory, day)
+        validation["validation_file"] = "validation.json"
+        (directory / "validation.json").write_text(
+            json.dumps(validation, indent=2) + "\n", encoding="utf-8"
+        )
+        state["steps"][step_id].update(
+            status="complete",
+            attempts=1,
+            attempt=1,
+            job_id=job_id,
+            accepted_dir=f"{ow.EXPORTS_REL}/{step_id}/attempt_1",
+            export_dir=f"{ow.EXPORTS_REL}/{step_id}/attempt_1",
+            validation=validation,
+        )
+        return validation
+
+    def test_legacy_s1_stack_record_preserved_read_only_and_migrated(self) -> None:
+        legacy_before = _install_legacy_state(self.root)["steps"]["s1_stack"]
+        rejected_before = {
+            path.relative_to(self.root).as_posix(): _sha256(path)
+            for path in sorted((self.root / ow.EXPORTS_REL / "s1_stack").rglob("*"))
+            if path.is_file()
+        }
+        self.assertEqual(len(rejected_before), 3)
+        # Loading migrates schema 1.0 -> 2.0 in memory and adds the ten per-date
+        # steps without touching the legacy record.
+        migrated = ow.load_state(self.root)
+        self.assertEqual(migrated["schema_version"], ow.STATE_SCHEMA_VERSION)
+        self.assertEqual(migrated["migrated_from_schema_version"], "1.0")
+        self.assertEqual(migrated["steps"]["s1_stack"], legacy_before)
+        for step_id in ow.S1_DATE_STEP_IDS:
+            self.assertEqual(migrated["steps"][step_id], {"status": "pending", "attempts": 0})
+        summary = ow.legacy_s1_stack_summary(migrated)
+        self.assertEqual(summary["status"], "failed")
+        self.assertEqual(summary["attempts"], 4)
+        self.assertEqual(summary["job_history_entries"], 4)
+        self.assertTrue(summary["read_only"])
+        self.assertEqual(ow.legacy_s1_stack_record(migrated), legacy_before)
+        # save_state refuses any change to the legacy record.
+        tampered = ow.load_state(self.root)
+        tampered["steps"]["s1_stack"]["attempts"] = 5
+        with self.assertRaisesRegex(ow.StateError, "read-only"):
+            ow.save_state(self.root, tampered)
+        removed = ow.load_state(self.root)
+        del removed["steps"]["s1_stack"]
+        with self.assertRaisesRegex(ow.StateError, "read-only"):
+            ow.save_state(self.root, removed)
+        # Offline preflight reports the legacy reference and state summary.
+        pre = ow.run_preflight(self.root, remote=False)
+        self.assertTrue(pre["all_passed"], pre["failed_gates"])
+        legacy_gate = next(g for g in pre["gates"] if g["id"] == "legacy_s1_reference")
+        self.assertTrue(legacy_gate["passed"])
+        self.assertEqual(legacy_gate["detail"]["state_record"]["status"], "failed")
+        self.assertEqual(legacy_gate["detail"]["state_record"]["attempts"], 4)
+        self.assertEqual(legacy_gate["detail"]["state_record"]["job_history_entries"], 4)
+        self.assertEqual(legacy_gate["detail"]["graph_sha256"], ow.LEGACY_S1_GRAPH_SHA256)
+        # Full run: the legacy record, its rejected dirs and its graph are untouched.
+        stub = StubAdapter(self.root)
+        result = self._run(stub)
+        self.assertTrue(result["ok"], result)
+        state = self._state()
+        self.assertEqual(state["schema_version"], ow.STATE_SCHEMA_VERSION)
+        self.assertEqual(state["migrated_from_schema_version"], "1.0")
+        self.assertEqual(state["steps"]["s1_stack"], legacy_before)
+        self.assertEqual(
+            sorted(
+                path.relative_to(self.root).as_posix()
+                for path in (self.root / ow.EXPORTS_REL / "s1_stack").rglob("*")
+                if path.is_file() and "accepted" not in path.parts
+            ),
+            sorted(rejected_before),
+        )
+        rejected_after = {
+            path.relative_to(self.root).as_posix(): _sha256(path)
+            for path in sorted((self.root / ow.EXPORTS_REL / "s1_stack").rglob("*"))
+            if path.is_file() and "accepted" not in path.parts
+        }
+        self.assertEqual(rejected_after, rejected_before)
+        self.assertNotIn("s1_stack", stub.jobs.values())
+        self.assertNotIn("s1_stack", [job["step"] for job in stub.jobs.values()])
+        self.assertNotIn("s1_stack", stub.validated_steps)
+        self.assertFalse(
+            any(op.get("step") == "s1_stack" for op in state["remote_operations"])
+        )
+        self.assertEqual(len(stub.jobs), 11)
+        self.assertEqual(result["legacy_s1_stack"]["status"], "failed")
+        self.assertEqual(result["legacy_s1_stack"]["attempts"], 4)
+        self.assertEqual(result["legacy_s1_stack"]["job_history_entries"], 4)
+        status = ow.status_wet_openeo(self.root, specs=_real_specs())
+        self.assertTrue(status["completed"])
+        self.assertEqual(status["legacy_s1_stack"]["status"], "failed")
+        self.assertEqual(status["legacy_s1_stack"]["attempts"], 4)
+        self.assertEqual(status["legacy_s1_stack"]["job_history_entries"], 4)
+        code, out, _ = _run_cli(["--status", "--root", str(self.root)])
+        self.assertEqual(code, 0)
+        self.assertIn("legacy s1_stack record (read-only, never submitted)", out)
+        self.assertIn("status=failed attempts=4 job_history=4", out)
+        # The combined view is a new subdirectory; legacy rejected dirs stay intact.
+        self.assertTrue((self.root / ow.S1_ACCEPTED_VIEW_REL).is_dir())
+        self.assertEqual(
+            sorted(p.name for p in (self.root / ow.EXPORTS_REL / "s1_stack").iterdir()),
+            ["accepted", "attempt_1_rejected", "attempt_2_rejected", "attempt_3_rejected"],
+        )
+        manifest = json.loads((self.root / ow.STACK_MANIFEST_REL).read_text(encoding="utf-8"))
+        self.assertNotIn("s1_stack", json.dumps(manifest["per_date"]["S1"]))
+        self.assertNotIn(ow.LEGACY_S1_GRAPH_SHA256, [e["graph_sha256"] for e in manifest["per_date"]["S1"]])
+
+    def test_middle_date_pending_adopts_and_resume_skips_accepted_dates(self) -> None:
+        third_step = ow.s1_step_id(ow.S1_EXPECTED_DATES[2])
+        stub = StubAdapter(self.root, pending_on_step=third_step)
+        with self.assertRaises(ow.JobPendingError) as ctx:
+            self._run(stub, max_wait_seconds=0.01)
+        self.assertIn("stub-job-4", str(ctx.exception))
+        state = self._state()
+        self.assertEqual(state["active_job"]["step"], third_step)
+        self.assertEqual(state["active_job"]["job_id"], "stub-job-4")
+        for index, day in enumerate(ow.S1_EXPECTED_DATES[:2]):
+            st = state["steps"][ow.s1_step_id(day)]
+            self.assertEqual(st["status"], "complete")
+            self.assertEqual(st["job_id"], f"stub-job-{index + 2}")
+        self.assertEqual(state["steps"][third_step]["status"], "running")
+        self.assertEqual(state["steps"][third_step]["attempts"], 1)
+        for day in ow.S1_EXPECTED_DATES[3:]:
+            st = state["steps"][ow.s1_step_id(day)]
+            self.assertEqual(st["status"], "pending")
+            self.assertEqual(st["attempts"], 0)
+        self.assertEqual(state["steps"]["validate_exports"]["status"], "pending")
+        self.assertEqual(state["steps"]["assemble"]["status"], "pending")
+        self.assertEqual(stub.calls.count("create_job"), 4)
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+        self.assertFalse((self.root / ow.PROCESSED_REL).exists())
+        self.assertFalse((self.root / ow.STACK_MANIFEST_REL).exists())
+        self.assertFalse((self.root / ow.S1_ACCEPTED_VIEW_REL).exists())
+        self.assertFalse((self.root / ow.VALIDATION_REL).exists())
+        status = ow.status_wet_openeo(self.root, specs=_real_specs())
+        self.assertFalse(status["completed"])
+        self.assertIn("stub-job-4", status["next_action"])
+        self.assertIn(third_step, status["next_action"])
+        # Resume: adopt the running third-date job; accepted dates are skipped.
+        stub.pending_on_step = None
+        result = self._run(stub)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(stub.calls.count("create_job"), 11)
+        self.assertEqual(stub.calls.count("start_job:stub-job-4"), 1)
+        self.assertEqual(stub.calls.count("download_results:stub-job-4"), 1)
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+        self.assertEqual(len(stub.jobs), 11)
+        state = self._state()
+        self.assertIsNone(state["active_job"])
+        self.assertTrue(state["steps"][third_step]["adopted"])
+        for index, day in enumerate(ow.S1_EXPECTED_DATES):
+            step_id = ow.s1_step_id(day)
+            st = state["steps"][step_id]
+            self.assertEqual(st["status"], "complete")
+            self.assertEqual(st["job_id"], f"stub-job-{index + 2}")
+            self.assertEqual(st["attempts"], 1)
+            self.assertEqual([h["status"] for h in st["job_history"]], ["finished"])
+            self.assertEqual(sum(1 for j in stub.jobs.values() if j["step"] == step_id), 1)
+        events = [e["event"] for e in state["history"] if e["step"] == third_step]
+        self.assertIn("adopted_active_remote_job", events)
+        self.assertEqual(events.count("job_created"), 1)
+        self.assertTrue((self.root / ow.STACK_MANIFEST_REL).is_file())
+
+    def test_immediate_export_validation_after_each_job(self) -> None:
+        stub = StubAdapter(self.root)
+        calls: list[tuple[str, int, str, dict]] = []
+        original = ow.validate_export_dir
+
+        def wrapped(step_id, export_dir):
+            disk = json.loads((self.root / ow.STATE_REL).read_text(encoding="utf-8"))
+            calls.append((step_id, len(stub.calls), Path(export_dir).name, disk))
+            return original(step_id, export_dir)
+
+        with mock.patch.object(ow, "validate_export_dir", side_effect=wrapped):
+            result = self._run(stub)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(len(calls), 22)  # 11 immediate + 11 re-validated in validate_exports
+        immediate = calls[:11]
+        self.assertEqual([c[0] for c in immediate], list(ow.REMOTE_STEP_IDS))
+        for index, (step_id, call_count, dirname, disk) in enumerate(immediate):
+            job_id = f"stub-job-{index + 1}"
+            self.assertEqual(stub.calls[call_count - 1], f"download_results:{job_id}")
+            self.assertEqual(dirname, "attempt_1")
+            # Validation happens right after the download, before the next job exists.
+            self.assertEqual(disk["steps"][step_id]["status"], "finished")
+            if index > 0:
+                self.assertEqual(
+                    disk["steps"][ow.REMOTE_STEP_IDS[index - 1]]["status"], "complete"
+                )
+            if index + 1 < len(ow.REMOTE_STEP_IDS):
+                self.assertEqual(
+                    disk["steps"][ow.REMOTE_STEP_IDS[index + 1]]["status"], "pending"
+                )
+                self.assertGreater(stub.calls.index("create_job", call_count), call_count)
+        self.assertEqual([c[0] for c in calls[11:]], list(ow.REMOTE_STEP_IDS))
+        last_download = max(
+            i for i, c in enumerate(stub.calls) if c.startswith("download_results:")
+        )
+        self.assertGreater(calls[11][1], last_download)
+
+    def test_per_date_retry_quarantine_independent_budgets_and_tamper(self) -> None:
+        dates = ow.S1_EXPECTED_DATES
+        retry_day = dates[2]
+        retry_step = ow.s1_step_id(retry_day)
+        stub = StubAdapter(
+            self.root,
+            s1_variants_by_step={retry_step: [{"crs": "EPSG:4326"}, {}]},
+        )
+        result = self._run(stub, max_attempts=2)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(stub.calls.count("create_job"), 12)
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+        state = self._state()
+        for day in dates:
+            step_id = ow.s1_step_id(day)
+            st = state["steps"][step_id]
+            self.assertEqual(st["status"], "complete")
+            if step_id == retry_step:
+                self.assertEqual(st["attempts"], 2)
+                self.assertEqual(st["attempt"], 2)
+                self.assertEqual(st["accepted_dir"], f"{ow.EXPORTS_REL}/{step_id}/attempt_2")
+                self.assertEqual(
+                    st["rejected_dir"], f"{ow.EXPORTS_REL}/{step_id}/attempt_1_rejected"
+                )
+                self.assertEqual([h["status"] for h in st["job_history"]], ["rejected", "finished"])
+                self.assertIn("crs", st["job_history"][0]["error"].lower())
+                rejected = self.root / st["rejected_dir"]
+                accepted = self.root / st["accepted_dir"]
+                self.assertTrue(rejected.is_dir())
+                self.assertFalse((self.root / ow.EXPORTS_REL / step_id / "attempt_1").exists())
+                self.assertTrue((accepted / "validation.json").is_file())
+                self.assertTrue(any(rejected.glob("*.tif")))
+                self.assertTrue((rejected / "job-results.json").is_file())
+                self.assertIn(
+                    "EXPORT REJECTED attempt 1",
+                    (self.root / ow.LOGS_REL / f"{step_id}_attempt_1.log").read_text(encoding="ascii"),
+                )
+            else:
+                self.assertEqual(st["attempts"], 1)
+                self.assertEqual(st["accepted_dir"], f"{ow.EXPORTS_REL}/{step_id}/attempt_1")
+                self.assertNotIn("rejected_dir", st)
+                self.assertEqual([h["status"] for h in st["job_history"]], ["finished"])
+        self.assertEqual(len({state["steps"][ow.s1_step_id(d)]["job_id"] for d in dates}), 10)
+        # Only the retried date consumed a second attempt; all budgets are per date.
+        self.assertEqual(sum(state["steps"][ow.s1_step_id(d)]["attempts"] for d in dates), 11)
+        # Tampering with one accepted per-date export is caught before any remote call.
+        accepted_file = (
+            self.root
+            / state["steps"][retry_step]["accepted_dir"]
+            / state["steps"][retry_step]["validation"]["files"][0]["name"]
+        )
+        accepted_file.write_bytes(accepted_file.read_bytes() + b"tamper")
+        calls_before = list(stub.calls)
+        with self.assertRaises(ow.ExportValidationError) as ctx:
+            self._run(stub, specs=_real_specs())
+        self.assertIn("SHA-256", str(ctx.exception))
+        self.assertEqual(stub.calls, calls_before)
+
+    def test_exhausted_date_stops_workflow_before_later_dates_and_assembly(self) -> None:
+        dates = ow.S1_EXPECTED_DATES
+        bad_day = dates[3]
+        bad_step = ow.s1_step_id(bad_day)
+        stub = StubAdapter(
+            self.root,
+            s1_variants_by_step={bad_step: [{"crs": "EPSG:4326"}]},
+        )
+        with self.assertRaises(ow.ExportValidationError) as ctx:
+            self._run(stub, max_attempts=2)
+        self.assertIn(bad_step, str(ctx.exception))
+        self.assertIn("after 2 attempt(s)", str(ctx.exception))
+        state = self._state()
+        self.assertEqual(state["steps"]["s2_fallback"]["status"], "complete")
+        for day in dates[:3]:
+            self.assertEqual(state["steps"][ow.s1_step_id(day)]["status"], "complete")
+        self.assertEqual(state["steps"][bad_step]["status"], "failed")
+        self.assertEqual(state["steps"][bad_step]["attempts"], 2)
+        self.assertEqual(
+            [h["status"] for h in state["steps"][bad_step]["job_history"]],
+            ["rejected", "rejected"],
+        )
+        self.assertIn("CRS 'EPSG:4326'", state["steps"][bad_step]["last_error"])
+        for day in dates[4:]:
+            st = state["steps"][ow.s1_step_id(day)]
+            self.assertEqual(st["status"], "pending")
+            self.assertEqual(st["attempts"], 0)
+        self.assertEqual(state["steps"]["validate_exports"]["status"], "pending")
+        self.assertEqual(state["steps"]["assemble"]["status"], "pending")
+        self.assertIsNone(state["active_job"])
+        self.assertFalse((self.root / ow.LOCK_REL).exists())
+        # Exactly S2 + three accepted dates + two rejected attempts of the exhausted date.
+        self.assertEqual(stub.calls.count("create_job"), 6)
+        self.assertEqual(
+            [job["step"] for job in stub.jobs.values()],
+            ["s2_fallback"] + [ow.s1_step_id(d) for d in dates[:3]] + [bad_step, bad_step],
+        )
+        for day in dates[4:]:
+            self.assertEqual(
+                sum(1 for j in stub.jobs.values() if j["step"] == ow.s1_step_id(day)), 0
+            )
+        for attempt in (1, 2):
+            rejected = self.root / ow.EXPORTS_REL / bad_step / f"attempt_{attempt}_rejected"
+            self.assertTrue(rejected.is_dir())
+            self.assertFalse(
+                (self.root / ow.EXPORTS_REL / bad_step / f"attempt_{attempt}").exists()
+            )
+        self.assertFalse((self.root / ow.PROCESSED_REL).exists())
+        self.assertFalse((self.root / ow.STACK_MANIFEST_REL).exists())
+        self.assertFalse((self.root / ow.VALIDATION_REL).exists())
+        self.assertFalse((self.root / ow.S1_ACCEPTED_VIEW_REL).exists())
+        self.assertFalse((self.root / ow.EXPORTS_REL / "s1_stack").exists())
+        # Raising the budget lets the exhausted date retry independently; later dates
+        # and assembly then proceed.
+        stub.s1_variants_by_step[bad_step] = [{}]
+        result = self._run(stub, max_attempts=3)
+        self.assertTrue(result["ok"], result)
+        state = self._state()
+        self.assertEqual(state["steps"][bad_step]["attempts"], 3)
+        self.assertEqual(state["steps"][bad_step]["job_id"], "stub-job-7")
+        self.assertEqual(stub.calls.count("create_job"), 13)  # 6 + retry + 6 later dates
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+        self.assertTrue((self.root / ow.STACK_MANIFEST_REL).is_file())
+
+    def test_accepted_s2_export_is_reused_without_new_submission(self) -> None:
+        dates = ow.S1_EXPECTED_DATES
+        first_step = ow.s1_step_id(dates[0])
+        stub = StubAdapter(
+            self.root,
+            s1_variants_by_step={first_step: [{"crs": "EPSG:4326"}]},
+        )
+        with self.assertRaises(ow.ExportValidationError):
+            self._run(stub, max_attempts=1)
+        state1 = self._state()
+        s2 = state1["steps"]["s2_fallback"]
+        self.assertEqual(s2["status"], "complete")
+        self.assertEqual(s2["job_id"], "stub-job-1")
+        self.assertEqual(s2["attempts"], 1)
+        s2_file = self.root / s2["accepted_dir"] / s2["validation"]["files"][0]["name"]
+        s2_sha = _sha256(s2_file)
+        s2_val_sha = _sha256(self.root / s2["accepted_dir"] / "validation.json")
+        self.assertEqual(state1["steps"][first_step]["status"], "failed")
+        self.assertEqual(state1["steps"][first_step]["attempts"], 1)
+        for day in dates[1:]:
+            self.assertEqual(state1["steps"][ow.s1_step_id(day)]["status"], "pending")
+        self.assertEqual(stub.calls.count("create_job"), 2)
+        self.assertEqual(stub.validated_steps, ["s2_fallback", first_step])
+        calls_before = list(stub.calls)
+        # Resume with a larger per-date budget: accepted S2 is reused, never resubmitted.
+        stub.s1_variants_by_step[first_step] = [{}]
+        result = self._run(stub, max_attempts=2)
+        self.assertTrue(result["ok"], result)
+        new_calls = stub.calls[len(calls_before):]
+        state2 = self._state()
+        self.assertEqual(state2["steps"]["s2_fallback"]["job_id"], "stub-job-1")
+        self.assertEqual(state2["steps"]["s2_fallback"]["attempts"], 1)
+        self.assertEqual(state2["steps"]["s2_fallback"]["accepted_dir"], s2["accepted_dir"])
+        self.assertEqual([h["status"] for h in state2["steps"]["s2_fallback"]["job_history"]], ["finished"])
+        self.assertEqual(_sha256(s2_file), s2_sha)
+        self.assertEqual(_sha256(self.root / s2["accepted_dir"] / "validation.json"), s2_val_sha)
+        # No S2 graph validation, job creation, start or download happened on resume.
+        self.assertEqual(stub.validated_steps.count("s2_fallback"), 1)
+        self.assertEqual(new_calls.count("validate_graph"), 10)
+        self.assertEqual(new_calls.count("create_job"), 10)
+        self.assertEqual(sum(1 for j in stub.jobs.values() if j["step"] == "s2_fallback"), 1)
+        self.assertEqual(sum(1 for c in new_calls if c == "start_job:stub-job-1"), 0)
+        self.assertEqual(sum(1 for c in new_calls if c == "download_results:stub-job-1"), 0)
+        self.assertEqual(result["steps"]["s2_fallback"]["job_id"], "stub-job-1")
+        self.assertEqual(state2["steps"][first_step]["attempts"], 2)
+        self.assertEqual(state2["steps"][first_step]["job_id"], "stub-job-3")
+        for day in dates[1:]:
+            st = state2["steps"][ow.s1_step_id(day)]
+            self.assertEqual(st["status"], "complete")
+            self.assertEqual(st["attempts"], 1)
+        self.assertEqual(
+            len({state2["steps"][ow.s1_step_id(d)]["job_id"] for d in dates}), 10
+        )
+        self.assertEqual(stub.calls.count("create_job"), 12)
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+
+    def test_created_but_not_started_date_job_recovers_on_resume(self) -> None:
+        dates = ow.S1_EXPECTED_DATES
+        first_step = ow.s1_step_id(dates[0])
+        stub = StubAdapter(
+            self.root,
+            s1_variants_by_step={first_step: [{"crs": "EPSG:4326"}]},
+        )
+        with self.assertRaises(ow.ExportValidationError):
+            self._run(stub, max_attempts=1)
+        # S2 accepted; first date failed. Resume with a start failure on the retried date.
+        stub.s1_variants_by_step[first_step] = [{}]
+        stub.fail_next_start = 1
+        with self.assertRaises(ow.RemoteBackendError):
+            self._run(stub, max_attempts=2)
+        state = self._state()
+        st = state["steps"][first_step]
+        self.assertEqual(st["status"], "created")
+        self.assertEqual(st["job_id"], "stub-job-3")
+        self.assertNotIn("start_requested_at_utc", st)
+        self.assertEqual(state["active_job"]["step"], first_step)
+        self.assertEqual(state["active_job"]["job_id"], "stub-job-3")
+        self.assertEqual(stub.calls.count("create_job"), 3)
+        self.assertFalse((self.root / ow.LOCK_REL).exists())
+        self.assertEqual(state["steps"]["s2_fallback"]["job_id"], "stub-job-1")
+        result = self._run(stub, max_attempts=2)
+        self.assertTrue(result["ok"], result)
+        state = self._state()
+        self.assertEqual(state["steps"][first_step]["job_id"], "stub-job-3")
+        self.assertEqual(state["steps"][first_step]["attempts"], 2)
+        self.assertEqual(state["steps"][first_step]["status"], "complete")
+        self.assertIn("start_requested_at_utc", state["steps"][first_step])
+        self.assertEqual(stub.calls.count("start_job:stub-job-3"), 2)  # one failed, one succeeded
+        self.assertEqual(stub.calls.count("create_job"), 12)  # S2 + date0 twice + nine dates
+        self.assertEqual(
+            sum(1 for j in stub.jobs.values() if j["step"] == first_step), 2
+        )
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+        self.assertEqual(state["steps"]["s2_fallback"]["job_id"], "stub-job-1")
+        self.assertTrue((self.root / ow.STACK_MANIFEST_REL).is_file())
+
+    def test_foreign_active_job_between_dates_blocks_next_creation_then_resume(self) -> None:
+        dates = ow.S1_EXPECTED_DATES
+        third_step = ow.s1_step_id(dates[2])
+        fourth_step = ow.s1_step_id(dates[3])
+        stub = StubAdapter(self.root)
+        original_download = stub.download_results
+        injected = {"done": False}
+
+        def download_with_foreign_job(job_id, target_dir):
+            out = original_download(job_id, target_dir)
+            if stub.jobs[job_id]["step"] == third_step and not injected["done"]:
+                injected["done"] = True
+                stub.existing_jobs = [
+                    {
+                        "id": "foreign-mid-run",
+                        "status": "running",
+                        "title": "someone else's job",
+                        "description": "task27:other:cell:step:0000",
+                    }
+                ]
+            return out
+
+        stub.download_results = download_with_foreign_job  # type: ignore[method-assign]
+        with self.assertRaises(ow.ActiveJobError) as ctx:
+            self._run(stub)
+        self.assertIn("foreign-mid-run", str(ctx.exception))
+        # S2 + the first three dates only; the fourth date never created a job.
+        self.assertEqual(stub.calls.count("create_job"), 4)
+        self.assertEqual(
+            [job["step"] for job in stub.jobs.values()],
+            ["s2_fallback"] + [ow.s1_step_id(d) for d in dates[:3]],
+        )
+        state = self._state()
+        for day in dates[:3]:
+            self.assertEqual(state["steps"][ow.s1_step_id(day)]["status"], "complete")
+        self.assertEqual(state["steps"][fourth_step]["status"], "pending")
+        self.assertEqual(state["steps"][fourth_step]["attempts"], 0)
+        self.assertIsNone(state["active_job"])
+        self.assertFalse((self.root / ow.LOCK_REL).exists())
+        self.assertFalse((self.root / ow.STACK_MANIFEST_REL).exists())
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+        # Once the foreign job is gone, resume without duplicating the accepted dates.
+        stub.download_results = original_download  # type: ignore[method-assign]
+        stub.existing_jobs = []
+        result = self._run(stub)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(stub.calls.count("create_job"), 11)
+        self.assertEqual(stub.max_active_jobs_seen, 1)
+        state = self._state()
+        for index, day in enumerate(dates):
+            st = state["steps"][ow.s1_step_id(day)]
+            self.assertEqual(st["status"], "complete")
+            self.assertEqual(st["attempts"], 1)
+            self.assertEqual(st["job_id"], f"stub-job-{index + 2}")
+            self.assertEqual(sum(1 for j in stub.jobs.values() if j["step"] == ow.s1_step_id(day)), 1)
+        self.assertTrue((self.root / ow.STACK_MANIFEST_REL).is_file())
+
+    def test_aggregate_gate_requires_exact_ten_dates_and_combined_view_hashes(self) -> None:
+        state = ow.load_state(self.root)
+        self._install_accepted(state, "s2_fallback", job_id="job-s2")
+        for day in ow.S1_EXPECTED_DATES[:9]:
+            self._install_accepted(state, ow.s1_step_id(day), job_id=f"job-{day}")
+        ow.save_state(self.root, state)
+        missing_step = ow.s1_step_id(ow.S1_EXPECTED_DATES[-1])
+        # Missing tenth date: aggregate validation and assembly both refuse.
+        with self.assertRaises(ow.ExportValidationError) as ctx:
+            ow.validate_exports_step(self.root, state)
+        self.assertIn(missing_step, str(ctx.exception))
+        with self.assertRaisesRegex(ow.ExportValidationError, "Assembly refused"):
+            ow.assemble_wet_stack(self.root, state)
+        self.assertFalse((self.root / ow.PROCESSED_REL).exists())
+        self.assertFalse((self.root / ow.STACK_MANIFEST_REL).exists())
+        self.assertFalse((self.root / ow.S1_ACCEPTED_VIEW_REL).exists())
+        self.assertFalse((self.root / ow.VALIDATION_REL).exists())
+        # Complete the tenth date: the aggregate gate passes and the combined view
+        # holds byte-identical copies of the ten accepted per-date exports.
+        last_day = ow.S1_EXPECTED_DATES[-1]
+        self._install_accepted(state, missing_step, job_id=f"job-{last_day}")
+        ow.save_state(self.root, state)
+        report = ow.validate_exports_step(self.root, state)
+        self.assertTrue(report["all_valid"])
+        self.assertEqual(report["s1_aggregate"]["looks"], 10)
+        self.assertEqual(
+            sorted(report["s1_aggregate"]["dates"]), sorted(ow.S1_EXPECTED_DATES)
+        )
+        self.assertTrue(report["checks"]["s1_aggregate_ten_dates_exact"])
+        self.assertTrue(report["checks"]["ten_single_date_s1_exports_valid"])
+        view = self.root / ow.S1_ACCEPTED_VIEW_REL
+        self.assertEqual(len(list(view.glob("*.tif"))), 10)
+        for item in report["s1_aggregate"]["per_date"]:
+            day = item["acquisition_date"]
+            step_id = ow.s1_step_id(day)
+            source = (
+                self.root
+                / f"{ow.EXPORTS_REL}/{step_id}/attempt_1"
+                / item["source_file"]
+            )
+            destination = view / item["view_file"]
+            self.assertEqual(_sha256(destination), _sha256(source))
+            self.assertEqual(item["sha256"], _sha256(source))
+            self.assertEqual(
+                item["graph_sha256"], ow.canonical_graph_sha256(ow.build_s1_date_graph(day))
+            )
+            self.assertEqual(item["job_id"], f"job-{day}")
+        # Duplicate/substituted date: point one date's state at another date's export.
+        first_step = ow.s1_step_id(ow.S1_EXPECTED_DATES[0])
+        second_step = ow.s1_step_id(ow.S1_EXPECTED_DATES[1])
+        dup_state = json.loads(json.dumps(state))
+        dup_state["steps"][second_step]["accepted_dir"] = dup_state["steps"][first_step]["accepted_dir"]
+        dup_state["steps"][second_step]["validation"] = dup_state["steps"][first_step]["validation"]
+        with self.assertRaises(ow.ExportValidationError):
+            ow.validate_exports_step(self.root, dup_state)
+        # Unexpected extra file in a per-date directory is rejected by the hash set check.
+        extra_dir = self.root / ow.EXPORTS_REL / second_step / "attempt_2"
+        write_s1_export(extra_dir, dates=[ow.S1_EXPECTED_DATES[1]])
+        shutil.copy2(
+            next(extra_dir.glob("*.tif")), extra_dir / "openEO_S1_2018-10-25.tif"
+        )
+        extra_state = json.loads(json.dumps(state))
+        extra_state["steps"][second_step]["accepted_dir"] = f"{ow.EXPORTS_REL}/{second_step}/attempt_2"
+        with self.assertRaises(ow.ExportValidationError):
+            ow.validate_exports_step(self.root, extra_state)
+        # A tampered accepted per-date file is rejected by the SHA-256 re-check.
+        target = (
+            self.root
+            / state["steps"][first_step]["accepted_dir"]
+            / state["steps"][first_step]["validation"]["files"][0]["name"]
+        )
+        target.write_bytes(target.read_bytes() + b"tamper")
+        with self.assertRaisesRegex(ow.ExportValidationError, "SHA-256"):
+            ow.validate_exports_step(self.root, state)
 
 
 class RedactionAndCliTests(unittest.TestCase):
@@ -2002,10 +3122,13 @@ class RedactionAndCliTests(unittest.TestCase):
         self.assertEqual(code, 0, out + err)
         out.encode("ascii")
         self.assertIn("s2_fallback", out)
-        self.assertIn("s1_stack", out)
+        self.assertIn("s1_20180706", out)
+        self.assertIn("s1_20181022", out)
+        self.assertIn("legacy reference (not submitted): s1_stack", out)
         self.assertEqual(err, "")
         plan = json.loads(plan_out.read_text(encoding="utf-8"))
-        self.assertEqual(plan["step_count"], 5)
+        self.assertEqual(plan["step_count"], 14)
+        self.assertEqual(len(plan["remote_step_ids"]), 11)
         self.assertEqual(plan["expected_stack_outputs"]["raster_count"], 38)
         self.assertFalse((self.root / ow.STATE_REL).exists())
 
@@ -2014,7 +3137,7 @@ class RedactionAndCliTests(unittest.TestCase):
         parsed = json.loads(out_json)
         self.assertEqual(parsed["cell_id"], ow.CELL_ID)
         self.assertEqual(parsed["products"]["count"], 11)
-        self.assertEqual([s["status"] for s in parsed["steps"]], ["pending"] * 5)
+        self.assertEqual([s["status"] for s in parsed["steps"]], ["pending"] * 14)
 
         code, out, _ = _run_cli(["--status", "--root", str(self.root)])
         self.assertEqual(code, 0)
@@ -2028,19 +3151,23 @@ class RedactionAndCliTests(unittest.TestCase):
         out.encode("ascii")
         self.assertIn("all_passed=True", out)
         pre = json.loads(pre_out.read_text(encoding="utf-8"))
-        self.assertEqual(pre["gates_total"], 9)
+        self.assertEqual(pre["gates_total"], 10)
         self.assertTrue(pre["all_passed"])
         self.assertFalse((self.root / ow.STATE_REL).exists())
 
         code, out_json, _ = _run_cli(["--preflight", "--root", str(self.root), "--json"])
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(out_json)["gates_total"], 9)
+        self.assertEqual(json.loads(out_json)["gates_total"], 10)
 
         report = ow.status_wet_openeo(self.root, specs=_real_specs())
         self.assertEqual(report["state_file"], ow.STATE_REL)
         self.assertFalse(report["completed"])
-        self.assertEqual([s["id"] for s in report["steps"]],
-                         ["preflight", "s2_fallback", "s1_stack", "validate_exports", "assemble"])
+        self.assertEqual(
+            [s["id"] for s in report["steps"]],
+            ["preflight", "s2_fallback"]
+            + [ow.s1_step_id(day) for day in ow.S1_EXPECTED_DATES]
+            + ["validate_exports", "assemble"],
+        )
 
     def test_cli_plan_auto_detects_register_mismatch(self) -> None:
         # A root with no candidate index cannot verify the pinned products.

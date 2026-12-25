@@ -14,7 +14,12 @@ diagnosed** (the CDSE openEO API exposes no error message, no logs and no stage-
 telemetry for the failed job); the confirmed facts, the ruled-out/supported hypotheses and
 the limits of the usage metrics are separated below. The recommended low-memory design is
 **ten sequential single-date jobs (Option 2)**, presented here for researcher review and
-approval and **not implemented**.
+approval and **not implemented** in Task 33.
+
+> **Update (Task 34):** Option 2 as specified in section 4.2 has since been implemented,
+> unit/stub-tested, documented and non-submitting preflighted (not executed): see the
+> [Task 34 report](task34_sequential_per_date_s1_openeo_implementation.md). No remote job
+> was submitted in Task 34 either; the failure cause remains unresolved.
 
 | Item | Task 33 result |
 |---|---|

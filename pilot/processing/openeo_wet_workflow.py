@@ -8,15 +8,24 @@ masks, feature definitions and manifest conventions of Tasks 20-22 are
 preserved; the route differences of the backend itself are recorded as
 explicit limitations (see ``LIMITATIONS`` and the task report).
 
-Workflow (two sequential, single-active openEO batch jobs)::
+Workflow (eleven sequential, single-active openEO batch jobs; Task 34)::
 
     preflight         offline gates; with --remote also read-only GET checks
                       (account, jobs, collections, processes, formats, STAC
                       items) and non-submitting POST /validation
-    s2_fallback       SENTINEL2_L2A, 2018-10-27, 8 AOI-clipped bands
-    s1_stack          SENTINEL1_GRD, 10 ascending R030 looks, VV/VH
-    validate_exports  re-validate and re-hash every accepted export
+    s2_fallback       SENTINEL2_L2A, 2018-10-27, 8 AOI-clipped bands (reused
+                      and re-validated once accepted; never resubmitted)
+    s1_<yyyymmdd>     ten sequential SENTINEL1_GRD single-date jobs (one
+                      pinned ascending R030 look each, [day, day+1), VV/VH)
+    validate_exports  re-validate and re-hash every accepted export and gate
+                      the ten-date S1 aggregate
     assemble          write the frozen wet-season observation stack + manifest
+
+The legacy single 10-date ``s1_stack`` graph (``build_s1_graph``, canonical
+SHA-256 ``b017629c...``) is kept for audit/regression only and is never
+submitted; its historical state record (status failed, 4 attempts, four
+job_history entries) is preserved read-only.  Per-date attempt counters start
+at 0 and ``--max-attempts`` applies independently to each date step.
 
 Commands (run from the repository root)::
 
@@ -84,6 +93,9 @@ CELL_ID = "PILOT-OBU-2018-WET"
 AOI = "OBU"
 TASK = "Task 27 - direct CDSE openEO wet-season processing workflow"
 SCHEMA_VERSION = "1.0"
+#: Persistent state schema: 2.0 adds the ten per-date S1 step records while
+#: keeping the legacy ``steps.s1_stack`` record unchanged (read-only history).
+STATE_SCHEMA_VERSION = "2.0"
 
 DEFAULT_INDEX_REL = "docs/datasets/task19_stac_candidate_index.json"
 REGISTER_REL = "docs/datasets/task25_PILOT-OBU-2018-WET_manual_download_register.md"
@@ -140,6 +152,42 @@ S1_EXPECTED_DATES = (
     "2018-10-10",
     "2018-10-22",
 )
+#: Legacy single 10-date S1 step/state id, preserved read-only for provenance.
+LEGACY_S1_STEP_ID = "s1_stack"
+
+
+def s1_step_id(day: str) -> str:
+    """Stable per-date S1 step id, e.g. ``2018-07-06`` -> ``s1_20180706``."""
+    if day not in S1_EXPECTED_DATES:
+        raise ValueError(f"{day!r} is not one of the ten pinned Sentinel-1 dates.")
+    return "s1_" + day.replace("-", "")
+
+
+def s1_date_step_map() -> dict[str, str]:
+    return {day: s1_step_id(day) for day in S1_EXPECTED_DATES}
+
+
+def s1_date_temporal_extent(day: str) -> list[str]:
+    """Left-closed single-day openEO temporal window ``[day, day+1)``."""
+    if day not in S1_EXPECTED_DATES:
+        raise ValueError(f"{day!r} is not one of the ten pinned Sentinel-1 dates.")
+    return [day, (date.fromisoformat(day) + timedelta(days=1)).isoformat()]
+
+
+S1_DATE_STEP_IDS: tuple[str, ...] = tuple(s1_step_id(day) for day in S1_EXPECTED_DATES)
+S1_DAY_BY_STEP_ID: dict[str, str] = {s1_step_id(day): day for day in S1_EXPECTED_DATES}
+#: Active remote steps in submission order: S2 fallback then the ten S1 dates.
+REMOTE_STEP_IDS: tuple[str, ...] = ("s2_fallback",) + S1_DATE_STEP_IDS
+#: Frozen canonical SHA-256 of the S2 fallback graph (unchanged since Task 29).
+S2_GRAPH_SHA256 = "5112f2eb7aa933e7880b9f99ebef6fd147ebfe17ddd1c915dcbf715d1bbf85bd"
+#: Frozen canonical SHA-256 of the legacy single 10-date S1 graph (audit reference only;
+#: never submitted by the Task 34 per-date workflow).
+LEGACY_S1_GRAPH_SHA256 = "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f"
+#: Combined accepted view of the ten per-date S1 exports (byte-identical copies).
+S1_ACCEPTED_VIEW_REL = f"{EXPORTS_REL}/{LEGACY_S1_STEP_ID}/accepted"
+#: Canonical file name used for each date inside the combined accepted view; the
+#: embedded ISO date lets the existing 10-file validate_s1_export resolve dates.
+S1_VIEW_FILENAME_TEMPLATE = "openEO_{day}Z.tif"
 
 #: openEO collections and the exact metadata predicates pinned for each.
 OPENEO_S2_COLLECTION = "SENTINEL2_L2A"
@@ -312,7 +360,8 @@ LIMITATIONS: tuple[str, ...] = (
     "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
     "Sentinel-2 L2A reflectance scaling is executed explicitly in the graph as (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE with BOA_ADD_OFFSET = -1000 and BOA_QUANTIFICATION_VALUE = 10000 taken from the pinned product's own MTD_MSIL2A.xml (processing baseline 05.00); a plain divide-by-10000 would be wrong for this product and is rejected by export validation.",
     "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
-    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is verified empirically for Sentinel-2 only (Task 30 accepted export: EPSG:6933, 437x575, transform (20, 0, 799360, 0, -20, 779980)); the Sentinel-1 graph has requested the frozen extent in EPSG:6933 since Task 31 so the backend grid is anchored on the frozen origin by construction, but only an approved Sentinel-1 export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is verified empirically for Sentinel-2 only (Task 30 accepted export: EPSG:6933, 437x575, transform (20, 0, 799360, 0, -20, 779980)); the Sentinel-1 graphs have requested the frozen extent in EPSG:6933 since Task 31 so the backend grid is anchored on the frozen origin by construction, but only an approved Sentinel-1 export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Sentinel-1 is processed as ten sequential single-date jobs (one pinned acquisition per job, temporal window [day, day+1)); the legacy single 10-date s1_stack graph is kept for audit/regression only and is never submitted, and its historical state record (failed, 4 attempts) is preserved read-only with per-date attempt counters starting at 0. The memory benefit of per-date jobs is conditional on the backend's undocumented execution strategy and is not guaranteed; the Task 32 job error cause remains unresolved (out-of-memory neither established nor excluded), and peak memory depends on backend execution.",
     "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
     "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
     "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
@@ -412,7 +461,7 @@ BILLABLE_OPERATIONS: tuple[dict[str, str], ...] = (
     {
         "method": "POST",
         "path": "/jobs",
-        "purpose": "create one openEO batch job for a remote step (s2_fallback or s1_stack)",
+        "purpose": "create one openEO batch job for a remote step (s2_fallback or one per-date s1_<yyyymmdd> step; legacy s1_stack is never submitted)",
     },
     {
         "method": "POST",
@@ -981,20 +1030,12 @@ def build_s2_graph() -> dict[str, Any]:
     return graph
 
 
-def build_s1_graph() -> dict[str, Any]:
-    """Flat process graph for the S1 ascending R030 stack (VV/VH, 10 dates).
+def _s1_graph_for_temporal_extent(temporal_extent: Sequence[str]) -> dict[str, Any]:
+    """The frozen five-node S1 chain for one left-closed temporal window.
 
-    Target-grid strategy (Task 31): ``load_s1_grd`` requests the frozen
-    437x575 EPSG:6933 extent (same extent as the Sentinel-2 loads), so the
-    backend anchors the layout exactly on the frozen north-west corner
-    ``(799360.0, 779980.0)`` by identity reprojection.  The Task 30 run
-    showed that requesting the WGS84 AOI extent instead anchors the layout
-    on its reprojected corner ``(799365.3857125767, 779974.5040824267)`` and
-    the written export is shifted +5.3857 m east / -5.4959 m south of the
-    frozen lattice.  ``sar_backscatter``, ``resample_spatial`` (bilinear,
-    EPSG:6933, 20 m, upper-left) and the exact ``filter_bbox`` are unchanged;
-    the ten pinned ascending R030 looks, dates, VV/VH bands and RTC
-    parameters are untouched.
+    ``build_s1_graph`` passes the 10-date reference window; ``build_s1_date_graph``
+    passes a single pinned acquisition day ``[day, day+1)``.  Every other node,
+    argument and constant is identical.
     """
     graph: dict[str, Any] = {
         "load_s1_grd": {
@@ -1005,7 +1046,7 @@ def build_s1_graph() -> dict[str, Any]:
                 # the requested corner is the layout anchor, so it must be
                 # the frozen origin (Task 31, after the Task 30 rejection).
                 "spatial_extent": _grid_extent_6933(),
-                "temporal_extent": list(S1_TEMPORAL_EXTENT),
+                "temporal_extent": [str(day) for day in temporal_extent],
                 "bands": list(S1_EXPORT_BANDS),
                 "properties": _properties_graph(S1_PROPERTIES),
             },
@@ -1042,6 +1083,47 @@ def build_s1_graph() -> dict[str, Any]:
     return graph
 
 
+def build_s1_graph() -> dict[str, Any]:
+    """Legacy reference graph for the S1 ascending R030 stack (10 dates, VV/VH).
+
+    Kept for audit/regression only (canonical SHA-256 ``b017629c...``): it is
+    NOT submitted by the Task 34 per-date workflow and its historical state
+    record is read-only.  The ten per-date graphs are built by
+    :func:`build_s1_date_graph` from the same five-node chain.
+
+    Target-grid strategy (Task 31): ``load_s1_grd`` requests the frozen
+    437x575 EPSG:6933 extent (same extent as the Sentinel-2 loads), so the
+    backend anchors the layout exactly on the frozen north-west corner
+    ``(799360.0, 779980.0)`` by identity reprojection.  The Task 30 run
+    showed that requesting the WGS84 AOI extent instead anchors the layout
+    on its reprojected corner ``(799365.3857125767, 779974.5040824267)`` and
+    the written export is shifted +5.3857 m east / -5.4959 m south of the
+    frozen lattice.  ``sar_backscatter``, ``resample_spatial`` (bilinear,
+    EPSG:6933, 20 m, upper-left) and the exact ``filter_bbox`` are unchanged;
+    the ten pinned ascending R030 looks, dates, VV/VH bands and RTC
+    parameters are untouched.
+    """
+    return _s1_graph_for_temporal_extent(S1_TEMPORAL_EXTENT)
+
+
+def build_s1_date_graph(day: str) -> dict[str, Any]:
+    """Single-date S1 graph: one pinned ascending R030 look, ``[day, day+1)``.
+
+    Identical to :func:`build_s1_graph` except ``load_s1_grd.temporal_extent``
+    is the left-closed single-day window ``[day, day+1)``.  The frozen
+    EPSG:6933 load extent, the exact S1 property filters, VV/VH bands,
+    ``sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True)``,
+    bilinear 20 m resampling, exact AOI clip and GTiff save are unchanged.
+    Only the ten pinned dates are accepted.
+    """
+    if day not in S1_EXPECTED_DATES:
+        raise ValueError(
+            f"{day!r} is not one of the ten pinned Sentinel-1 dates; "
+            "date omission or substitution is refused."
+        )
+    return _s1_graph_for_temporal_extent(s1_date_temporal_extent(day))
+
+
 def canonical_graph_sha256(graph: Mapping[str, Any]) -> str:
     """Deterministic SHA-256 of a flat process graph."""
     return _canonical_json_sha256(graph)
@@ -1075,7 +1157,11 @@ def _graph_result_nodes(graph: Mapping[str, Any]) -> list[str]:
 
 
 def build_graphs() -> dict[str, dict[str, Any]]:
-    return {"s2_fallback": build_s2_graph(), "s1_stack": build_s1_graph()}
+    """Active remote graphs in submission order: S2 then ten per-date S1 graphs."""
+    graphs: dict[str, dict[str, Any]] = {"s2_fallback": build_s2_graph()}
+    for day in S1_EXPECTED_DATES:
+        graphs[s1_step_id(day)] = build_s1_date_graph(day)
+    return graphs
 
 
 # ---------------------------------------------------------------------------
@@ -1131,17 +1217,23 @@ def parse_export_plan_date(label: str) -> date:
 STEP_TITLES: dict[str, str] = {
     "preflight": "Offline gates plus read-only remote preflight (no job submission)",
     "s2_fallback": "Remote batch job: S2 fallback 2018-10-27 export (8 AOI-clipped bands)",
-    "s1_stack": "Remote batch job: S1 ascending R030 stack export (10 dates, VV/VH)",
-    "validate_exports": "Re-validate and re-hash every accepted export",
+    "s1_stack": "Legacy reference only (not submitted): S1 ascending R030 10-date graph",
+    "validate_exports": "Re-validate and re-hash every accepted export and gate the ten-date S1 aggregate",
     "assemble": "Assemble the frozen wet-season observation stack and manifest",
 }
+for _day in S1_EXPECTED_DATES:
+    STEP_TITLES[s1_step_id(_day)] = (
+        f"Remote batch job: S1 single-date export {_day} (ascending R030, VV/VH)"
+    )
 STEP_STAGES: dict[str, str] = {
     "preflight": "remote_preflight",
     "s2_fallback": "remote_batch_job",
-    "s1_stack": "remote_batch_job",
+    "s1_stack": "legacy_reference_not_submitted",
     "validate_exports": "local_export_validation",
     "assemble": "local_observation_stack",
 }
+for _day in S1_EXPECTED_DATES:
+    STEP_STAGES[s1_step_id(_day)] = "remote_batch_job"
 
 
 def _step_status_from_state(state: Mapping[str, Any] | None, step_id: str) -> str:
@@ -1179,12 +1271,21 @@ def plan_wet_processing(
     include_state: bool = True,
     generated_at_utc: str | None = None,
 ) -> dict[str, Any]:
-    """Build the deterministic openEO wet-season processing plan (offline)."""
+    """Build the deterministic openEO wet-season processing plan (offline).
+
+    Task 34 route: ``s2_fallback`` (reused once accepted) followed by ten
+    first-class single-date S1 remote steps (``s1_20180706`` .. ``s1_20181022``),
+    then local ``validate_exports`` (including the ten-date aggregate gate) and
+    ``assemble``.  The legacy 10-date ``s1_stack`` graph is recorded as a
+    reference hash only and is not a plan step.
+    """
     root_path = Path(root)
     pins = load_pinned_products(root_path, specs=specs)
+    pin_by_label = {pin["label"]: pin for pin in pins}
     grid, _mask = frozen_geometry()
     graphs = build_graphs()
     graph_shas = {name: canonical_graph_sha256(graph) for name, graph in graphs.items()}
+    legacy_s1_sha = canonical_graph_sha256(build_s1_graph())
     state = None
     if include_state and (root_path / STATE_REL).is_file():
         state = load_state(root_path)
@@ -1202,28 +1303,45 @@ def plan_wet_processing(
         "temporal_extent": list(S2_TEMPORAL_EXTENT),
         "graph_sha256": graph_shas["s2_fallback"],
     }
-    s1_expected = {
-        "step": "s1_stack",
-        "collection": OPENEO_S1_COLLECTION,
-        "item_ids": [p["item_id"] for p in pins if p["sensor"] == "S1"],
-        "acquisition_dates": list(S1_EXPECTED_DATES),
-        "raster_count": len(S1_EXPECTED_DATES),
-        "band_names": list(S1_EXPORT_BANDS),
-        "grid": grid.as_dict(),
-        "clip": "exact frozen EPSG:6933 extent (AOI boundary rectangle)",
-        "common_properties": dict(S1_PROPERTIES),
-        "temporal_extent": list(S1_TEMPORAL_EXTENT),
-        "backscatter": {
-            "coefficient": "gamma0-terrain",
-            "elevation_model": "COPERNICUS_30",
-            "noise_removal": True,
-            "resample": {"projection": TARGET_EPSG, "resolution": RESOLUTION_M, "method": "bilinear", "align": "upper-left"},
+    s1_backscatter = {
+        "coefficient": "gamma0-terrain",
+        "elevation_model": "COPERNICUS_30",
+        "noise_removal": True,
+        "resample": {
+            "projection": TARGET_EPSG,
+            "resolution": RESOLUTION_M,
+            "method": "bilinear",
+            "align": "upper-left",
         },
-        "graph_sha256": graph_shas["s1_stack"],
     }
+    s1_date_expected: dict[str, dict[str, Any]] = {}
+    for day in S1_EXPECTED_DATES:
+        step_id = s1_step_id(day)
+        pin = pin_by_label[f"S1_{day.replace('-', '')}"]
+        s1_date_expected[step_id] = {
+            "step": step_id,
+            "collection": OPENEO_S1_COLLECTION,
+            "item_id": pin["item_id"],
+            "item_ids": [pin["item_id"]],
+            "acquisition_dates": [day],
+            "raster_count": 1,
+            "band_names": list(S1_EXPORT_BANDS),
+            "grid": grid.as_dict(),
+            "clip": "exact frozen EPSG:6933 extent (AOI boundary rectangle)",
+            "common_properties": dict(S1_PROPERTIES),
+            "temporal_extent": s1_date_temporal_extent(day),
+            "backscatter": json.loads(json.dumps(s1_backscatter)),
+            "graph_sha256": graph_shas[step_id],
+        }
     export_files = expected_stack_outputs()
 
-    def remote_step(order: int, step_id: str, expected: Mapping[str, Any], description: str) -> dict[str, Any]:
+    def remote_step(
+        order: int,
+        step_id: str,
+        expected: Mapping[str, Any],
+        description: str,
+        depends_on: Sequence[str],
+    ) -> dict[str, Any]:
         return {
             "order": order,
             "id": step_id,
@@ -1231,7 +1349,7 @@ def plan_wet_processing(
             "description": description,
             "stage": STEP_STAGES[step_id],
             "kind": "remote_job",
-            "depends_on": ["preflight"] if step_id == "s2_fallback" else ["s2_fallback"],
+            "depends_on": list(depends_on),
             "one_active_job": True,
             "approval_required": True,
             "requires_remote_execution": True,
@@ -1251,11 +1369,12 @@ def plan_wet_processing(
             "id": "preflight",
             "title": STEP_TITLES["preflight"],
             "description": (
-                "Offline gates: pinned register vs frozen pins, frozen grid/AOI, graphs and hashes, "
-                "dry outputs unchanged, credential variable names present, storage guards, and a "
-                "self-test that --run without --approve-remote refuses with zero remote calls. "
-                "Remote gate: authenticated GET /me, GET /jobs, collection/process/file-format "
-                "metadata, 11 STAC items and non-submitting POST /validation only."
+                "Offline gates: pinned register vs frozen pins, frozen grid/AOI, graphs and hashes "
+                "(S2 + ten per-date S1 graphs + legacy 10-date S1 reference audit), dry outputs "
+                "unchanged, credential variable names present, storage guards, and a self-test "
+                "that --run without --approve-remote refuses with zero remote calls. Remote gate: "
+                "authenticated GET /me, GET /jobs, collection/process/file-format metadata, 11 STAC "
+                "items and non-submitting POST /validation for the eleven active graphs only."
             ),
             "stage": STEP_STAGES["preflight"],
             "kind": "local_plus_readonly_remote",
@@ -1275,57 +1394,100 @@ def plan_wet_processing(
                 "(descending R036, tile T32NMM, product:type S2MSI2A, processing:version 05.00): "
                 "B02/B03/B04/B08 averaged to 20 m, B11/B12 averaged to 20 m, SCL nearest, accepted-SCL "
                 "valid fraction averaged, all clipped to the frozen EPSG:6933 extent; save_result GTiff. "
-                "Requires --approve-remote (POST /jobs, POST /jobs/{id}/results, result download)."
+                "If already complete and re-validated, the accepted export is reused without a new "
+                "submission. Requires --approve-remote (POST /jobs, POST /jobs/{id}/results, result download)."
             ),
+            ["preflight"],
         ),
-        remote_step(
-            3,
-            "s1_stack",
-            s1_expected,
-            (
-                "After s2_fallback is complete and its export is accepted, create and start ONE openEO "
-                "batch job on SENTINEL1_GRD pinned to the 10 ascending R030 IW_GRDH_1S looks "
-                "(2018-07-01..2018-11-01 left-closed): sar_backscatter gamma0-terrain with "
-                "COPERNICUS_30 and noise_removal, bilinear resample to 20 m EPSG:6933, exact AOI clip, "
-                "save_result GTiff (one file per date). Requires --approve-remote."
-            ),
-        ),
-        {
-            "order": 4,
-            "id": "validate_exports",
-            "title": STEP_TITLES["validate_exports"],
-            "description": (
-                "Local: re-run the frozen export validation for both accepted attempt directories, "
-                "re-hash every file, compare against the recorded per-file SHA-256 and write "
-                f"{VALIDATION_REL}. A drift or missing export stops the workflow before assembly."
-            ),
-            "stage": STEP_STAGES["validate_exports"],
-            "kind": "local",
-            "depends_on": ["s2_fallback", "s1_stack"],
-            "requires_remote_execution": False,
-            "billable": False,
-            "outputs": [VALIDATION_REL],
-            "status": _step_status_from_state(state, "validate_exports") if include_state else "pending",
-        },
-        {
-            "order": 5,
-            "id": "assemble",
-            "title": STEP_TITLES["assemble"],
-            "description": (
-                "Local: apply the frozen quality masks, indices, half-month-bin compositing, radar "
-                "linear-then-dB conversion, G7 support contract and unfitted engineering water class "
-                "to the validated exports; write the per-date/per-look rasters, the four top-level "
-                f"stack outputs and {STACK_MANIFEST_REL}."
-            ),
-            "stage": STEP_STAGES["assemble"],
-            "kind": "local",
-            "depends_on": ["validate_exports"],
-            "requires_remote_execution": False,
-            "billable": False,
-            "outputs": [STACK_MANIFEST_REL] + [f"{PROCESSED_REL}/{rel}" for rel in export_files],
-            "status": _step_status_from_state(state, "assemble") if include_state else "pending",
-        },
     ]
+    previous_step = "s2_fallback"
+    for index, day in enumerate(S1_EXPECTED_DATES):
+        step_id = s1_step_id(day)
+        pin = pin_by_label[f"S1_{day.replace('-', '')}"]
+        steps.append(
+            remote_step(
+                3 + index,
+                step_id,
+                s1_date_expected[step_id],
+                (
+                    f"After {previous_step} is complete, create and start ONE openEO batch job on "
+                    f"SENTINEL1_GRD pinned to the single ascending R030 IW_GRDH_1S look {day} "
+                    f"(item {pin['item_id']}) with temporal_extent {s1_date_temporal_extent(day)} "
+                    "(left-closed [day, day+1)): identical S1 property filters, VV/VH bands, "
+                    "sar_backscatter gamma0-terrain with COPERNICUS_30 and noise_removal=True, bilinear "
+                    "resample to 20 m EPSG:6933, exact AOI clip, save_result GTiff (one file). "
+                    "The export is validated immediately; rejected attempts are quarantined as "
+                    "attempt_<n>_rejected. --max-attempts applies independently to this date."
+                ),
+                [previous_step],
+            )
+        )
+        previous_step = step_id
+    steps.extend(
+        [
+            {
+                "order": 3 + len(S1_EXPECTED_DATES),
+                "id": "validate_exports",
+                "title": STEP_TITLES["validate_exports"],
+                "description": (
+                    "Local: re-run the frozen export validation and re-hash the accepted S2 attempt "
+                    "directory and each of the ten accepted per-date S1 attempt directories; confirm "
+                    "the union covers exactly the ten pinned dates with no duplicates, missing or "
+                    "unexpected dates; materialise the combined accepted view "
+                    f"{S1_ACCEPTED_VIEW_REL} (byte-identical copies) and run the existing 10-file "
+                    f"aggregate validate_s1_export gate; write {VALIDATION_REL}. A drift or missing "
+                    "export stops the workflow before assembly."
+                ),
+                "stage": STEP_STAGES["validate_exports"],
+                "kind": "local",
+                "depends_on": ["s2_fallback"] + list(S1_DATE_STEP_IDS),
+                "requires_remote_execution": False,
+                "billable": False,
+                "outputs": [VALIDATION_REL],
+                "status": _step_status_from_state(state, "validate_exports") if include_state else "pending",
+            },
+            {
+                "order": 4 + len(S1_EXPECTED_DATES),
+                "id": "assemble",
+                "title": STEP_TITLES["assemble"],
+                "description": (
+                    "Local: only after every one of the ten dates and the S2 export passed validation, "
+                    "apply the frozen quality masks, indices, half-month-bin compositing, radar "
+                    "linear-then-dB conversion, G7 support contract and unfitted engineering water class "
+                    "to the validated exports; write the per-date/per-look rasters, the four top-level "
+                    f"stack outputs and {STACK_MANIFEST_REL} with per-date job/graph provenance."
+                ),
+                "stage": STEP_STAGES["assemble"],
+                "kind": "local",
+                "depends_on": ["validate_exports"],
+                "requires_remote_execution": False,
+                "billable": False,
+                "outputs": [STACK_MANIFEST_REL] + [f"{PROCESSED_REL}/{rel}" for rel in export_files],
+                "status": _step_status_from_state(state, "assemble") if include_state else "pending",
+            },
+        ]
+    )
+
+    graph_register: dict[str, Any] = {
+        "s2_fallback": {
+            "role": "active_remote_graph",
+            "graph_sha256": graph_shas["s2_fallback"],
+            "temporal_extent": list(S2_TEMPORAL_EXTENT),
+        },
+    }
+    for day in S1_EXPECTED_DATES:
+        step_id = s1_step_id(day)
+        graph_register[step_id] = {
+            "role": "active_remote_graph",
+            "acquisition_date": day,
+            "graph_sha256": graph_shas[step_id],
+            "temporal_extent": s1_date_temporal_extent(day),
+        }
+    graph_register[LEGACY_S1_STEP_ID] = {
+        "role": "legacy_10_date_reference_not_submitted",
+        "graph_sha256": legacy_s1_sha,
+        "temporal_extent": list(S1_TEMPORAL_EXTENT),
+    }
 
     window = {
         "start_inclusive": WINDOW_START.isoformat(),
@@ -1347,7 +1509,14 @@ def plan_wet_processing(
                 "Only AOI-clipped derived GeoTIFFs leave the backend (exact frozen EPSG:6933 "
                 "extent, 437x575, 20 m); no full Sentinel scene is downloaded."
             ),
-            "active_jobs": "at most one remote batch job at a time, sequential steps",
+            "active_jobs": (
+                "at most one remote batch job at a time; eleven sequential remote steps "
+                "(s2_fallback + ten per-date s1_<yyyymmdd> steps)"
+            ),
+            "s1_processing": (
+                "ten sequential single-date S1 jobs, one pinned acquisition per job with "
+                "temporal_extent [day, day+1); the legacy 10-date s1_stack graph is never submitted"
+            ),
         },
         "window": window,
         "aoi_bounds_wgs84": list(AOI_WGS84),
@@ -1359,7 +1528,8 @@ def plan_wet_processing(
         "products": _pinned_plan_products(pins),
         "steps": steps,
         "step_count": len(steps),
-        "remote_step_ids": ["s2_fallback", "s1_stack"],
+        "remote_step_ids": list(REMOTE_STEP_IDS),
+        "graph_register": graph_register,
         "approval": {
             "required": True,
             "flag": "--approve-remote",
@@ -1374,7 +1544,7 @@ def plan_wet_processing(
                 "call, before any state write and before any job creation."
             ),
         },
-        "expected_exports": {"s2_fallback": s2_expected, "s1_stack": s1_expected},
+        "expected_exports": {"s2_fallback": s2_expected, **s1_date_expected},
         "expected_stack_outputs": {
             "manifest": STACK_MANIFEST_REL,
             "root": PROCESSED_REL,
@@ -1383,12 +1553,33 @@ def plan_wet_processing(
         },
         "state": {
             "state_file": STATE_REL,
+            "state_schema_version": STATE_SCHEMA_VERSION,
             "logs_dir": LOGS_REL,
             "exports_dir": EXPORTS_REL,
+            "combined_s1_accepted_view": S1_ACCEPTED_VIEW_REL,
             "one_active_job": (
                 "Enforced by state (active_job), the SingleJobLock at data/single_job.lock and a "
                 "remote GET /jobs active-status check before any POST /jobs."
             ),
+            "per_date_attempt_budget": (
+                "--max-attempts applies independently to each per-date S1 step (and to s2_fallback); "
+                "a date's attempt counter starts at 0 and is never seeded from the legacy s1_stack "
+                "record. The workflow stops at the first date that exhausts its budget and does not "
+                "submit later dates or assemble."
+            ),
+            "legacy_s1_stack_record": (
+                "The existing steps.s1_stack record (status failed, attempts 4, four job_history "
+                "entries for the single 10-date graph) is preserved unchanged and read-only; the "
+                "ten new per-date steps s1_<yyyymmdd> are added alongside it and are not copied "
+                "from it."
+            ),
+        },
+        "legacy_s1_reference": {
+            "step_id": LEGACY_S1_STEP_ID,
+            "role": "legacy_10_date_reference_not_submitted",
+            "graph_sha256": legacy_s1_sha,
+            "temporal_extent": list(S1_TEMPORAL_EXTENT),
+            "state_record": "preserved read-only (failed, attempts 4, 4-entry job_history)",
         },
         "stopped_at": STOPPED_AT,
         "classification_note": CLASSIFICATION_NOTE,
@@ -1404,16 +1595,21 @@ def plan_wet_processing(
 
 
 def _default_state() -> dict[str, Any]:
+    steps: dict[str, Any] = {
+        "preflight": {"status": "pending", "attempts": 0},
+        "s2_fallback": {"status": "pending", "attempts": 0},
+    }
+    for step_id in S1_DATE_STEP_IDS:
+        steps[step_id] = {"status": "pending", "attempts": 0}
+    steps["validate_exports"] = {"status": "pending", "attempts": 0}
+    steps["assemble"] = {"status": "pending", "attempts": 0}
     return {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": STATE_SCHEMA_VERSION,
         "cell_id": CELL_ID,
         "task": TASK,
         "created_at_utc": _now(),
         "updated_at_utc": _now(),
-        "steps": {
-            step_id: {"status": "pending", "attempts": 0}
-            for step_id in ("preflight", "s2_fallback", "s1_stack", "validate_exports", "assemble")
-        },
+        "steps": steps,
         "active_job": None,
         "remote_operations": [],
         "remote_execution_approved": False,
@@ -1423,6 +1619,30 @@ def _default_state() -> dict[str, Any]:
 
 def state_path(root: str | Path = ".") -> Path:
     return Path(root) / STATE_REL
+
+
+def legacy_s1_stack_record(state: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Return the preserved legacy ``steps.s1_stack`` record, if present."""
+    record = (state.get("steps") or {}).get(LEGACY_S1_STEP_ID)
+    return dict(record) if isinstance(record, Mapping) else None
+
+
+def legacy_s1_stack_summary(state: Mapping[str, Any]) -> dict[str, Any] | None:
+    record = legacy_s1_stack_record(state)
+    if record is None:
+        return None
+    return {
+        "step_id": LEGACY_S1_STEP_ID,
+        "read_only": True,
+        "status": record.get("status"),
+        "attempts": record.get("attempts", 0),
+        "job_history_entries": len(record.get("job_history") or []),
+        "last_error": record.get("last_error"),
+        "note": (
+            "Legacy single 10-date s1_stack record preserved unchanged; never submitted, "
+            "never reset, never counted toward per-date attempt budgets."
+        ),
+    }
 
 
 def load_state(root: str | Path = ".", *, create: bool = False) -> dict[str, Any]:
@@ -1439,6 +1659,7 @@ def load_state(root: str | Path = ".", *, create: bool = False) -> dict[str, Any
         raise StateError(
             f"Workflow state {path} cell_id {state.get('cell_id')!r} != {CELL_ID!r}."
         )
+    original_schema = state.get("schema_version")
     base = _default_state()
     for key, value in base.items():
         if key not in state:
@@ -1446,12 +1667,38 @@ def load_state(root: str | Path = ".", *, create: bool = False) -> dict[str, Any
         elif key == "steps":
             for step_id, default in value.items():
                 state["steps"].setdefault(step_id, dict(default))
+    if original_schema != STATE_SCHEMA_VERSION:
+        state["schema_version"] = STATE_SCHEMA_VERSION
+        if isinstance(original_schema, str) and original_schema:
+            state.setdefault("migrated_from_schema_version", original_schema)
     return state
 
 
 def save_state(root: str | Path, state: dict[str, Any]) -> dict[str, Any]:
+    path = state_path(root)
+    if path.is_file():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise StateError(f"Workflow state {path} is not valid JSON: {exc}") from exc
+        if isinstance(existing, dict):
+            existing_steps = existing.get("steps")
+            new_steps = state.get("steps")
+            if (
+                isinstance(existing_steps, Mapping)
+                and LEGACY_S1_STEP_ID in existing_steps
+                and (
+                    not isinstance(new_steps, Mapping)
+                    or new_steps.get(LEGACY_S1_STEP_ID) != existing_steps[LEGACY_S1_STEP_ID]
+                )
+            ):
+                raise StateError(
+                    "The legacy steps.s1_stack record is read-only provenance and must be "
+                    "preserved unchanged (status failed, attempts 4, four job_history entries)."
+                )
+    state["schema_version"] = STATE_SCHEMA_VERSION
     state["updated_at_utc"] = _now()
-    _write_json(state_path(root), state)
+    _write_json(path, state)
     return state
 
 
@@ -2269,12 +2516,74 @@ def validate_s2_export(
     }
 
 
+def _validate_s1_file(
+    path: Path,
+    directory: Path,
+    stac_meta: Mapping[str, Any] | None,
+    warnings: list[str],
+    *,
+    single_file: bool,
+) -> tuple[dict[str, Any], str, str, str]:
+    """Run the frozen per-file S1 checks (grid, VV/VH, linear gamma nought, date, hash).
+
+    Shared by :func:`validate_s1_export` (legacy 10-file reference validator) and
+    :func:`validate_s1_single_export` (per-date validator) so both apply exactly
+    the same checks; only the date-resolution mode differs (``single_file``).
+    """
+    label = f"S1 export {path.name}"
+    meta = read_raster_meta(path)
+    _check_grid_meta(meta, label=label, count=S1_TOTAL_BANDS)
+    band_source = _band_names_source(meta, S1_EXPORT_BANDS, label)
+    dtypes = meta["dtypes"]
+    if not all(_is_float_dtype(dtype) for dtype in dtypes):
+        raise ExportValidationError(
+            f"{label}: dtypes {dtypes} must be floating-point linear gamma nought."
+        )
+    arrays = read_raster_array(path).astype(np.float64)
+    if arrays.shape != (S1_TOTAL_BANDS, GRID_HEIGHT, GRID_WIDTH):
+        raise ExportValidationError(f"{label}: unexpected array shape {arrays.shape}.")
+    if np.isinf(arrays).any():
+        raise ExportValidationError(f"{label}: gamma nought contains +/-inf values.")
+    valid = np.isfinite(arrays) & (arrays > 0)
+    if int(valid[0].sum()) == 0 or int(valid[1].sum()) == 0:
+        raise ExportValidationError(
+            f"{label}: gamma nought has no finite positive value in VV or VH."
+        )
+    dates, date_source = _dates_for_file(path.name, stac_meta, single_file=single_file)
+    if len(dates) != 1:
+        raise ExportValidationError(
+            f"{label}: acquisition date is unresolved or ambiguous ({sorted(dates)}, "
+            f"source: {date_source}); every S1 export needs exactly one pinned look date."
+        )
+    day = next(iter(dates))
+    _asset_integrity_checks(stac_meta, path.name, path, warnings)
+    record = _file_record(path, meta, directory)
+    record.update(
+        {
+            "acquisition_date": day,
+            "date_source": date_source,
+            "band_names_source": band_source,
+            "valid_pixels": {
+                "vv": int(valid[0].sum()),
+                "vh": int(valid[1].sum()),
+                "both": int((valid[0] & valid[1]).sum()),
+            },
+            "valid_fraction_of_grid": {
+                "vv": round(float(valid[0].mean()), 6),
+                "vh": round(float(valid[1].mean()), 6),
+                "both": round(float((valid[0] & valid[1]).mean()), 6),
+            },
+        }
+    )
+    return record, day, date_source, band_source
+
+
 def validate_s1_export(
     export_dir: str | Path,
     *,
     expected_dates: Sequence[str] = S1_EXPECTED_DATES,
 ) -> dict[str, Any]:
-    """Validate the S1 stack export: one 2-band GTiff per pinned look date."""
+    """Validate the legacy 10-date S1 stack export: one 2-band GTiff per pinned look."""
     directory = Path(export_dir)
     tifs = list_export_tifs(directory)
     expected_list = sorted(str(d) for d in expected_dates)
@@ -2286,59 +2595,15 @@ def validate_s1_export(
     stac_meta, stac_file = _load_stac_metadata(directory)
     warnings: list[str] = []
     by_date: dict[str, dict[str, Any]] = {}
-    source_summary: set[str] = set()
     for path in tifs:
-        label = f"S1 export {path.name}"
-        meta = read_raster_meta(path)
-        _check_grid_meta(meta, label=label, count=S1_TOTAL_BANDS)
-        band_source = _band_names_source(meta, S1_EXPORT_BANDS, label)
-        dtypes = meta["dtypes"]
-        if not all(_is_float_dtype(dtype) for dtype in dtypes):
-            raise ExportValidationError(
-                f"{label}: dtypes {dtypes} must be floating-point linear gamma nought."
-            )
-        arrays = read_raster_array(path).astype(np.float64)
-        if arrays.shape != (S1_TOTAL_BANDS, GRID_HEIGHT, GRID_WIDTH):
-            raise ExportValidationError(f"{label}: unexpected array shape {arrays.shape}.")
-        if np.isinf(arrays).any():
-            raise ExportValidationError(f"{label}: gamma nought contains +/-inf values.")
-        valid = np.isfinite(arrays) & (arrays > 0)
-        if int(valid[0].sum()) == 0 or int(valid[1].sum()) == 0:
-            raise ExportValidationError(
-                f"{label}: gamma nought has no finite positive value in VV or VH."
-            )
-        dates, date_source = _dates_for_file(path.name, stac_meta, single_file=False)
-        if len(dates) != 1:
-            raise ExportValidationError(
-                f"{label}: acquisition date is unresolved or ambiguous ({sorted(dates)}, "
-                f"source: {date_source}); every S1 export needs exactly one pinned look date."
-            )
-        day = next(iter(dates))
+        record, day, _date_source, _band_source = _validate_s1_file(
+            path, directory, stac_meta, warnings, single_file=False
+        )
         if day in by_date:
             raise ExportValidationError(
-                f"{label}: duplicate export for acquisition date {day} "
+                f"S1 export {path.name}: duplicate export for acquisition date {day} "
                 f"(also {by_date[day]['name']})."
             )
-        _asset_integrity_checks(stac_meta, path.name, path, warnings)
-        source_summary.add(date_source)
-        record = _file_record(path, meta, directory)
-        record.update(
-            {
-                "acquisition_date": day,
-                "date_source": date_source,
-                "band_names_source": band_source,
-                "valid_pixels": {
-                    "vv": int(valid[0].sum()),
-                    "vh": int(valid[1].sum()),
-                    "both": int((valid[0] & valid[1]).sum()),
-                },
-                "valid_fraction_of_grid": {
-                    "vv": round(float(valid[0].mean()), 6),
-                    "vh": round(float(valid[1].mean()), 6),
-                    "both": round(float((valid[0] & valid[1]).mean()), 6),
-                },
-            }
-        )
         by_date[day] = record
     found = sorted(by_date)
     if found != expected_list:
@@ -2387,11 +2652,82 @@ def validate_s1_export(
     }
 
 
+def validate_s1_single_export(
+    export_dir: str | Path,
+    expected_date: str,
+) -> dict[str, Any]:
+    """Validate ONE per-date S1 export: exactly one VV/VH GTiff for ``expected_date``.
+
+    Reuses every per-file check of :func:`validate_s1_export` (frozen EPSG:6933
+    437x575 grid, transform, VV/VH band contract, float dtypes, no inf, finite
+    positive VV and VH, STAC asset size/checksum, date resolution) and refuses
+    any missing, extra or substituted date.
+    """
+    if expected_date not in S1_EXPECTED_DATES:
+        raise ExportValidationError(
+            f"{expected_date!r} is not one of the ten pinned Sentinel-1 dates."
+        )
+    directory = Path(export_dir)
+    tifs = list_export_tifs(directory)
+    if len(tifs) != 1:
+        raise ExportValidationError(
+            f"S1 single-date export {directory}: expected exactly 1 GeoTIFF for "
+            f"{expected_date}, found {len(tifs)} ({[p.name for p in tifs]})."
+        )
+    path = tifs[0]
+    stac_meta, stac_file = _load_stac_metadata(directory)
+    warnings: list[str] = []
+    record, day, date_source, band_source = _validate_s1_file(
+        path, directory, stac_meta, warnings, single_file=True
+    )
+    if day != expected_date:
+        raise ExportValidationError(
+            f"S1 export {path.name}: acquisition date {day} (source: {date_source}) "
+            f"!= pinned {expected_date!r}. Silent date substitution is refused."
+        )
+    if stac_file is None:
+        warnings.append("STAC job result metadata absent; date resolved from file name")
+    if band_source == "band_order_assumption":
+        warnings.append("GeoTIFF band descriptions absent; VV/VH load order assumed")
+    step_id = s1_step_id(expected_date)
+    return {
+        "step": step_id,
+        "kind": "s1_single_date_export",
+        "acquisition_date": expected_date,
+        "valid": True,
+        "validated_at_utc": _now(),
+        "export_dir": str(directory),
+        "files": [record],
+        "dates": [expected_date],
+        "band_names": list(S1_EXPORT_BANDS),
+        "band_names_source": band_source,
+        "stac_metadata_file": stac_file,
+        "checks": {
+            "count": True,
+            "grid": True,
+            "bands": True,
+            "dtypes": True,
+            "value_ranges": True,
+            "dates": True,
+            "sha256": True,
+        },
+        "stats": {
+            "looks": 1,
+            "dates": [expected_date],
+            "distinct_half_month_bins": 1,
+        },
+        "warnings": warnings,
+    }
+
+
 def validate_export_dir(step_id: str, export_dir: str | Path) -> dict[str, Any]:
     if step_id == "s2_fallback":
         return validate_s2_export(export_dir)
-    if step_id == "s1_stack":
+    if step_id == LEGACY_S1_STEP_ID:
+        # Legacy 10-date reference validator, kept for audit/regression only.
         return validate_s1_export(export_dir)
+    if step_id in S1_DAY_BY_STEP_ID:
+        return validate_s1_single_export(export_dir, S1_DAY_BY_STEP_ID[step_id])
     raise ExportValidationError(f"Unknown remote step id {step_id!r}.")
 
 
@@ -2497,13 +2833,35 @@ def verify_dry_outputs_unchanged(root: str | Path = ".") -> dict[str, Any]:
 
 
 def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
-    """Structural audit of both process graphs against the frozen recipe."""
+    """Structural audit of the active graphs (and legacy S1 reference if supplied).
+
+    Accepts the eleven active graphs (``s2_fallback`` + ten per-date
+    ``s1_<yyyymmdd>``) and/or the legacy 10-date ``s1_stack`` reference graph.
+    Every S1 variant runs the same frozen checks; per-date graphs additionally
+    verify the single-day ``[day, day+1)`` temporal window and one load node.
+    """
     report: dict[str, Any] = {}
-    for step_id, expected_collection, expected_props, expected_bands in (
-        ("s2_fallback", OPENEO_S2_COLLECTION, S2_PROPERTIES, set(S2_EXPORT_BANDS)),
-        ("s1_stack", OPENEO_S1_COLLECTION, S1_PROPERTIES, set(S1_EXPORT_BANDS)),
-    ):
+    known = ("s2_fallback", LEGACY_S1_STEP_ID, *S1_DATE_STEP_IDS)
+    unknown = sorted(set(graphs) - set(known))
+    if unknown:
+        raise GraphValidationError(f"graph_audit received unknown step ids: {unknown}")
+    for step_id in (sid for sid in known if sid in graphs):
         graph = graphs[step_id]
+        is_s2 = step_id == "s2_fallback"
+        if is_s2:
+            expected_collection = OPENEO_S2_COLLECTION
+            expected_props = S2_PROPERTIES
+            expected_bands = set(S2_EXPORT_BANDS)
+            expected_temporal = list(S2_TEMPORAL_EXTENT)
+        else:
+            expected_collection = OPENEO_S1_COLLECTION
+            expected_props = S1_PROPERTIES
+            expected_bands = set(S1_EXPORT_BANDS)
+            expected_temporal = (
+                list(S1_TEMPORAL_EXTENT)
+                if step_id == LEGACY_S1_STEP_ID
+                else s1_date_temporal_extent(S1_DAY_BY_STEP_ID[step_id])
+            )
         checks: dict[str, bool] = {}
         loads = [node for node in graph.values() if node.get("process_id") == "load_collection"]
         checks["load_collection_present"] = bool(loads)
@@ -2524,14 +2882,13 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
             for node in loads
         )
         checks["load_temporal_pinned"] = bool(loads) and all(
-            node["arguments"].get("temporal_extent")
-            == list(S2_TEMPORAL_EXTENT if step_id == "s2_fallback" else S1_TEMPORAL_EXTENT)
+            node["arguments"].get("temporal_extent") == expected_temporal
             for node in loads
         )
         loaded_bands = {
             str(band) for node in loads for band in node["arguments"].get("bands") or []
         }
-        expected_loaded = expected_bands - ({"valid_fraction"} if step_id == "s2_fallback" else set())
+        expected_loaded = expected_bands - ({"valid_fraction"} if is_s2 else set())
         checks["load_bands_pinned"] = loaded_bands == expected_loaded
         resamples = [
             node for node in graph.values() if node.get("process_id") == "resample_spatial"
@@ -2543,7 +2900,7 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
             and node["arguments"].get("method") in ("average", "near", "bilinear")
             for node in resamples
         )
-        if step_id == "s2_fallback":
+        if is_s2:
             methods = {node["arguments"].get("method") for node in resamples}
             checks["s2_resample_methods"] = methods == {"average", "near"}
             merges = [node for node in graph.values() if node.get("process_id") == "merge_cubes"]
@@ -2652,6 +3009,18 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
                 and s1_load.get("arguments", {}).get("spatial_extent")
                 != _spatial_extent_wgs84()
             )
+            checks["s1_one_load_node"] = len(loads) == 1
+            if step_id == LEGACY_S1_STEP_ID:
+                checks["s1_legacy_full_window"] = (
+                    s1_load.get("arguments", {}).get("temporal_extent")
+                    == list(S1_TEMPORAL_EXTENT)
+                )
+            else:
+                day = S1_DAY_BY_STEP_ID[step_id]
+                checks["s1_single_date_window"] = (
+                    s1_load.get("arguments", {}).get("temporal_extent")
+                    == s1_date_temporal_extent(day)
+                )
         clips = [node for node in graph.values() if node.get("process_id") == "filter_bbox"]
         checks["clip_frozen_extent"] = bool(clips) and all(
             node["arguments"].get("extent") == _grid_extent_6933() for node in clips
@@ -2672,6 +3041,12 @@ def graph_audit(graphs: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
             "result_nodes": results,
             "process_ids": graph_process_ids(graph),
             "unknown_process_ids": unknown,
+            "temporal_extent": expected_temporal,
+            "acquisition_date": (
+                None
+                if is_s2 or step_id == LEGACY_S1_STEP_ID
+                else S1_DAY_BY_STEP_ID[step_id]
+            ),
             "checks": checks,
         }
     return report
@@ -2762,6 +3137,38 @@ def run_preflight(
         )
     except OpenEOWetWorkflowError as exc:
         _gate(gates, "process_graphs", "offline", False, sanitize_text(exc))
+
+    # 3b. Legacy single 10-date S1 graph: frozen hash, never submitted, and its
+    #     historical state record (if present) preserved read-only.
+    try:
+        legacy_audit = graph_audit({LEGACY_S1_STEP_ID: build_s1_graph()})[LEGACY_S1_STEP_ID]
+        legacy_hash_ok = legacy_audit["graph_sha256"] == LEGACY_S1_GRAPH_SHA256
+        try:
+            legacy_summary = legacy_s1_stack_summary(load_state(root_path))
+            legacy_state_error = None
+        except StateError as exc:
+            legacy_summary = None
+            legacy_state_error = sanitize_text(exc)
+        _gate(
+            gates,
+            "legacy_s1_reference",
+            "offline",
+            bool(legacy_audit["passed"] and legacy_hash_ok),
+            {
+                "step_id": LEGACY_S1_STEP_ID,
+                "submitted": False,
+                "role": "legacy_10_date_reference_not_submitted",
+                "graph_sha256": legacy_audit["graph_sha256"],
+                "expected_graph_sha256": LEGACY_S1_GRAPH_SHA256,
+                "graph_hash_matches": legacy_hash_ok,
+                "graph_audit_passed": legacy_audit["passed"],
+                "failed_checks": [k for k, v in legacy_audit["checks"].items() if not v],
+                "state_record": legacy_summary,
+                "state_read_error": legacy_state_error,
+            },
+        )
+    except OpenEOWetWorkflowError as exc:
+        _gate(gates, "legacy_s1_reference", "offline", False, sanitize_text(exc))
 
     # 4. Existing dry-season outputs unchanged (Task 22 manifest)
     dry = verify_dry_outputs_unchanged(root_path)
@@ -2866,7 +3273,14 @@ def run_preflight(
             "state_readable",
             "offline",
             True,
-            {"state_file": STATE_REL, "state_exists": state_path(root_path).is_file(), "active_job": state.get("active_job")},
+            {
+                "state_file": STATE_REL,
+                "state_exists": state_path(root_path).is_file(),
+                "active_job": state.get("active_job"),
+                "state_schema_version": state.get("schema_version"),
+                "migrated_from_schema_version": state.get("migrated_from_schema_version"),
+                "legacy_s1_stack": legacy_s1_stack_summary(state),
+            },
         )
     except StateError as exc:
         _gate(gates, "state_readable", "offline", False, sanitize_text(exc))
@@ -2876,6 +3290,8 @@ def run_preflight(
         "jobs_created": 0,
         "submission_performed": False,
         "post_validation_calls": 0,
+        "active_graphs_validated": [],
+        "legacy_s1_graph_submitted": False,
     }
     if remote:
         remote_detail["performed"] = True
@@ -2984,13 +3400,16 @@ def run_preflight(
                 except Exception as exc:  # noqa: BLE001
                     _gate(gates, "remote_file_formats", "remote", False, sanitize_text(exc))
 
-                # POST /validation (non-submitting, creates no job)
+                # POST /validation (non-submitting, creates no job) for the eleven
+                # active graphs: s2_fallback + the ten per-date S1 graphs.  The
+                # legacy 10-date s1_stack graph is never validated or submitted.
                 try:
                     validation_report: dict[str, Any] = {}
                     passed = bool(graphs)
-                    for step_id in ("s2_fallback", "s1_stack"):
+                    for step_id in REMOTE_STEP_IDS:
                         errors = adapter_obj.validate_graph(graphs[step_id])
                         remote_detail["post_validation_calls"] += 1
+                        remote_detail["active_graphs_validated"].append(step_id)
                         validation_report[step_id] = {"errors": errors[:5], "valid": not errors}
                         if errors:
                             passed = False
@@ -2999,7 +3418,14 @@ def run_preflight(
                         "remote_graph_validation",
                         "remote",
                         passed,
-                        {"submitting": False, "creates_job": False, "graphs": validation_report},
+                        {
+                            "submitting": False,
+                            "creates_job": False,
+                            "graphs_validated": len(validation_report),
+                            "expected_graphs": list(REMOTE_STEP_IDS),
+                            "legacy_s1_graph_submitted": False,
+                            "graphs": validation_report,
+                        },
                     )
                 except Exception as exc:  # noqa: BLE001
                     _gate(gates, "remote_graph_validation", "remote", False, sanitize_text(exc))
@@ -3609,6 +4035,119 @@ def _accepted_export(
     return directory, dict(validation), dict(step_state)
 
 
+def _s1_per_date_accepted(root: Path, state: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """Resolve and hash-check the ten accepted per-date S1 exports."""
+    entries: list[dict[str, Any]] = []
+    for day in S1_EXPECTED_DATES:
+        step_id = s1_step_id(day)
+        directory, recorded, step_state = _accepted_export(root, state, step_id)
+        dates = sorted(str(d) for d in recorded.get("dates") or [])
+        files = list(recorded.get("files") or [])
+        if dates != [day] or len(files) != 1 or str(files[0].get("acquisition_date")) != day:
+            raise ExportValidationError(
+                f"{step_id}: accepted validation record does not describe exactly the single "
+                f"pinned date {day} (dates={dates}, files={[f.get('name') for f in files]})."
+            )
+        entries.append(
+            {
+                "day": day,
+                "step_id": step_id,
+                "directory": directory,
+                "validation": dict(recorded),
+                "record": dict(files[0]),
+                "step_state": dict(step_state),
+            }
+        )
+    return entries
+
+
+def materialize_s1_combined_view(
+    root: str | Path,
+    state: Mapping[str, Any],
+    *,
+    log: Callable[[str], None] | None = None,
+) -> dict[str, Any]:
+    """Rebuild ``exports/s1_stack/accepted`` from the ten accepted per-date exports.
+
+    Each accepted per-date GeoTIFF is re-hashed, copied byte-identically into the
+    combined view as ``openEO_<day>Z.tif`` and the view is validated with the
+    existing 10-file :func:`validate_s1_export` aggregate gate.  Legacy
+    ``attempt_*_rejected`` directories under ``exports/s1_stack`` are never touched.
+    """
+    root_path = Path(root)
+    entries = _s1_per_date_accepted(root_path, state)
+    view = root_path / S1_ACCEPTED_VIEW_REL
+    if view.exists():
+        shutil.rmtree(view)
+    view.mkdir(parents=True, exist_ok=True)
+    per_date: list[dict[str, Any]] = []
+    for entry in entries:
+        day = entry["day"]
+        step_id = entry["step_id"]
+        record = entry["record"]
+        source = entry["directory"] / str(record["name"])
+        view_name = S1_VIEW_FILENAME_TEMPLATE.format(day=day)
+        destination = view / view_name
+        shutil.copy2(source, destination)
+        actual = hash_file(destination)
+        if actual != record.get("sha256"):
+            raise ExportValidationError(
+                f"Combined S1 accepted view copy {view_name}: SHA-256 {actual} != accepted "
+                f"digest {record.get('sha256')}."
+            )
+        if int(destination.stat().st_size) != int(record.get("size_bytes", -1)):
+            raise ExportValidationError(
+                f"Combined S1 accepted view copy {view_name}: size changed since validation."
+            )
+        per_date.append(
+            {
+                "acquisition_date": day,
+                "step_id": step_id,
+                "accepted_dir": _rel_posix(entry["directory"], root_path),
+                "directory": entry["directory"],
+                "job_id": entry["step_state"].get("job_id"),
+                "attempt": entry["step_state"].get("attempt"),
+                "graph_sha256": canonical_graph_sha256(build_s1_date_graph(day)),
+                "source_file": str(record["name"]),
+                "source_sha256": actual,
+                "view_file": view_name,
+                "view_sha256": actual,
+                "size_bytes": int(destination.stat().st_size),
+                "validation": entry["validation"],
+                "step_state": entry["step_state"],
+            }
+        )
+    aggregate = validate_s1_export(view)
+    expected_dates = sorted(S1_EXPECTED_DATES)
+    if sorted(aggregate["dates"]) != expected_dates:
+        raise ExportValidationError(
+            f"Combined S1 accepted view dates {aggregate['dates']} != pinned {expected_dates}."
+        )
+    aggregate_by_day = {str(rec["acquisition_date"]): rec for rec in aggregate["files"]}
+    for item in per_date:
+        rec = aggregate_by_day.get(item["acquisition_date"])
+        if (
+            rec is None
+            or rec.get("sha256") != item["view_sha256"]
+            or rec.get("name") != item["view_file"]
+        ):
+            raise ExportValidationError(
+                f"Combined S1 accepted view record for {item['acquisition_date']} disagrees "
+                "with the accepted per-date digest."
+            )
+    if log is not None:
+        log(
+            f"materialize_s1_combined_view: {len(per_date)} byte-identical per-date exports "
+            f"validated as one 10-date set in {S1_ACCEPTED_VIEW_REL}"
+        )
+    return {
+        "view_dir": view,
+        "view_rel": S1_ACCEPTED_VIEW_REL,
+        "aggregate_validation": aggregate,
+        "per_date": per_date,
+    }
+
+
 def validate_exports_step(
     root: str | Path,
     state: Mapping[str, Any],
@@ -3616,10 +4155,17 @@ def validate_exports_step(
     write: bool = True,
     log: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
-    """Re-validate and re-hash both accepted exports; write validation.json."""
+    """Re-validate and re-hash the accepted S2 export and all ten per-date S1 exports.
+
+    The ten per-date S1 exports are copied byte-identically into the combined
+    accepted view and gated as one 10-date set by the existing
+    :func:`validate_s1_export`; missing, duplicate or substituted dates stop the
+    workflow before assembly.  Writes ``validation.json``.
+    """
     root_path = Path(root)
     steps: dict[str, Any] = {}
-    for step_id in ("s2_fallback", "s1_stack"):
+
+    def check_step(step_id: str, *, acquisition_date: str | None = None) -> None:
         directory, recorded, step_state = _accepted_export(root_path, state, step_id)
         fresh = validate_export_dir(step_id, directory)
         recorded_hashes = {f["name"]: f["sha256"] for f in recorded.get("files") or []}
@@ -3632,7 +4178,7 @@ def validate_exports_step(
             raise ExportValidationError(
                 f"{step_id}: accepted export dates disagree with a fresh validation."
             )
-        steps[step_id] = {
+        entry = {
             "job_id": step_state.get("job_id"),
             "attempt": step_state.get("attempt"),
             "accepted_dir": _rel_posix(directory, root_path),
@@ -3640,11 +4186,40 @@ def validate_exports_step(
             "rehashed_files": sorted(fresh_hashes),
             "recorded_sha256_match": True,
         }
+        if acquisition_date is not None:
+            if sorted(fresh.get("dates") or []) != [acquisition_date]:
+                raise ExportValidationError(
+                    f"{step_id}: fresh validation dates {fresh.get('dates')} != "
+                    f"pinned {acquisition_date!r}."
+                )
+            entry["acquisition_date"] = acquisition_date
+            entry["graph_sha256"] = canonical_graph_sha256(build_s1_date_graph(acquisition_date))
+        steps[step_id] = entry
         if log is not None:
             log(
                 f"validate_exports {step_id}: {len(fresh['files'])} file(s) re-hashed and "
-                f"re-validated from {steps[step_id]['accepted_dir']}"
+                f"re-validated from {entry['accepted_dir']}"
             )
+
+    check_step("s2_fallback")
+    for day in S1_EXPECTED_DATES:
+        check_step(s1_step_id(day), acquisition_date=day)
+    combined = materialize_s1_combined_view(root_path, state, log=log)
+    aggregate = combined["aggregate_validation"]
+    per_date_dates = [item["acquisition_date"] for item in combined["per_date"]]
+    if len(per_date_dates) != len(S1_EXPECTED_DATES) or sorted(per_date_dates) != sorted(
+        S1_EXPECTED_DATES
+    ):
+        raise ExportValidationError(
+            "S1 aggregate gate: per-date accepted exports do not cover exactly the ten "
+            f"pinned dates (found {sorted(per_date_dates)})."
+        )
+    aggregate_dates = sorted(str(d) for d in aggregate.get("dates") or [])
+    if aggregate_dates != sorted(S1_EXPECTED_DATES):
+        raise ExportValidationError(
+            "S1 aggregate gate: combined 10-file validation dates "
+            f"{aggregate_dates} != pinned {sorted(S1_EXPECTED_DATES)}."
+        )
     report = {
         "schema_version": SCHEMA_VERSION,
         "task": TASK,
@@ -3652,6 +4227,32 @@ def validate_exports_step(
         "generated_at_utc": _now(),
         "all_valid": True,
         "steps": steps,
+        "s1_aggregate": {
+            "valid": True,
+            "looks": len(aggregate["files"]),
+            "dates": aggregate_dates,
+            "distinct_half_month_bins": aggregate["stats"]["distinct_half_month_bins"],
+            "combined_view": S1_ACCEPTED_VIEW_REL,
+            "per_date_steps": [item["step_id"] for item in combined["per_date"]],
+            "per_date": [
+                {
+                    "acquisition_date": item["acquisition_date"],
+                    "step_id": item["step_id"],
+                    "job_id": item["job_id"],
+                    "attempt": item["attempt"],
+                    "accepted_dir": item["accepted_dir"],
+                    "graph_sha256": item["graph_sha256"],
+                    "source_file": item["source_file"],
+                    "view_file": item["view_file"],
+                    "sha256": item["view_sha256"],
+                    "size_bytes": item["size_bytes"],
+                }
+                for item in combined["per_date"]
+            ],
+            "validation": aggregate,
+            "rehashed_files": sorted(rec["name"] for rec in aggregate["files"]),
+            "recorded_sha256_match": True,
+        },
         "checks": {
             "grid": True,
             "bands": True,
@@ -3659,6 +4260,9 @@ def validate_exports_step(
             "dates": True,
             "sha256_recorded_match_fresh": True,
             "aoi_clipped_extent": True,
+            "s2_export_valid": True,
+            "ten_single_date_s1_exports_valid": True,
+            "s1_aggregate_ten_dates_exact": True,
         },
     }
     if write:
@@ -3694,17 +4298,41 @@ def assemble_wet_stack(
 
     # --- accepted exports (re-hashed before use) --------------------------
     s2_dir, s2_validation, s2_step_state = _accepted_export(root_path, state, "s2_fallback")
-    s1_dir, s1_validation, s1_step_state = _accepted_export(root_path, state, "s1_stack")
     s2_validation_file = s2_dir / "validation.json"
-    s1_validation_file = s1_dir / "validation.json"
     if not s2_validation_file.is_file():
         _write_json(s2_validation_file, s2_validation)
-    if not s1_validation_file.is_file():
-        _write_json(s1_validation_file, s1_validation)
     s2_validation_sha = hash_file(s2_validation_file)
-    s1_validation_sha = hash_file(s1_validation_file)
     s2_validation_rel = _rel_posix(s2_validation_file, root_path)
-    s1_validation_rel = _rel_posix(s1_validation_file, root_path)
+
+    # Assembly is gated on all ten per-date S1 exports being accepted and
+    # validated.  The combined accepted view and the 10-file aggregate
+    # validation are rebuilt from the per-date accepted directories here.
+    incomplete = [
+        s1_step_id(day)
+        for day in S1_EXPECTED_DATES
+        if (state.get("steps") or {}).get(s1_step_id(day), {}).get("status") != "complete"
+    ]
+    if incomplete:
+        raise ExportValidationError(
+            "Assembly refused: not all ten per-date S1 exports are complete; missing "
+            + ", ".join(incomplete)
+        )
+    combined = materialize_s1_combined_view(root_path, state, log=log)
+    s1_dir = combined["view_dir"]
+    s1_validation = combined["aggregate_validation"]
+    s1_per_date = {item["acquisition_date"]: item for item in combined["per_date"]}
+    s1_validation_files: dict[str, tuple[Path, str, str]] = {}
+    for day in S1_EXPECTED_DATES:
+        item = s1_per_date[day]
+        directory = root_path / str(item["accepted_dir"])
+        vfile = directory / "validation.json"
+        if not vfile.is_file():
+            _write_json(vfile, item["validation"])
+        s1_validation_files[day] = (vfile, hash_file(vfile), _rel_posix(vfile, root_path))
+    validation_report_path = root_path / VALIDATION_REL
+    validation_report_sha = (
+        hash_file(validation_report_path) if validation_report_path.is_file() else None
+    )
 
     # --- decode the S2 fallback export through the frozen optical chain ---
     s2_file = s2_dir / str(s2_validation["files"][0]["name"])
@@ -3905,10 +4533,10 @@ def assemble_wet_stack(
 
     outputs: list[dict[str, Any]] = []
     radar_entries: list[dict[str, Any]] = []
-    graph_shas = {
-        "s2_fallback": canonical_graph_sha256(build_s2_graph()),
-        "s1_stack": canonical_graph_sha256(build_s1_graph()),
-    }
+    graph_shas = {"s2_fallback": canonical_graph_sha256(build_s2_graph())}
+    for day in S1_EXPECTED_DATES:
+        graph_shas[s1_step_id(day)] = canonical_graph_sha256(build_s1_date_graph(day))
+    graph_shas["legacy_s1_reference"] = canonical_graph_sha256(build_s1_graph())
 
     # S1 per-look rasters (3 each)
     for entry in radar_entries_pre:
@@ -3959,6 +4587,9 @@ def assemble_wet_stack(
             rel = f"{label}/{written['name']}"
             look_outputs.append(_canonical_output_record(written, rel))
         outputs.extend(look_outputs)
+        entry_day = entry["date"].isoformat()
+        per_date = s1_per_date[entry_day]
+        _vfile, per_date_validation_sha, per_date_validation_rel = s1_validation_files[entry_day]
         radar_entries.append(
             {
                 "item_id": entry["pin"]["item_id"],
@@ -3967,14 +4598,14 @@ def assemble_wet_stack(
                 "valid": entry["valid"],
                 "identity": _identity_for_pin(entry["pin"]),
                 "gamma_nought_manifest": {
-                    "path": s1_validation_rel,
-                    "sha256": s1_validation_sha,
+                    "path": per_date_validation_rel,
+                    "sha256": per_date_validation_sha,
                 },
                 "outputs_used": [look_outputs[0], look_outputs[2]],
-                "acquisition_manifest": s1_validation_rel,
-                "acquisition_sha256": s1_validation_sha,
-                "openeo_job_id": s1_step_state.get("job_id"),
-                "graph_sha256": graph_shas["s1_stack"],
+                "acquisition_manifest": per_date_validation_rel,
+                "acquisition_sha256": per_date_validation_sha,
+                "openeo_job_id": per_date["step_state"].get("job_id"),
+                "graph_sha256": graph_shas[per_date["step_id"]],
             }
         )
 
@@ -4117,13 +4748,50 @@ def assemble_wet_stack(
                 "warnings": list(s2_validation.get("warnings") or []),
             },
             "s1_stack": {
-                "job_id": s1_step_state.get("job_id"),
-                "attempt": s1_step_state.get("attempt"),
-                "accepted_dir": _rel_posix(s1_dir, root_path),
-                "validation": {"path": s1_validation_rel, "sha256": s1_validation_sha},
-                "graph_sha256": graph_shas["s1_stack"],
+                "kind": "aggregate_of_ten_per_date_exports",
+                "legacy_reference_graph_sha256": graph_shas["legacy_s1_reference"],
+                "combined_view": S1_ACCEPTED_VIEW_REL,
+                "dates": sorted(S1_EXPECTED_DATES),
+                "per_date_steps": [s1_step_id(day) for day in S1_EXPECTED_DATES],
+                "job_ids": {
+                    s1_step_id(day): s1_per_date[day]["step_state"].get("job_id")
+                    for day in S1_EXPECTED_DATES
+                },
+                "attempts": {
+                    s1_step_id(day): s1_per_date[day]["step_state"].get("attempt")
+                    for day in S1_EXPECTED_DATES
+                },
+                "accepted_dirs": {
+                    s1_step_id(day): s1_per_date[day]["accepted_dir"]
+                    for day in S1_EXPECTED_DATES
+                },
+                "graph_sha256": {
+                    s1_step_id(day): graph_shas[s1_step_id(day)]
+                    for day in S1_EXPECTED_DATES
+                },
+                "validation": {
+                    "path": VALIDATION_REL,
+                    "sha256": validation_report_sha,
+                },
                 "files": [dict(f) for f in s1_validation["files"]],
                 "warnings": list(s1_validation.get("warnings") or []),
+            },
+            "s1_per_date": {
+                s1_step_id(day): {
+                    "step_id": s1_step_id(day),
+                    "acquisition_date": day,
+                    "job_id": s1_per_date[day]["step_state"].get("job_id"),
+                    "attempt": s1_per_date[day]["step_state"].get("attempt"),
+                    "accepted_dir": s1_per_date[day]["accepted_dir"],
+                    "validation": {
+                        "path": s1_validation_files[day][2],
+                        "sha256": s1_validation_files[day][1],
+                    },
+                    "graph_sha256": graph_shas[s1_step_id(day)],
+                    "files": [dict(f) for f in s1_per_date[day]["validation"]["files"]],
+                    "warnings": list(s1_per_date[day]["validation"].get("warnings") or []),
+                }
+                for day in S1_EXPECTED_DATES
             },
         },
     }
@@ -4271,11 +4939,17 @@ def assemble_wet_stack(
             "all_sha256_match": True,
             "stac_metadata_files": {
                 "s2_fallback": s2_validation.get("stac_metadata_file"),
-                "s1_stack": s1_validation.get("stac_metadata_file"),
+                **{
+                    s1_step_id(day): s1_per_date[day]["validation"].get("stac_metadata_file")
+                    for day in S1_EXPECTED_DATES
+                },
             },
             "band_names_source": {
                 "s2_fallback": s2_validation.get("band_names_source"),
-                "s1_stack": s1_validation.get("band_names_source"),
+                **{
+                    s1_step_id(day): s1_per_date[day]["validation"].get("band_names_source")
+                    for day in S1_EXPECTED_DATES
+                },
             },
             "rehashed_at_assembly": True,
         },
@@ -4333,13 +5007,25 @@ def assemble_wet_stack(
         "openeo_exports": {
             "route": "direct_cdse_openeo",
             "s2_job_id": s2_step_state.get("job_id"),
-            "s1_job_id": s1_step_state.get("job_id"),
             "s2_graph_sha256": graph_shas["s2_fallback"],
-            "s1_graph_sha256": graph_shas["s1_stack"],
+            "s1_job_ids": {
+                s1_step_id(day): s1_per_date[day]["step_state"].get("job_id")
+                for day in S1_EXPECTED_DATES
+            },
+            "s1_graph_sha256s": {
+                s1_step_id(day): graph_shas[s1_step_id(day)]
+                for day in S1_EXPECTED_DATES
+            },
+            "s1_legacy_reference_graph_sha256": graph_shas["legacy_s1_reference"],
+            "s1_jobs_sequential_single_active": True,
             "export_policy": "AOI-clipped derived GeoTIFFs only; no full scene downloaded",
             "warnings": {
                 "s2_fallback": list(s2_validation.get("warnings") or []),
-                "s1_stack": list(s1_validation.get("warnings") or []),
+                "s1_per_date": {
+                    s1_step_id(day): list(s1_per_date[day]["validation"].get("warnings") or [])
+                    for day in S1_EXPECTED_DATES
+                },
+                "s1_aggregate": list(s1_validation.get("warnings") or []),
             },
         },
     }
@@ -4410,8 +5096,9 @@ def assemble_wet_stack(
             },
             "radar": {
                 "source": (
-                    "openEO export s1_stack: sar_backscatter gamma0-terrain with COPERNICUS_30 "
-                    "and noise_removal=True, bilinear resample to 20 m EPSG:6933, exact AOI clip"
+                    "openEO exports from ten sequential single-date s1_<yyyymmdd> jobs: "
+                    "sar_backscatter gamma0-terrain with COPERNICUS_30 and noise_removal=True, "
+                    "bilinear resample to 20 m EPSG:6933, exact AOI clip"
                 ),
                 "note": (
                     "the backend RTC implementation, DEM (COPERNICUS_30 v5.52, 2010-2015) and "
@@ -4586,9 +5273,12 @@ def run_wet_openeo(
     """Run (or resume) the direct CDSE openEO wet-season workflow.
 
     Raises :class:`RemoteApprovalRequired` before any remote call, state write
-    or job creation unless ``approve_remote=True``.  With approval, runs the
-    two remote batch jobs sequentially (one active job at a time), validates
-    the exports, assembles the frozen observation stack and verifies
+    or job creation unless ``approve_remote=True``.  With approval, reuses an
+    accepted S2 export (or submits it once if absent) and then runs the ten
+    single-date S1 remote steps sequentially (one active job at a time, at most
+    ``max_attempts`` independent attempts per date, stopping at the first date
+    that exhausts its budget); validates the exports and the ten-date S1
+    aggregate, assembles the frozen observation stack and verifies
     classification/mapping compatibility.
     """
     root_path = Path(root)
@@ -4658,7 +5348,7 @@ def run_wet_openeo(
         "steps": {},
     }
     try:
-        for step_id in ("s2_fallback", "s1_stack"):
+        for step_id in REMOTE_STEP_IDS:
             step = steps_by_id[step_id]
             st = state["steps"][step_id]
             if st.get("status") == "complete":
@@ -4721,7 +5411,8 @@ def run_wet_openeo(
                 root_path,
                 "validate_exports",
                 val_state["attempts"],
-                "both accepted exports re-validated and re-hashed; " + VALIDATION_REL + " written",
+                "all 11 accepted exports (S2 + ten single-date S1) re-validated, the ten-date "
+                "S1 aggregate gate passed, and " + VALIDATION_REL + " written",
                 log,
             )
             result["validation"] = {
@@ -4830,6 +5521,7 @@ def run_wet_openeo(
         result["ok"] = True
         result["stopped_at"] = STOPPED_AT
         result["active_job"] = state.get("active_job")
+        result["legacy_s1_stack"] = legacy_s1_stack_summary(state)
         return result
     finally:
         if owned:
@@ -4890,6 +5582,7 @@ def status_wet_openeo(
         "state_exists": state_path(root_path).is_file(),
         "updated_at_utc": state.get("updated_at_utc"),
         "active_job": active,
+        "legacy_s1_stack": legacy_s1_stack_summary(state),
         "completed": completed,
         "remote_execution_approved": bool(state.get("remote_execution_approved")),
         "steps": steps,
@@ -4963,6 +5656,14 @@ def _print_plan_text(plan: Mapping[str, Any]) -> None:
                 f"status={step['status']} sha256={step.get('graph_sha256', '-')[:12]}"
             )
         )
+    legacy = plan.get("legacy_s1_reference")
+    if legacy:
+        print(
+            _ascii(
+                f"  legacy reference (not submitted): {legacy['step_id']} "
+                f"sha256={legacy['graph_sha256']}"
+            )
+        )
     print(_ascii(f"  stopped at: {plan['stopped_at']}"))
 
 
@@ -4977,6 +5678,15 @@ def _print_status_text(report: Mapping[str, Any]) -> None:
             _ascii(
                 f"  [{step['order']}] {step['id']}: {step['status']} "
                 f"(attempts={step['attempts']}{job}){err}"
+            )
+        )
+    legacy = report.get("legacy_s1_stack")
+    if legacy:
+        print(
+            _ascii(
+                f"  legacy s1_stack record (read-only, never submitted): "
+                f"status={legacy.get('status')} attempts={legacy.get('attempts')} "
+                f"job_history={legacy.get('job_history_entries')}"
             )
         )
     if report.get("remote") is not None:
@@ -5047,7 +5757,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json", action="store_true", help="print the machine-readable JSON document")
     parser.add_argument("--plan-out", default=None, help="write the plan JSON to this path")
     parser.add_argument("--preflight-out", default=None, help="write the preflight JSON to this path")
-    parser.add_argument("--max-attempts", type=int, default=2, help="maximum attempts per remote step")
+    parser.add_argument(
+        "--max-attempts",
+        type=int,
+        default=2,
+        help=(
+            "maximum attempts per remote step; each of the ten S1 dates and s2_fallback "
+            "has its own independent budget"
+        ),
+    )
     parser.add_argument("--poll-seconds", type=float, default=15.0, help="job polling interval in seconds")
     parser.add_argument(
         "--max-wait-seconds",
@@ -5155,23 +5873,39 @@ __all__ = [
     "RemoteBackendError",
     "RemoteJobFailed",
     "StateError",
+    "LEGACY_S1_GRAPH_SHA256",
+    "LEGACY_S1_STEP_ID",
+    "REMOTE_STEP_IDS",
+    "S1_ACCEPTED_VIEW_REL",
+    "S1_DATE_STEP_IDS",
+    "S1_DAY_BY_STEP_ID",
+    "S2_GRAPH_SHA256",
+    "STATE_SCHEMA_VERSION",
     "assemble_wet_stack",
     "build_graphs",
+    "build_s1_date_graph",
     "build_s1_graph",
     "build_s2_graph",
     "canonical_graph_sha256",
     "expected_stack_outputs",
     "frozen_geometry",
+    "legacy_s1_stack_record",
+    "legacy_s1_stack_summary",
     "load_pinned_products",
     "main",
+    "materialize_s1_combined_view",
     "plan_wet_processing",
     "run_preflight",
     "run_wet_openeo",
+    "s1_date_step_map",
+    "s1_date_temporal_extent",
+    "s1_step_id",
     "sanitize_text",
     "status_wet_openeo",
     "validate_export_dir",
     "validate_exports_step",
     "validate_s1_export",
+    "validate_s1_single_export",
     "validate_s2_export",
     "verify_feature_compatibility",
     "verify_register_products",

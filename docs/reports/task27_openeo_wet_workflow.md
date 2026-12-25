@@ -14,10 +14,23 @@ Machine-readable companions:
 | Artefact | Path | State |
 |---|---|---|
 | Workflow plan | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_plan.json` | written by `--plan --plan-out` |
-| Preflight report | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_preflight.json` | written by `--preflight --remote --preflight-out` (16/16 gates) |
+| Preflight report | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_preflight.json` | written by `--preflight --remote --preflight-out` (Task 27 initial: 16/16 gates; Task 34 current: 17/17 gates - see section 10) |
 | Wet stack manifest | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json` | **not written** - only produced by a real `assemble` after accepted exports |
 | Module | `pilot/processing/openeo_wet_workflow.py` | new |
 | Tests | `tests/test_openeo_wet_workflow.py` | new, 33 tests, offline stub backend |
+
+> **Update history (this document describes the Task 27 starting implementation; later
+> tasks superseded parts of it, see section 10):** Task 29 fixed the S2 scaling/validity
+> graph; Task 31 changed the S1 load extent to the frozen EPSG:6933 extent (S1 graph sha256
+> `b017629c...`); Task 34 replaced the single 10-date `s1_stack` remote step with ten
+> sequential single-date S1 jobs (`s1_20180706` .. `s1_20181022`) with per-date state,
+> validation, quarantine and resume, preserving the legacy `s1_stack` record read-only.
+> **Current** state after Task 34: 14-step plan, 11 active remote graphs, 10 offline /
+> 17 remote preflight gates, plan/preflight JSON regenerated, **still not executed**
+> (0 wet rasters, no wet manifest, no classifier). Authoritative details:
+> [Task 34 report](task34_sequential_per_date_s1_openeo_implementation.md),
+> [Task 33 report](task33_s1_backend_failure_diagnosis_and_low_memory_design.md),
+> [Task 31 report](task31_s1_frozen_grid_repair.md).
 
 ---
 
@@ -370,3 +383,54 @@ Remaining scientific and operational limits after a successful run:
 - The local manual-download route (`pilot/processing/wet_workflow.py`) remains available
   and unchanged; choosing between the two routes after seeing the openEO export is a
   separate decision.
+
+---
+
+## 10. Task 34 update - ten sequential single-date S1 jobs (implemented, not executed)
+
+Task 34 implemented Option 2 of the Task 33 design. The sections above are kept as the
+Task 27 historical record; the following points supersede them.
+
+- **Remote steps:** `s2_fallback` (unchanged graph `5112f2eb...`) followed by ten
+  first-class per-date S1 steps `s1_20180706`, `s1_20180718`, `s1_20180730`, `s1_20180811`,
+  `s1_20180823`, `s1_20180904`, `s1_20180916`, `s1_20180928`, `s1_20181010`, `s1_20181022`,
+  then local `validate_exports` and `assemble` (14 steps; 11 remote). Each per-date graph
+  is the frozen five-node S1 chain with `load_s1_grd.temporal_extent = [day, day+1)` and is
+  otherwise identical to the legacy graph (`S1_PROPERTIES`, VV/VH, frozen EPSG:6933
+  extent, `sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True)`, bilinear
+  20 m resample, exact clip, GTiff). The ten graph SHA-256s are listed in the
+  [Task 34 report](task34_sequential_per_date_s1_openeo_implementation.md) section 3 and in
+  `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_plan.json` (`graph_register`).
+- **Legacy graph and record:** `build_s1_graph()` (sha256 `b017629c...`) is retained only
+  as an audit reference and is never submitted. The existing `steps.s1_stack` state record
+  (status `failed`, attempts 4, four `job_history` entries) and the
+  `exports/s1_stack/attempt_{1,2,3}_rejected/` directories are preserved unchanged and
+  read-only: state schema `2.0` adds the ten per-date steps alongside it, `load_state`
+  migrates in memory, and `save_state` refuses any change to the legacy record.
+- **Execution semantics:** one job per date, strictly sequential, one active job at a time
+  (state `active_job`, `SingleJobLock`, `GET /jobs` active-job check before any
+  `POST /jobs`); each export is validated immediately after download and rejected exports
+  are quarantined per date (`exports/s1_<day>/attempt_<n>_rejected/`); `--max-attempts` is
+  an independent per-date budget; the run stops at the first date that exhausts it; an
+  accepted S2 export is re-validated and reused without a new S2 job; a resume re-validates
+  and skips accepted dates.
+- **Aggregate gate and assembly:** after all ten dates pass their single-date validation
+  (`validate_s1_single_export`: exactly one GeoTIFF, exact pinned date, all frozen checks),
+  `validate_exports_step` rebuilds `exports/s1_stack/accepted/` with byte-identical copies
+  (`openEO_<day>Z.tif`), runs the unchanged 10-file `validate_s1_export` as the aggregate
+  gate, and writes `validation.json`. `assemble_wet_stack` refuses unless all ten dates are
+  complete and valid, and produces the same 38 outputs; manifest provenance is per date
+  (`per_date.S1[*].openeo_job_id`/`graph_sha256`, `sources.exports.s2_fallback` /
+  `s1_stack` aggregate / `s1_per_date`, `qc.openeo_exports.s1_job_ids` /
+  `s1_graph_sha256s` / `s1_legacy_reference_graph_sha256`).
+- **Preflight / plan:** offline preflight is **10/10** gates (new `legacy_s1_reference`
+  gate) and read-only remote preflight is **17/17** gates, calling the non-submitting
+  `POST /validation` 11 times (one per active graph, legacy graph never submitted). Both
+  JSON records in `docs/datasets/` were regenerated on 2026-12-25 with 0 jobs created.
+- **Not executed:** no `--run`, no `POST /jobs`, no download, no real export, no assembly,
+  no classifier. The memory benefit of per-date jobs remains conditional on the backend's
+  execution strategy and is not guaranteed; the Task 32 backend error cause is unresolved.
+  The next step is a fresh explicit researcher approval of an execution command, e.g.
+  `..\.venv\Scripts\python.exe -m pilot.processing.openeo_wet_workflow --run --approve-remote --max-attempts 1`
+  (at most ten S1 jobs, one per date, stopping at the first failure). Full details:
+  [Task 34 report](task34_sequential_per_date_s1_openeo_implementation.md).

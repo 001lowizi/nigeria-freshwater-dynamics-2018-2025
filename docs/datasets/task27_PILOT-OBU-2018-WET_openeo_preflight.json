@@ -6,7 +6,7 @@
     {
       "method": "POST",
       "path": "/jobs",
-      "purpose": "create one openEO batch job for a remote step (s2_fallback or s1_stack)"
+      "purpose": "create one openEO batch job for a remote step (s2_fallback or one per-date s1_<yyyymmdd> step; legacy s1_stack is never submitted)"
     },
     {
       "method": "POST",
@@ -72,9 +72,63 @@
     {
       "category": "offline",
       "detail": {
-        "s1_stack": {
+        "s1_20180706": {
           "failed_checks": [],
-          "graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
+          "graph_sha256": "219183fae1c20bf34abdf3b4a1eefe27cb93fb4a54148b9ddc90cb1b9d81ccd3",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20180718": {
+          "failed_checks": [],
+          "graph_sha256": "a184ec345d8d9cc88252c915162d52da531597354e010fd515b453c1c36a3099",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20180730": {
+          "failed_checks": [],
+          "graph_sha256": "e7a6669f52e64029e35eaf249df788344ba8e0f09f6c01cf140da14aef2febaf",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20180811": {
+          "failed_checks": [],
+          "graph_sha256": "77127263172ad24cb65bcb84c482b51695cba9142904efd9214a0173424e296c",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20180823": {
+          "failed_checks": [],
+          "graph_sha256": "279ac7de6e57ea8bfe08ac8feee35065bcfefe9f1f8958a0363473354188dedb",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20180904": {
+          "failed_checks": [],
+          "graph_sha256": "31eb2307f674212c56be410f4b2cc7be60d506dc01f49faef605d5733d53e16d",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20180916": {
+          "failed_checks": [],
+          "graph_sha256": "6fb4fea574d1982bd3cb5cb7d9f9a80647624755f1c908e291b5f28cabf839b4",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20180928": {
+          "failed_checks": [],
+          "graph_sha256": "eb139467bcc8fb10a4f5f76ebb23cdf446a4fd362eb4f4dfab3307ba6d5d9ae4",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20181010": {
+          "failed_checks": [],
+          "graph_sha256": "51d7bc2ac117312557d92b75602f36145da89fe4f3a9208d6e205f188e6035e9",
+          "node_count": 5,
+          "passed": true
+        },
+        "s1_20181022": {
+          "failed_checks": [],
+          "graph_sha256": "f605706419c1a78d8b8b612331096989ee0cd82310a3f27d2a6e1b2113d0fbd9",
           "node_count": 5,
           "passed": true
         },
@@ -86,6 +140,31 @@
         }
       },
       "id": "process_graphs",
+      "passed": true
+    },
+    {
+      "category": "offline",
+      "detail": {
+        "expected_graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
+        "failed_checks": [],
+        "graph_audit_passed": true,
+        "graph_hash_matches": true,
+        "graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
+        "role": "legacy_10_date_reference_not_submitted",
+        "state_read_error": null,
+        "state_record": {
+          "attempts": 4,
+          "job_history_entries": 4,
+          "last_error": "remote job j-2612250821474e9ea4a1559a6bb4c5db ended with status error",
+          "note": "Legacy single 10-date s1_stack record preserved unchanged; never submitted, never reset, never counted toward per-date attempt budgets.",
+          "read_only": true,
+          "status": "failed",
+          "step_id": "s1_stack"
+        },
+        "step_id": "s1_stack",
+        "submitted": false
+      },
+      "id": "legacy_s1_reference",
       "passed": true
     },
     {
@@ -146,7 +225,7 @@
           {
             "method": "POST",
             "path": "/jobs",
-            "purpose": "create one openEO batch job for a remote step (s2_fallback or s1_stack)"
+            "purpose": "create one openEO batch job for a remote step (s2_fallback or one per-date s1_<yyyymmdd> step; legacy s1_stack is never submitted)"
           },
           {
             "method": "POST",
@@ -169,8 +248,19 @@
       "category": "offline",
       "detail": {
         "active_job": null,
+        "legacy_s1_stack": {
+          "attempts": 4,
+          "job_history_entries": 4,
+          "last_error": "remote job j-2612250821474e9ea4a1559a6bb4c5db ended with status error",
+          "note": "Legacy single 10-date s1_stack record preserved unchanged; never submitted, never reset, never counted toward per-date attempt budgets.",
+          "read_only": true,
+          "status": "failed",
+          "step_id": "s1_stack"
+        },
+        "migrated_from_schema_version": "1.0",
         "state_exists": true,
-        "state_file": "data/openeo/PILOT-OBU-2018-WET/state.json"
+        "state_file": "data/openeo/PILOT-OBU-2018-WET/state.json",
+        "state_schema_version": "2.0"
       },
       "id": "state_readable",
       "passed": true
@@ -194,7 +284,7 @@
         "active_jobs": [],
         "jobs_created_by_preflight": 0,
         "rule": "one active remote job at a time",
-        "total_jobs": 6
+        "total_jobs": 7
       },
       "id": "remote_single_active_job",
       "passed": true
@@ -268,8 +358,57 @@
       "category": "remote",
       "detail": {
         "creates_job": false,
+        "expected_graphs": [
+          "s2_fallback",
+          "s1_20180706",
+          "s1_20180718",
+          "s1_20180730",
+          "s1_20180811",
+          "s1_20180823",
+          "s1_20180904",
+          "s1_20180916",
+          "s1_20180928",
+          "s1_20181010",
+          "s1_20181022"
+        ],
         "graphs": {
-          "s1_stack": {
+          "s1_20180706": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20180718": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20180730": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20180811": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20180823": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20180904": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20180916": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20180928": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20181010": {
+            "errors": [],
+            "valid": true
+          },
+          "s1_20181022": {
             "errors": [],
             "valid": true
           },
@@ -278,6 +417,8 @@
             "valid": true
           }
         },
+        "graphs_validated": 11,
+        "legacy_s1_graph_submitted": false,
         "submitting": false
       },
       "id": "remote_graph_validation",
@@ -372,16 +513,17 @@
       "passed": true
     }
   ],
-  "gates_passed": 16,
-  "gates_total": 16,
-  "generated_at_utc": "2026-12-25T02:26:26Z",
+  "gates_passed": 17,
+  "gates_total": 17,
+  "generated_at_utc": "2026-12-25T18:45:06Z",
   "jobs_created": 0,
   "limitations": [
     "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack; observed water is not a validated ecosystem classification and the six-class legend is unchanged.",
     "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
     "Sentinel-2 L2A reflectance scaling is executed explicitly in the graph as (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE with BOA_ADD_OFFSET = -1000 and BOA_QUANTIFICATION_VALUE = 10000 taken from the pinned product's own MTD_MSIL2A.xml (processing baseline 05.00); a plain divide-by-10000 would be wrong for this product and is rejected by export validation.",
     "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
-    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is verified empirically for Sentinel-2 only (Task 30 accepted export: EPSG:6933, 437x575, transform (20, 0, 799360, 0, -20, 779980)); the Sentinel-1 graph has requested the frozen extent in EPSG:6933 since Task 31 so the backend grid is anchored on the frozen origin by construction, but only an approved Sentinel-1 export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is verified empirically for Sentinel-2 only (Task 30 accepted export: EPSG:6933, 437x575, transform (20, 0, 799360, 0, -20, 779980)); the Sentinel-1 graphs have requested the frozen extent in EPSG:6933 since Task 31 so the backend grid is anchored on the frozen origin by construction, but only an approved Sentinel-1 export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Sentinel-1 is processed as ten sequential single-date jobs (one pinned acquisition per job, temporal window [day, day+1)); the legacy single 10-date s1_stack graph is kept for audit/regression only and is never submitted, and its historical state record (failed, 4 attempts) is preserved read-only with per-date attempt counters starting at 0. The memory benefit of per-date jobs is conditional on the backend's undocumented execution strategy and is not guaranteed; the Task 32 job error cause remains unresolved (out-of-memory neither established nor excluded), and peak memory depends on backend execution.",
     "The only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, so the G7 Sentinel-2 usable-observation floor (minimum 3 acquisitions and 2 half-month bins) is not met by this wet window; it remains a report-only flag.",
     "The engineering water class is an unfitted diagnostic (VV < -17 dB) recorded for route comparison only; it is not a validated product and is not filtered.",
     "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
@@ -391,9 +533,23 @@
   "mode": "offline+remote_readonly",
   "remote_readonly": {
     "account_ok": true,
+    "active_graphs_validated": [
+      "s2_fallback",
+      "s1_20180706",
+      "s1_20180718",
+      "s1_20180730",
+      "s1_20180811",
+      "s1_20180823",
+      "s1_20180904",
+      "s1_20180916",
+      "s1_20180928",
+      "s1_20181010",
+      "s1_20181022"
+    ],
     "jobs_created": 0,
+    "legacy_s1_graph_submitted": false,
     "performed": true,
-    "post_validation_calls": 2,
+    "post_validation_calls": 11,
     "submission_performed": false
   },
   "remote_submission_authorised": false,
