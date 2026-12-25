@@ -2634,8 +2634,14 @@ class Task34PerDateWorkflowTests(unittest.TestCase):
     def test_middle_date_pending_adopts_and_resume_skips_accepted_dates(self) -> None:
         third_step = ow.s1_step_id(ow.S1_EXPECTED_DATES[2])
         stub = StubAdapter(self.root, pending_on_step=third_step)
+        ticks = [0.0]
+
+        def _clock() -> float:
+            ticks[0] += 0.001
+            return ticks[0]
+
         with self.assertRaises(ow.JobPendingError) as ctx:
-            self._run(stub, max_wait_seconds=0.01)
+            self._run(stub, max_wait_seconds=0.01, clock=_clock)
         self.assertIn("stub-job-4", str(ctx.exception))
         state = self._state()
         self.assertEqual(state["active_job"]["step"], third_step)

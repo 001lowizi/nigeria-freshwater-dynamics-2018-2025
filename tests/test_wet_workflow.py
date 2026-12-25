@@ -255,10 +255,13 @@ class CliTests(unittest.TestCase):
             self.assertNotIn(b"\r\n", target.read_bytes())
 
     def test_cli_run_refuses_with_zero_verified_products(self) -> None:
-        if (REPO_ROOT / ww.DOWNLOADS_REL).exists() or (
-            REPO_ROOT / ww.VERIFICATION_REPORT_REL
-        ).exists():
-            self.skipTest("wet-season downloads exist locally; refusal path not applicable")
+        if (
+            (REPO_ROOT / ww.DOWNLOADS_REL).exists()
+            or (REPO_ROOT / ww.VERIFICATION_REPORT_REL).exists()
+            or (REPO_ROOT / ww.INTERIM_REL).exists()
+            or (REPO_ROOT / ww.PROCESSED_REL).exists()
+        ):
+            self.skipTest("wet-season local outputs exist; refusal path not applicable")
         stderr = io.StringIO()
         stdout = io.StringIO()
         with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(stdout):

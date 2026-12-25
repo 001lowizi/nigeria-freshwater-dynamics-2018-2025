@@ -4,30 +4,37 @@
 Freshwater Ecosystems in Nigeria (2018-2025)
 **Cell:** `PILOT-OBU-2018-WET` (wet-season window 2018-07-01 .. 2018-10-31, inclusive)
 **Date:** 2026-12-22
-**Status:** Workflow implemented, offline-tested and read-only remote-preflighted.
-**No billable remote job was submitted:** 0 openEO jobs created, 0 credits consumed, and no
-wet-season stack or stack manifest exists. Remote execution waits on explicit approval of
-the billable openEO operations listed in section 9.
+**Status:** Workflow implemented, offline-tested, read-only remote-preflighted and - after
+later tasks - **executed successfully in Task 35**: all ten sequential single-date Sentinel-1
+jobs were accepted on attempt 1, the accepted Sentinel-2 export was reused without a new job,
+the ten-date aggregate gate passed, and the **38-output wet-season observation stack and
+stack manifest were assembled** (`docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json`).
+**No classifier was fitted and no wet-season classification exists.** The sections below
+retain the Task 27 starting record; see the update history and section 11 for the current
+state.
 
 Machine-readable companions:
 
 | Artefact | Path | State |
 |---|---|---|
-| Workflow plan | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_plan.json` | written by `--plan --plan-out` |
-| Preflight report | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_preflight.json` | written by `--preflight --remote --preflight-out` (Task 27 initial: 16/16 gates; Task 34 current: 17/17 gates - see section 10) |
-| Wet stack manifest | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json` | **not written** - only produced by a real `assemble` after accepted exports |
-| Module | `pilot/processing/openeo_wet_workflow.py` | new |
-| Tests | `tests/test_openeo_wet_workflow.py` | new, 33 tests, offline stub backend |
+| Workflow plan | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_plan.json` | written by `--plan --plan-out` (Task 34: 14 steps, 11 remote, per-date register) |
+| Preflight report | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_preflight.json` | written by `--preflight --remote --preflight-out` (Task 27 initial: 16/16 gates; Task 34: 17/17 gates; Task 35 refreshed read-only preflight: 17/17 gates at `2026-12-25T19:25:04Z`) |
+| Wet stack manifest | `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json` | **written by the Task 35 real `assemble`**: 110,165 B, sha256 `ff285ff1...`, 38 outputs |
+| Module | `pilot/processing/openeo_wet_workflow.py` | unchanged since Task 34 |
+| Tests | `tests/test_openeo_wet_workflow.py` | 53 tests, offline stub backend |
 
 > **Update history (this document describes the Task 27 starting implementation; later
-> tasks superseded parts of it, see section 10):** Task 29 fixed the S2 scaling/validity
-> graph; Task 31 changed the S1 load extent to the frozen EPSG:6933 extent (S1 graph sha256
-> `b017629c...`); Task 34 replaced the single 10-date `s1_stack` remote step with ten
-> sequential single-date S1 jobs (`s1_20180706` .. `s1_20181022`) with per-date state,
-> validation, quarantine and resume, preserving the legacy `s1_stack` record read-only.
-> **Current** state after Task 34: 14-step plan, 11 active remote graphs, 10 offline /
-> 17 remote preflight gates, plan/preflight JSON regenerated, **still not executed**
-> (0 wet rasters, no wet manifest, no classifier). Authoritative details:
+> tasks superseded parts of it, see section 10 and section 11):** Task 29 fixed the S2
+> scaling/validity graph; Task 31 changed the S1 load extent to the frozen EPSG:6933 extent
+> (S1 graph sha256 `b017629c...`); Task 34 replaced the single 10-date `s1_stack` remote step
+> with ten sequential single-date S1 jobs (`s1_20180706` .. `s1_20181022`) with per-date
+> state, validation, quarantine and resume, preserving the legacy `s1_stack` record
+> read-only; **Task 35 executed the Task 34 workflow successfully**: ten S1 jobs accepted on
+> attempt 1, S2 reused, aggregate gate passed, 38/38 wet outputs and the stack manifest
+> assembled, no classifier fitted. **Current** state after Task 35: wet observation stack
+> complete (manifest sha256 `ff285ff1...`), legacy `s1_stack` record preserved, no wet
+> classification. Authoritative details:
+> [Task 35 report](task35_wet_season_execution_and_assembly.md),
 > [Task 34 report](task34_sequential_per_date_s1_openeo_implementation.md),
 > [Task 33 report](task33_s1_backend_failure_diagnosis_and_low_memory_design.md),
 > [Task 31 report](task31_s1_frozen_grid_repair.md).
@@ -434,3 +441,73 @@ Task 27 historical record; the following points supersede them.
   `..\.venv\Scripts\python.exe -m pilot.processing.openeo_wet_workflow --run --approve-remote --max-attempts 1`
   (at most ten S1 jobs, one per date, stopping at the first failure). Full details:
   [Task 34 report](task34_sequential_per_date_s1_openeo_implementation.md).
+
+---
+
+## 11. Task 35 update - executed and wet observation stack assembled (2026-12-25)
+
+Task 35 executed the Task 34 workflow from HEAD `b9a952ea48ed7b75731c37a467a339cea00d1a8f`
+(clean tree) with the approved command run exactly once:
+
+```text
+..\.venv\Scripts\python.exe -m pilot.processing.openeo_wet_workflow --run --approve-remote --max-attempts 1
+```
+
+The sections above are kept as the historical Task 27 record; the following points
+supersede them for the current state.
+
+- **Execution:** exit code 0, empty stderr; read-only preflight passed 17/17 gates at
+  `2026-12-25T19:25:04Z` (after one transient `502 Bad Gateway` on a non-submitting graph
+  validation, 0 jobs created by that attempt; preflight JSON refreshed). All ten single-date
+  S1 jobs (`s1_20180706` .. `s1_20181022`) `finished` and were **accepted on attempt 1**,
+  strictly sequential, one active job at a time, no retry, no rejection/quarantine; first
+  creation `19:25:44Z`, last acceptance `19:41:43Z`; job duration 54-79 s (sum 648 s),
+  wall created-to-accepted 75-113 s per date, 9 stages, 0 stage failures, 6 benign backend
+  metadata warnings and 0 errors per job, API-reported costs 4-5 per job (sum 49). **No S2
+  job was created or resumed remotely**; accepted `exports/s2_fallback/attempt_3` was
+  revalidated/re-hashed (`943a00f1...` unchanged). `GET /jobs` after: **17 total / 0
+  active** (7 prior + 10 new S1 jobs).
+- **Per-date validation:** each export is one GeoTIFF `openEO_<date>Z.tif`, EPSG:6933,
+  437 x 575, transform `(20, 0, 799360, 0, -20, 779980)`, bounds
+  `(799360, 768480, 808100, 779980)`, bands `VV`/`VH`, float32, nodata NaN; 0 NaN/Inf
+  pixels; both-valid coverage 250,030-250,884 of 251,275 px (99.50-99.84 %); 7/7 checks
+  true. **Frozen-grid alignment of the per-date S1 route is empirically verified** on all
+  ten exports and all 38 outputs; the manifest limitation item that still says S1
+  alignment awaits an approved export is preserved unmodified as executed provenance and is
+  superseded by this empirical verification.
+- **Aggregate gate:** `validate_exports` complete `19:41:44Z`, `validation.json` sha256
+  `c9fe98aa...`, `all_valid = true`, 9/9 checks true (11 expected/validated export files,
+  ten-date exact coverage, fresh SHA-256 match); `exports/s1_stack/accepted/` rebuilt with
+  ten byte-identical copies; combined 10-file `validate_s1_export` valid (10 looks /
+  8 bins; expected `STAC job result metadata absent; dates resolved from file names`
+  warning for the ten-GeoTIFF combined view).
+- **Assembly:** `assemble` complete `19:42:04Z`, **38 outputs** in
+  `data/processed/PILOT-OBU-2018-WET/` (38,182,108 B), 38/38 manifest names/sizes/SHA-256/
+  grid verified on disk; manifest `docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json`
+  110,165 B, sha256 `ff285ff1abbb2f498adbbefe376ccda72e1910dea0c5c4bd3fa509ac55e159e4`,
+  generated `2026-12-25T19:42:04Z`. QC: `grid_consistency` 38/38 frozen lattice, AOI masks
+  match, `determinism.identical = true`, `input_integrity.all_sha256_match = true` (11/11),
+  feature-compatibility 11/11 true (`build_feature_frame_executed = false`, finite NDWI
+  pixels 55,832). Radar valid fraction 1.0; optical and both-sensor fraction 0.222199.
+- **Scientific status:** observation stack only; `scientific_validation.performed = false`;
+  G7 S1 10 acquisitions / 8 bins sufficient, S2 1 acquisition / 1 bin insufficient,
+  `cell_ready_for_paired_route_comparison = false`; unfitted engineering water-class
+  diagnostic (VV < -17 dB) water 21,803 / non-water 229,472 / unsupported 0 px; six-class
+  legend unchanged; **no classifier was fitted and no wet-season classification exists**.
+  Backend RTC/DEM/noise-removal and S2 valid-fraction differences remain; Task 35 does not
+  establish the cause of the legacy Task 32 backend error (OOM neither established nor
+  excluded).
+- **State / preservation / integrity:** `state.json` migrated 1.0 -> 2.0 (sha256
+  `4aa032fe...`, `19:42:04Z`), all 14 steps complete, `active_job = null`, no lock; legacy
+  `s1_stack` record untouched (failed, attempts 4, four history entries, `accepted_dir =
+  null`) and legacy rejected directories unchanged; assembly updated
+  `data/aggregate_ledger.json` `used_bytes` 480,352,344 -> **518,534,452 B** (+38,182,108 B);
+  baseline 143 rows -> 142 matched, 1 expected mismatch (ledger only), 0 missing; 12/12
+  Task 22 dry outputs unchanged.
+- **Checks:** full suite (system Python 3.12) **501 tests in 461.693 s, OK (skipped=6)** -
+  495 passed, 0 failures (5 pre-existing skips + the state-dependent refusal-test skip; two
+  earlier Task 35 failures were test-only issues fixed without product or validation
+  changes); `tests/test_openeo_wet_workflow.py` 53 tests passed. Secret scan: 221 tracked
+  files, no credential values/tokens; only pre-existing benign hits (S3 header-name prose in
+  7 docs, dummy fixture strings in 2 tests); `.env`/`data/` ignored and untracked. Full
+  evidence: [Task 35 report](task35_wet_season_execution_and_assembly.md).

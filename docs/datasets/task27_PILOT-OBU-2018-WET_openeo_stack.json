@@ -1,0 +1,3412 @@
+{
+  "cell_id": "PILOT-OBU-2018-WET",
+  "g7_assessment": {
+    "cell_level": {
+      "S1": {
+        "acquisitions": 10,
+        "bins": 8,
+        "sufficient": true
+      },
+      "S2": {
+        "acquisitions": 1,
+        "bins": 1,
+        "sufficient": false
+      }
+    },
+    "cell_ready_for_paired_route_comparison": false,
+    "claims_made": {
+      "accuracy": false,
+      "causal": false,
+      "national": false,
+      "validation": false
+    },
+    "engineering_water_class": {
+      "codes": {
+        "0": "radar unsupported",
+        "1": "water (VV < -17 dB)",
+        "2": "non_water",
+        "255": "outside AOI (nodata)"
+      },
+      "configuration_sha256": "c072ee6532ded06b20f4fb7a1f0063ccaefd9c74234ea55f36b4b75e56d8f191",
+      "kind": "unfitted diagnostic for route agreement only",
+      "performed": true,
+      "pixels_in_aoi": {
+        "non_water": 229472,
+        "unsupported": 0,
+        "water": 21803
+      }
+    },
+    "exclusions": [],
+    "exclusions_note": "Only the approved Task 25 pinned products enter the wet stack; no date, orbit, tile or product was substituted.",
+    "frozen_scorer_executed": false,
+    "frozen_scorer_reason": "FrozenScorer requires frozen model and calibration artefacts, which do not exist yet; the observation-support contract and the unfitted engineering diagnostic are evaluated here with the unmodified primitives.",
+    "per_pixel": {
+      "both_sufficient_pixels": 0,
+      "optical_sufficient_pixels": 0,
+      "pixels_in_aoi": 251275,
+      "radar_geometry_valid_pixels": 251275,
+      "radar_sufficient_pixels": 251275
+    },
+    "readiness_rule": "both sensors satisfy ObservationSupport(acquisitions >= 3, bins >= 2) at cell level; route agreement against the frozen tolerances is not evaluated here",
+    "scoring_module": "pilot.scoring (unmodified)",
+    "thresholds": {
+      "max_bins": 8,
+      "min_acquisitions": 3,
+      "min_bins": 2
+    },
+    "usable_observations_floor_is_report_only": true
+  },
+  "generated_at_utc": "2026-12-25T19:42:04Z",
+  "limitations": [
+    "One cell in one approved window: no accuracy, validation, national or causal claim is made from this stack; observed water is not a validated ecosystem classification and the six-class legend is unchanged.",
+    "The engineering water class is an unfitted diagnostic (VV < -17 dB) produced only for route agreement; it is not validated and is not filtered.",
+    "The G7 usable-observation floor is a report-only flag here; the wet window fails the Sentinel-2 floor (1 acquisition, 1 bin) because the only approved optical fallback (S2A 2018-10-27) is 57.97 percent cloudy, and no wet-season classification is fitted.",
+    "The direct openEO route approximates the local valid-footprint weighting: a single accepted-SCL valid fraction (SCL resampled nearest, validity mask averaged to 20 m) is replicated across all bands, there is no per-band DN != 0 mask, and reprojection/resampling is performed by the backend.",
+    "Sentinel-2 L2A reflectance scaling is executed explicitly in the graph as (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE with BOA_ADD_OFFSET = -1000 and BOA_QUANTIFICATION_VALUE = 10000 taken from the pinned product's own MTD_MSIL2A.xml (processing baseline 05.00); a plain divide-by-10000 would be wrong for this product and is rejected by export validation.",
+    "Sentinel-1 gamma nought uses the backend sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) implementation (Orfeo Toolbox / native backend code) with the backend COPERNICUS_30 elevation model; it is not byte-identical to the local sarsen RTC chain with the Task 20 GLO-30 DEM, and its thermal-noise algorithm differs from the local per-pixel noise-removal note.",
+    "Exact alignment of the backend GTiff export with the frozen 437x575 EPSG:6933 lattice is verified empirically for Sentinel-2 only (Task 30 accepted export: EPSG:6933, 437x575, transform (20, 0, 799360, 0, -20, 779980)); the Sentinel-1 graphs have requested the frozen extent in EPSG:6933 since Task 31 so the backend grid is anchored on the frozen origin by construction, but only an approved Sentinel-1 export can demonstrate it; export validation rejects any dimension, CRS, transform or band-contract mismatch and nothing is assembled in that case.",
+    "Sentinel-1 is processed as ten sequential single-date jobs (one pinned acquisition per job, temporal window [day, day+1)); the legacy single 10-date s1_stack graph is kept for audit/regression only and is never submitted, and its historical state record (failed, 4 attempts) is preserved read-only with per-date attempt counters starting at 0. The memory benefit of per-date jobs is conditional on the backend's undocumented execution strategy and is not guaranteed; the Task 32 job error cause remains unresolved (out-of-memory neither established nor excluded), and peak memory depends on backend execution.",
+    "The GLO-30 DEM deviation stays restricted to OBU and is not re-acquired here; no new DEM is introduced by the openEO route.",
+    "The wet-season classification fit is not part of Task 27; existing classification and mapping modules remain dry-season pinned and are not silently re-targeted.",
+    "No hard filesystem cap exists on this host; repo-side guards only (per-cell guard, aggregate ledger, single-job lock)."
+  ],
+  "observations": {
+    "S1": {
+      "acquisitions": 10,
+      "bins_used": [
+        [
+          2018,
+          7,
+          0
+        ],
+        [
+          2018,
+          7,
+          1
+        ],
+        [
+          2018,
+          8,
+          0
+        ],
+        [
+          2018,
+          8,
+          1
+        ],
+        [
+          2018,
+          9,
+          0
+        ],
+        [
+          2018,
+          9,
+          1
+        ],
+        [
+          2018,
+          10,
+          0
+        ],
+        [
+          2018,
+          10,
+          1
+        ]
+      ],
+      "distinct_bins": 8,
+      "items": [
+        {
+          "acquisition_date": "2018-07-06",
+          "bin": [
+            2018,
+            7,
+            0
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG"
+        },
+        {
+          "acquisition_date": "2018-07-18",
+          "bin": [
+            2018,
+            7,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG"
+        },
+        {
+          "acquisition_date": "2018-07-30",
+          "bin": [
+            2018,
+            7,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG"
+        },
+        {
+          "acquisition_date": "2018-08-11",
+          "bin": [
+            2018,
+            8,
+            0
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG"
+        },
+        {
+          "acquisition_date": "2018-08-23",
+          "bin": [
+            2018,
+            8,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG"
+        },
+        {
+          "acquisition_date": "2018-09-04",
+          "bin": [
+            2018,
+            9,
+            0
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG"
+        },
+        {
+          "acquisition_date": "2018-09-16",
+          "bin": [
+            2018,
+            9,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG"
+        },
+        {
+          "acquisition_date": "2018-09-28",
+          "bin": [
+            2018,
+            9,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG"
+        },
+        {
+          "acquisition_date": "2018-10-10",
+          "bin": [
+            2018,
+            10,
+            0
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG"
+        },
+        {
+          "acquisition_date": "2018-10-22",
+          "bin": [
+            2018,
+            10,
+            1
+          ],
+          "identity": {
+            "orbit_state": "ascending",
+            "processing_version": "01.00",
+            "product_name": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG.SAFE.zip",
+            "relative_orbit": 30
+          },
+          "item_id": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG"
+        }
+      ],
+      "sufficient": true,
+      "thresholds": {
+        "max_bins": 8,
+        "min_acquisitions": 3,
+        "min_bins": 2
+      }
+    },
+    "S2": {
+      "acquisitions": 1,
+      "bins_used": [
+        [
+          2018,
+          10,
+          1
+        ]
+      ],
+      "distinct_bins": 1,
+      "items": [
+        {
+          "acquisition_date": "2018-10-27",
+          "bin": [
+            2018,
+            10,
+            1
+          ],
+          "identity": {
+            "cloud_cover": 57.97,
+            "orbit_state": "descending",
+            "processing_version": "05.00",
+            "product_name": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459.SAFE",
+            "relative_orbit": 36,
+            "tile": "T32NMM"
+          },
+          "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459"
+        }
+      ],
+      "sufficient": false,
+      "thresholds": {
+        "max_bins": 8,
+        "min_acquisitions": 3,
+        "min_bins": 2
+      }
+    }
+  },
+  "outputs": [
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180706/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_linear.tif",
+      "sha256": "3b7efd5d658a122112a8da4dff9b040feb6f6fe0f6a6155bfde5e24cdbc85612",
+      "size_bytes": 1673231,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180706/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_db.tif",
+      "sha256": "43e9ae1036bda059182dfa23c7bc5451b60ea993e7edfd4de3e3703a084e4168",
+      "size_bytes": 1621386,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180706/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_quality.tif",
+      "sha256": "5d5b43f8152e8b3480e540644c78248f971afc5dc6351437a936a74519d51369",
+      "size_bytes": 7293,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180718/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_linear.tif",
+      "sha256": "469de38e9f547f5728ea41ef2510d89695e47316e1fcf95dd2f32b2dc3c1560e",
+      "size_bytes": 1672589,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180718/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_db.tif",
+      "sha256": "9e21d81bc8c056fc27d7094990869d45b924916dd889d0bcbb7d29495f8c4fe7",
+      "size_bytes": 1621693,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180718/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_quality.tif",
+      "sha256": "3d538f2531f5a554741b689c4772d988cf884928ca5e690d8ddf1443f494a396",
+      "size_bytes": 7155,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180730/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_linear.tif",
+      "sha256": "2ca835f4f782c4a3c2d897a45ce8cfbf34aae8b5657eb093deb17ced9e406e54",
+      "size_bytes": 1685800,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180730/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_db.tif",
+      "sha256": "4038c576ba385665789bd796c4897cd3657c2b88ff5db67aba50592d442032fa",
+      "size_bytes": 1617854,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180730/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_quality.tif",
+      "sha256": "64f000a99b3f91de98a2df487f28376b770fd7a62bf9728c25bc9906b47567b1",
+      "size_bytes": 8583,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180811/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_linear.tif",
+      "sha256": "76c455fb9d393afd27b6d684d6df23ca17db58c9f99eab2397e0224add55168e",
+      "size_bytes": 1672499,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180811/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_db.tif",
+      "sha256": "540a9f4aa96d8ce4a1d1909e8746b9b281d139ca5550e5a32f454d3a2ad5c9ba",
+      "size_bytes": 1621065,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180811/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_quality.tif",
+      "sha256": "0e843eec0b3975fe67bbded5bb1e19871056d5934c96d6d01b034f18d94dc2c6",
+      "size_bytes": 7106,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180823/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_linear.tif",
+      "sha256": "27267015a18cb76e7b7b504a7082efb9e708d0b3a6e4c2d44eeb8978a6755be1",
+      "size_bytes": 1671921,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180823/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_db.tif",
+      "sha256": "620b08cf8b54c9cce8594d9300e21a3a7133688c7411d8dc67a242bb818f279a",
+      "size_bytes": 1620296,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180823/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_quality.tif",
+      "sha256": "7f8fbf9c424c810ec8ee7119cc30305095a0ebd2df8da6fb3b49b85b0cef6ae6",
+      "size_bytes": 6995,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180904/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_linear.tif",
+      "sha256": "5b372c462c4ec5fd7e630f20878c60e9fe4deee4f5a3992fb4510bcb08be78c8",
+      "size_bytes": 1669679,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180904/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_db.tif",
+      "sha256": "ce6c1308039fbc1d147e1a9cd2ba2508c988eafed288d49b703f90073fbb8750",
+      "size_bytes": 1619831,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180904/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_quality.tif",
+      "sha256": "041396c7c79756aacaa3edaad3390a79426ff135af543732cc518b796a337257",
+      "size_bytes": 6793,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180916/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_linear.tif",
+      "sha256": "f76782b1b53abad25b7ba327071469a38b4afee06f66730997bd5c801a9f9120",
+      "size_bytes": 1681163,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180916/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_db.tif",
+      "sha256": "bcac0dcb9d19c906f2aacec32e47925bdc76e36bb140ee105b94244040779666",
+      "size_bytes": 1624150,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180916/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_quality.tif",
+      "sha256": "f4fed223915f714453f9d4f5c5da5f9917dd1d61bbaf3190a7efdff3329e6f92",
+      "size_bytes": 7436,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180928/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_linear.tif",
+      "sha256": "b0f6d260d257b7c0370f5dc14b68e215813889895a94ba07c5537ca0f8486997",
+      "size_bytes": 1673456,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20180928/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_db.tif",
+      "sha256": "7a93a1b57aaa71d661ceaf80f4c57a27e8101f192aafbda4ce22558d26c65ad1",
+      "size_bytes": 1619999,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20180928/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_quality.tif",
+      "sha256": "03c2e14275e8342703b3ce748b20c5af89e2f674fe847c0156a69fa44c482c41",
+      "size_bytes": 6835,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20181010/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_linear.tif",
+      "sha256": "87dffba610a8284d9689aa0465796238caf34b900edbc20358c498f0715ed3f6",
+      "size_bytes": 1675927,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20181010/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_db.tif",
+      "sha256": "10027d6c3fed6e6503e2f60d8b37d92f4dd8e645d3da21bc2bdf5f9241f4aeea",
+      "size_bytes": 1619370,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20181010/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_quality.tif",
+      "sha256": "193ce691514614afd3be683fb100ed0c46c415be8e93e48accf809b09e0b07b5",
+      "size_bytes": 7025,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20181022/S1_gamma0_linear.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_linear.tif",
+      "sha256": "078bf28106ecc816ffd6adf5aa62723e5bc61078a5abd19390fbb82c4ef87c93",
+      "size_bytes": 1676943,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_20181022/S1_gamma0_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_db.tif",
+      "sha256": "8a99aed8972d85d76fb611559dc4a5c3cc4e28634863b454ab3880742cebfd9c",
+      "size_bytes": 1620206,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "in_aoi",
+        "vv_valid",
+        "vh_valid",
+        "both_valid"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_20181022/S1_gamma0_quality.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_quality.tif",
+      "sha256": "6b05811fed64cc4e380405dd9a43f7cc9ea0d9af63fdd0412762f4f319f4aeab",
+      "size_bytes": 6978,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20181027/S2_reflectance_20m.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_reflectance_20m.tif",
+      "sha256": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0",
+      "size_bytes": 1185459,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "NDWI",
+        "MNDWI",
+        "NDVI"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20181027/S2_indices_20m.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_indices_20m.tif",
+      "sha256": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11",
+      "size_bytes": 568898,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_20181027/S2_valid_fraction_20m.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_valid_fraction_20m.tif",
+      "sha256": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508",
+      "size_bytes": 30998,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "SCL",
+        "dark_flag",
+        "joint_valid",
+        "in_aoi"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S2_20181027/S2_quality_20m.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+      "sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+      "size_bytes": 29762,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "NDWI",
+        "MNDWI",
+        "NDVI"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S2_features_composite_20m.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+      "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128",
+      "size_bytes": 1735908,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "VV",
+        "VH"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "float32",
+      "gcps_carried": false,
+      "name": "S1_gamma0_composite_db.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+      "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149",
+      "size_bytes": 1576861,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "optical_acquisitions",
+        "optical_bins",
+        "radar_acquisitions",
+        "radar_bins"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "observation_support_20m.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+      "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84",
+      "size_bytes": 19177,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    },
+    {
+      "bands": [
+        "engineering_water_class"
+      ],
+      "crs": "EPSG:6933",
+      "dtype": "uint8",
+      "gcps_carried": false,
+      "name": "S1_engineering_water_class_20m.tif",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_engineering_water_class_20m.tif",
+      "sha256": "24b13afdd447ee63d001297756007db23e634e04237804b3ea716042bed247ec",
+      "size_bytes": 3788,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ]
+    }
+  ],
+  "per_date": {
+    "S1": [
+      {
+        "acquisition_date": "2018-07-06",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180706/attempt_1/validation.json",
+        "acquisition_sha256": "c3c05d2a6f061e094dc2f0327ca7938d02988ce95a37ea52b62c9852acc0b78a",
+        "bin": [
+          2018,
+          7,
+          0
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180706/attempt_1/validation.json",
+          "sha256": "c3c05d2a6f061e094dc2f0327ca7938d02988ce95a37ea52b62c9852acc0b78a"
+        },
+        "graph_sha256": "219183fae1c20bf34abdf3b4a1eefe27cb93fb4a54148b9ddc90cb1b9d81ccd3",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+        "openeo_job_id": "j-2612251925444c7b9b06516550bd756c",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180706/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_linear.tif",
+            "sha256": "3b7efd5d658a122112a8da4dff9b040feb6f6fe0f6a6155bfde5e24cdbc85612",
+            "size_bytes": 1673231,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180706/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180706/S1_gamma0_quality.tif",
+            "sha256": "5d5b43f8152e8b3480e540644c78248f971afc5dc6351437a936a74519d51369",
+            "size_bytes": 7293,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-07-18",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180718/attempt_1/validation.json",
+        "acquisition_sha256": "e07422b5e29992ea219af9f719329453b33492f0842cd3fa90de78f71329d2ac",
+        "bin": [
+          2018,
+          7,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180718/attempt_1/validation.json",
+          "sha256": "e07422b5e29992ea219af9f719329453b33492f0842cd3fa90de78f71329d2ac"
+        },
+        "graph_sha256": "a184ec345d8d9cc88252c915162d52da531597354e010fd515b453c1c36a3099",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+        "openeo_job_id": "j-261225192701473b9927c11dc60bde68",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180718/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_linear.tif",
+            "sha256": "469de38e9f547f5728ea41ef2510d89695e47316e1fcf95dd2f32b2dc3c1560e",
+            "size_bytes": 1672589,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180718/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180718/S1_gamma0_quality.tif",
+            "sha256": "3d538f2531f5a554741b689c4772d988cf884928ca5e690d8ddf1443f494a396",
+            "size_bytes": 7155,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-07-30",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180730/attempt_1/validation.json",
+        "acquisition_sha256": "0a6e948a4b34a18851a21b96f073d4eca432a4962e90d685e1dae46077c2082e",
+        "bin": [
+          2018,
+          7,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180730/attempt_1/validation.json",
+          "sha256": "0a6e948a4b34a18851a21b96f073d4eca432a4962e90d685e1dae46077c2082e"
+        },
+        "graph_sha256": "e7a6669f52e64029e35eaf249df788344ba8e0f09f6c01cf140da14aef2febaf",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+        "openeo_job_id": "j-26122519284845ceb2ef01315effd025",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180730/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_linear.tif",
+            "sha256": "2ca835f4f782c4a3c2d897a45ce8cfbf34aae8b5657eb093deb17ced9e406e54",
+            "size_bytes": 1685800,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180730/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180730/S1_gamma0_quality.tif",
+            "sha256": "64f000a99b3f91de98a2df487f28376b770fd7a62bf9728c25bc9906b47567b1",
+            "size_bytes": 8583,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-08-11",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180811/attempt_1/validation.json",
+        "acquisition_sha256": "8b6955bd116deb6cf2013d2bad1ad33ecb2862866b517ee913fd3c8405627688",
+        "bin": [
+          2018,
+          8,
+          0
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180811/attempt_1/validation.json",
+          "sha256": "8b6955bd116deb6cf2013d2bad1ad33ecb2862866b517ee913fd3c8405627688"
+        },
+        "graph_sha256": "77127263172ad24cb65bcb84c482b51695cba9142904efd9214a0173424e296c",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+        "openeo_job_id": "j-2612251930164adb82ef3b79f3a2572d",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180811/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_linear.tif",
+            "sha256": "76c455fb9d393afd27b6d684d6df23ca17db58c9f99eab2397e0224add55168e",
+            "size_bytes": 1672499,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180811/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180811/S1_gamma0_quality.tif",
+            "sha256": "0e843eec0b3975fe67bbded5bb1e19871056d5934c96d6d01b034f18d94dc2c6",
+            "size_bytes": 7106,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-08-23",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180823/attempt_1/validation.json",
+        "acquisition_sha256": "7ca161f5f04b7b03af781f1cd72883d8f644041eb7c75ad8d4de050d7da29e4b",
+        "bin": [
+          2018,
+          8,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180823/attempt_1/validation.json",
+          "sha256": "7ca161f5f04b7b03af781f1cd72883d8f644041eb7c75ad8d4de050d7da29e4b"
+        },
+        "graph_sha256": "279ac7de6e57ea8bfe08ac8feee35065bcfefe9f1f8958a0363473354188dedb",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+        "openeo_job_id": "j-2612251931524ba2adfd283cacc03b38",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180823/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_linear.tif",
+            "sha256": "27267015a18cb76e7b7b504a7082efb9e708d0b3a6e4c2d44eeb8978a6755be1",
+            "size_bytes": 1671921,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180823/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180823/S1_gamma0_quality.tif",
+            "sha256": "7f8fbf9c424c810ec8ee7119cc30305095a0ebd2df8da6fb3b49b85b0cef6ae6",
+            "size_bytes": 6995,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-09-04",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180904/attempt_1/validation.json",
+        "acquisition_sha256": "59b7756e54458f335cf9ce38b3ff259fbb6fbed060f646b90efcb8ee79cdd73b",
+        "bin": [
+          2018,
+          9,
+          0
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180904/attempt_1/validation.json",
+          "sha256": "59b7756e54458f335cf9ce38b3ff259fbb6fbed060f646b90efcb8ee79cdd73b"
+        },
+        "graph_sha256": "31eb2307f674212c56be410f4b2cc7be60d506dc01f49faef605d5733d53e16d",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+        "openeo_job_id": "j-2612251933344cc3b68adc26454a26b4",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180904/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_linear.tif",
+            "sha256": "5b372c462c4ec5fd7e630f20878c60e9fe4deee4f5a3992fb4510bcb08be78c8",
+            "size_bytes": 1669679,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180904/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180904/S1_gamma0_quality.tif",
+            "sha256": "041396c7c79756aacaa3edaad3390a79426ff135af543732cc518b796a337257",
+            "size_bytes": 6793,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-09-16",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180916/attempt_1/validation.json",
+        "acquisition_sha256": "fc1e9719db4bd60468bb345d8d6e699ab30c21d13f36df61354c07e3051ee7b6",
+        "bin": [
+          2018,
+          9,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180916/attempt_1/validation.json",
+          "sha256": "fc1e9719db4bd60468bb345d8d6e699ab30c21d13f36df61354c07e3051ee7b6"
+        },
+        "graph_sha256": "6fb4fea574d1982bd3cb5cb7d9f9a80647624755f1c908e291b5f28cabf839b4",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+        "openeo_job_id": "j-26122519351145138d4b02b1356b7f27",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180916/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_linear.tif",
+            "sha256": "f76782b1b53abad25b7ba327071469a38b4afee06f66730997bd5c801a9f9120",
+            "size_bytes": 1681163,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180916/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180916/S1_gamma0_quality.tif",
+            "sha256": "f4fed223915f714453f9d4f5c5da5f9917dd1d61bbaf3190a7efdff3329e6f92",
+            "size_bytes": 7436,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-09-28",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180928/attempt_1/validation.json",
+        "acquisition_sha256": "67f03983e73c22561f5788a48d3cbbede9b128a70532835cd218316b9606a19e",
+        "bin": [
+          2018,
+          9,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180928/attempt_1/validation.json",
+          "sha256": "67f03983e73c22561f5788a48d3cbbede9b128a70532835cd218316b9606a19e"
+        },
+        "graph_sha256": "eb139467bcc8fb10a4f5f76ebb23cdf446a4fd362eb4f4dfab3307ba6d5d9ae4",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+        "openeo_job_id": "j-2612251936564e3fb1c0341ff1a7ae68",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20180928/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_linear.tif",
+            "sha256": "b0f6d260d257b7c0370f5dc14b68e215813889895a94ba07c5537ca0f8486997",
+            "size_bytes": 1673456,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20180928/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20180928/S1_gamma0_quality.tif",
+            "sha256": "03c2e14275e8342703b3ce748b20c5af89e2f674fe847c0156a69fa44c482c41",
+            "size_bytes": 6835,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-10-10",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181010/attempt_1/validation.json",
+        "acquisition_sha256": "afafbfab74035beea493cce310af840a3400fd93f4ef2dd96d9497a2226a4788",
+        "bin": [
+          2018,
+          10,
+          0
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181010/attempt_1/validation.json",
+          "sha256": "afafbfab74035beea493cce310af840a3400fd93f4ef2dd96d9497a2226a4788"
+        },
+        "graph_sha256": "51d7bc2ac117312557d92b75602f36145da89fe4f3a9208d6e205f188e6035e9",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+        "openeo_job_id": "j-26122519381440ddb75b3613052c5183",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20181010/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_linear.tif",
+            "sha256": "87dffba610a8284d9689aa0465796238caf34b900edbc20358c498f0715ed3f6",
+            "size_bytes": 1675927,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20181010/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20181010/S1_gamma0_quality.tif",
+            "sha256": "193ce691514614afd3be683fb100ed0c46c415be8e93e48accf809b09e0b07b5",
+            "size_bytes": 7025,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      },
+      {
+        "acquisition_date": "2018-10-22",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181022/attempt_1/validation.json",
+        "acquisition_sha256": "1f2ce3dc1aa842bc0a594b8a5ec4e0d6435a0ba477218a3590ad7860b3332b5b",
+        "bin": [
+          2018,
+          10,
+          1
+        ],
+        "gamma_nought_manifest": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181022/attempt_1/validation.json",
+          "sha256": "1f2ce3dc1aa842bc0a594b8a5ec4e0d6435a0ba477218a3590ad7860b3332b5b"
+        },
+        "graph_sha256": "f605706419c1a78d8b8b612331096989ee0cd82310a3f27d2a6e1b2113d0fbd9",
+        "identity": {
+          "orbit_state": "ascending",
+          "processing_version": "01.00",
+          "product_name": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG.SAFE.zip",
+          "relative_orbit": 30
+        },
+        "item_id": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG",
+        "openeo_job_id": "j-2612251940114b229410969617e9ae4c",
+        "outputs_used": [
+          {
+            "bands": [
+              "VV",
+              "VH"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S1_20181022/S1_gamma0_linear.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_linear.tif",
+            "sha256": "078bf28106ecc816ffd6adf5aa62723e5bc61078a5abd19390fbb82c4ef87c93",
+            "size_bytes": 1676943,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "in_aoi",
+              "vv_valid",
+              "vh_valid",
+              "both_valid"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S1_20181022/S1_gamma0_quality.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S1_20181022/S1_gamma0_quality.tif",
+            "sha256": "6b05811fed64cc4e380405dd9a43f7cc9ea0d9af63fdd0412762f4f319f4aeab",
+            "size_bytes": 6978,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ]
+      }
+    ],
+    "S2": [
+      {
+        "acquisition_date": "2018-10-27",
+        "acquisition_manifest": "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback/attempt_3/validation.json",
+        "acquisition_sha256": "e04f67148b490c02849b78b95c532fb6fee7027f188951deff53be045bc6f2d1",
+        "bin": [
+          2018,
+          10,
+          1
+        ],
+        "graph_sha256": "5112f2eb7aa933e7880b9f99ebef6fd147ebfe17ddd1c915dcbf715d1bbf85bd",
+        "identity": {
+          "cloud_cover": 57.97,
+          "orbit_state": "descending",
+          "processing_version": "05.00",
+          "product_name": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459.SAFE",
+          "relative_orbit": 36,
+          "tile": "T32NMM"
+        },
+        "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+        "openeo_job_id": "j-2612250112184b6db863a1b43455f48f",
+        "outputs": [
+          {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_20181027/S2_reflectance_20m.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_reflectance_20m.tif",
+            "sha256": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0",
+            "size_bytes": 1185459,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "NDWI",
+              "MNDWI",
+              "NDVI"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_20181027/S2_indices_20m.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_indices_20m.tif",
+            "sha256": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11",
+            "size_bytes": 568898,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "float32",
+            "gcps_carried": false,
+            "name": "S2_20181027/S2_valid_fraction_20m.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_valid_fraction_20m.tif",
+            "sha256": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508",
+            "size_bytes": 30998,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          },
+          {
+            "bands": [
+              "SCL",
+              "dark_flag",
+              "joint_valid",
+              "in_aoi"
+            ],
+            "crs": "EPSG:6933",
+            "dtype": "uint8",
+            "gcps_carried": false,
+            "name": "S2_20181027/S2_quality_20m.tif",
+            "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+            "sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+            "size_bytes": 29762,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ]
+          }
+        ],
+        "source": "openeo_export"
+      }
+    ]
+  },
+  "qc": {
+    "determinism": {
+      "identical": true,
+      "method": "the full composite and support computation executed twice from the identical verified exports",
+      "performed": true
+    },
+    "grid_consistency": {
+      "all_on_frozen_lattice": true,
+      "aoi_masks_match": true,
+      "expected": {
+        "crs": "EPSG:6933",
+        "extent": [
+          799360,
+          768480,
+          808100,
+          779980
+        ],
+        "height": 575,
+        "resolution_m": 20,
+        "transform": [
+          20,
+          0,
+          799360,
+          0,
+          -20,
+          779980
+        ],
+        "width": 437
+      },
+      "files_checked": 38
+    },
+    "input_integrity": {
+      "all_sha256_match": true,
+      "band_names_source": {
+        "s1_20180706": "geotiff_band_descriptions",
+        "s1_20180718": "geotiff_band_descriptions",
+        "s1_20180730": "geotiff_band_descriptions",
+        "s1_20180811": "geotiff_band_descriptions",
+        "s1_20180823": "geotiff_band_descriptions",
+        "s1_20180904": "geotiff_band_descriptions",
+        "s1_20180916": "geotiff_band_descriptions",
+        "s1_20180928": "geotiff_band_descriptions",
+        "s1_20181010": "geotiff_band_descriptions",
+        "s1_20181022": "geotiff_band_descriptions",
+        "s2_fallback": "geotiff_band_descriptions"
+      },
+      "expected_export_files": 11,
+      "rehashed_at_assembly": true,
+      "stac_metadata_files": {
+        "s1_20180706": "job-results.json",
+        "s1_20180718": "job-results.json",
+        "s1_20180730": "job-results.json",
+        "s1_20180811": "job-results.json",
+        "s1_20180823": "job-results.json",
+        "s1_20180904": "job-results.json",
+        "s1_20180916": "job-results.json",
+        "s1_20180928": "job-results.json",
+        "s1_20181010": "job-results.json",
+        "s1_20181022": "job-results.json",
+        "s2_fallback": "job-results.json"
+      },
+      "validated_export_files": 11
+    },
+    "openeo_exports": {
+      "export_policy": "AOI-clipped derived GeoTIFFs only; no full scene downloaded",
+      "route": "direct_cdse_openeo",
+      "s1_graph_sha256s": {
+        "s1_20180706": "219183fae1c20bf34abdf3b4a1eefe27cb93fb4a54148b9ddc90cb1b9d81ccd3",
+        "s1_20180718": "a184ec345d8d9cc88252c915162d52da531597354e010fd515b453c1c36a3099",
+        "s1_20180730": "e7a6669f52e64029e35eaf249df788344ba8e0f09f6c01cf140da14aef2febaf",
+        "s1_20180811": "77127263172ad24cb65bcb84c482b51695cba9142904efd9214a0173424e296c",
+        "s1_20180823": "279ac7de6e57ea8bfe08ac8feee35065bcfefe9f1f8958a0363473354188dedb",
+        "s1_20180904": "31eb2307f674212c56be410f4b2cc7be60d506dc01f49faef605d5733d53e16d",
+        "s1_20180916": "6fb4fea574d1982bd3cb5cb7d9f9a80647624755f1c908e291b5f28cabf839b4",
+        "s1_20180928": "eb139467bcc8fb10a4f5f76ebb23cdf446a4fd362eb4f4dfab3307ba6d5d9ae4",
+        "s1_20181010": "51d7bc2ac117312557d92b75602f36145da89fe4f3a9208d6e205f188e6035e9",
+        "s1_20181022": "f605706419c1a78d8b8b612331096989ee0cd82310a3f27d2a6e1b2113d0fbd9"
+      },
+      "s1_job_ids": {
+        "s1_20180706": "j-2612251925444c7b9b06516550bd756c",
+        "s1_20180718": "j-261225192701473b9927c11dc60bde68",
+        "s1_20180730": "j-26122519284845ceb2ef01315effd025",
+        "s1_20180811": "j-2612251930164adb82ef3b79f3a2572d",
+        "s1_20180823": "j-2612251931524ba2adfd283cacc03b38",
+        "s1_20180904": "j-2612251933344cc3b68adc26454a26b4",
+        "s1_20180916": "j-26122519351145138d4b02b1356b7f27",
+        "s1_20180928": "j-2612251936564e3fb1c0341ff1a7ae68",
+        "s1_20181010": "j-26122519381440ddb75b3613052c5183",
+        "s1_20181022": "j-2612251940114b229410969617e9ae4c"
+      },
+      "s1_jobs_sequential_single_active": true,
+      "s1_legacy_reference_graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
+      "s2_graph_sha256": "5112f2eb7aa933e7880b9f99ebef6fd147ebfe17ddd1c915dcbf715d1bbf85bd",
+      "s2_job_id": "j-2612250112184b6db863a1b43455f48f",
+      "warnings": {
+        "s1_aggregate": [
+          "STAC job result metadata absent; dates resolved from file names"
+        ],
+        "s1_per_date": {
+          "s1_20180706": [],
+          "s1_20180718": [],
+          "s1_20180730": [],
+          "s1_20180811": [],
+          "s1_20180823": [],
+          "s1_20180904": [],
+          "s1_20180916": [],
+          "s1_20180928": [],
+          "s1_20181010": [],
+          "s1_20181022": []
+        },
+        "s2_fallback": []
+      }
+    },
+    "report_only_flags": {
+      "usable_observations": {
+        "flagged": true,
+        "minimum": 3,
+        "rule": "G7 usable-observation floor: report, do not pass/fail",
+        "s1_looks": 10,
+        "s2_acquisitions": 1,
+        "scope": "cell_observation_stack"
+      }
+    },
+    "scientific_validation": {
+      "performed": false,
+      "reason": "No reference labels: no accuracy, national or causal claim is made from this stack; wet classification is not part of Task 27."
+    },
+    "spatial_coverage": {
+      "any_optical_date_fraction_of_aoi": 0.222199,
+      "any_radar_date_fraction_of_aoi": 1.0,
+      "both_sensors_fraction_of_aoi": 0.222199
+    },
+    "valid_masks": {
+      "optical_composite_valid_fraction_of_aoi": 0.222199,
+      "per_acquisition": [
+        {
+          "acquisition_date": "2018-10-27",
+          "bin": [
+            2018,
+            10,
+            1
+          ],
+          "item_id": "S2A_MSIL2A_20181027T094101_N0500_R036_T32NMM_20230705T032459",
+          "valid_fraction_of_aoi": 0.222199,
+          "valid_pixels_in_aoi": 55833
+        },
+        {
+          "acquisition_date": "2018-07-06",
+          "bin": [
+            2018,
+            7,
+            0
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180706T174513_20180706T174538_022677_0274FF_A1B2_COG",
+          "valid_fraction_of_aoi": 0.997501,
+          "valid_pixels_in_aoi": 250647
+        },
+        {
+          "acquisition_date": "2018-07-18",
+          "bin": [
+            2018,
+            7,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180718T174514_20180718T174539_022852_027A5B_BE5B_COG",
+          "valid_fraction_of_aoi": 0.997819,
+          "valid_pixels_in_aoi": 250727
+        },
+        {
+          "acquisition_date": "2018-07-30",
+          "bin": [
+            2018,
+            7,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180730T174515_20180730T174540_023027_027FE0_5377_COG",
+          "valid_fraction_of_aoi": 0.995045,
+          "valid_pixels_in_aoi": 250030
+        },
+        {
+          "acquisition_date": "2018-08-11",
+          "bin": [
+            2018,
+            8,
+            0
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180811T174516_20180811T174541_023202_02856C_6C55_COG",
+          "valid_fraction_of_aoi": 0.997847,
+          "valid_pixels_in_aoi": 250734
+        },
+        {
+          "acquisition_date": "2018-08-23",
+          "bin": [
+            2018,
+            8,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180823T174516_20180823T174541_023377_028B15_75F8_COG",
+          "valid_fraction_of_aoi": 0.998126,
+          "valid_pixels_in_aoi": 250804
+        },
+        {
+          "acquisition_date": "2018-09-04",
+          "bin": [
+            2018,
+            9,
+            0
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180904T174517_20180904T174542_023552_0290A2_6F2F_COG",
+          "valid_fraction_of_aoi": 0.998444,
+          "valid_pixels_in_aoi": 250884
+        },
+        {
+          "acquisition_date": "2018-09-16",
+          "bin": [
+            2018,
+            9,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180916T174517_20180916T174542_023727_02963F_652C_COG",
+          "valid_fraction_of_aoi": 0.997147,
+          "valid_pixels_in_aoi": 250558
+        },
+        {
+          "acquisition_date": "2018-09-28",
+          "bin": [
+            2018,
+            9,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20180928T174518_20180928T174543_023902_029BEE_58AF_COG",
+          "valid_fraction_of_aoi": 0.998404,
+          "valid_pixels_in_aoi": 250874
+        },
+        {
+          "acquisition_date": "2018-10-10",
+          "bin": [
+            2018,
+            10,
+            0
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20181010T174518_20181010T174543_024077_02A1AD_D89E_COG",
+          "valid_fraction_of_aoi": 0.998126,
+          "valid_pixels_in_aoi": 250804
+        },
+        {
+          "acquisition_date": "2018-10-22",
+          "bin": [
+            2018,
+            10,
+            1
+          ],
+          "item_id": "S1A_IW_GRDH_1SDV_20181022T174518_20181022T174543_024252_02A75F_A406_COG",
+          "valid_fraction_of_aoi": 0.998094,
+          "valid_pixels_in_aoi": 250796
+        }
+      ],
+      "pixels_in_aoi": 251275,
+      "radar_composite_valid_fraction_of_aoi": 1.0,
+      "valid_fraction_max_export": 1.0,
+      "valid_fraction_min_export": 0.0
+    }
+  },
+  "recipe": {
+    "aoi_bounds_wgs84": [
+      8.284757,
+      6.034714,
+      8.375235,
+      6.125283
+    ],
+    "aoi_mask_rule": "pixel centre inside AOI bounds (positive-area pixels)",
+    "aoi_source": "docs/datasets/task25_PILOT-OBU-2018-WET_manual_download_register.md (frozen pilot AOI OBU, Tasks 20-22)",
+    "classification_note": "No classification step is included. The six-class legend is unchanged, observed water is not a validated ecosystem classification, no labels or accuracy figures are fabricated, and Dynamic World is not used as ground truth. pilot/classification/features.py remains dry-season pinned; wet stack layout and manifest are compatible with the classification/mapping contract and that compatibility is verified explicitly by verify_feature_compatibility().",
+    "compositing": {
+      "across_bins": "equal-weight median over bins with at least one supported acquisition",
+      "in_bin": "median of the supported acquisitions in the bin",
+      "methodology": "docs/reports/unified_optical_sar_methodology_proposal.md sections 2, 4 and 5",
+      "missing": "encoded as NaN in the rasters and counted explicitly in observation_support_20m.tif",
+      "optical": "indices computed per acquisition, then summarised exactly like the bands",
+      "radar": "combined in linear gamma nought and converted to dB once, at the end"
+    },
+    "optical": {
+      "chain": "openEO export: reflectance averaged to 20 m, SCL nearest, accepted-SCL valid fraction averaged, exact AOI clip; assembled with SCL rejected classes [0, 1, 3, 7, 8, 9, 10, 11] plus null 255, joint valid support >= 0.8, NDWI/MNDWI/NDVI on the jointly valid mask",
+      "primary_date_source": "openEO export s2_fallback (S2A 2018-10-27, tile T32NMM)",
+      "valid_fraction_note": "a single accepted-SCL fraction is replicated across all six bands; there is no per-band DN != 0 mask on the openEO route"
+    },
+    "radar": {
+      "note": "the backend RTC implementation, DEM (COPERNICUS_30 v5.52, 2010-2015) and noise-removal algorithm differ from the local sarsen/GLO-30 route",
+      "source": "openEO exports from ten sequential single-date s1_<yyyymmdd> jobs: sar_backscatter gamma0-terrain with COPERNICUS_30 and noise_removal=True, bilinear resample to 20 m EPSG:6933, exact AOI clip"
+    },
+    "stop_point": "verified wet-season observation stack (data/processed/PILOT-OBU-2018-WET) plus its manifest; wet-season classification is not part of Task 27",
+    "target_grid": {
+      "crs": "EPSG:6933",
+      "extent": [
+        799360,
+        768480,
+        808100,
+        779980
+      ],
+      "height": 575,
+      "resolution_m": 20,
+      "transform": [
+        20,
+        0,
+        799360,
+        0,
+        -20,
+        779980
+      ],
+      "width": 437
+    }
+  },
+  "schema_version": 1,
+  "sources": {
+    "exports": {
+      "s1_per_date": {
+        "s1_20180706": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180706/attempt_1",
+          "acquisition_date": "2018-07-06",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-07-06",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-07-06Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-07-06Z.tif",
+              "sha256": "9b0bf8701a75604083e18a19b72d6e305ef69ed0403d7ba53cb322bbd3346cf7",
+              "size_bytes": 1794987,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.997501,
+                "vh": 0.997505,
+                "vv": 0.999996
+              },
+              "valid_pixels": {
+                "both": 250647,
+                "vh": 250648,
+                "vv": 251274
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "219183fae1c20bf34abdf3b4a1eefe27cb93fb4a54148b9ddc90cb1b9d81ccd3",
+          "job_id": "j-2612251925444c7b9b06516550bd756c",
+          "step_id": "s1_20180706",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180706/attempt_1/validation.json",
+            "sha256": "c3c05d2a6f061e094dc2f0327ca7938d02988ce95a37ea52b62c9852acc0b78a"
+          },
+          "warnings": []
+        },
+        "s1_20180718": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180718/attempt_1",
+          "acquisition_date": "2018-07-18",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-07-18",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-07-18Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-07-18Z.tif",
+              "sha256": "b7dbf16ee90222c832061125c244f4847c0dca6e39b532889b9b52149d341f05",
+              "size_bytes": 1795063,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.997819,
+                "vh": 0.997819,
+                "vv": 1.0
+              },
+              "valid_pixels": {
+                "both": 250727,
+                "vh": 250727,
+                "vv": 251275
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "a184ec345d8d9cc88252c915162d52da531597354e010fd515b453c1c36a3099",
+          "job_id": "j-261225192701473b9927c11dc60bde68",
+          "step_id": "s1_20180718",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180718/attempt_1/validation.json",
+            "sha256": "e07422b5e29992ea219af9f719329453b33492f0842cd3fa90de78f71329d2ac"
+          },
+          "warnings": []
+        },
+        "s1_20180730": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180730/attempt_1",
+          "acquisition_date": "2018-07-30",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-07-30",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-07-30Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-07-30Z.tif",
+              "sha256": "24f432c8167107b52568acf3d1e797aa6738be3c549cac2c5f7806bcef04fa53",
+              "size_bytes": 1803563,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.995045,
+                "vh": 0.995049,
+                "vv": 0.999996
+              },
+              "valid_pixels": {
+                "both": 250030,
+                "vh": 250031,
+                "vv": 251274
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "e7a6669f52e64029e35eaf249df788344ba8e0f09f6c01cf140da14aef2febaf",
+          "job_id": "j-26122519284845ceb2ef01315effd025",
+          "step_id": "s1_20180730",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180730/attempt_1/validation.json",
+            "sha256": "0a6e948a4b34a18851a21b96f073d4eca432a4962e90d685e1dae46077c2082e"
+          },
+          "warnings": []
+        },
+        "s1_20180811": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180811/attempt_1",
+          "acquisition_date": "2018-08-11",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-08-11",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-08-11Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-08-11Z.tif",
+              "sha256": "1e5c94e59a3fae317e764fd43db08a6653fcd1f5a929c83ee2010b64c46e7330",
+              "size_bytes": 1795089,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.997847,
+                "vh": 0.997847,
+                "vv": 1.0
+              },
+              "valid_pixels": {
+                "both": 250734,
+                "vh": 250734,
+                "vv": 251275
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "77127263172ad24cb65bcb84c482b51695cba9142904efd9214a0173424e296c",
+          "job_id": "j-2612251930164adb82ef3b79f3a2572d",
+          "step_id": "s1_20180811",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180811/attempt_1/validation.json",
+            "sha256": "8b6955bd116deb6cf2013d2bad1ad33ecb2862866b517ee913fd3c8405627688"
+          },
+          "warnings": []
+        },
+        "s1_20180823": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180823/attempt_1",
+          "acquisition_date": "2018-08-23",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-08-23",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-08-23Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-08-23Z.tif",
+              "sha256": "a2184c769304b24a0a175fdc0c457f4fd4861140eba342e534f7bac1c655951b",
+              "size_bytes": 1795148,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.998126,
+                "vh": 0.998126,
+                "vv": 1.0
+              },
+              "valid_pixels": {
+                "both": 250804,
+                "vh": 250804,
+                "vv": 251275
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "279ac7de6e57ea8bfe08ac8feee35065bcfefe9f1f8958a0363473354188dedb",
+          "job_id": "j-2612251931524ba2adfd283cacc03b38",
+          "step_id": "s1_20180823",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180823/attempt_1/validation.json",
+            "sha256": "7ca161f5f04b7b03af781f1cd72883d8f644041eb7c75ad8d4de050d7da29e4b"
+          },
+          "warnings": []
+        },
+        "s1_20180904": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180904/attempt_1",
+          "acquisition_date": "2018-09-04",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-09-04",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-09-04Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-09-04Z.tif",
+              "sha256": "d981a9ad025a5225045e10bfa118b5de5693819dc8e3de88bea80756135890c1",
+              "size_bytes": 1793743,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.998444,
+                "vh": 0.998444,
+                "vv": 1.0
+              },
+              "valid_pixels": {
+                "both": 250884,
+                "vh": 250884,
+                "vv": 251275
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "31eb2307f674212c56be410f4b2cc7be60d506dc01f49faef605d5733d53e16d",
+          "job_id": "j-2612251933344cc3b68adc26454a26b4",
+          "step_id": "s1_20180904",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180904/attempt_1/validation.json",
+            "sha256": "59b7756e54458f335cf9ce38b3ff259fbb6fbed060f646b90efcb8ee79cdd73b"
+          },
+          "warnings": []
+        },
+        "s1_20180916": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180916/attempt_1",
+          "acquisition_date": "2018-09-16",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-09-16",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-09-16Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-09-16Z.tif",
+              "sha256": "70b57478670205892400838096d7779dc0a5ce502dc0afbede06c951eb3c0c0b",
+              "size_bytes": 1799866,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.997147,
+                "vh": 0.997147,
+                "vv": 1.0
+              },
+              "valid_pixels": {
+                "both": 250558,
+                "vh": 250558,
+                "vv": 251275
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "6fb4fea574d1982bd3cb5cb7d9f9a80647624755f1c908e291b5f28cabf839b4",
+          "job_id": "j-26122519351145138d4b02b1356b7f27",
+          "step_id": "s1_20180916",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180916/attempt_1/validation.json",
+            "sha256": "fc1e9719db4bd60468bb345d8d6e699ab30c21d13f36df61354c07e3051ee7b6"
+          },
+          "warnings": []
+        },
+        "s1_20180928": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180928/attempt_1",
+          "acquisition_date": "2018-09-28",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-09-28",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-09-28Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-09-28Z.tif",
+              "sha256": "0151746340bcb3898b43caa859c5afd513149dbbb11d6490c119600bb904c52a",
+              "size_bytes": 1796101,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.998404,
+                "vh": 0.998412,
+                "vv": 0.999992
+              },
+              "valid_pixels": {
+                "both": 250874,
+                "vh": 250876,
+                "vv": 251273
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "eb139467bcc8fb10a4f5f76ebb23cdf446a4fd362eb4f4dfab3307ba6d5d9ae4",
+          "job_id": "j-2612251936564e3fb1c0341ff1a7ae68",
+          "step_id": "s1_20180928",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180928/attempt_1/validation.json",
+            "sha256": "67f03983e73c22561f5788a48d3cbbede9b128a70532835cd218316b9606a19e"
+          },
+          "warnings": []
+        },
+        "s1_20181010": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181010/attempt_1",
+          "acquisition_date": "2018-10-10",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-10-10",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-10-10Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-10-10Z.tif",
+              "sha256": "8192e5ac830510e48473eca825c76470bcdb5c2a7bbb4d1b66a52d97e4149c80",
+              "size_bytes": 1797213,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.998126,
+                "vh": 0.998134,
+                "vv": 0.999992
+              },
+              "valid_pixels": {
+                "both": 250804,
+                "vh": 250806,
+                "vv": 251273
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "51d7bc2ac117312557d92b75602f36145da89fe4f3a9208d6e205f188e6035e9",
+          "job_id": "j-26122519381440ddb75b3613052c5183",
+          "step_id": "s1_20181010",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181010/attempt_1/validation.json",
+            "sha256": "afafbfab74035beea493cce310af840a3400fd93f4ef2dd96d9497a2226a4788"
+          },
+          "warnings": []
+        },
+        "s1_20181022": {
+          "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181022/attempt_1",
+          "acquisition_date": "2018-10-22",
+          "attempt": 1,
+          "files": [
+            {
+              "acquisition_date": "2018-10-22",
+              "band_names_source": "geotiff_band_descriptions",
+              "count": 2,
+              "crs": "EPSG:6933",
+              "date_source": "filename",
+              "descriptions": [
+                "VV",
+                "VH"
+              ],
+              "dtypes": [
+                "float32",
+                "float32"
+              ],
+              "height": 575,
+              "name": "openEO_2018-10-22Z.tif",
+              "nodata": NaN,
+              "relative_path": "attempt_1/openEO_2018-10-22Z.tif",
+              "sha256": "7e335a97121a7ffb4f8a6b99b08c87a885c12090e0b316d292406911a05c4179",
+              "size_bytes": 1797096,
+              "transform": [
+                20.0,
+                0.0,
+                799360.0,
+                0.0,
+                -20.0,
+                779980.0
+              ],
+              "valid_fraction_of_grid": {
+                "both": 0.998094,
+                "vh": 0.998106,
+                "vv": 0.999988
+              },
+              "valid_pixels": {
+                "both": 250796,
+                "vh": 250799,
+                "vv": 251272
+              },
+              "width": 437
+            }
+          ],
+          "graph_sha256": "f605706419c1a78d8b8b612331096989ee0cd82310a3f27d2a6e1b2113d0fbd9",
+          "job_id": "j-2612251940114b229410969617e9ae4c",
+          "step_id": "s1_20181022",
+          "validation": {
+            "path": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181022/attempt_1/validation.json",
+            "sha256": "1f2ce3dc1aa842bc0a594b8a5ec4e0d6435a0ba477218a3590ad7860b3332b5b"
+          },
+          "warnings": []
+        }
+      },
+      "s1_stack": {
+        "accepted_dirs": {
+          "s1_20180706": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180706/attempt_1",
+          "s1_20180718": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180718/attempt_1",
+          "s1_20180730": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180730/attempt_1",
+          "s1_20180811": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180811/attempt_1",
+          "s1_20180823": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180823/attempt_1",
+          "s1_20180904": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180904/attempt_1",
+          "s1_20180916": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180916/attempt_1",
+          "s1_20180928": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20180928/attempt_1",
+          "s1_20181010": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181010/attempt_1",
+          "s1_20181022": "data/openeo/PILOT-OBU-2018-WET/exports/s1_20181022/attempt_1"
+        },
+        "attempts": {
+          "s1_20180706": 1,
+          "s1_20180718": 1,
+          "s1_20180730": 1,
+          "s1_20180811": 1,
+          "s1_20180823": 1,
+          "s1_20180904": 1,
+          "s1_20180916": 1,
+          "s1_20180928": 1,
+          "s1_20181010": 1,
+          "s1_20181022": 1
+        },
+        "combined_view": "data/openeo/PILOT-OBU-2018-WET/exports/s1_stack/accepted",
+        "dates": [
+          "2018-07-06",
+          "2018-07-18",
+          "2018-07-30",
+          "2018-08-11",
+          "2018-08-23",
+          "2018-09-04",
+          "2018-09-16",
+          "2018-09-28",
+          "2018-10-10",
+          "2018-10-22"
+        ],
+        "files": [
+          {
+            "acquisition_date": "2018-07-06",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-07-06Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-07-06Z.tif",
+            "sha256": "9b0bf8701a75604083e18a19b72d6e305ef69ed0403d7ba53cb322bbd3346cf7",
+            "size_bytes": 1794987,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.997501,
+              "vh": 0.997505,
+              "vv": 0.999996
+            },
+            "valid_pixels": {
+              "both": 250647,
+              "vh": 250648,
+              "vv": 251274
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-07-18",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-07-18Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-07-18Z.tif",
+            "sha256": "b7dbf16ee90222c832061125c244f4847c0dca6e39b532889b9b52149d341f05",
+            "size_bytes": 1795063,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.997819,
+              "vh": 0.997819,
+              "vv": 1.0
+            },
+            "valid_pixels": {
+              "both": 250727,
+              "vh": 250727,
+              "vv": 251275
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-07-30",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-07-30Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-07-30Z.tif",
+            "sha256": "24f432c8167107b52568acf3d1e797aa6738be3c549cac2c5f7806bcef04fa53",
+            "size_bytes": 1803563,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.995045,
+              "vh": 0.995049,
+              "vv": 0.999996
+            },
+            "valid_pixels": {
+              "both": 250030,
+              "vh": 250031,
+              "vv": 251274
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-08-11",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-08-11Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-08-11Z.tif",
+            "sha256": "1e5c94e59a3fae317e764fd43db08a6653fcd1f5a929c83ee2010b64c46e7330",
+            "size_bytes": 1795089,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.997847,
+              "vh": 0.997847,
+              "vv": 1.0
+            },
+            "valid_pixels": {
+              "both": 250734,
+              "vh": 250734,
+              "vv": 251275
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-08-23",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-08-23Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-08-23Z.tif",
+            "sha256": "a2184c769304b24a0a175fdc0c457f4fd4861140eba342e534f7bac1c655951b",
+            "size_bytes": 1795148,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.998126,
+              "vh": 0.998126,
+              "vv": 1.0
+            },
+            "valid_pixels": {
+              "both": 250804,
+              "vh": 250804,
+              "vv": 251275
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-09-04",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-09-04Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-09-04Z.tif",
+            "sha256": "d981a9ad025a5225045e10bfa118b5de5693819dc8e3de88bea80756135890c1",
+            "size_bytes": 1793743,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.998444,
+              "vh": 0.998444,
+              "vv": 1.0
+            },
+            "valid_pixels": {
+              "both": 250884,
+              "vh": 250884,
+              "vv": 251275
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-09-16",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-09-16Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-09-16Z.tif",
+            "sha256": "70b57478670205892400838096d7779dc0a5ce502dc0afbede06c951eb3c0c0b",
+            "size_bytes": 1799866,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.997147,
+              "vh": 0.997147,
+              "vv": 1.0
+            },
+            "valid_pixels": {
+              "both": 250558,
+              "vh": 250558,
+              "vv": 251275
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-09-28",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-09-28Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-09-28Z.tif",
+            "sha256": "0151746340bcb3898b43caa859c5afd513149dbbb11d6490c119600bb904c52a",
+            "size_bytes": 1796101,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.998404,
+              "vh": 0.998412,
+              "vv": 0.999992
+            },
+            "valid_pixels": {
+              "both": 250874,
+              "vh": 250876,
+              "vv": 251273
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-10-10",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-10-10Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-10-10Z.tif",
+            "sha256": "8192e5ac830510e48473eca825c76470bcdb5c2a7bbb4d1b66a52d97e4149c80",
+            "size_bytes": 1797213,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.998126,
+              "vh": 0.998134,
+              "vv": 0.999992
+            },
+            "valid_pixels": {
+              "both": 250804,
+              "vh": 250806,
+              "vv": 251273
+            },
+            "width": 437
+          },
+          {
+            "acquisition_date": "2018-10-22",
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 2,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "VV",
+              "VH"
+            ],
+            "dtypes": [
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-10-22Z.tif",
+            "nodata": NaN,
+            "relative_path": "accepted/openEO_2018-10-22Z.tif",
+            "sha256": "7e335a97121a7ffb4f8a6b99b08c87a885c12090e0b316d292406911a05c4179",
+            "size_bytes": 1797096,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "valid_fraction_of_grid": {
+              "both": 0.998094,
+              "vh": 0.998106,
+              "vv": 0.999988
+            },
+            "valid_pixels": {
+              "both": 250796,
+              "vh": 250799,
+              "vv": 251272
+            },
+            "width": 437
+          }
+        ],
+        "graph_sha256": {
+          "s1_20180706": "219183fae1c20bf34abdf3b4a1eefe27cb93fb4a54148b9ddc90cb1b9d81ccd3",
+          "s1_20180718": "a184ec345d8d9cc88252c915162d52da531597354e010fd515b453c1c36a3099",
+          "s1_20180730": "e7a6669f52e64029e35eaf249df788344ba8e0f09f6c01cf140da14aef2febaf",
+          "s1_20180811": "77127263172ad24cb65bcb84c482b51695cba9142904efd9214a0173424e296c",
+          "s1_20180823": "279ac7de6e57ea8bfe08ac8feee35065bcfefe9f1f8958a0363473354188dedb",
+          "s1_20180904": "31eb2307f674212c56be410f4b2cc7be60d506dc01f49faef605d5733d53e16d",
+          "s1_20180916": "6fb4fea574d1982bd3cb5cb7d9f9a80647624755f1c908e291b5f28cabf839b4",
+          "s1_20180928": "eb139467bcc8fb10a4f5f76ebb23cdf446a4fd362eb4f4dfab3307ba6d5d9ae4",
+          "s1_20181010": "51d7bc2ac117312557d92b75602f36145da89fe4f3a9208d6e205f188e6035e9",
+          "s1_20181022": "f605706419c1a78d8b8b612331096989ee0cd82310a3f27d2a6e1b2113d0fbd9"
+        },
+        "job_ids": {
+          "s1_20180706": "j-2612251925444c7b9b06516550bd756c",
+          "s1_20180718": "j-261225192701473b9927c11dc60bde68",
+          "s1_20180730": "j-26122519284845ceb2ef01315effd025",
+          "s1_20180811": "j-2612251930164adb82ef3b79f3a2572d",
+          "s1_20180823": "j-2612251931524ba2adfd283cacc03b38",
+          "s1_20180904": "j-2612251933344cc3b68adc26454a26b4",
+          "s1_20180916": "j-26122519351145138d4b02b1356b7f27",
+          "s1_20180928": "j-2612251936564e3fb1c0341ff1a7ae68",
+          "s1_20181010": "j-26122519381440ddb75b3613052c5183",
+          "s1_20181022": "j-2612251940114b229410969617e9ae4c"
+        },
+        "kind": "aggregate_of_ten_per_date_exports",
+        "legacy_reference_graph_sha256": "b017629c76a2933d28a3636cc1c1aa209b59dd64bf13830a29daf5a776b51f1f",
+        "per_date_steps": [
+          "s1_20180706",
+          "s1_20180718",
+          "s1_20180730",
+          "s1_20180811",
+          "s1_20180823",
+          "s1_20180904",
+          "s1_20180916",
+          "s1_20180928",
+          "s1_20181010",
+          "s1_20181022"
+        ],
+        "validation": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/validation.json",
+          "sha256": "c9fe98aa86dc9eaa55bd9a757b1db9300481575bd193d17a1fe5298ea2f5e6fe"
+        },
+        "warnings": [
+          "STAC job result metadata absent; dates resolved from file names"
+        ]
+      },
+      "s2_fallback": {
+        "accepted_dir": "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback/attempt_3",
+        "attempt": 3,
+        "files": [
+          {
+            "acquisition_dates": [
+              "2018-10-27"
+            ],
+            "band_names_source": "geotiff_band_descriptions",
+            "count": 8,
+            "crs": "EPSG:6933",
+            "date_source": "filename",
+            "descriptions": [
+              "B02",
+              "B03",
+              "B04",
+              "B08",
+              "B11",
+              "B12",
+              "SCL",
+              "valid_fraction"
+            ],
+            "dtypes": [
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32",
+              "float32"
+            ],
+            "height": 575,
+            "name": "openEO_2018-10-27Z.tif",
+            "nodata": NaN,
+            "relative_path": "attempt_3/openEO_2018-10-27Z.tif",
+            "sha256": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793",
+            "size_bytes": 3689601,
+            "transform": [
+              20.0,
+              0.0,
+              799360.0,
+              0.0,
+              -20.0,
+              779980.0
+            ],
+            "width": 437
+          }
+        ],
+        "graph_sha256": "5112f2eb7aa933e7880b9f99ebef6fd147ebfe17ddd1c915dcbf715d1bbf85bd",
+        "job_id": "j-2612250112184b6db863a1b43455f48f",
+        "validation": {
+          "path": "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback/attempt_3/validation.json",
+          "sha256": "e04f67148b490c02849b78b95c532fb6fee7027f188951deff53be045bc6f2d1"
+        },
+        "warnings": []
+      }
+    },
+    "openeo_backend_url": "https://openeo.dataspace.copernicus.eu/openeo/1.2/",
+    "openeo_collections": {
+      "S1": "SENTINEL1_GRD",
+      "S2": "SENTINEL2_L2A"
+    },
+    "route": "direct_cdse_openeo",
+    "state_file": {
+      "path": "data/openeo/PILOT-OBU-2018-WET/state.json",
+      "sha256": "3535bd091d8b16532601b7997381c700b1420dc76a56e511ea23441aab9b0d2c"
+    },
+    "validation": {
+      "path": "data/openeo/PILOT-OBU-2018-WET/validation.json",
+      "sha256": "c9fe98aa86dc9eaa55bd9a757b1db9300481575bd193d17a1fe5298ea2f5e6fe"
+    }
+  },
+  "stage": "observation_stack",
+  "storage": {
+    "aggregate_limit_bytes": 260000000000,
+    "aggregate_used_bytes": 518534452,
+    "cell_total_bytes": 38182108,
+    "hard_filesystem_cap_enforced": false,
+    "note": "No hard filesystem cap exists on this host: the fixed-volume option was abandoned by decision. Enforcement is repo-side (per-cell guard, aggregate ledger, disk-free checks) only.",
+    "per_cell_limit_bytes": 20000000000,
+    "processed_bytes": 38182108,
+    "staged_bytes": 0
+  },
+  "window": {
+    "bin_rule": "half-month bins: days 1-15 (half 0) and 16-end (half 1) of each month inside the window",
+    "end_exclusive": "2018-11-01",
+    "end_inclusive": "2018-10-31",
+    "start_inclusive": "2018-07-01"
+  }
+}
