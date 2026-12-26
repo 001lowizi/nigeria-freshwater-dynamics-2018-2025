@@ -1,0 +1,820 @@
+{
+  "schema_version": "task37_optical_repair_audit_v1",
+  "repair_schema_version": "wet_optical_index_repair_v1",
+  "cell_id": "PILOT-OBU-2018-WET",
+  "scope": "Local, separate recomputation of wet-season NDWI/MNDWI/NDVI from existing wet reflectances only; derivative products are new files and no original stack, manifest, raw export or source raster is altered.",
+  "inputs": {
+    "wet_s2_reflectance": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_reflectance_20m.tif",
+      "size_bytes": 1185459,
+      "sha256": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0",
+      "baseline_pinned": true,
+      "expected_sha256": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0"
+    },
+    "wet_s2_indices": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_indices_20m.tif",
+      "size_bytes": 568898,
+      "sha256": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11",
+      "baseline_pinned": true,
+      "expected_sha256": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11"
+    },
+    "wet_s2_quality": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+      "size_bytes": 29762,
+      "sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+      "baseline_pinned": true,
+      "expected_sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2"
+    },
+    "wet_s2_valid_fraction": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_valid_fraction_20m.tif",
+      "size_bytes": 30998,
+      "sha256": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508",
+      "baseline_pinned": true,
+      "expected_sha256": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508"
+    },
+    "raw_wet_s2_export": {
+      "path": "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback/attempt_3/openEO_2018-10-27Z.tif",
+      "size_bytes": 3689601,
+      "sha256": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793",
+      "baseline_pinned": true,
+      "expected_sha256": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793"
+    },
+    "wet_s2_composite": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+      "size_bytes": 1735908,
+      "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128",
+      "baseline_pinned": true,
+      "expected_sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128"
+    },
+    "wet_observation_support": {
+      "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+      "size_bytes": 19177,
+      "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84",
+      "baseline_pinned": false
+    }
+  },
+  "grid": {
+    "width": 437,
+    "height": 575,
+    "crs": "EPSG:6933",
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ],
+    "bounds": [
+      799360.0,
+      768480.0,
+      808100.0,
+      779980.0
+    ]
+  },
+  "root_cause": {
+    "summary": "The wet S2 export was assembled with the approved offset scaling ((DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE); negative offset-corrected surface reflectances are physically valid L2A observations. The stored indices were computed by the old optical._ratio guard which only rejected denominators with abs(denominator) <= 1e-6, so negative and near-zero sums of two dark/negative reflectances produced unbounded ratios.",
+    "stored_index_code": "pilot.processing.optical._ratio: return numerator / denominator when abs(denominator) > INDEX_DENOMINATOR_EPSILON (1e-6); no non-negativity, upper bound or reflectance range check.",
+    "wet_export_scaling": "(DN - 1000) / 10000 (BOA_ADD_OFFSET=-1000, BOA_QUANTIFICATION_VALUE=10000)",
+    "raw_wet_export_sha256": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793",
+    "raw_wet_export_bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "SCL",
+      "valid_fraction"
+    ],
+    "raw_wet_export_grid": {
+      "bands": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "SCL",
+        "valid_fraction"
+      ],
+      "shape": [
+        575,
+        437
+      ],
+      "crs": "EPSG:6933",
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ],
+      "nodata": "NaN"
+    },
+    "processed_reflectance_minus_raw_export_max_abs": {
+      "B02": 0.0,
+      "B03": 0.0,
+      "B04": 0.0,
+      "B08": 0.0,
+      "B11": 0.0,
+      "B12": 0.0
+    },
+    "recovered_dn_range_implied_by_scaling": {
+      "B02": [
+        246.99999392032623,
+        10800.000190734863
+      ],
+      "B03": [
+        331.0000002384186,
+        10168.000221252441
+      ],
+      "B04": [
+        195.00000774860382,
+        9652.999997138977
+      ],
+      "B08": [
+        248.00001084804535,
+        10283.000230789185
+      ],
+      "B11": [
+        121.99996411800385,
+        7452.000141143799
+      ],
+      "B12": [
+        86.99996769428253,
+        6148.000121116638
+      ]
+    },
+    "processed_reflectance_vs_raw_export": "existing S2_reflectance_20m.tif equals the first six scaled wet export bands to float32 precision (max abs difference <= 1e-6); the scaling is not the defect",
+    "scaling_is_correct": true,
+    "defect_is_index_guard": true
+  },
+  "rule": {
+    "joint_valid_mask": "S2_quality_20m.tif band 3 (joint_valid): in AOI, accepted SCL [2,4,5,6], min six-band SCL valid fraction >= 0.80",
+    "per_index_validity": "joint_valid AND both input reflectances finite AND both within [0.0, 1.0] AND (a + b) > 0.01",
+    "formula": {
+      "NDWI": "(B03 - B08) / (B03 + B08)",
+      "MNDWI": "(B03 - B11) / (B03 + B11)",
+      "NDVI": "(B08 - B04) / (B08 + B04)"
+    },
+    "index_inputs": {
+      "NDWI": [
+        "B03",
+        "B08"
+      ],
+      "MNDWI": [
+        "B03",
+        "B11"
+      ],
+      "NDVI": [
+        "B08",
+        "B04"
+      ]
+    },
+    "reflectance_min": 0.0,
+    "reflectance_max": 1.0,
+    "denominator_minimum": 0.01,
+    "denominator_minimum_rationale": "0.01 is a 0.5 % mean-reflectance floor across the two-band denominator; it removes near-zero dark-pixel ratios while retaining bounded ratios from non-negative reflectances.",
+    "invalid_pixels_encoding": "NaN in the repaired value raster; 0 in the validity mask raster",
+    "original_products_modified": false,
+    "derived_products_are_separate": true
+  },
+  "original_optical_counts": {
+    "aoi_pixels": 251275,
+    "joint_valid_pixels": 55833,
+    "joint_valid_pct_aoi": 22.21987861904288,
+    "joint_valid_all_six_reflectances_finite_pixels": 55833,
+    "all_six_reflectances_nonnegative_pixels": 9132,
+    "all_six_reflectances_nonnegative_pct_aoi": 3.634265247239081,
+    "scl_accepted_classes": [
+      2,
+      4,
+      5,
+      6
+    ],
+    "scl_accepted_pixels": 57719,
+    "scl_accepted_pct_aoi": 22.970450701422745,
+    "scl_rejected_pixels": 193556,
+    "scl_rejected_pct_aoi": 77.02954929857725,
+    "scl_counts": {
+      "2": 6,
+      "3": 1449,
+      "4": 46007,
+      "5": 9216,
+      "6": 2490,
+      "7": 4720,
+      "8": 55350,
+      "9": 104944,
+      "10": 27093
+    },
+    "scl_accepted_but_min_valid_fraction_lt_080": 1886,
+    "dark_flag_pixels": 6,
+    "joint_valid_and_dark_flag_pixels": 6,
+    "joint_valid_reflectance_negative_pixels": {
+      "B02": 43296,
+      "B03": 29009,
+      "B04": 43477,
+      "B08": 1391,
+      "B11": 1890,
+      "B12": 7639
+    },
+    "joint_valid_reflectance_negative_pct_of_joint": {
+      "B02": 77.54553758529902,
+      "B03": 51.95672809986925,
+      "B04": 77.86971862518583,
+      "B08": 2.4913581573621335,
+      "B11": 3.3850948363870828,
+      "B12": 13.681872727598373
+    },
+    "joint_valid_reflectance_stats": {
+      "B02": {
+        "n": 55833,
+        "min": -0.07530000060796738,
+        "p05": -0.058800000697374344,
+        "median": -0.030799999833106995,
+        "p95": 0.04670000076293945,
+        "max": 0.273499995470047
+      },
+      "B03": {
+        "n": 55833,
+        "min": -0.06689999997615814,
+        "p05": -0.03550000116229057,
+        "median": -0.0015999999595806003,
+        "p95": 0.06790000200271606,
+        "max": 0.2833000123500824
+      },
+      "B04": {
+        "n": 55833,
+        "min": -0.08049999922513962,
+        "p05": -0.06480000168085098,
+        "median": -0.02969999983906746,
+        "p95": 0.04390000179409981,
+        "max": 0.29019999504089355
+      },
+      "B08": {
+        "n": 55833,
+        "min": -0.07519999891519547,
+        "p05": 0.07255999892950062,
+        "median": 0.31119999289512634,
+        "p95": 0.3937000036239624,
+        "max": 0.5785999894142151
+      },
+      "B11": {
+        "n": 55833,
+        "min": -0.08780000358819962,
+        "p05": 0.01940000057220459,
+        "median": 0.1665000021457672,
+        "p95": 0.22169999778270721,
+        "max": 0.4851999878883362
+      },
+      "B12": {
+        "n": 55833,
+        "min": -0.09130000323057175,
+        "p05": -0.033799998462200165,
+        "median": 0.03790000081062317,
+        "p95": 0.09920000284910202,
+        "max": 0.4629000127315521
+      }
+    }
+  },
+  "stored_index_diagnostics": {
+    "NDWI": {
+      "finite_pixels": 55832,
+      "finite_pct_aoi": 22.219480648691672,
+      "finite_outside_joint_valid": 0,
+      "joint_valid_not_finite": 1,
+      "in_range_pixels": 27754,
+      "out_of_range_pixels": 28078,
+      "out_of_range_pct_finite": 50.29015618283422,
+      "stats": {
+        "n": 55832,
+        "min": -1221.0247802734375,
+        "p05": -1.6772797584533692,
+        "median": -0.9994381964206696,
+        "p95": -0.5351498246192933,
+        "max": 607.0010375976562
+      },
+      "min": -1221.0247802734375,
+      "max": 607.0010375976562,
+      "denominator_lt_zero_pixels": 1500,
+      "denominator_eq_zero_pixels": 1,
+      "denominator_abs_le_epsilon_pixels": 1,
+      "numerator_and_denominator_negative_pixels": 302,
+      "old_formula_admitted_pixels": 55832,
+      "stored_vs_old_formula_both_pixels": 55832,
+      "stored_vs_old_formula_max_abs": 5.891144292036188e-05,
+      "input_bands": [
+        "B03",
+        "B08"
+      ],
+      "inputs_both_nonnegative_pixels": 26591
+    },
+    "MNDWI": {
+      "finite_pixels": 55824,
+      "finite_pct_aoi": 22.216296885882002,
+      "finite_outside_joint_valid": 0,
+      "joint_valid_not_finite": 9,
+      "in_range_pixels": 27548,
+      "out_of_range_pixels": 28276,
+      "out_of_range_pct_finite": 50.65204929779306,
+      "stats": {
+        "n": 55824,
+        "min": -675.013671875,
+        "p05": -1.955473208427429,
+        "median": -0.9753549993038177,
+        "p95": -0.3270365014672283,
+        "max": 1037.02099609375
+      },
+      "min": -675.013671875,
+      "max": 1037.02099609375,
+      "denominator_lt_zero_pixels": 3245,
+      "denominator_eq_zero_pixels": 9,
+      "denominator_abs_le_epsilon_pixels": 9,
+      "numerator_and_denominator_negative_pixels": 1722,
+      "old_formula_admitted_pixels": 55824,
+      "stored_vs_old_formula_both_pixels": 55824,
+      "stored_vs_old_formula_max_abs": 8.947790752245055e-05,
+      "input_bands": [
+        "B03",
+        "B11"
+      ],
+      "inputs_both_nonnegative_pixels": 26240
+    },
+    "NDVI": {
+      "finite_pixels": 55830,
+      "finite_pct_aoi": 22.218684707989254,
+      "finite_outside_joint_valid": 0,
+      "joint_valid_not_finite": 3,
+      "in_range_pixels": 13107,
+      "out_of_range_pixels": 42723,
+      "out_of_range_pct_finite": 76.52337452982268,
+      "stats": {
+        "n": 55830,
+        "min": -1558.9736328125,
+        "p05": 0.6066631436347961,
+        "median": 1.2373889088630676,
+        "p95": 2.1468951940536494,
+        "max": 832.9859008789062
+      },
+      "min": -1558.9736328125,
+      "max": 832.9859008789062,
+      "denominator_lt_zero_pixels": 1549,
+      "denominator_eq_zero_pixels": 3,
+      "denominator_abs_le_epsilon_pixels": 3,
+      "numerator_and_denominator_negative_pixels": 1128,
+      "old_formula_admitted_pixels": 55830,
+      "stored_vs_old_formula_both_pixels": 55830,
+      "stored_vs_old_formula_max_abs": 2.980363683491305e-05,
+      "input_bands": [
+        "B08",
+        "B04"
+      ],
+      "inputs_both_nonnegative_pixels": 12034
+    }
+  },
+  "repaired_index_summary": {
+    "NDWI": {
+      "valid_pixels": 26570,
+      "finite_pixels": 26570,
+      "finite_outside_valid_mask": 0,
+      "invalid_mask_pixels_not_nan": 0,
+      "min": -1.0,
+      "p05": -0.9866864502429962,
+      "median": -0.8406479358673096,
+      "p95": -0.5133175641298294,
+      "max": 0.9601139426231384,
+      "out_of_range": 0,
+      "negative_pixels": 26422,
+      "positive_pixels": 147,
+      "input_bands": [
+        "B03",
+        "B08"
+      ],
+      "pct_aoi": 10.574072231618745,
+      "denominator_minimum": 0.01,
+      "fraction_negative": 0.9944298080541965,
+      "fraction_positive": 0.005532555513737298,
+      "stored_out_of_range": 28078,
+      "repaired_minus_stored_max_abs_where_both_finite": 1.1920928955078125e-07
+    },
+    "MNDWI": {
+      "valid_pixels": 26221,
+      "finite_pixels": 26221,
+      "finite_outside_valid_mask": 0,
+      "invalid_mask_pixels_not_nan": 0,
+      "min": -1.0,
+      "p05": -0.9765478372573853,
+      "median": -0.7457125782966614,
+      "p95": -0.397744357585907,
+      "max": 0.9584569931030273,
+      "out_of_range": 0,
+      "negative_pixels": 26090,
+      "positive_pixels": 130,
+      "input_bands": [
+        "B03",
+        "B11"
+      ],
+      "pct_aoi": 10.435180579046861,
+      "denominator_minimum": 0.01,
+      "fraction_negative": 0.995004004423935,
+      "fraction_positive": 0.00495785820525533,
+      "stored_out_of_range": 28276,
+      "repaired_minus_stored_max_abs_where_both_finite": 1.1920928955078125e-07
+    },
+    "NDVI": {
+      "valid_pixels": 12018,
+      "finite_pixels": 12018,
+      "finite_outside_valid_mask": 0,
+      "invalid_mask_pixels_not_nan": 0,
+      "min": -0.9711999893188477,
+      "p05": 0.3983287692070007,
+      "median": 0.8549615144729614,
+      "p95": 0.9885213673114777,
+      "max": 1.0,
+      "out_of_range": 0,
+      "negative_pixels": 180,
+      "positive_pixels": 11837,
+      "input_bands": [
+        "B08",
+        "B04"
+      ],
+      "pct_aoi": 4.782807680827778,
+      "denominator_minimum": 0.01,
+      "fraction_negative": 0.014977533699450823,
+      "fraction_positive": 0.9849392577799967,
+      "stored_out_of_range": 42723,
+      "repaired_minus_stored_max_abs_where_both_finite": 1.1920928955078125e-07
+    }
+  },
+  "denominator_sensitivity": {
+    "1e-06": {
+      "NDWI": {
+        "valid_pixels": 26591,
+        "pct_aoi": 10.58242960899413,
+        "min": -1.0,
+        "max": 0.9601139426231384,
+        "median": -0.840419352054596,
+        "negative_pixels": 26433,
+        "positive_pixels": 157
+      },
+      "MNDWI": {
+        "valid_pixels": 26240,
+        "pct_aoi": 10.442742015719828,
+        "min": -1.0,
+        "max": 1.0,
+        "median": -0.7456372976303101,
+        "negative_pixels": 26102,
+        "positive_pixels": 137
+      },
+      "NDVI": {
+        "valid_pixels": 12034,
+        "pct_aoi": 4.78917520644712,
+        "min": -0.9711999893188477,
+        "max": 1.0,
+        "median": 0.8547896146774292,
+        "negative_pixels": 185,
+        "positive_pixels": 11848
+      }
+    },
+    "0.0001": {
+      "NDWI": {
+        "valid_pixels": 26591,
+        "pct_aoi": 10.58242960899413,
+        "min": -1.0,
+        "max": 0.9601139426231384,
+        "median": -0.840419352054596,
+        "negative_pixels": 26433,
+        "positive_pixels": 157
+      },
+      "MNDWI": {
+        "valid_pixels": 26240,
+        "pct_aoi": 10.442742015719828,
+        "min": -1.0,
+        "max": 1.0,
+        "median": -0.7456372976303101,
+        "negative_pixels": 26102,
+        "positive_pixels": 137
+      },
+      "NDVI": {
+        "valid_pixels": 12034,
+        "pct_aoi": 4.78917520644712,
+        "min": -0.9711999893188477,
+        "max": 1.0,
+        "median": 0.8547896146774292,
+        "negative_pixels": 185,
+        "positive_pixels": 11848
+      }
+    },
+    "0.001": {
+      "NDWI": {
+        "valid_pixels": 26591,
+        "pct_aoi": 10.58242960899413,
+        "min": -1.0,
+        "max": 0.9601139426231384,
+        "median": -0.840419352054596,
+        "negative_pixels": 26433,
+        "positive_pixels": 157
+      },
+      "MNDWI": {
+        "valid_pixels": 26240,
+        "pct_aoi": 10.442742015719828,
+        "min": -1.0,
+        "max": 1.0,
+        "median": -0.7456372976303101,
+        "negative_pixels": 26102,
+        "positive_pixels": 137
+      },
+      "NDVI": {
+        "valid_pixels": 12034,
+        "pct_aoi": 4.78917520644712,
+        "min": -0.9711999893188477,
+        "max": 1.0,
+        "median": 0.8547896146774292,
+        "negative_pixels": 185,
+        "positive_pixels": 11848
+      }
+    },
+    "0.01": {
+      "NDWI": {
+        "valid_pixels": 26570,
+        "pct_aoi": 10.574072231618745,
+        "min": -1.0,
+        "max": 0.9601139426231384,
+        "median": -0.8406479358673096,
+        "negative_pixels": 26422,
+        "positive_pixels": 147
+      },
+      "MNDWI": {
+        "valid_pixels": 26221,
+        "pct_aoi": 10.435180579046861,
+        "min": -1.0,
+        "max": 0.9584569931030273,
+        "median": -0.7457125782966614,
+        "negative_pixels": 26090,
+        "positive_pixels": 130
+      },
+      "NDVI": {
+        "valid_pixels": 12018,
+        "pct_aoi": 4.782807680827778,
+        "min": -0.9711999893188477,
+        "max": 1.0,
+        "median": 0.8549615144729614,
+        "negative_pixels": 180,
+        "positive_pixels": 11837
+      }
+    },
+    "0.05": {
+      "NDWI": {
+        "valid_pixels": 26306,
+        "pct_aoi": 10.469008058899613,
+        "min": -1.0,
+        "max": 0.7440584897994995,
+        "median": -0.84223473072052,
+        "negative_pixels": 26239,
+        "positive_pixels": 67
+      },
+      "MNDWI": {
+        "valid_pixels": 26049,
+        "pct_aoi": 10.366729678638942,
+        "min": -1.0,
+        "max": 0.8451612591743469,
+        "median": -0.7467994093894958,
+        "negative_pixels": 25994,
+        "positive_pixels": 55
+      },
+      "NDVI": {
+        "valid_pixels": 11790,
+        "pct_aoi": 4.692070440752164,
+        "min": -0.9711999893188477,
+        "max": 1.0,
+        "median": 0.8579182624816895,
+        "negative_pixels": 104,
+        "positive_pixels": 11686
+      }
+    }
+  },
+  "mask_overlap": {
+    "any_index_valid": 26827,
+    "all_three_valid": 11455,
+    "no_index_valid": 224448,
+    "by_index": {
+      "NDWI": 26570,
+      "MNDWI": 26221,
+      "NDVI": 12018
+    }
+  },
+  "spatial_coverage_by_quadrant": {
+    "NW": {
+      "aoi_pixels": 62566,
+      "joint_valid_pixels": 0,
+      "joint_valid_pct": 0.0,
+      "NDWI_repaired_valid_pixels": 0,
+      "MNDWI_repaired_valid_pixels": 0,
+      "NDVI_repaired_valid_pixels": 0
+    },
+    "NE": {
+      "aoi_pixels": 62853,
+      "joint_valid_pixels": 5775,
+      "joint_valid_pct": 9.188105579685933,
+      "NDWI_repaired_valid_pixels": 1421,
+      "MNDWI_repaired_valid_pixels": 1283,
+      "NDVI_repaired_valid_pixels": 905
+    },
+    "SW": {
+      "aoi_pixels": 62784,
+      "joint_valid_pixels": 24489,
+      "joint_valid_pct": 39.00516055045872,
+      "NDWI_repaired_valid_pixels": 10308,
+      "MNDWI_repaired_valid_pixels": 10097,
+      "NDVI_repaired_valid_pixels": 4126
+    },
+    "SE": {
+      "aoi_pixels": 63072,
+      "joint_valid_pixels": 25569,
+      "joint_valid_pct": 40.53938356164384,
+      "NDWI_repaired_valid_pixels": 14841,
+      "MNDWI_repaired_valid_pixels": 14841,
+      "NDVI_repaired_valid_pixels": 6987
+    }
+  },
+  "outputs": {
+    "repaired_indices": {
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_20m.tif",
+      "size_bytes": 291876,
+      "sha256": "540227029063a70de5769e0dbc8c70004b6f044d421f1d70a13a4f41bd9bf82c",
+      "grid": {
+        "width": 437,
+        "height": 575,
+        "crs": "EPSG:6933",
+        "transform": [
+          20.0,
+          0.0,
+          799360.0,
+          0.0,
+          -20.0,
+          779980.0
+        ],
+        "dtype": "float32",
+        "nodata": "NaN",
+        "bands": [
+          "NDWI",
+          "MNDWI",
+          "NDVI"
+        ]
+      }
+    },
+    "repaired_validity": {
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_valid_20m.tif",
+      "size_bytes": 17112,
+      "sha256": "b34c902336449e48624eabb7cf6bef69e302b3ee62a1cd2da5633aa3d7f3030a",
+      "grid": {
+        "dtype": "uint8",
+        "bands": [
+          "NDWI_valid",
+          "MNDWI_valid",
+          "NDVI_valid"
+        ],
+        "nodata": null
+      }
+    }
+  },
+  "limitations": [
+    "Repaired indices are derived only on the existing wet optical joint-valid mask (55,833 of 251,275 px; 22.22 % of AOI); no new optical acquisition or cloud-free support was created.",
+    "The wet optical window has one acquisition (2018-10-27) with high scene cloud; spatial coverage is strongly biased by cloud/SCL and valid-fraction screening.",
+    "The per-index validity masks differ because each index has its own two-band input and reflectance-range conditions; invalid does not mean no water or no vegetation.",
+    "A bounded [-1, 1] ratio is a numerical validity property, not an accuracy claim or an ecosystem classification; no threshold, class or label was inferred from these indices.",
+    "No corrected wet feature stack, classifier fit or prediction is produced here; this is a separate repaired optical-index product only."
+  ],
+  "generated_at_utc": "2026-12-26T06:00:53Z",
+  "integrity": {
+    "pinned_inputs_expected_match": true,
+    "inputs_checked": 20,
+    "inputs_unchanged": true,
+    "changed_inputs": [],
+    "missing_inputs": [],
+    "files": {
+      "dry_stack_manifest": {
+        "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+        "size_bytes": 42098,
+        "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7",
+        "baseline_pinned": true
+      },
+      "wet_stack_manifest": {
+        "path": "docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json",
+        "size_bytes": 110165,
+        "sha256": "ff285ff1abbb2f498adbbefe376ccda72e1910dea0c5c4bd3fa509ac55e159e4",
+        "baseline_pinned": true
+      },
+      "wet_s2_reflectance": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_reflectance_20m.tif",
+        "size_bytes": 1185459,
+        "sha256": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0",
+        "baseline_pinned": true
+      },
+      "wet_s2_indices": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_indices_20m.tif",
+        "size_bytes": 568898,
+        "sha256": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11",
+        "baseline_pinned": true
+      },
+      "wet_s2_quality": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+        "size_bytes": 29762,
+        "sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+        "baseline_pinned": true
+      },
+      "wet_s2_valid_fraction": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_valid_fraction_20m.tif",
+        "size_bytes": 30998,
+        "sha256": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508",
+        "baseline_pinned": true
+      },
+      "wet_s2_composite": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+        "size_bytes": 1735908,
+        "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128",
+        "baseline_pinned": true
+      },
+      "dry_s1_composite": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_gamma0_composite_db.tif",
+        "size_bytes": 1590079,
+        "sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+        "baseline_pinned": true
+      },
+      "wet_s1_composite": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+        "size_bytes": 1576861,
+        "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149",
+        "baseline_pinned": true
+      },
+      "dry_engineering_diagnostic": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_engineering_water_class_20m.tif",
+        "size_bytes": 10540,
+        "sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+        "baseline_pinned": true
+      },
+      "wet_engineering_diagnostic": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S1_engineering_water_class_20m.tif",
+        "size_bytes": 3788,
+        "sha256": "24b13afdd447ee63d001297756007db23e634e04237804b3ea716042bed247ec",
+        "baseline_pinned": true
+      },
+      "prepared_dem": {
+        "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+        "size_bytes": 644787,
+        "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+        "baseline_pinned": true
+      },
+      "raw_wet_s2_export": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback/attempt_3/openEO_2018-10-27Z.tif",
+        "size_bytes": 3689601,
+        "sha256": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793",
+        "baseline_pinned": true
+      },
+      "wet_state": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/state.json",
+        "size_bytes": 73768,
+        "sha256": "4aa032fec939add6671cf6f9db035c5721b645b2ba0dec3169ff8690ce4c0a08",
+        "baseline_pinned": true
+      },
+      "wet_validation": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/validation.json",
+        "size_bytes": 47729,
+        "sha256": "c9fe98aa86dc9eaa55bd9a757b1db9300481575bd193d17a1fe5298ea2f5e6fe",
+        "baseline_pinned": true
+      },
+      "dry_processing_record": {
+        "path": "docs/datasets/task21_PILOT-OBU-2018-DRY_processing.json",
+        "size_bytes": 60164,
+        "sha256": "319bf51d4f863ce37cd2ffceb2f34cc6a4caa045a2572181d3a9ae90a18dc4a2",
+        "baseline_pinned": false
+      },
+      "wet_observation_support": {
+        "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+        "size_bytes": 19177,
+        "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84",
+        "baseline_pinned": false
+      },
+      "dry_observation_support": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif",
+        "size_bytes": 6444,
+        "sha256": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+        "baseline_pinned": false
+      },
+      "dry_feature_stack": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+        "size_bytes": 10663093,
+        "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e",
+        "baseline_pinned": false
+      },
+      "reference_register_template": {
+        "path": "docs/datasets/task25_reference_register_template.csv",
+        "size_bytes": 223,
+        "sha256": "bbf90f0e483c36cad7e566471d8fd6e07f84d431e0005fc97f3d12e74c799d1b",
+        "baseline_pinned": false
+      }
+    }
+  }
+}

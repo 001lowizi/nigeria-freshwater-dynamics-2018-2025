@@ -1,0 +1,453 @@
+{
+  "schema_version": "task37_observed_window_water_audit_v1",
+  "observed_water_schema_version": "task37_observed_window_water_v1",
+  "cell_id": "PILOT-OBU-2018-WET",
+  "scope": "Descriptive, unfitted, unvalidated two-window observed-water diagnostic from existing dry and wet S1 VV gamma0 composites; kept separate from the six-class classifier.",
+  "inputs": {
+    "dry_s1_composite": {
+      "path": "data/processed/PILOT-OBU-2018-DRY/S1_gamma0_composite_db.tif",
+      "size_bytes": 1590079,
+      "sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+      "baseline_pinned": true,
+      "expected_sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655"
+    },
+    "wet_s1_composite": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+      "size_bytes": 1576861,
+      "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149",
+      "baseline_pinned": true,
+      "expected_sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149"
+    },
+    "dry_engineering_diagnostic": {
+      "path": "data/processed/PILOT-OBU-2018-DRY/S1_engineering_water_class_20m.tif",
+      "size_bytes": 10540,
+      "sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+      "baseline_pinned": true,
+      "expected_sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c"
+    },
+    "wet_engineering_diagnostic": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_engineering_water_class_20m.tif",
+      "size_bytes": 3788,
+      "sha256": "24b13afdd447ee63d001297756007db23e634e04237804b3ea716042bed247ec",
+      "baseline_pinned": true,
+      "expected_sha256": "24b13afdd447ee63d001297756007db23e634e04237804b3ea716042bed247ec"
+    },
+    "dry_observation_support": {
+      "path": "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif",
+      "size_bytes": 6444,
+      "sha256": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+      "baseline_pinned": false
+    },
+    "wet_observation_support": {
+      "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+      "size_bytes": 19177,
+      "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84",
+      "baseline_pinned": false
+    }
+  },
+  "grid": {
+    "width": 437,
+    "height": 575,
+    "crs": "EPSG:6933",
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ]
+  },
+  "rule": {
+    "rule_id": "task37_vv_gamma0_db_lt_threshold_v1",
+    "threshold_db": -17.0,
+    "description": "observed_water(window) = finite VV gamma0 (dB) strictly below -17.0 in that window; evaluated independently in the 2018 dry and wet windows; no fitted classifier and no independent reference",
+    "state_codes": {
+      "0": "neither_observed",
+      "1": "dry_window_only",
+      "2": "wet_window_only",
+      "3": "both_observed_windows",
+      "255": "insufficient"
+    },
+    "state_meanings": {
+      "neither_observed": "VV at or above threshold in both observed windows",
+      "dry_window_only": "VV below threshold in dry window only",
+      "wet_window_only": "VV below threshold in wet window only",
+      "both_observed_windows": "VV below threshold in both observed windows"
+    },
+    "observed_window_dates": {
+      "dry": "2018-01-01..2018-03-31 (3 S1 looks)",
+      "wet": "2018-07-01..2018-10-31 (10 S1 looks)"
+    },
+    "wet_minus_dry_observed_water_pixels": 3160,
+    "relative_net_change_pct_of_dry_water": 16.95006168535107
+  },
+  "counts": {
+    "grid_pixels": 251275,
+    "valid_both_windows": 251275,
+    "insufficient": 0,
+    "dry_water_observed": 18643,
+    "wet_water_observed": 21803,
+    "neither_observed": 225308,
+    "dry_window_only": 4164,
+    "wet_window_only": 7324,
+    "both_observed_windows": 14479,
+    "aoi_pixels": 251275
+  },
+  "percent_of_aoi": {
+    "valid_both_windows": 100.0,
+    "insufficient": 0.0,
+    "dry_water_observed": 7.41936125758631,
+    "wet_water_observed": 8.676947567406229,
+    "neither_observed": 89.66590389016018,
+    "dry_window_only": 1.6571485424335888,
+    "wet_window_only": 2.914734852253507,
+    "both_observed_windows": 5.762212715152721
+  },
+  "threshold_sensitivity": [
+    {
+      "threshold_db": -22.0,
+      "dry_water_observed": 6153,
+      "wet_water_observed": 1358,
+      "neither_observed": 244180,
+      "dry_window_only": 5737,
+      "wet_window_only": 942,
+      "both_observed_windows": 416,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": -4795,
+      "relative_net_change_percent": -77.92946530147896
+    },
+    {
+      "threshold_db": -20.0,
+      "dry_water_observed": 10793,
+      "wet_water_observed": 15998,
+      "neither_observed": 232605,
+      "dry_window_only": 2672,
+      "wet_window_only": 7877,
+      "both_observed_windows": 8121,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": 5205,
+      "relative_net_change_percent": 48.22570184378764
+    },
+    {
+      "threshold_db": -19.0,
+      "dry_water_observed": 12710,
+      "wet_water_observed": 20399,
+      "neither_observed": 229598,
+      "dry_window_only": 1278,
+      "wet_window_only": 8967,
+      "both_observed_windows": 11432,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": 7689,
+      "relative_net_change_percent": 60.49567269866247
+    },
+    {
+      "threshold_db": -18.0,
+      "dry_water_observed": 15169,
+      "wet_water_observed": 21366,
+      "neither_observed": 227810,
+      "dry_window_only": 2099,
+      "wet_window_only": 8296,
+      "both_observed_windows": 13070,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": 6197,
+      "relative_net_change_percent": 40.853055573867756
+    },
+    {
+      "threshold_db": -17.5,
+      "dry_water_observed": 16775,
+      "wet_water_observed": 21601,
+      "neither_observed": 226717,
+      "dry_window_only": 2957,
+      "wet_window_only": 7783,
+      "both_observed_windows": 13818,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": 4826,
+      "relative_net_change_percent": 28.769001490312966
+    },
+    {
+      "threshold_db": -17.0,
+      "dry_water_observed": 18643,
+      "wet_water_observed": 21803,
+      "neither_observed": 225308,
+      "dry_window_only": 4164,
+      "wet_window_only": 7324,
+      "both_observed_windows": 14479,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": 3160,
+      "relative_net_change_percent": 16.95006168535107
+    },
+    {
+      "threshold_db": -16.5,
+      "dry_water_observed": 21162,
+      "wet_water_observed": 21970,
+      "neither_observed": 223423,
+      "dry_window_only": 5882,
+      "wet_window_only": 6690,
+      "both_observed_windows": 15280,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": 808,
+      "relative_net_change_percent": 3.818164634722616
+    },
+    {
+      "threshold_db": -16.0,
+      "dry_water_observed": 23995,
+      "wet_water_observed": 22137,
+      "neither_observed": 221178,
+      "dry_window_only": 7960,
+      "wet_window_only": 6102,
+      "both_observed_windows": 16035,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": -1858,
+      "relative_net_change_percent": -7.743279849968744
+    },
+    {
+      "threshold_db": -15.0,
+      "dry_water_observed": 31583,
+      "wet_water_observed": 22500,
+      "neither_observed": 215002,
+      "dry_window_only": 13773,
+      "wet_window_only": 4690,
+      "both_observed_windows": 17810,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": -9083,
+      "relative_net_change_percent": -28.759142576702658
+    },
+    {
+      "threshold_db": -14.0,
+      "dry_water_observed": 41553,
+      "wet_water_observed": 22907,
+      "neither_observed": 206392,
+      "dry_window_only": 21976,
+      "wet_window_only": 3330,
+      "both_observed_windows": 19577,
+      "insufficient": 0,
+      "net_wet_minus_dry_pixels": -18646,
+      "relative_net_change_percent": -44.87281303395663
+    }
+  ],
+  "near_threshold_counts": {
+    "dry_within_1db": 8826,
+    "dry_within_2db": 18873,
+    "wet_within_1db": 771,
+    "wet_within_2db": 2101
+  },
+  "consistency_with_existing_diagnostic": {
+    "comparison": "existing unfitted S1 engineering-water diagnostic (class 1=water, 2=non-water, 255=unsupported) vs the same fixed -17 dB VV rule",
+    "dry_mismatch_pixels": 0,
+    "wet_mismatch_pixels": 0,
+    "dry_unsupported_diagnostic_pixels": 0,
+    "wet_unsupported_diagnostic_pixels": 0,
+    "rule_reproduced_exactly": true
+  },
+  "spatial_distribution_by_quadrant": {
+    "NW": {
+      "grid_pixels": 62566,
+      "dry_water_observed": 7172,
+      "wet_water_observed": 8679,
+      "neither_observed": 51932,
+      "dry_window_only": 1955,
+      "wet_window_only": 3462,
+      "both_observed_windows": 5217,
+      "insufficient": 0
+    },
+    "NE": {
+      "grid_pixels": 62853,
+      "dry_water_observed": 5442,
+      "wet_water_observed": 6733,
+      "neither_observed": 55497,
+      "dry_window_only": 623,
+      "wet_window_only": 1914,
+      "both_observed_windows": 4819,
+      "insufficient": 0
+    },
+    "SW": {
+      "grid_pixels": 62784,
+      "dry_water_observed": 5995,
+      "wet_water_observed": 6391,
+      "neither_observed": 54841,
+      "dry_window_only": 1552,
+      "wet_window_only": 1948,
+      "both_observed_windows": 4443,
+      "insufficient": 0
+    },
+    "SE": {
+      "grid_pixels": 63072,
+      "dry_water_observed": 34,
+      "wet_water_observed": 0,
+      "neither_observed": 63038,
+      "dry_window_only": 34,
+      "wet_window_only": 0,
+      "both_observed_windows": 0,
+      "insufficient": 0
+    }
+  },
+  "outputs": {
+    "state_raster": {
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/observed_window_water_state_20m.tif",
+      "size_bytes": 12334,
+      "sha256": "67775bd9178f23bcaa46cfeb21a8c08e2a736fffa12ec58aa89ec93b87694f39",
+      "grid": {
+        "width": 437,
+        "height": 575,
+        "crs": "EPSG:6933",
+        "transform": [
+          20.0,
+          0.0,
+          799360.0,
+          0.0,
+          -20.0,
+          779980.0
+        ],
+        "dtype": "uint8",
+        "nodata": null,
+        "bands": [
+          "observed_window_water_state"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "observations from two 2018 seasonal windows only",
+    "not a validated water map and no accuracy figure is claimed",
+    "two-window states do not establish permanence, seasonality, intermittence, annual hydroperiod or ecosystem class",
+    "independent reference observations are required before any accuracy claim",
+    "dry and wet S1 RTC/DEM processing chains differ",
+    "Observed-window state keys are descriptive only: neither_observed, dry_window_only, wet_window_only, both_observed_windows or insufficient.",
+    "Two seasonal windows in 2018 cannot establish permanent, seasonal, intermittent or annual hydroperiod; no permanence attribute or ecosystem class was assigned.",
+    "No accuracy estimate is made: no independent reference observations were collected or downloaded.",
+    "Dry and wet S1 chains differ in RTC/DEM/noise-removal route, so observed changes are not an environmental-change attribution.",
+    "C-band radar can miss sub-canopy or herbaceous inundation; open-water observation is not an ecosystem classification.",
+    "This product is an unfitted observation diagnostic, not a validated flood map and not a classifier output."
+  ],
+  "generated_at_utc": "2026-12-26T06:00:53Z",
+  "integrity": {
+    "pinned_inputs_expected_match": true,
+    "inputs_checked": 20,
+    "inputs_unchanged": true,
+    "changed_inputs": [],
+    "missing_inputs": [],
+    "files": {
+      "dry_stack_manifest": {
+        "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+        "size_bytes": 42098,
+        "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7",
+        "baseline_pinned": true
+      },
+      "wet_stack_manifest": {
+        "path": "docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json",
+        "size_bytes": 110165,
+        "sha256": "ff285ff1abbb2f498adbbefe376ccda72e1910dea0c5c4bd3fa509ac55e159e4",
+        "baseline_pinned": true
+      },
+      "wet_s2_reflectance": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_reflectance_20m.tif",
+        "size_bytes": 1185459,
+        "sha256": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0",
+        "baseline_pinned": true
+      },
+      "wet_s2_indices": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_indices_20m.tif",
+        "size_bytes": 568898,
+        "sha256": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11",
+        "baseline_pinned": true
+      },
+      "wet_s2_quality": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+        "size_bytes": 29762,
+        "sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+        "baseline_pinned": true
+      },
+      "wet_s2_valid_fraction": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_valid_fraction_20m.tif",
+        "size_bytes": 30998,
+        "sha256": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508",
+        "baseline_pinned": true
+      },
+      "wet_s2_composite": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+        "size_bytes": 1735908,
+        "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128",
+        "baseline_pinned": true
+      },
+      "dry_s1_composite": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_gamma0_composite_db.tif",
+        "size_bytes": 1590079,
+        "sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+        "baseline_pinned": true
+      },
+      "wet_s1_composite": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+        "size_bytes": 1576861,
+        "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149",
+        "baseline_pinned": true
+      },
+      "dry_engineering_diagnostic": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_engineering_water_class_20m.tif",
+        "size_bytes": 10540,
+        "sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+        "baseline_pinned": true
+      },
+      "wet_engineering_diagnostic": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S1_engineering_water_class_20m.tif",
+        "size_bytes": 3788,
+        "sha256": "24b13afdd447ee63d001297756007db23e634e04237804b3ea716042bed247ec",
+        "baseline_pinned": true
+      },
+      "prepared_dem": {
+        "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+        "size_bytes": 644787,
+        "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+        "baseline_pinned": true
+      },
+      "raw_wet_s2_export": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback/attempt_3/openEO_2018-10-27Z.tif",
+        "size_bytes": 3689601,
+        "sha256": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793",
+        "baseline_pinned": true
+      },
+      "wet_state": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/state.json",
+        "size_bytes": 73768,
+        "sha256": "4aa032fec939add6671cf6f9db035c5721b645b2ba0dec3169ff8690ce4c0a08",
+        "baseline_pinned": true
+      },
+      "wet_validation": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/validation.json",
+        "size_bytes": 47729,
+        "sha256": "c9fe98aa86dc9eaa55bd9a757b1db9300481575bd193d17a1fe5298ea2f5e6fe",
+        "baseline_pinned": true
+      },
+      "dry_processing_record": {
+        "path": "docs/datasets/task21_PILOT-OBU-2018-DRY_processing.json",
+        "size_bytes": 60164,
+        "sha256": "319bf51d4f863ce37cd2ffceb2f34cc6a4caa045a2572181d3a9ae90a18dc4a2",
+        "baseline_pinned": false
+      },
+      "wet_observation_support": {
+        "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+        "size_bytes": 19177,
+        "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84",
+        "baseline_pinned": false
+      },
+      "dry_observation_support": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif",
+        "size_bytes": 6444,
+        "sha256": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+        "baseline_pinned": false
+      },
+      "dry_feature_stack": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+        "size_bytes": 10663093,
+        "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e",
+        "baseline_pinned": false
+      },
+      "reference_register_template": {
+        "path": "docs/datasets/task25_reference_register_template.csv",
+        "size_bytes": 223,
+        "sha256": "bbf90f0e483c36cad7e566471d8fd6e07f84d431e0005fc97f3d12e74c799d1b",
+        "baseline_pinned": false
+      }
+    }
+  }
+}

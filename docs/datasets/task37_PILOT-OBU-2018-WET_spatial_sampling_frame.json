@@ -1,0 +1,671 @@
+{
+  "schema_version": "task37_obu_spatial_sampling_frame_v1",
+  "candidate_schema_version": "task37_reference_candidate_register_v1",
+  "generated_at_utc": "2026-12-26T06:00:53Z",
+  "cell_id": "PILOT-OBU-2018-WET",
+  "scope": "Unlabelled OBU reference-candidate search frame and provisional spatial partition, using only independent Copernicus GLO-30 DEM terrain context. No classifier, S1/S2 feature, engineering-water diagnostic or model prediction was used to select or label a candidate.",
+  "inputs": {
+    "prepared_dem": {
+      "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+      "size_bytes": 644787,
+      "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+      "baseline_pinned": true,
+      "expected_sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389"
+    },
+    "wet_s2_quality": {
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+      "size_bytes": 29762,
+      "sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+      "baseline_pinned": true,
+      "expected_sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2"
+    },
+    "reference_register_template": {
+      "path": "docs/datasets/task25_reference_register_template.csv",
+      "size_bytes": 223,
+      "sha256": "bbf90f0e483c36cad7e566471d8fd6e07f84d431e0005fc97f3d12e74c799d1b",
+      "baseline_pinned": false
+    }
+  },
+  "grid": {
+    "width": 437,
+    "height": 575,
+    "aoi_pixels": 251275,
+    "crs": "EPSG:6933",
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ],
+    "pixel_area_m2": 400.0,
+    "dem": {
+      "width": 437,
+      "height": 575,
+      "crs": "EPSG:6933",
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ],
+      "bands": [
+        "elevation_wgs84_ellipsoidal_m"
+      ]
+    },
+    "aoi_source": {
+      "width": 437,
+      "height": 575,
+      "crs": "EPSG:6933",
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ],
+      "bands": [
+        "SCL",
+        "dark_flag",
+        "joint_valid",
+        "in_aoi"
+      ]
+    }
+  },
+  "design": {
+    "frame_type": "spatially balanced candidate search frame (unlabelled; not a labelled reference sample)",
+    "macroblock_grid_rows": 5,
+    "macroblock_grid_cols": 5,
+    "macroblock_count": 25,
+    "target_strata": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "targets_per_macroblock": 1,
+    "expected_candidates_if_all_cells_eligible": 150,
+    "seed": 20180331,
+    "rng": "private seeded random.Random(seed)",
+    "selection_rule": "one candidate per target x macro-block; classes drawn in order 1..6, macro-blocks row-major; private seeded Random(20180331)",
+    "inclusion_probability_rule": "conditional uniform draw from eligible pixels remaining in the macro-block after earlier target draws; p = 1 / eligible_remaining_at_draw",
+    "inclusion_probability_interpretation": "conditional probability 1/eligible_remaining_at_draw given earlier sequential draws in the same macroblock; not a self-weighted equal-probability pixel sample and not intended for design-based area estimation",
+    "reproducible_same_seed": true,
+    "all_candidates_in_aoi": true,
+    "all_candidates_unique_pixels": true
+  },
+  "terrain_context": {
+    "source": "Copernicus GLO-30 DEM 2021 release, 20 m EPSG:6933 prepared tile (existing local Task 20/22 asset)",
+    "context_only_not_evidence": true,
+    "smoothing_sigma_px": 8.0,
+    "drainage_accumulation_threshold_cells": 500.0,
+    "thresholds": {
+      "valley_depth_p30_m": -0.7106429661002452,
+      "valley_depth_p50_m": 0.3599830889802291,
+      "valley_depth_p75_m": 1.535377498176011,
+      "valley_depth_p80_m": 1.8800515252746295
+    },
+    "stats_in_aoi": {
+      "elevation_m": {
+        "n": 251275,
+        "min": 34.30084228515625,
+        "p05": 35.79133987426758,
+        "median": 46.434513092041016,
+        "p95": 99.73573226928707,
+        "max": 136.38876342773438
+      },
+      "slope_deg": {
+        "n": 251275,
+        "min": 5.885071095105754e-05,
+        "p05": 0.0002661215605296109,
+        "median": 1.8142029260891108,
+        "p95": 7.896030636959231,
+        "max": 33.077124565657584
+      },
+      "valley_depth_m": {
+        "n": 251275,
+        "min": -27.77025461586817,
+        "p05": -5.176135052813976,
+        "median": 0.3599830889802291,
+        "p95": 3.9439672209397183,
+        "max": 17.647265630801144
+      },
+      "flow_accumulation_cells": {
+        "n": 251275,
+        "min": 1.0,
+        "p05": 1.0,
+        "median": 3.0,
+        "p95": 163.0,
+        "max": 101781.0
+      },
+      "drainage_distance_px": {
+        "n": 251275,
+        "min": 0.0,
+        "p05": 1.0,
+        "median": 9.0,
+        "p95": 24.166091947189145,
+        "max": 57.77542730261716
+      }
+    },
+    "node": "D8 flow-accumulation and drainage distance are terrain-derived proxies computed on this DEM only; they are not authoritative hydrography and cannot satisfy any evidence requirement."
+  },
+  "eligibility": {
+    "rules": {
+      "1": "within 2 px (40 m) of DEM-derived D8 drainage proxy (accumulation >= 500 cells) and slope <= 15 deg",
+      "2": "local valley depth >= AOI 80th percentile, slope <= 5 deg, and more than 1 px from the DEM-derived drainage proxy",
+      "3": "1-8 px from DEM-derived drainage proxy, slope <= 3 deg, valley depth >= AOI 50th percentile",
+      "4": "slope <= 2 deg and valley depth >= AOI 50th percentile",
+      "5": "slope <= 1.5 deg and valley depth >= AOI 75th percentile",
+      "6": "within 6 px (120 m) of DEM-derived drainage proxy, slope <= 5 deg, valley depth >= AOI 30th percentile"
+    },
+    "eligible_pixels_by_target": {
+      "1": {
+        "eligible_pixels": 33967,
+        "pct_aoi": 13.517858919510497,
+        "rule": "within 2 px (40 m) of DEM-derived D8 drainage proxy (accumulation >= 500 cells) and slope <= 15 deg"
+      },
+      "2": {
+        "eligible_pixels": 33508,
+        "pct_aoi": 13.335190528305642,
+        "rule": "local valley depth >= AOI 80th percentile, slope <= 5 deg, and more than 1 px from the DEM-derived drainage proxy"
+      },
+      "3": {
+        "eligible_pixels": 43145,
+        "pct_aoi": 17.170430802905184,
+        "rule": "1-8 px from DEM-derived drainage proxy, slope <= 3 deg, valley depth >= AOI 50th percentile"
+      },
+      "4": {
+        "eligible_pixels": 76189,
+        "pct_aoi": 30.320963088249925,
+        "rule": "slope <= 2 deg and valley depth >= AOI 50th percentile"
+      },
+      "5": {
+        "eligible_pixels": 25830,
+        "pct_aoi": 10.279574171724207,
+        "rule": "slope <= 1.5 deg and valley depth >= AOI 75th percentile"
+      },
+      "6": {
+        "eligible_pixels": 73054,
+        "pct_aoi": 29.07332603721023,
+        "rule": "within 6 px (120 m) of DEM-derived drainage proxy, slope <= 5 deg, valley depth >= AOI 30th percentile"
+      }
+    }
+  },
+  "class_evidence_requirements": {
+    "1": {
+      "target_name": "River and stream ecosystems",
+      "required_independent_evidence": "Independent hydrography or dated higher-resolution imagery showing a connected channel network with upstream/downstream continuity, confined banks and channel geometry.",
+      "minimum_source": "authoritative hydrography layer, published river-network map, dated VHR imagery interpretation, or field/photo record",
+      "insufficient_alone": "terrain drainage proxy, engineering-water diagnostic, S1/S2 index threshold or this frame's target stratum"
+    },
+    "2": {
+      "target_name": "Natural lakes and ponds",
+      "required_independent_evidence": "Independent evidence of standing water in a closed natural basin plus natural origin: no dam, embankment or engineered impoundment.",
+      "minimum_source": "published lake/pond inventory, dated VHR shoreline and basin interpretation, hydrological or geomorphological field record, or authoritative absence-of-works record",
+      "insufficient_alone": "standing-water spectral/radar response, terrain depression, or neighbouring reservoir absence inferred only from this workflow"
+    },
+    "3": {
+      "target_name": "Reservoirs and artificial freshwater impoundments",
+      "required_independent_evidence": "Independent record or image of an engineered impoundment: dam, embankment, weir or constructed basin controlling the water body.",
+      "minimum_source": "authoritative dam/reservoir register, licensed VHR imagery of the structure, infrastructure record, or field verification",
+      "insufficient_alone": "standing-water or valley-floor candidate context; impoundment origin must never be inferred from water presence alone"
+    },
+    "4": {
+      "target_name": "Freshwater marshes",
+      "required_independent_evidence": "Independent evidence of non-forested herbaceous wetland vegetation with shallow seasonal inundation or saturated hydric soils.",
+      "minimum_source": "authoritative wetland/land-cover map plus dated imagery, wetland vegetation plot or field/photo record",
+      "insufficient_alone": "wet/dry radar water signal, dry optical vegetation index, or flat-valley terrain context"
+    },
+    "5": {
+      "target_name": "Freshwater swamps and vegetated wetlands",
+      "required_independent_evidence": "Independent evidence of woody/forested wetland canopy over hydric soils with persistent saturation or inundation beneath canopy.",
+      "minimum_source": "authoritative forest/wetland map, canopy-structure survey, dated VHR imagery interpretation, or field/photo record",
+      "insufficient_alone": "C-band radar water response, optical NDVI alone, or flat lowland terrain context"
+    },
+    "6": {
+      "target_name": "Seasonally inundated freshwater floodplains",
+      "required_independent_evidence": "Independent evidence of low-lying floodplain geomorphology adjacent to a drainage network together with seasonal inundation.",
+      "minimum_source": "authoritative floodplain/geomorphology or hydrography map, multi-date dated imagery, or field/photo inundation record",
+      "insufficient_alone": "two-window S1 water state alone, derived drainage distance, or the proposed observed-window diagnostic"
+    }
+  },
+  "licence_and_recording_requirements": {
+    "licence": "At evidence collection, record the source licence/terms and whether the interpretation may be redistributed; do not redistribute restricted imagery or attribution-only layers.",
+    "evidence_date": "Record the actual image capture or record date (YYYY-MM-DD), not the interpretation date; a different season cannot evidence 2018 hydroperiod.",
+    "interpreter": "Record a named person or role with a documented interpretation protocol; never a model, prediction or classifier output.",
+    "confidence_uncertainty": "Record interpreter confidence (low|medium|high) and residual uncertainty separately from any model score.",
+    "exclusion": "If evidence does not meet the target requirement, set exclusion reason and keep the candidate out of reference counts."
+  },
+  "recommended_external_sources": [
+    {
+      "source": "National hydrography and hydrological records (e.g. NIHSA / OSGOF products)",
+      "primary_use": "class 1 channel network and class 6 floodplain context",
+      "status": "not queried or downloaded in Task 37; obtain authoritative licence/terms"
+    },
+    {
+      "source": "HydroSHEDS / HydroRIVERS / HydroATLAS (WWF)",
+      "primary_use": "coarse independent hydrography network and basin context screening",
+      "status": "not queried or downloaded; coarse resolution requires dated local confirmation"
+    },
+    {
+      "source": "Global Dam Watch database and national dam/reservoir registers",
+      "primary_use": "class 3 engineered-structure and impoundment records",
+      "status": "not queried or downloaded; verify completeness and licence for this AOI"
+    },
+    {
+      "source": "Global Lakes and Wetlands Database (GLWD) / national wetland maps",
+      "primary_use": "class 2 natural standing-water and classes 4-5 wetland context",
+      "status": "not queried or downloaded; coarse inventory is context, never an automatic label"
+    },
+    {
+      "source": "Copernicus Global Land Cover / ESA WorldCover",
+      "primary_use": "vegetation-structure context (herbaceous vs woody) screening",
+      "status": "not queried or downloaded; land-cover products are not independent reference by themselves"
+    },
+    {
+      "source": "Licensed sub-metre to sub-3 m VHR imagery archives and field/photo records",
+      "primary_use": "dated independent interpretation of all six targets",
+      "status": "requires explicit acquisition approval, licensing and an interpreter protocol"
+    }
+  ],
+  "frame_summary": {
+    "rows_total": 150,
+    "selected_by_target": {
+      "1": 25,
+      "2": 25,
+      "3": 25,
+      "4": 25,
+      "5": 25,
+      "6": 25
+    },
+    "by_target_and_planned_partition": {
+      "1": {
+        "train": 15,
+        "validation": 10,
+        "buffer": 0
+      },
+      "2": {
+        "train": 19,
+        "validation": 5,
+        "buffer": 1
+      },
+      "3": {
+        "train": 16,
+        "validation": 8,
+        "buffer": 1
+      },
+      "4": {
+        "train": 16,
+        "validation": 8,
+        "buffer": 1
+      },
+      "5": {
+        "train": 16,
+        "validation": 7,
+        "buffer": 2
+      },
+      "6": {
+        "train": 16,
+        "validation": 7,
+        "buffer": 2
+      }
+    },
+    "planned_partition_counts": {
+      "train": 98,
+      "validation": 45,
+      "buffer": 7
+    },
+    "partition_rule": "provisional frozen spatial_partition: block_size=20, val_fraction=0.3, seed=20180331, buffer_blocks=1; final partition is recomputed on included labelled reference rows",
+    "planned_separation_verification": {
+      "orientation": "rows",
+      "validation_row_span": 9,
+      "validation_col_span": 22,
+      "buffer_blocks_required": 1,
+      "train_validation_violations": 0,
+      "separation_verified": true,
+      "validation_block_count": 37,
+      "train_block_count": 88,
+      "buffer_block_count": 5
+    },
+    "inclusion_probability_by_target": {
+      "1": {
+        "n": 25,
+        "min": 0.000406173842,
+        "median": 0.00073800738,
+        "max": 0.001386962552
+      },
+      "2": {
+        "n": 25,
+        "min": 0.000458085204,
+        "median": 0.000735835173,
+        "max": 0.008695652174
+      },
+      "3": {
+        "n": 25,
+        "min": 0.000361794501,
+        "median": 0.000538793103,
+        "max": 0.002100840336
+      },
+      "4": {
+        "n": 25,
+        "min": 0.000191791331,
+        "median": 0.00032247662,
+        "max": 0.001858736059
+      },
+      "5": {
+        "n": 25,
+        "min": 0.000505561173,
+        "median": 0.000988142292,
+        "max": 0.004464285714
+      },
+      "6": {
+        "n": 25,
+        "min": 0.000204750205,
+        "median": 0.000347705146,
+        "max": 0.000836120401
+      },
+      "all": {
+        "n": 150,
+        "min": 0.000191791331,
+        "median": 0.0005927690605,
+        "max": 0.008695652174
+      }
+    },
+    "skipped_cells": []
+  },
+  "reference_register_compatibility": {
+    "register_schema": "reference_register_v1",
+    "candidate_fields": [
+      "sample_id",
+      "candidate_id",
+      "cell_id",
+      "row",
+      "col",
+      "x",
+      "y",
+      "ecosystem_class",
+      "water_permanence",
+      "candidate_target_class",
+      "candidate_target_name",
+      "candidate_status",
+      "label_status",
+      "evidence_status",
+      "required_independent_evidence",
+      "independent_context_source",
+      "context_elevation_m",
+      "context_slope_deg",
+      "context_valley_depth_m",
+      "context_drainage_distance_px",
+      "context_flow_accumulation_cells",
+      "evidence_source",
+      "evidence_date",
+      "evidence_reference",
+      "interpreter",
+      "interpretation_date_utc",
+      "confidence",
+      "uncertainty",
+      "inclusion_decision",
+      "inclusion_reason",
+      "exclusion_reason",
+      "partition",
+      "planned_partition",
+      "partition_basis",
+      "frame_stratum",
+      "frame_macroblock_row",
+      "frame_macroblock_col",
+      "eligible_pixels_in_macroblock",
+      "eligible_remaining_at_draw",
+      "frame_inclusion_probability",
+      "frame_seed",
+      "notes"
+    ],
+    "frozen_register_fields": [
+      "sample_id",
+      "cell_id",
+      "row",
+      "col",
+      "x",
+      "y",
+      "ecosystem_class",
+      "water_permanence",
+      "evidence_source",
+      "evidence_date",
+      "evidence_reference",
+      "interpreter",
+      "interpretation_date_utc",
+      "confidence",
+      "uncertainty",
+      "inclusion_decision",
+      "inclusion_reason",
+      "partition",
+      "notes"
+    ],
+    "missing_frozen_register_fields": [],
+    "extra_candidate_fields": [
+      "candidate_id",
+      "candidate_target_class",
+      "candidate_target_name",
+      "candidate_status",
+      "label_status",
+      "evidence_status",
+      "required_independent_evidence",
+      "independent_context_source",
+      "context_elevation_m",
+      "context_slope_deg",
+      "context_valley_depth_m",
+      "context_drainage_distance_px",
+      "context_flow_accumulation_cells",
+      "exclusion_reason",
+      "planned_partition",
+      "partition_basis",
+      "frame_stratum",
+      "frame_macroblock_row",
+      "frame_macroblock_col",
+      "eligible_pixels_in_macroblock",
+      "eligible_remaining_at_draw",
+      "frame_inclusion_probability",
+      "frame_seed"
+    ],
+    "all_frozen_register_fields_present": true,
+    "candidate_rows_are_usable_reference_samples": false,
+    "reason": "All candidates are unlabelled, evidence fields are empty, inclusion_decision is pending and partition is unassigned; they are a collection frame, not reference rows.",
+    "reference_sample_minima": {
+      "min_train_per_claimed_class": 30,
+      "min_validation_per_claimed_class": 15
+    },
+    "verified_reference_rows_total": 0,
+    "independently_verified_labels_total": 0,
+    "per_class_verified_train_validation": {
+      "1": {
+        "train": 0,
+        "validation": 0
+      },
+      "2": {
+        "train": 0,
+        "validation": 0
+      },
+      "3": {
+        "train": 0,
+        "validation": 0
+      },
+      "4": {
+        "train": 0,
+        "validation": 0
+      },
+      "5": {
+        "train": 0,
+        "validation": 0
+      },
+      "6": {
+        "train": 0,
+        "validation": 0
+      }
+    }
+  },
+  "labels": {
+    "candidate_rows": 150,
+    "candidate_target_strata": 6,
+    "labels_assigned": 0,
+    "independently_verified_labels": 0,
+    "all_candidates_unlabelled": true,
+    "candidate_target_class_is_not_an_ecosystem_label": true,
+    "labels_status_counts": {
+      "unlabelled": 150
+    }
+  },
+  "outputs": {
+    "candidate_register_csv": {
+      "path": "docs/datasets/task37_PILOT-OBU-2018-WET_reference_candidates.csv",
+      "size_bytes": 126878,
+      "sha256": "fdbfab5b867e97c68401a7d4680519c3cbb6a79012bc1af279454fad387b17df",
+      "rows": 150,
+      "columns": 42,
+      "all_rows_validated_unlabelled": true
+    }
+  },
+  "limitations": [
+    "Candidate rows are unlabelled search sites, not reference samples and not an ecosystem classification.",
+    "candidate_target_class identifies the class-specific evidence-collection stratum only; it must never be copied into ecosystem_class.",
+    "Terrain context (elevation, slope, valley depth, DEM-derived drainage proxy/distance) is static independent geography for stratification only; it does not establish hydrography, impoundment origin, vegetation structure, floodplain adjacency or inundation, and cannot satisfy any class evidence requirement.",
+    "The 150 candidates are 25 macro-blocks x 6 target strata; they are not a formal probability sample of all AOI pixels and no area estimate can be derived from them.",
+    "Inclusion probabilities are conditional sequential-draw probabilities and vary by target/macro-block and earlier draws.",
+    "The planned spatial partition is provisional; the final train/validation/buffer split must be recomputed on included, independently evidence-supported reference rows.",
+    "No independent evidence was collected, no external source was downloaded or queried, no labels were assigned and no classifier was fitted or predicted.",
+    "Natural Earth 50 m rivers/lakes extracts available locally had no features intersecting this AOI in exploratory checks; they were not used."
+  ],
+  "integrity": {
+    "pinned_inputs_expected_match": true,
+    "inputs_checked": 20,
+    "inputs_unchanged": true,
+    "changed_inputs": [],
+    "missing_inputs": [],
+    "files": {
+      "dry_stack_manifest": {
+        "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+        "size_bytes": 42098,
+        "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7",
+        "baseline_pinned": true
+      },
+      "wet_stack_manifest": {
+        "path": "docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json",
+        "size_bytes": 110165,
+        "sha256": "ff285ff1abbb2f498adbbefe376ccda72e1910dea0c5c4bd3fa509ac55e159e4",
+        "baseline_pinned": true
+      },
+      "wet_s2_reflectance": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_reflectance_20m.tif",
+        "size_bytes": 1185459,
+        "sha256": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0",
+        "baseline_pinned": true
+      },
+      "wet_s2_indices": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_indices_20m.tif",
+        "size_bytes": 568898,
+        "sha256": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11",
+        "baseline_pinned": true
+      },
+      "wet_s2_quality": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_quality_20m.tif",
+        "size_bytes": 29762,
+        "sha256": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+        "baseline_pinned": true
+      },
+      "wet_s2_valid_fraction": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_20181027/S2_valid_fraction_20m.tif",
+        "size_bytes": 30998,
+        "sha256": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508",
+        "baseline_pinned": true
+      },
+      "wet_s2_composite": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+        "size_bytes": 1735908,
+        "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128",
+        "baseline_pinned": true
+      },
+      "dry_s1_composite": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_gamma0_composite_db.tif",
+        "size_bytes": 1590079,
+        "sha256": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+        "baseline_pinned": true
+      },
+      "wet_s1_composite": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+        "size_bytes": 1576861,
+        "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149",
+        "baseline_pinned": true
+      },
+      "dry_engineering_diagnostic": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/S1_engineering_water_class_20m.tif",
+        "size_bytes": 10540,
+        "sha256": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+        "baseline_pinned": true
+      },
+      "wet_engineering_diagnostic": {
+        "path": "data/processed/PILOT-OBU-2018-WET/S1_engineering_water_class_20m.tif",
+        "size_bytes": 3788,
+        "sha256": "24b13afdd447ee63d001297756007db23e634e04237804b3ea716042bed247ec",
+        "baseline_pinned": true
+      },
+      "prepared_dem": {
+        "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+        "size_bytes": 644787,
+        "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+        "baseline_pinned": true
+      },
+      "raw_wet_s2_export": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/exports/s2_fallback/attempt_3/openEO_2018-10-27Z.tif",
+        "size_bytes": 3689601,
+        "sha256": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793",
+        "baseline_pinned": true
+      },
+      "wet_state": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/state.json",
+        "size_bytes": 73768,
+        "sha256": "4aa032fec939add6671cf6f9db035c5721b645b2ba0dec3169ff8690ce4c0a08",
+        "baseline_pinned": true
+      },
+      "wet_validation": {
+        "path": "data/openeo/PILOT-OBU-2018-WET/validation.json",
+        "size_bytes": 47729,
+        "sha256": "c9fe98aa86dc9eaa55bd9a757b1db9300481575bd193d17a1fe5298ea2f5e6fe",
+        "baseline_pinned": true
+      },
+      "dry_processing_record": {
+        "path": "docs/datasets/task21_PILOT-OBU-2018-DRY_processing.json",
+        "size_bytes": 60164,
+        "sha256": "319bf51d4f863ce37cd2ffceb2f34cc6a4caa045a2572181d3a9ae90a18dc4a2",
+        "baseline_pinned": false
+      },
+      "wet_observation_support": {
+        "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+        "size_bytes": 19177,
+        "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84",
+        "baseline_pinned": false
+      },
+      "dry_observation_support": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/observation_support_20m.tif",
+        "size_bytes": 6444,
+        "sha256": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+        "baseline_pinned": false
+      },
+      "dry_feature_stack": {
+        "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+        "size_bytes": 10663093,
+        "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e",
+        "baseline_pinned": false
+      },
+      "reference_register_template": {
+        "path": "docs/datasets/task25_reference_register_template.csv",
+        "size_bytes": 223,
+        "sha256": "bbf90f0e483c36cad7e566471d8fd6e07f84d431e0005fc97f3d12e74c799d1b",
+        "baseline_pinned": false
+      }
+    }
+  }
+}
