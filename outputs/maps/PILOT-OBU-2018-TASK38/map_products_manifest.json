@@ -1,0 +1,131 @@
+{
+  "schema_version": "task38_map_products_manifest_v1",
+  "generated_at_utc": "2026-12-27T15:55:01Z",
+  "cell_id": "PILOT-OBU-2018-WET",
+  "dpi": 300,
+  "png_width": 4800,
+  "png_height": 3000,
+  "crs": "EPSG:6933 for A-C; EPSG:4326 for D. All graticules in WGS 84 degrees.",
+  "scales": "East-west ground distances at 6.08 degrees N (A-C) and 9 degrees N (D).",
+  "scope": "Observed-window diagnostics, static context, review strata and source coverage only.",
+  "attribution": [
+    "This product incorporates data from the GDW database \u00a9 Global Dam Watch (2024).",
+    "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+  ],
+  "maps": {
+    "map_A_observed_window_water_and_support": {
+      "title": "Water signatures in two observation windows",
+      "png": {
+        "size_bytes": 594834,
+        "sha256": "01c643eaa8b4dd2ca32885b4c184bf892af07f57ccc5fe14f67309205a591a9b",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_A_observed_window_water_and_support.png"
+      },
+      "pdf": {
+        "size_bytes": 81225,
+        "sha256": "f52348c80e885206472b73909768fe9a33bc90308d9e6544a9a870ce95e27c9c",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_A_observed_window_water_and_support.pdf"
+      }
+    },
+    "map_B_independent_hydrography_and_wetland_context": {
+      "title": "Hydrography, wetland context and land cover",
+      "png": {
+        "size_bytes": 895836,
+        "sha256": "0d236300533f794b3fa9b33843a373ef3e4b4739d5132f8a2b8745b10ccdb35a",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_B_independent_hydrography_and_wetland_context.png"
+      },
+      "pdf": {
+        "size_bytes": 92063,
+        "sha256": "4824531e3335d89035c38ae1bbaa3799fc352a1c888fd1df204c9385988ef600",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_B_independent_hydrography_and_wetland_context.pdf"
+      }
+    },
+    "map_C_candidate_independent_context_screening": {
+      "title": "Which candidate sites have matching public context?",
+      "png": {
+        "size_bytes": 837956,
+        "sha256": "35b0d945e91148f5cbe8bdd4237c6e41ad021878507f9f680a18ddc49f9512c7",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_C_candidate_independent_context_screening.png"
+      },
+      "pdf": {
+        "size_bytes": 57838,
+        "sha256": "f81de7ba3d27e556f672bb95af5893779f778fb8bb05da37b1b3b79c1b2e0c4e",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_C_candidate_independent_context_screening.pdf"
+      }
+    },
+    "map_D_national_context_and_source_coverage": {
+      "title": "National source coverage and the Obubra pilot cell",
+      "png": {
+        "size_bytes": 958861,
+        "sha256": "ac6f0a100991c13390112bf6ade3e00ce14bb5df58a1b0b59abcfce7b69d0a04",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_D_national_context_and_source_coverage.png"
+      },
+      "pdf": {
+        "size_bytes": 319070,
+        "sha256": "feef64fca918e138916c15345e7ab229f6ead65d0b5e4f0eb6ea61db680d9b99",
+        "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_D_national_context_and_source_coverage.pdf"
+      }
+    }
+  },
+  "files": [
+    {
+      "size_bytes": 594834,
+      "sha256": "01c643eaa8b4dd2ca32885b4c184bf892af07f57ccc5fe14f67309205a591a9b",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_A_observed_window_water_and_support.png",
+      "map": "map_A_observed_window_water_and_support",
+      "format": "png"
+    },
+    {
+      "size_bytes": 81225,
+      "sha256": "f52348c80e885206472b73909768fe9a33bc90308d9e6544a9a870ce95e27c9c",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_A_observed_window_water_and_support.pdf",
+      "map": "map_A_observed_window_water_and_support",
+      "format": "pdf"
+    },
+    {
+      "size_bytes": 895836,
+      "sha256": "0d236300533f794b3fa9b33843a373ef3e4b4739d5132f8a2b8745b10ccdb35a",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_B_independent_hydrography_and_wetland_context.png",
+      "map": "map_B_independent_hydrography_and_wetland_context",
+      "format": "png"
+    },
+    {
+      "size_bytes": 92063,
+      "sha256": "4824531e3335d89035c38ae1bbaa3799fc352a1c888fd1df204c9385988ef600",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_B_independent_hydrography_and_wetland_context.pdf",
+      "map": "map_B_independent_hydrography_and_wetland_context",
+      "format": "pdf"
+    },
+    {
+      "size_bytes": 837956,
+      "sha256": "35b0d945e91148f5cbe8bdd4237c6e41ad021878507f9f680a18ddc49f9512c7",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_C_candidate_independent_context_screening.png",
+      "map": "map_C_candidate_independent_context_screening",
+      "format": "png"
+    },
+    {
+      "size_bytes": 57838,
+      "sha256": "f81de7ba3d27e556f672bb95af5893779f778fb8bb05da37b1b3b79c1b2e0c4e",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_C_candidate_independent_context_screening.pdf",
+      "map": "map_C_candidate_independent_context_screening",
+      "format": "pdf"
+    },
+    {
+      "size_bytes": 958861,
+      "sha256": "ac6f0a100991c13390112bf6ade3e00ce14bb5df58a1b0b59abcfce7b69d0a04",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_D_national_context_and_source_coverage.png",
+      "map": "map_D_national_context_and_source_coverage",
+      "format": "png"
+    },
+    {
+      "size_bytes": 319070,
+      "sha256": "feef64fca918e138916c15345e7ab229f6ead65d0b5e4f0eb6ea61db680d9b99",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_D_national_context_and_source_coverage.pdf",
+      "map": "map_D_national_context_and_source_coverage",
+      "format": "pdf"
+    }
+  ],
+  "file_count": 8,
+  "total_bytes": 3837683,
+  "labels_created": 0,
+  "six_class_map_produced": false
+}

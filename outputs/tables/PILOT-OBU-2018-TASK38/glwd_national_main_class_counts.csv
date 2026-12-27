@@ -1,0 +1,33 @@
+class_id,class_name,native_cells_in_adm0,percent_of_adm0_cells
+0,Dryland (non-wetland),3246041,74.9090
+1,Freshwater lake,22509,0.5194
+2,Saline lake,3086,0.0712
+3,Reservoir,14116,0.3258
+4,Large river,18941,0.4371
+5,Large estuarine river,9752,0.2250
+6,Other permanent waterbody,2295,0.0530
+7,Small streams,136507,3.1502
+8,"Lacustrine, forested",2074,0.0479
+9,"Lacustrine, non-forested",3631,0.0838
+10,"Riverine, regularly flooded, forested",6303,0.1455
+11,"Riverine, regularly flooded, non-forested",3128,0.0722
+12,"Riverine, seasonally flooded, forested",85603,1.9755
+13,"Riverine, seasonally flooded, non-forested",83517,1.9273
+14,"Riverine, seasonally saturated, forested",36887,0.8512
+15,"Riverine, seasonally saturated, non-forested",179426,4.1406
+16,"Palustrine, regularly flooded, forested",76,0.0018
+17,"Palustrine, regularly flooded, non-forested",141,0.0033
+18,"Palustrine, seasonally saturated, forested",2553,0.0589
+19,"Palustrine, seasonally saturated, non-forested",22308,0.5148
+20,"Ephemeral, forested",4086,0.0943
+21,"Ephemeral, non-forested",10166,0.2346
+24,"Temperate peatland, forested",52,0.0012
+26,"Tropical/subtropical peatland, forested",71311,1.6456
+27,"Tropical/subtropical peatland, non-forested",869,0.0201
+28,Mangrove,43312,0.9995
+29,Saltmarsh,89,0.0021
+30,Large river delta,29473,0.6801
+31,Other coastal wetland,16114,0.3719
+32,"Salt pan, saline/brackish wetland",4,0.0001
+33,Rice paddies,277309,6.3995
+255,No data / outside mapped land,1634,0.0377

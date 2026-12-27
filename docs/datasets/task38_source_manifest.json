@@ -1,0 +1,626 @@
+{
+  "schema_version": "task38_source_manifest_v2",
+  "scope": "Task 38 public-source downloads; no credentials or paid services. A SHA-256 is recorded for every original file; published MD5s are checked where the provider supplies them.",
+  "downloader": {
+    "tool": "pilot.acquisition.task38_sources",
+    "transport": "curl.exe HTTP Range chunks reassembled in order",
+    "workers": 64,
+    "chunk_size_bytes": 1048576
+  },
+  "registry": {
+    "nigeria_adm0": {
+      "filename": "geoBoundaries-NGA-ADM0.geojson",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM0/geoBoundaries-NGA-ADM0.geojson",
+      "expected_size": 311634,
+      "dataset": "geoBoundaries Nigeria ADM0 (country boundary)",
+      "publisher": "geoBoundaries (William & Mary geoLab); source GRID3",
+      "version": "NGA-ADM0-39225661; boundaryYear 2022; buildDate 2026-11-02",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "citation": "geoBoundaries. 2026. geoBoundaries Nigeria ADM0, boundaryID NGA-ADM0-39225661 (source GRID3, boundaryYear 2022), buildDate 2026-11-02. https://www.geoboundaries.org/",
+      "role": "Nigeria national clip boundary and OBU location context",
+      "coverage": "Nigeria national (ADM0)",
+      "derived_from_sentinel": false
+    },
+    "nigeria_adm1": {
+      "filename": "geoBoundaries-NGA-ADM1.geojson",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM1/geoBoundaries-NGA-ADM1.geojson",
+      "expected_size": 2301348,
+      "dataset": "geoBoundaries Nigeria ADM1 (36 states and FCT)",
+      "publisher": "geoBoundaries (William & Mary geoLab); source GRID3",
+      "version": "NGA-ADM1-27671186; boundaryYear 2022; buildDate 2026-11-02",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "citation": "geoBoundaries. 2026. geoBoundaries Nigeria ADM1, boundaryID NGA-ADM1-27671186 (source GRID3, boundaryYear 2022), buildDate 2026-11-02. https://www.geoboundaries.org/",
+      "role": "National administrative context and reusable national-clip template",
+      "coverage": "Nigeria national (ADM1)",
+      "derived_from_sentinel": false
+    },
+    "hydroatlas_nga_lakeatlas": {
+      "filename": "nga_lakeatlas.gpkg",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/9d60a473-b308-44f1-90bd-8d4efffa5449/download/nga_lakeatlas.gpkg",
+      "expected_size": 2043904,
+      "dataset": "HydroATLAS Nigeria - LakeATLAS (lake polygons)",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "HydroATLAS v1.0; HDX package hydroatlas-nga; attributes 2000-2019",
+      "licence": "CC BY 4.0 collective database; individual attributes CC BY 4.0 or ODbL 1.0 per HydroATLAS technical documentation v1.0.1, section 4.1 and attribute catalogues",
+      "citation": "Lehner, B., Messager, M.L., Korver, M.C., Linke, S. 2022. Global hydro-environmental lake characteristics at high spatial resolution. Scientific Data 9: 351. https://doi.org/10.1038/s41597-022-01425-z; HydroLAKES: Messager et al. 2016. https://doi.org/10.1038/ncomms13603; HDX Nigeria - HydroATLAS Rivers, Lakes and Sub-Basins package hydroatlas-nga. https://data.humdata.org/dataset/hydroatlas-nga",
+      "role": "Independent mapped lake/reservoir polygons for Nigeria (LakeATLAS subset of HydroLAKES v1.0; national coverage)",
+      "coverage": "Nigeria national (HydroATLAS clip)",
+      "derived_from_sentinel": false
+    },
+    "hydroatlas_nga_riveratlas": {
+      "filename": "nga_riveratlas.gpkg",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/39dc402a-e9a2-474b-b882-04ff9a1d4ec8/download/nga_riveratlas.gpkg",
+      "expected_size": 55844864,
+      "dataset": "HydroATLAS Nigeria - RiverATLAS (river reach lines)",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "HydroATLAS v1.0; HDX package hydroatlas-nga; attributes 2000-2019",
+      "licence": "CC BY 4.0 collective database; individual attributes CC BY 4.0 or ODbL 1.0 per HydroATLAS technical documentation v1.0.1, section 4.1 and attribute catalogues",
+      "citation": "Linke, S., Lehner, B., Ouellet Dallaire, C., et al. 2019. Global hydro-environmental sub-basin and river reach characteristics at high spatial resolution. Scientific Data 6: 283. https://doi.org/10.1038/s41597-019-0300-6; Lehner et al. 2022. HydroATLAS v1.0. https://www.hydrosheds.org/products/hydroatlas; HDX package hydroatlas-nga. https://data.humdata.org/dataset/hydroatlas-nga",
+      "role": "Independent mapped river network for Nigeria (RiverATLAS subset of HydroRIVERS v1.0; national coverage)",
+      "coverage": "Nigeria national (HydroATLAS clip)",
+      "derived_from_sentinel": false
+    },
+    "hydroatlas_nga_basinatlas": {
+      "filename": "nga_basinatlas.gpkg",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/e4d6e6e9-c603-474c-8e7b-a10f04b34b13/download/nga_basinatlas.gpkg",
+      "expected_size": 74366976,
+      "dataset": "HydroATLAS Nigeria - BasinATLAS (sub-basin polygons)",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "HydroATLAS v1.0; HDX package hydroatlas-nga; attributes 2000-2019",
+      "licence": "CC BY 4.0 collective database; individual attributes CC BY 4.0 or ODbL 1.0 per HydroATLAS technical documentation v1.0.1, section 4.1 and attribute catalogues",
+      "citation": "Linke, S., Lehner, B., Ouellet Dallaire, C., et al. 2019. Global hydro-environmental sub-basin and river reach characteristics at high spatial resolution. Scientific Data 6: 283. https://doi.org/10.1038/s41597-019-0300-6; Lehner et al. 2022. HydroATLAS v1.0. https://www.hydrosheds.org/products/hydroatlas; HDX package hydroatlas-nga. https://data.humdata.org/dataset/hydroatlas-nga",
+      "role": "Independent sub-basin/drainage context and national basin summary",
+      "coverage": "Nigeria national (HydroATLAS clip)",
+      "derived_from_sentinel": false
+    },
+    "hydroatlas_techdoc": {
+      "filename": "HydroATLAS_TechDoc_v10_1.pdf",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/34b68458-763e-42bb-bf93-ee2accb5ed95/download/hydroatlas_techdoc_v10_1.pdf",
+      "expected_size": 3656999,
+      "dataset": "HydroATLAS technical documentation v1.0.1",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "v1.0.1",
+      "licence": "HDX package CC BY; database terms in section 4.1. Documentation retained for reference.",
+      "citation": "Lehner, B. 2022. HydroATLAS Technical Documentation v1.0.1.",
+      "role": "Source technical documentation; preserved with raw files",
+      "coverage": "Global method documentation",
+      "derived_from_sentinel": false
+    },
+    "gdw_techdoc": {
+      "filename": "GDW_TechDoc_v1_0.pdf",
+      "url": "https://ndownloader.figshare.com/files/47913739",
+      "expected_size": 716288,
+      "published_md5": "5b2fc93c384f674414fa711b657bef5e",
+      "dataset": "Global Dam Watch v1.0 technical documentation",
+      "publisher": "Global Dam Watch consortium (figshare)",
+      "version": "v1.0; published 2024-07-25; figshare file 47913739",
+      "licence": "Database CC BY 4.0 (section 4.1); no separate PDF licence stated. Reference only.",
+      "citation": "Global Dam Watch. GDW_TechDoc_v1_0.pdf. figshare file 47913739.",
+      "role": "Source technical documentation; preserved with raw files",
+      "coverage": "Global method documentation",
+      "derived_from_sentinel": false
+    },
+    "gdw_v1_gdb": {
+      "filename": "GDW_v1_0_gdb.zip",
+      "url": "https://ndownloader.figshare.com/files/47913742",
+      "expected_size": 57476758,
+      "published_md5": "410d1ed16312ac613975fd092c193c65",
+      "dataset": "Global Dam Watch database version 1.0 (barriers and reservoirs)",
+      "publisher": "Global Dam Watch consortium (figshare)",
+      "version": "v1.0; published 2024-07-25; DOI 10.6084/m9.figshare.25988293.v1",
+      "licence": "CC BY 4.0 (GDW technical documentation sections 4.1, 4.5). This product incorporates data from the GDW database \u00a9 Global Dam Watch (2024).",
+      "citation": "Lehner, B., Beames, P., Mulligan, M., Zarfl, C., De Felice, L., van Soesbergen, A., et al. 2024. Global Dam Watch database version 1.0. figshare. https://doi.org/10.6084/m9.figshare.25988293.v1; Lehner et al. 2024. Scientific Data. https://doi.org/10.1038/s41597-024-03752-9",
+      "role": "Independent mapped dam/barrier points and reservoir polygons",
+      "coverage": "Global source; Nigeria COUNTRY attributes and OBU spatial intersections",
+      "derived_from_sentinel": false
+    },
+    "glwd_techdoc": {
+      "filename": "GLWD_TechDoc_v2_0.pdf",
+      "url": "https://ndownloader.figshare.com/files/54001697",
+      "expected_size": 2495028,
+      "published_md5": "3fbf94b5b6c175dc0cd795eecb4b9ee5",
+      "dataset": "Global Lakes and Wetlands Database version 2.0 technical documentation",
+      "publisher": "HydroSHEDS / McGill University (figshare)",
+      "version": "v2.0; published 2025-05-23; figshare file 54001697",
+      "licence": "Database CC BY 4.0 (section 4.1); no separate PDF licence stated. Reference only.",
+      "citation": "Lehner, B., Anand, M., Fluet-Chouinard, E., et al. 2025. GLWD_TechDoc_v2_0.pdf. figshare file 54001697.",
+      "role": "Source technical documentation; preserved with raw files",
+      "coverage": "Global method documentation",
+      "derived_from_sentinel": false
+    },
+    "glwd_v2_combined_classes_tif": {
+      "filename": "GLWD_v2_0_combined_classes_tif.zip",
+      "url": "https://ndownloader.figshare.com/files/54001814",
+      "expected_size": 925253756,
+      "published_md5": "aea80ff46211b349ffbaa871442fd0ed",
+      "dataset": "Global Lakes and Wetlands Database (GLWD) v2.0 combined classes GeoTIFF",
+      "publisher": "HydroSHEDS / McGill University (figshare)",
+      "version": "v2.0; published 2025-05-23; DOI 10.6084/m9.figshare.28519994.v1; 15 arc-second, static 1984-2020 composite",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), as stated on https://www.hydrosheds.org/products/glwd",
+      "citation": "Lehner, B., Anand, M., Fluet-Chouinard, E., Tan, F., Aires, F., Allen, G.H., et al. 2025. Global Lakes and Wetlands Database (GLWD) version 2.0. figshare. https://doi.org/10.6084/m9.figshare.28519994.v1; Lehner et al. 2025. Earth System Science Data 17: 2277-2329. https://doi.org/10.5194/essd-17-2277-2025",
+      "role": "Independent mapped wetland/lake typology context at 15 arc-second; authoritative wetland spatial record used because the Ramsar RSIS endpoint returned HTTP 403 to automated requests. Static composite, never annual change or validation evidence for 2018.",
+      "coverage": "Global source; clipped to Nigeria/OBU for Task 38",
+      "derived_from_sentinel": false
+    },
+    "worldcover_2021_n06e006": {
+      "filename": "ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+      "expected_size": 163661071,
+      "dataset": "ESA WorldCover 10 m 2021 v200 map tile N06E006",
+      "publisher": "European Space Agency (ESA) WorldCover project",
+      "version": "2021 v200; tile N06E006 (6-9E, 6-9N); 10 m",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "citation": "Zanaga, D., Van De Kerchove, R., Daems, D., et al. 2022. ESA WorldCover 10 m 2021 v200. Zenodo. https://doi.org/10.5281/zenodo.7254221. \u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "role": "Land-cover context only (Sentinel-1/2-derived, so never independent validation of Sentinel observations); OBU tile only",
+      "coverage": "OBU tile N06E006 (6-9E, 6-9N); single tile does not cover Nigeria",
+      "derived_from_sentinel": true
+    }
+  },
+  "not_acquired": [
+    {
+      "dataset": "HydroLAKES v1.0 global polygons shapefile/geodatabase",
+      "urls_checked": [
+        "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10_shp.zip",
+        "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10.gdb.zip"
+      ],
+      "sizes_checked_bytes": [
+        820295132,
+        762519774
+      ],
+      "reason": "820 MB / 763 MB global archive; the HDX hydroatlas-nga nga_lakeatlas.gpkg is the authoritative HydroATLAS LakeATLAS subset (derived from HydroLAKES v1.0) covering Nigeria and was acquired instead (2.0 MB)."
+    }
+  ],
+  "ramsar_access_attempts": [
+    {
+      "url": "https://rsis.ramsar.org/",
+      "purpose": "Ramsar Sites Information Service home / site export entry",
+      "outcome": "HTTP 403 Forbidden (HEAD and GET; browser-like headers; 2026-12-26)"
+    },
+    {
+      "url": "https://rsis.ramsar.org/RIS/app/export/",
+      "purpose": "RSIS export endpoint probe",
+      "outcome": "HTTP 403 Forbidden (2026-12-26)"
+    },
+    {
+      "url": "https://www.ramsar.org/",
+      "purpose": "Ramsar Convention site / document access",
+      "outcome": "HTTP 403 Forbidden (2026-12-26)"
+    }
+  ],
+  "files": {
+    "hydroatlas_nga_lakeatlas": {
+      "key": "hydroatlas_nga_lakeatlas",
+      "path": "data/raw/task38/sources/nga_lakeatlas.gpkg",
+      "bytes": 2043904,
+      "sha256": "c4cd379b6d2f95243ecf3065f7353a49f07c1cd09faced4496a8faafc6795972",
+      "md5": "066066d25f2b8721a15cd4ca740a513d",
+      "source_url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/9d60a473-b308-44f1-90bd-8d4efffa5449/download/nga_lakeatlas.gpkg",
+      "downloaded_utc": "2026-12-26T07:21:19Z",
+      "transfer": {
+        "bytes": 2043904,
+        "chunks": 2,
+        "transfer_seconds": 5.0
+      },
+      "inspection": {
+        "kind": "geopackage",
+        "valid_container": true,
+        "sqlite_header_ok": true,
+        "quick_check": "ok",
+        "layers": [
+          {
+            "table": "LakeATLAS_v10_pnt",
+            "data_type": "features",
+            "identifier": "LakeATLAS_v10_pnt",
+            "srs_id": 4326,
+            "feature_count": 710
+          },
+          {
+            "table": "LakeATLAS_v10_pol",
+            "data_type": "features",
+            "identifier": "LakeATLAS_v10_pol",
+            "srs_id": 4326,
+            "feature_count": 710
+          }
+        ]
+      }
+    },
+    "hydroatlas_techdoc": {
+      "key": "hydroatlas_techdoc",
+      "path": "data/raw/task38/sources/HydroATLAS_TechDoc_v10_1.pdf",
+      "bytes": 3656999,
+      "sha256": "0ad77c88140d8a0b569d79d5cceadf727b558a7e422a36b9c394cc593db2ccab",
+      "md5": "f37085c99a987752a37d8327c0a96922",
+      "source_url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/34b68458-763e-42bb-bf93-ee2accb5ed95/download/hydroatlas_techdoc_v10_1.pdf",
+      "downloaded_utc": "2026-12-26T07:21:31Z",
+      "transfer": {
+        "bytes": 3656999,
+        "chunks": 4,
+        "transfer_seconds": 11.7
+      },
+      "inspection": {
+        "kind": "pdf",
+        "valid_container": true
+      }
+    },
+    "gdw_techdoc": {
+      "key": "gdw_techdoc",
+      "path": "data/raw/task38/sources/GDW_TechDoc_v1_0.pdf",
+      "bytes": 716288,
+      "sha256": "b299aacbd4744ccf7cd4be7aae1fe0e6f691b9269a02e407a55e87d45cdc1889",
+      "md5": "5b2fc93c384f674414fa711b657bef5e",
+      "source_url": "https://ndownloader.figshare.com/files/47913739",
+      "downloaded_utc": "2026-12-26T07:21:34Z",
+      "transfer": {
+        "bytes": 716288,
+        "chunks": 1,
+        "transfer_seconds": 2.9
+      },
+      "inspection": {
+        "kind": "pdf",
+        "valid_container": true
+      }
+    },
+    "nigeria_adm0": {
+      "key": "nigeria_adm0",
+      "path": "data/raw/task38/sources/geoBoundaries-NGA-ADM0.geojson",
+      "bytes": 311634,
+      "sha256": "6a01e0b075ae00fd9c11e2196794eb0fde9e73ae3110e055f569d0e09330854a",
+      "md5": "e804ff097c28ff4703e840536cf38d3c",
+      "source_url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM0/geoBoundaries-NGA-ADM0.geojson",
+      "downloaded_utc": "2026-12-26T08:19:43Z",
+      "note": "existing file re-verified",
+      "inspection": {
+        "kind": "geojson",
+        "valid_container": true,
+        "feature_count": 1,
+        "geometry_types": [
+          "Polygon"
+        ],
+        "property_names": [
+          "shapeGroup",
+          "shapeID",
+          "shapeISO",
+          "shapeName",
+          "shapeType"
+        ]
+      }
+    },
+    "nigeria_adm1": {
+      "key": "nigeria_adm1",
+      "path": "data/raw/task38/sources/geoBoundaries-NGA-ADM1.geojson",
+      "bytes": 2301348,
+      "sha256": "8ee6ff535c6b56ff4455dd45c851bde96b91870255a1176c55457dfb4b4fc8d7",
+      "md5": "0f5523bfa128ed05f98478b225d1af55",
+      "source_url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM1/geoBoundaries-NGA-ADM1.geojson",
+      "downloaded_utc": "2026-12-26T08:19:43Z",
+      "note": "existing file re-verified",
+      "inspection": {
+        "kind": "geojson",
+        "valid_container": true,
+        "feature_count": 37,
+        "geometry_types": [
+          "Polygon"
+        ],
+        "property_names": [
+          "shapeGroup",
+          "shapeID",
+          "shapeISO",
+          "shapeName",
+          "shapeType"
+        ]
+      }
+    },
+    "hydroatlas_nga_riveratlas": {
+      "key": "hydroatlas_nga_riveratlas",
+      "path": "data/raw/task38/sources/nga_riveratlas.gpkg",
+      "bytes": 55844864,
+      "sha256": "7ed2a1db7a64dc3474465c295861bca39591616d189cde76b0a4863427413b73",
+      "md5": "55a904f89b5f9487324e98cbcccb6ed6",
+      "source_url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/39dc402a-e9a2-474b-b882-04ff9a1d4ec8/download/nga_riveratlas.gpkg",
+      "downloaded_utc": "2026-12-26T08:19:51Z",
+      "transfer": {
+        "bytes": 55844864,
+        "chunks": 54,
+        "transfer_seconds": 7.3
+      },
+      "inspection": {
+        "kind": "geopackage",
+        "valid_container": true,
+        "sqlite_header_ok": true,
+        "quick_check": "ok",
+        "layers": [
+          {
+            "table": "RiverATLAS_v10",
+            "data_type": "features",
+            "identifier": "RiverATLAS_v10",
+            "srs_id": 4326,
+            "feature_count": 59914
+          }
+        ]
+      }
+    },
+    "hydroatlas_nga_basinatlas": {
+      "key": "hydroatlas_nga_basinatlas",
+      "path": "data/raw/task38/sources/nga_basinatlas.gpkg",
+      "bytes": 74366976,
+      "sha256": "2044a49513eb425f6354266054e720603777e6781be18791f38359538e24f125",
+      "md5": "9abf046280799a754e05014646b99970",
+      "source_url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/e4d6e6e9-c603-474c-8e7b-a10f04b34b13/download/nga_basinatlas.gpkg",
+      "downloaded_utc": "2026-12-26T08:20:19Z",
+      "transfer": {
+        "bytes": 74366976,
+        "chunks": 71,
+        "transfer_seconds": 27.1
+      },
+      "inspection": {
+        "kind": "geopackage",
+        "valid_container": true,
+        "sqlite_header_ok": true,
+        "quick_check": "ok",
+        "layers": [
+          {
+            "table": "BasinATLAS_v10_lev01",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev01",
+            "srs_id": 4326,
+            "feature_count": 1
+          },
+          {
+            "table": "BasinATLAS_v10_lev02",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev02",
+            "srs_id": 4326,
+            "feature_count": 3
+          },
+          {
+            "table": "BasinATLAS_v10_lev03",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev03",
+            "srs_id": 4326,
+            "feature_count": 5
+          },
+          {
+            "table": "BasinATLAS_v10_lev04",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev04",
+            "srs_id": 4326,
+            "feature_count": 13
+          },
+          {
+            "table": "BasinATLAS_v10_lev05",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev05",
+            "srs_id": 4326,
+            "feature_count": 53
+          },
+          {
+            "table": "BasinATLAS_v10_lev06",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev06",
+            "srs_id": 4326,
+            "feature_count": 146
+          },
+          {
+            "table": "BasinATLAS_v10_lev07",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev07",
+            "srs_id": 4326,
+            "feature_count": 499
+          },
+          {
+            "table": "BasinATLAS_v10_lev08",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev08",
+            "srs_id": 4326,
+            "feature_count": 1383
+          },
+          {
+            "table": "BasinATLAS_v10_lev09",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev09",
+            "srs_id": 4326,
+            "feature_count": 3499
+          },
+          {
+            "table": "BasinATLAS_v10_lev10",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev10",
+            "srs_id": 4326,
+            "feature_count": 6540
+          },
+          {
+            "table": "BasinATLAS_v10_lev11",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev11",
+            "srs_id": 4326,
+            "feature_count": 7136
+          },
+          {
+            "table": "BasinATLAS_v10_lev12",
+            "data_type": "features",
+            "identifier": "BasinATLAS_v10_lev12",
+            "srs_id": 4326,
+            "feature_count": 7142
+          }
+        ]
+      }
+    },
+    "gdw_v1_gdb": {
+      "key": "gdw_v1_gdb",
+      "path": "data/raw/task38/sources/GDW_v1_0_gdb.zip",
+      "bytes": 57476758,
+      "sha256": "5ebb1092e355f1833132be8a16340da7de979314d06aba00e57eb7412884f09f",
+      "md5": "410d1ed16312ac613975fd092c193c65",
+      "source_url": "https://ndownloader.figshare.com/files/47913742",
+      "downloaded_utc": "2026-12-26T08:20:44Z",
+      "transfer": {
+        "bytes": 57476758,
+        "chunks": 55,
+        "transfer_seconds": 24.4
+      },
+      "inspection": {
+        "kind": "zip",
+        "valid_container": true,
+        "members": [
+          "GDW_TechDoc_v1_0.pdf",
+          "GDW_v1_0.gdb/",
+          "GDW_v1_0.gdb/a00000001.gdbindexes",
+          "GDW_v1_0.gdb/a00000001.gdbtable",
+          "GDW_v1_0.gdb/a00000001.gdbtablx",
+          "GDW_v1_0.gdb/a00000001.TablesByName.atx",
+          "GDW_v1_0.gdb/a00000002.gdbtable",
+          "GDW_v1_0.gdb/a00000002.gdbtablx",
+          "GDW_v1_0.gdb/a00000003.gdbindexes",
+          "GDW_v1_0.gdb/a00000003.gdbtable",
+          "GDW_v1_0.gdb/a00000003.gdbtablx",
+          "GDW_v1_0.gdb/a00000004.CatItemsByPhysicalName.atx",
+          "GDW_v1_0.gdb/a00000004.CatItemsByType.atx",
+          "GDW_v1_0.gdb/a00000004.FDO_UUID.atx",
+          "GDW_v1_0.gdb/a00000004.gdbindexes",
+          "GDW_v1_0.gdb/a00000004.gdbtable",
+          "GDW_v1_0.gdb/a00000004.gdbtablx",
+          "GDW_v1_0.gdb/a00000004.spx",
+          "GDW_v1_0.gdb/a00000005.CatItemTypesByName.atx",
+          "GDW_v1_0.gdb/a00000005.CatItemTypesByParentTypeID.atx",
+          "GDW_v1_0.gdb/a00000005.CatItemTypesByUUID.atx",
+          "GDW_v1_0.gdb/a00000005.gdbindexes",
+          "GDW_v1_0.gdb/a00000005.gdbtable",
+          "GDW_v1_0.gdb/a00000005.gdbtablx",
+          "GDW_v1_0.gdb/a00000006.CatRelsByDestinationID.atx",
+          "GDW_v1_0.gdb/a00000006.CatRelsByOriginID.atx",
+          "GDW_v1_0.gdb/a00000006.CatRelsByType.atx",
+          "GDW_v1_0.gdb/a00000006.FDO_UUID.atx",
+          "GDW_v1_0.gdb/a00000006.gdbindexes",
+          "GDW_v1_0.gdb/a00000006.gdbtable",
+          "GDW_v1_0.gdb/a00000006.gdbtablx",
+          "GDW_v1_0.gdb/a00000007.CatRelTypesByBackwardLabel.atx",
+          "GDW_v1_0.gdb/a00000007.CatRelTypesByDestItemTypeID.atx",
+          "GDW_v1_0.gdb/a00000007.CatRelTypesByForwardLabel.atx",
+          "GDW_v1_0.gdb/a00000007.CatRelTypesByName.atx",
+          "GDW_v1_0.gdb/a00000007.CatRelTypesByOriginItemTypeID.atx",
+          "GDW_v1_0.gdb/a00000007.CatRelTypesByUUID.atx",
+          "GDW_v1_0.gdb/a00000007.gdbindexes",
+          "GDW_v1_0.gdb/a00000007.gdbtable",
+          "GDW_v1_0.gdb/a00000007.gdbtablx",
+          "GDW_v1_0.gdb/a00000009.gdbindexes",
+          "GDW_v1_0.gdb/a00000009.gdbtable",
+          "GDW_v1_0.gdb/a00000009.gdbtablx",
+          "GDW_v1_0.gdb/a00000009.spx",
+          "GDW_v1_0.gdb/a0000000a.gdbindexes",
+          "GDW_v1_0.gdb/a0000000a.gdbtable",
+          "GDW_v1_0.gdb/a0000000a.gdbtablx",
+          "GDW_v1_0.gdb/a0000000a.spx",
+          "GDW_v1_0.gdb/gdb",
+          "GDW_v1_0.gdb/timestamps"
+        ],
+        "member_count": 50,
+        "crc_failure_member": null
+      }
+    },
+    "glwd_techdoc": {
+      "key": "glwd_techdoc",
+      "path": "data/raw/task38/sources/GLWD_TechDoc_v2_0.pdf",
+      "bytes": 2495028,
+      "sha256": "55c0b22ef0b619da2f6a25239d05df51ac467cf5c959666ababa2d966a30efe8",
+      "md5": "3fbf94b5b6c175dc0cd795eecb4b9ee5",
+      "source_url": "https://ndownloader.figshare.com/files/54001697",
+      "downloaded_utc": "2026-12-26T08:20:48Z",
+      "transfer": {
+        "bytes": 2495028,
+        "chunks": 3,
+        "transfer_seconds": 2.7
+      },
+      "inspection": {
+        "kind": "pdf",
+        "valid_container": true
+      }
+    },
+    "glwd_v2_combined_classes_tif": {
+      "key": "glwd_v2_combined_classes_tif",
+      "path": "data/raw/task38/sources/GLWD_v2_0_combined_classes_tif.zip",
+      "bytes": 925253756,
+      "sha256": "5003d9e6603efd5b2e97ab91ef5e4a33c7ada544c73b7fe74d22a08847d88236",
+      "md5": "aea80ff46211b349ffbaa871442fd0ed",
+      "source_url": "https://ndownloader.figshare.com/files/54001814",
+      "downloaded_utc": "2026-12-26T08:59:46Z",
+      "transfer": {
+        "bytes": 925253756,
+        "chunks": 883,
+        "transfer_seconds": 20.6
+      },
+      "inspection": {
+        "kind": "zip",
+        "valid_container": true,
+        "members": [
+          "GLWD_Legend_v2_0.csv",
+          "GLWD_TechDoc_v2_0.pdf",
+          "GLWD_v2_0_combined_classes/",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_ha_x10.tfw",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_ha_x10.tif",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_ha_x10.tif.ovr",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_ha_x10.tif.vat.cpg",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_ha_x10.tif.vat.dbf",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_pct.tfw",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_pct.tif",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_pct.tif.ovr",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_pct.tif.vat.cpg",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_area_pct.tif.vat.dbf",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class.tfw",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class.tif",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class.tif.ovr",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class.tif.vat.cpg",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class.tif.vat.dbf",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class_50pct.tfw",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class_50pct.tif",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class_50pct.tif.ovr",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class_50pct.tif.vat.cpg",
+          "GLWD_v2_0_combined_classes/GLWD_v2_0_main_class_50pct.tif.vat.dbf"
+        ],
+        "member_count": 23,
+        "crc_failure_member": null
+      }
+    },
+    "worldcover_2021_n06e006": {
+      "key": "worldcover_2021_n06e006",
+      "path": "data/raw/task38/sources/ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+      "bytes": 163661071,
+      "sha256": "f5c33a6ab42afaffee0e96103e44dd236bf2678eb71b9e17b0a31e83dcac4630",
+      "md5": "8b03d36fbe6e6ae0a6f388b0c216b10c",
+      "source_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+      "downloaded_utc": "2026-12-26T09:00:38Z",
+      "transfer": {
+        "bytes": 163661071,
+        "chunks": 157,
+        "transfer_seconds": 44.0
+      },
+      "inspection": {
+        "kind": "geotiff",
+        "valid_container": true,
+        "width": 36000,
+        "height": 36000,
+        "count": 1,
+        "dtype": "uint8",
+        "crs": "EPSG:4326",
+        "transform": [
+          8.333333333333333e-05,
+          0.0,
+          6.0,
+          0.0,
+          -8.333333333333333e-05,
+          9.0
+        ],
+        "bounds": [
+          6.0,
+          6.0,
+          9.0,
+          9.0
+        ],
+        "nodata": 0.0,
+        "descriptions": [
+          null
+        ]
+      }
+    }
+  },
+  "updated_utc": "2026-12-26T09:00:42Z"
+}

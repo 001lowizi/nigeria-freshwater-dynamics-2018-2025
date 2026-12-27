@@ -1,0 +1,11 @@
+threshold_db,dry_water_observed,wet_water_observed,neither_observed,dry_window_only,wet_window_only,both_observed_windows,insufficient,net_wet_minus_dry_pixels,relative_net_change_percent,note
+-22.0,6153,1358,244180,5737,942,416,0,-4795,-77.92946530147896,threshold sensitivity of an unfitted rule; not accuracy
+-20.0,10793,15998,232605,2672,7877,8121,0,5205,48.22570184378764,threshold sensitivity of an unfitted rule; not accuracy
+-19.0,12710,20399,229598,1278,8967,11432,0,7689,60.49567269866247,threshold sensitivity of an unfitted rule; not accuracy
+-18.0,15169,21366,227810,2099,8296,13070,0,6197,40.853055573867756,threshold sensitivity of an unfitted rule; not accuracy
+-17.5,16775,21601,226717,2957,7783,13818,0,4826,28.769001490312966,threshold sensitivity of an unfitted rule; not accuracy
+-17.0,18643,21803,225308,4164,7324,14479,0,3160,16.95006168535107,threshold sensitivity of an unfitted rule; not accuracy
+-16.5,21162,21970,223423,5882,6690,15280,0,808,3.818164634722616,threshold sensitivity of an unfitted rule; not accuracy
+-16.0,23995,22137,221178,7960,6102,16035,0,-1858,-7.743279849968744,threshold sensitivity of an unfitted rule; not accuracy
+-15.0,31583,22500,215002,13773,4690,17810,0,-9083,-28.759142576702658,threshold sensitivity of an unfitted rule; not accuracy
+-14.0,41553,22907,206392,21976,3330,19577,0,-18646,-44.87281303395663,threshold sensitivity of an unfitted rule; not accuracy

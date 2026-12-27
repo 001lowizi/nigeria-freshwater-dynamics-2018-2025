@@ -1,0 +1,31 @@
+glwd_main_code,glwd_main_wetland,worldcover_code,worldcover_2021,grid_cells,candidate_centres
+0,Dryland (non-wetland),10,Tree cover,495,0
+0,Dryland (non-wetland),30,Grassland,23,0
+0,Dryland (non-wetland),40,Cropland,2,0
+4,Large river,10,Tree cover,3429,1
+4,Large river,30,Grassland,1657,1
+4,Large river,40,Cropland,1834,1
+4,Large river,50,Built-up,130,0
+4,Large river,60,Bare / sparse vegetation,242,1
+4,Large river,80,Permanent water bodies,16551,19
+4,Large river,90,Herbaceous wetland,912,0
+12,"Riverine, seasonally flooded, forested",10,Tree cover,765,0
+12,"Riverine, seasonally flooded, forested",30,Grassland,3182,0
+12,"Riverine, seasonally flooded, forested",40,Cropland,904,0
+12,"Riverine, seasonally flooded, forested",80,Permanent water bodies,6,0
+12,"Riverine, seasonally flooded, forested",90,Herbaceous wetland,513,1
+14,"Riverine, seasonally saturated, forested",10,Tree cover,16,0
+14,"Riverine, seasonally saturated, forested",30,Grassland,20,0
+14,"Riverine, seasonally saturated, forested",40,Cropland,4,0
+26,"Tropical/subtropical peatland, forested",10,Tree cover,344,0
+26,"Tropical/subtropical peatland, forested",30,Grassland,124,0
+26,"Tropical/subtropical peatland, forested",40,Cropland,55,0
+26,"Tropical/subtropical peatland, forested",50,Built-up,17,0
+33,Rice paddies,10,Tree cover,114065,39
+33,Rice paddies,20,Shrubland,4013,3
+33,Rice paddies,30,Grassland,53342,41
+33,Rice paddies,40,Cropland,36039,34
+33,Rice paddies,50,Built-up,5079,1
+33,Rice paddies,60,Bare / sparse vegetation,202,0
+33,Rice paddies,80,Permanent water bodies,3181,5
+33,Rice paddies,90,Herbaceous wetland,4129,3

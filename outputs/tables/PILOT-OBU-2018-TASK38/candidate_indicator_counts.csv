@@ -1,0 +1,15 @@
+indicator,interpretation,all_candidates,target_1,target_2,target_3,target_4,target_5,target_6
+t38_river_within_20m,RiverATLAS reach within 20 m of candidate pixel centre,5,3,0,0,2,0,0
+t38_river_within_50m,RiverATLAS reach within 50 m of candidate pixel centre,9,3,1,0,2,1,2
+t38_river_within_100m,RiverATLAS reach within 100 m of candidate pixel centre,19,7,3,1,3,2,3
+t38_ind_glwd_riverine,GLWD v2 main class is a river or riverine wetland class,24,5,3,4,5,5,2
+t38_ind_glwd_open_water,"GLWD v2 main class is standing open water (1,2,3,6)",0,0,0,0,0,0,0
+t38_ind_glwd_woody_wetland,GLWD v2 main class is a woody wetland class,1,1,0,0,0,0,0
+t38_ind_glwd_herbaceous_wetland,GLWD v2 main class is non-forested inland wetland context (herbaceous proxy; excludes rice),0,0,0,0,0,0,0
+t38_ind_glwd_rice_paddy,GLWD v2 main class is rice paddies (managed; not natural-wetland evidence),126,20,22,21,20,20,23
+t38_ind_lakeatlas_intersect,LakeATLAS polygon intersects the candidate point,0,0,0,0,0,0,0
+t38_ind_gdw_within_100m,GDW barrier within 100 m of candidate pixel centre,0,0,0,0,0,0,0
+t38_ind_gdw_reservoir_intersect,GDW reservoir polygon intersects candidate point,0,0,0,0,0,0,0
+t38_any_independent_context_flag,Any public-layer context flag (including rice paddy context only),150,25,25,25,25,25,25
+t38_context_excluding_rice,River within 100 grid metres or non-rice GLWD / LakeATLAS / GDW context,34,9,5,5,5,6,4
+t38_ind_target_context_support,Target-specific independent-context screening match for review,5,5,0,0,0,0,0

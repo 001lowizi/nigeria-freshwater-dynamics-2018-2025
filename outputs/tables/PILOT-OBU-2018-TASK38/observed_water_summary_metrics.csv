@@ -1,0 +1,8 @@
+metric,value,percent_of_aoi,notes
+grid_pixels,251275,100.00,AOI grid pixels (437 x 575 at 20 m)
+valid_both_windows,251275,100.00,finite VV in both windows
+insufficient,0,0.00,non-finite VV in at least one window
+dry_water_observed,18643,7.42,dry VV < -17 dB
+wet_water_observed,21803,8.68,wet VV < -17 dB
+net_wet_minus_dry_pixels,3160,1.26,descriptive observed-window difference; not change attribution
+net_wet_minus_dry_percent_of_dry_water,16.95,,relative difference; not accuracy or flood extent

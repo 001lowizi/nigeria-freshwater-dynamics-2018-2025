@@ -1,0 +1,630 @@
+{
+  "schema_version": "task38_national_reuse_config_v1",
+  "generated_utc": "2026-12-27T15:54:44Z",
+  "status": "configuration_only_national_processing_not_run",
+  "statement": "Reusable national-scale acquisition and grid configuration derived from the Task 38 OBU pilot. No national classification, observed-water map or reference labelling was executed. National rollout requires separate approval.",
+  "national_domain": {
+    "boundary_source": "geoBoundaries NGA ADM0 (CC BY 4.0; source GRID3)",
+    "bounds_wgs84": [
+      2.692612538038247,
+      4.270203986225056,
+      14.677967754208566,
+      13.885713987110876
+    ],
+    "area_km2_epsg6933": 912722.24,
+    "adm1_count": 37,
+    "adm0_sha256": "6a01e0b075ae00fd9c11e2196794eb0fde9e73ae3110e055f569d0e09330854a",
+    "adm1_sha256": "8ee6ff535c6b56ff4455dd45c851bde96b91870255a1176c55457dfb4b4fc8d7"
+  },
+  "grid_template": {
+    "crs": "EPSG:6933",
+    "resolution_m": 20.0,
+    "pixel_area_m2": 400.0,
+    "pilot_grid": {
+      "width": 437,
+      "height": 575,
+      "transform": [
+        20.0,
+        0.0,
+        799360.0,
+        0.0,
+        -20.0,
+        779980.0
+      ],
+      "bounds": [
+        799360.0,
+        768480.0,
+        808100.0,
+        779980.0
+      ],
+      "aoi_bounds_wgs84": [
+        8.284757,
+        6.034714,
+        8.375235,
+        6.125283
+      ]
+    },
+    "national_tiling": {
+      "scheme": "Proposed EPSG:6933 equal-area 100 km x 100 km tiles snapped to multiples of 100,000 m",
+      "tile_size_m": 100000,
+      "snap_origin_m": [
+        0,
+        0
+      ],
+      "aoi_buffer_m": 2000,
+      "note": "Select tiles by positive ADM0 overlap. Calculate context with a halo, enlarge it if the nearest distance exceeds the halo, then trim to the unique tile core and ADM0. Use a local metric CRS to audit distance distortion in each region."
+    },
+    "resampling": {
+      "glwd_main_class": "nearest",
+      "glwd_area_pct": "average",
+      "worldcover": "mode",
+      "river_mask": "all_touched"
+    },
+    "pilot_diagnostic": {
+      "window_dates": {
+        "dry": "2018-01-01..2018-03-31 (3 S1 looks)",
+        "wet": "2018-07-01..2018-10-31 (10 S1 looks)"
+      },
+      "vv_db_strictly_below": -17.0,
+      "near_band_db_inclusive": 1.0,
+      "calibrated_for_national_use": false
+    }
+  },
+  "sources": [
+    {
+      "key": "nigeria_adm0",
+      "dataset": "geoBoundaries Nigeria ADM0 (country boundary)",
+      "publisher": "geoBoundaries (William & Mary geoLab); source GRID3",
+      "version": "NGA-ADM0-39225661; boundaryYear 2022; buildDate 2026-11-02",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM0/geoBoundaries-NGA-ADM0.geojson",
+      "downloaded_utc": "2026-12-26T08:19:43Z",
+      "filename": "geoBoundaries-NGA-ADM0.geojson",
+      "size_bytes": 311634,
+      "sha256": "6a01e0b075ae00fd9c11e2196794eb0fde9e73ae3110e055f569d0e09330854a",
+      "role": "Nigeria national clip boundary and OBU location context",
+      "coverage": "Nigeria national (ADM0)",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_national",
+      "national_extent_ready_in_acquired_file": true,
+      "national_note": "Nigeria national extent covered by the acquired file."
+    },
+    {
+      "key": "nigeria_adm1",
+      "dataset": "geoBoundaries Nigeria ADM1 (36 states and FCT)",
+      "publisher": "geoBoundaries (William & Mary geoLab); source GRID3",
+      "version": "NGA-ADM1-27671186; boundaryYear 2022; buildDate 2026-11-02",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM1/geoBoundaries-NGA-ADM1.geojson",
+      "downloaded_utc": "2026-12-26T08:19:43Z",
+      "filename": "geoBoundaries-NGA-ADM1.geojson",
+      "size_bytes": 2301348,
+      "sha256": "8ee6ff535c6b56ff4455dd45c851bde96b91870255a1176c55457dfb4b4fc8d7",
+      "role": "National administrative context and reusable national-clip template",
+      "coverage": "Nigeria national (ADM1)",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_national",
+      "national_extent_ready_in_acquired_file": true,
+      "national_note": "Nigeria national extent covered by the acquired file."
+    },
+    {
+      "key": "hydroatlas_nga_lakeatlas",
+      "dataset": "HydroATLAS Nigeria - LakeATLAS (lake polygons)",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "HydroATLAS v1.0; HDX package hydroatlas-nga; attributes 2000-2019",
+      "licence": "CC BY 4.0 collective database; individual attributes CC BY 4.0 or ODbL 1.0 per HydroATLAS technical documentation v1.0.1, section 4.1 and attribute catalogues",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/9d60a473-b308-44f1-90bd-8d4efffa5449/download/nga_lakeatlas.gpkg",
+      "downloaded_utc": "2026-12-26T07:21:19Z",
+      "filename": "nga_lakeatlas.gpkg",
+      "size_bytes": 2043904,
+      "sha256": "c4cd379b6d2f95243ecf3065f7353a49f07c1cd09faced4496a8faafc6795972",
+      "role": "Independent mapped lake/reservoir polygons for Nigeria (LakeATLAS subset of HydroLAKES v1.0; national coverage)",
+      "coverage": "Nigeria national (HydroATLAS clip)",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_national",
+      "national_extent_ready_in_acquired_file": true,
+      "national_note": "HDX hydroatlas-nga subset covers Nigeria nationally."
+    },
+    {
+      "key": "hydroatlas_nga_riveratlas",
+      "dataset": "HydroATLAS Nigeria - RiverATLAS (river reach lines)",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "HydroATLAS v1.0; HDX package hydroatlas-nga; attributes 2000-2019",
+      "licence": "CC BY 4.0 collective database; individual attributes CC BY 4.0 or ODbL 1.0 per HydroATLAS technical documentation v1.0.1, section 4.1 and attribute catalogues",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/39dc402a-e9a2-474b-b882-04ff9a1d4ec8/download/nga_riveratlas.gpkg",
+      "downloaded_utc": "2026-12-26T08:19:51Z",
+      "filename": "nga_riveratlas.gpkg",
+      "size_bytes": 55844864,
+      "sha256": "7ed2a1db7a64dc3474465c295861bca39591616d189cde76b0a4863427413b73",
+      "role": "Independent mapped river network for Nigeria (RiverATLAS subset of HydroRIVERS v1.0; national coverage)",
+      "coverage": "Nigeria national (HydroATLAS clip)",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_national",
+      "national_extent_ready_in_acquired_file": true,
+      "national_note": "HDX hydroatlas-nga subset covers Nigeria nationally."
+    },
+    {
+      "key": "hydroatlas_nga_basinatlas",
+      "dataset": "HydroATLAS Nigeria - BasinATLAS (sub-basin polygons)",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "HydroATLAS v1.0; HDX package hydroatlas-nga; attributes 2000-2019",
+      "licence": "CC BY 4.0 collective database; individual attributes CC BY 4.0 or ODbL 1.0 per HydroATLAS technical documentation v1.0.1, section 4.1 and attribute catalogues",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/e4d6e6e9-c603-474c-8e7b-a10f04b34b13/download/nga_basinatlas.gpkg",
+      "downloaded_utc": "2026-12-26T08:20:19Z",
+      "filename": "nga_basinatlas.gpkg",
+      "size_bytes": 74366976,
+      "sha256": "2044a49513eb425f6354266054e720603777e6781be18791f38359538e24f125",
+      "role": "Independent sub-basin/drainage context and national basin summary",
+      "coverage": "Nigeria national (HydroATLAS clip)",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_national",
+      "national_extent_ready_in_acquired_file": true,
+      "national_note": "HDX hydroatlas-nga subset covers Nigeria nationally."
+    },
+    {
+      "key": "hydroatlas_techdoc",
+      "dataset": "HydroATLAS technical documentation v1.0.1",
+      "publisher": "HydroSHEDS / McGill University (HDX package hydroatlas-nga)",
+      "version": "v1.0.1",
+      "licence": "HDX package CC BY; database terms in section 4.1. Documentation retained for reference.",
+      "url": "https://data.humdata.org/dataset/133ed255-5559-45db-a92a-a67b15d9ac5f/resource/34b68458-763e-42bb-bf93-ee2accb5ed95/download/hydroatlas_techdoc_v10_1.pdf",
+      "downloaded_utc": "2026-12-26T07:21:31Z",
+      "filename": "HydroATLAS_TechDoc_v10_1.pdf",
+      "size_bytes": 3656999,
+      "sha256": "0ad77c88140d8a0b569d79d5cceadf727b558a7e422a36b9c394cc593db2ccab",
+      "role": "Source technical documentation; preserved with raw files",
+      "coverage": "Global method documentation",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_documentation",
+      "national_extent_ready_in_acquired_file": false,
+      "national_note": "Documentation only."
+    },
+    {
+      "key": "gdw_techdoc",
+      "dataset": "Global Dam Watch v1.0 technical documentation",
+      "publisher": "Global Dam Watch consortium (figshare)",
+      "version": "v1.0; published 2024-07-25; figshare file 47913739",
+      "licence": "Database CC BY 4.0 (section 4.1); no separate PDF licence stated. Reference only.",
+      "url": "https://ndownloader.figshare.com/files/47913739",
+      "downloaded_utc": "2026-12-26T07:21:34Z",
+      "filename": "GDW_TechDoc_v1_0.pdf",
+      "size_bytes": 716288,
+      "sha256": "b299aacbd4744ccf7cd4be7aae1fe0e6f691b9269a02e407a55e87d45cdc1889",
+      "role": "Source technical documentation; preserved with raw files",
+      "coverage": "Global method documentation",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_documentation",
+      "national_extent_ready_in_acquired_file": false,
+      "national_note": "Documentation only."
+    },
+    {
+      "key": "gdw_v1_gdb",
+      "dataset": "Global Dam Watch database version 1.0 (barriers and reservoirs)",
+      "publisher": "Global Dam Watch consortium (figshare)",
+      "version": "v1.0; published 2024-07-25; DOI 10.6084/m9.figshare.25988293.v1",
+      "licence": "CC BY 4.0 (GDW technical documentation sections 4.1, 4.5). This product incorporates data from the GDW database \u00a9 Global Dam Watch (2024).",
+      "url": "https://ndownloader.figshare.com/files/47913742",
+      "downloaded_utc": "2026-12-26T08:20:44Z",
+      "filename": "GDW_v1_0_gdb.zip",
+      "size_bytes": 57476758,
+      "sha256": "5ebb1092e355f1833132be8a16340da7de979314d06aba00e57eb7412884f09f",
+      "role": "Independent mapped dam/barrier points and reservoir polygons",
+      "coverage": "Global source; Nigeria COUNTRY attributes and OBU spatial intersections",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_global_full_file",
+      "national_extent_ready_in_acquired_file": true,
+      "national_note": "Global source acquired in full; clip to Nigeria ADM0 during national processing."
+    },
+    {
+      "key": "glwd_techdoc",
+      "dataset": "Global Lakes and Wetlands Database version 2.0 technical documentation",
+      "publisher": "HydroSHEDS / McGill University (figshare)",
+      "version": "v2.0; published 2025-05-23; figshare file 54001697",
+      "licence": "Database CC BY 4.0 (section 4.1); no separate PDF licence stated. Reference only.",
+      "url": "https://ndownloader.figshare.com/files/54001697",
+      "downloaded_utc": "2026-12-26T08:20:48Z",
+      "filename": "GLWD_TechDoc_v2_0.pdf",
+      "size_bytes": 2495028,
+      "sha256": "55c0b22ef0b619da2f6a25239d05df51ac467cf5c959666ababa2d966a30efe8",
+      "role": "Source technical documentation; preserved with raw files",
+      "coverage": "Global method documentation",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_documentation",
+      "national_extent_ready_in_acquired_file": false,
+      "national_note": "Documentation only."
+    },
+    {
+      "key": "glwd_v2_combined_classes_tif",
+      "dataset": "Global Lakes and Wetlands Database (GLWD) v2.0 combined classes GeoTIFF",
+      "publisher": "HydroSHEDS / McGill University (figshare)",
+      "version": "v2.0; published 2025-05-23; DOI 10.6084/m9.figshare.28519994.v1; 15 arc-second, static 1984-2020 composite",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), as stated on https://www.hydrosheds.org/products/glwd",
+      "url": "https://ndownloader.figshare.com/files/54001814",
+      "downloaded_utc": "2026-12-26T08:59:46Z",
+      "filename": "GLWD_v2_0_combined_classes_tif.zip",
+      "size_bytes": 925253756,
+      "sha256": "5003d9e6603efd5b2e97ab91ef5e4a33c7ada544c73b7fe74d22a08847d88236",
+      "role": "Independent mapped wetland/lake typology context at 15 arc-second; authoritative wetland spatial record used because the Ramsar RSIS endpoint returned HTTP 403 to automated requests. Static composite, never annual change or validation evidence for 2018.",
+      "coverage": "Global source; clipped to Nigeria/OBU for Task 38",
+      "derived_from_sentinel": false,
+      "acquisition_status": "acquired_global_full_file",
+      "national_extent_ready_in_acquired_file": true,
+      "national_note": "Global source acquired in full; clip to Nigeria ADM0 during national processing."
+    },
+    {
+      "key": "worldcover_2021_n06e006",
+      "dataset": "ESA WorldCover 10 m 2021 v200 map tile N06E006",
+      "publisher": "European Space Agency (ESA) WorldCover project",
+      "version": "2021 v200; tile N06E006 (6-9E, 6-9N); 10 m",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+      "downloaded_utc": "2026-12-26T09:00:38Z",
+      "filename": "ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+      "size_bytes": 163661071,
+      "sha256": "f5c33a6ab42afaffee0e96103e44dd236bf2678eb71b9e17b0a31e83dcac4630",
+      "role": "Land-cover context only (Sentinel-1/2-derived, so never independent validation of Sentinel observations); OBU tile only",
+      "coverage": "OBU tile N06E006 (6-9E, 6-9N); single tile does not cover Nigeria",
+      "derived_from_sentinel": true,
+      "acquisition_status": "partial_tile_only",
+      "national_extent_ready_in_acquired_file": false,
+      "national_note": "Only tile N06E006 (covering the OBU AOI) is acquired; 16 of 17 Nigeria-required tiles remain to be fetched."
+    }
+  ],
+  "worldcover_2021_v200_tiles": {
+    "product": "ESA WorldCover 10 m 2021 v200 (CC BY 4.0; Sentinel-1/2-derived context only)",
+    "required_for_nigeria": [
+      {
+        "tile": "N03E003",
+        "bounds_wgs84": [
+          3,
+          3,
+          6,
+          6
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N03E003_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E003_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N03E006",
+        "bounds_wgs84": [
+          6,
+          3,
+          9,
+          6
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N03E006_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E006_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N03E009",
+        "bounds_wgs84": [
+          9,
+          3,
+          12,
+          6
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N03E009_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E009_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N06E000",
+        "bounds_wgs84": [
+          0,
+          6,
+          3,
+          9
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N06E000_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E000_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N06E003",
+        "bounds_wgs84": [
+          3,
+          6,
+          6,
+          9
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N06E003_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E003_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N06E006",
+        "bounds_wgs84": [
+          6,
+          6,
+          9,
+          9
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E006_Map.tif",
+        "acquired_for_task38": true
+      },
+      {
+        "tile": "N06E009",
+        "bounds_wgs84": [
+          9,
+          6,
+          12,
+          9
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N06E009_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E009_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N06E012",
+        "bounds_wgs84": [
+          12,
+          6,
+          15,
+          9
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N06E012_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E012_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N09E000",
+        "bounds_wgs84": [
+          0,
+          9,
+          3,
+          12
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N09E000_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E000_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N09E003",
+        "bounds_wgs84": [
+          3,
+          9,
+          6,
+          12
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N09E003_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E003_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N09E006",
+        "bounds_wgs84": [
+          6,
+          9,
+          9,
+          12
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N09E006_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E006_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N09E009",
+        "bounds_wgs84": [
+          9,
+          9,
+          12,
+          12
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N09E009_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E009_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N09E012",
+        "bounds_wgs84": [
+          12,
+          9,
+          15,
+          12
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N09E012_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E012_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N12E003",
+        "bounds_wgs84": [
+          3,
+          12,
+          6,
+          15
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N12E003_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E003_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N12E006",
+        "bounds_wgs84": [
+          6,
+          12,
+          9,
+          15
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N12E006_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E006_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N12E009",
+        "bounds_wgs84": [
+          9,
+          12,
+          12,
+          15
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N12E009_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E009_Map.tif",
+        "acquired_for_task38": false
+      },
+      {
+        "tile": "N12E012",
+        "bounds_wgs84": [
+          12,
+          12,
+          15,
+          15
+        ],
+        "filename": "ESA_WorldCover_10m_2021_v200_N12E012_Map.tif",
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N12E012_Map.tif",
+        "acquired_for_task38": false
+      }
+    ],
+    "required_count": 17,
+    "acquired": [
+      "N06E006"
+    ],
+    "missing": [
+      "N03E003",
+      "N03E006",
+      "N03E009",
+      "N06E000",
+      "N06E003",
+      "N06E009",
+      "N06E012",
+      "N09E000",
+      "N09E003",
+      "N09E006",
+      "N09E009",
+      "N09E012",
+      "N12E003",
+      "N12E006",
+      "N12E009",
+      "N12E012"
+    ],
+    "note": "WorldCover is land-cover context, never independent validation of Sentinel observations."
+  },
+  "glwd_v2": {
+    "national_window_bounds_wgs84": [
+      2.692612538038247,
+      4.270203986225056,
+      14.677967754208566,
+      13.885713987110876
+    ],
+    "window_note": "Native 15 arc-second cell centres inside ADM0; 0 dryland, 255 no data. Counts are not areas.",
+    "main_class_pixel_counts": {
+      "0": 3246041,
+      "1": 22509,
+      "2": 3086,
+      "3": 14116,
+      "4": 18941,
+      "5": 9752,
+      "6": 2295,
+      "7": 136507,
+      "8": 2074,
+      "9": 3631,
+      "10": 6303,
+      "11": 3128,
+      "12": 85603,
+      "13": 83517,
+      "14": 36887,
+      "15": 179426,
+      "16": 76,
+      "17": 141,
+      "18": 2553,
+      "19": 22308,
+      "20": 4086,
+      "21": 10166,
+      "24": 52,
+      "26": 71311,
+      "27": 869,
+      "28": 43312,
+      "29": 89,
+      "30": 29473,
+      "31": 16114,
+      "32": 4,
+      "33": 277309,
+      "255": 1634
+    },
+    "national_extent_ready": true
+  },
+  "gdw_v1": {
+    "nigeria_country_attribute_counts": {
+      "barriers": 102,
+      "barriers_global_total": 41145,
+      "reservoirs": 94,
+      "reservoirs_global_total": 35295
+    },
+    "note": "Counts use the GDW COUNTRY attribute containing 'Nigeria'; national spatial clip is deferred."
+  },
+  "hydrosheds_national_subsets": {
+    "lakeatlas_polygons": 710,
+    "riveratlas_reaches": 59914,
+    "basinatlas_lev12_polygons": 7142,
+    "note": "HDX hydroatlas-nga national subsets used in place of global HydroLAKES/HydroRIVERS downloads."
+  },
+  "ramsar": {
+    "status": "blocked_http_403_to_automated_requests",
+    "attempts": [
+      {
+        "url": "https://rsis.ramsar.org/",
+        "purpose": "Ramsar Sites Information Service home / site export entry",
+        "outcome": "HTTP 403 Forbidden (HEAD and GET; browser-like headers; 2026-12-26)"
+      },
+      {
+        "url": "https://rsis.ramsar.org/RIS/app/export/",
+        "purpose": "RSIS export endpoint probe",
+        "outcome": "HTTP 403 Forbidden (2026-12-26)"
+      },
+      {
+        "url": "https://www.ramsar.org/",
+        "purpose": "Ramsar Convention site / document access",
+        "outcome": "HTTP 403 Forbidden (2026-12-26)"
+      }
+    ],
+    "substitute": "GLWD v2 static wetland composite used as independent wetland spatial context, with coarse-resolution caveat."
+  },
+  "not_acquired": [
+    {
+      "dataset": "HydroLAKES v1.0 global polygons shapefile/geodatabase",
+      "urls_checked": [
+        "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10_shp.zip",
+        "https://data.hydrosheds.org/file/hydrolakes/HydroLAKES_polys_v10.gdb.zip"
+      ],
+      "sizes_checked_bytes": [
+        820295132,
+        762519774
+      ],
+      "reason": "820 MB / 763 MB global archive; the HDX hydroatlas-nga nga_lakeatlas.gpkg is the authoritative HydroATLAS LakeATLAS subset (derived from HydroLAKES v1.0) covering Nigeria and was acquired instead (2.0 MB)."
+    }
+  ],
+  "processing_readiness": {
+    "independent_context_mapping": {
+      "ready": true,
+      "scope": "OBU processed; national configuration reusable after fetching missing WorldCover tiles for land-cover context only."
+    },
+    "observed_window_water": {
+      "pilot_status": "conditionally_ready",
+      "national_ready": false,
+      "national_run_executed": false,
+      "scope": "Rule frozen for 2018 OBU; national use requires per-tile 2018 dry/wet S1 composites and separate approval."
+    },
+    "six_class_ecosystem_classification": {
+      "ready": false,
+      "scope": "Not ready: 0 independently verified reference labels; origin/structure/canopy evidence unresolved; no classifier fit authorised."
+    },
+    "national_classification_run": {
+      "authorised": false,
+      "executed": false
+    }
+  },
+  "reuse_commands": [
+    "python -m pilot.acquisition.task38_sources --verify-only",
+    "python -m pilot.processing.task38_products --write"
+  ],
+  "limitations": [
+    "GLWD v2 is a 15 arc-second static 1984-2020 composite. Its main wetland code is not a land-cover fraction or 2018 observation.",
+    "ESA WorldCover is Sentinel-1/2-derived context only and never independent validation.",
+    "Ramsar RSIS geometry was not acquired (HTTP 403); no site boundary was invented.",
+    "GDW covers documented dams/reservoirs only; absence does not exclude small unmapped impoundments.",
+    "National land-cover context needs 16 additional WorldCover tiles. National radar diagnostics need independent per-tile seasonal composites."
+  ]
+}

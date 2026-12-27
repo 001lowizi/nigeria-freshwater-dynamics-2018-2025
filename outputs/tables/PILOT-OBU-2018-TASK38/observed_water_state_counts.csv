@@ -1,0 +1,6 @@
+state_code,state_name,pixels,percent_aoi,area_km2,definition
+0,neither_observed,225308,89.6659,90.1232,VV >= -17 dB in both observed windows
+1,dry_window_only,4164,1.6571,1.6656,VV < -17 dB in dry window only
+2,wet_window_only,7324,2.9147,2.9296,VV < -17 dB in wet window only
+3,both_observed_windows,14479,5.7622,5.7916,VV < -17 dB in both observed windows
+255,insufficient,0,0,0.0000,non-finite VV in at least one window

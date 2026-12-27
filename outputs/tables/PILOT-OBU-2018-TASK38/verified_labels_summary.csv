@@ -1,0 +1,7 @@
+target_class,target_name,candidates,verified_labels,verified_train,verified_validation,minimum_train_required,minimum_validation_required,minimum_met,register_eligible,status
+1,River and stream ecosystems,25,0,0,0,30,15,no,0,not_met_zero_independently_verified_labels
+2,Natural lakes and ponds,25,0,0,0,30,15,no,0,not_met_zero_independently_verified_labels
+3,Reservoirs and artificial freshwater impoundments,25,0,0,0,30,15,no,0,not_met_zero_independently_verified_labels
+4,Freshwater marshes,25,0,0,0,30,15,no,0,not_met_zero_independently_verified_labels
+5,Freshwater swamps and vegetated wetlands,25,0,0,0,30,15,no,0,not_met_zero_independently_verified_labels
+6,Seasonally inundated freshwater floodplains,25,0,0,0,30,15,no,0,not_met_zero_independently_verified_labels

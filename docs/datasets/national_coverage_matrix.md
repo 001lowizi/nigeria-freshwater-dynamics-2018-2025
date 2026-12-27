@@ -18,6 +18,27 @@ regional evidence, never a national input** — see the
 [local dataset provenance checklist](local_dataset_provenance_checklist.md) and risk R21.
 The catalogue context is [dataset_availability_catalogue.md](dataset_availability_catalogue.md).
 
+### Task 38 — measured public-source coverage (2026-12-27)
+
+The Task 8 matrix below records historical probes. For the acquired versions see the
+[Task 38 evidence report](../reports/task38_reference_data_acquisition_and_obu_mapping.md),
+[machine-readable coverage matrix](../../outputs/tables/PILOT-OBU-2018-TASK38/national_coverage_matrix.csv)
+and [national reuse configuration](../../pilot/acquisition/task38_national_config.json).
+
+| Source | National coverage verified locally | OBU and national reuse limit |
+|---|---|---|
+| geoBoundaries NGA ADM0 / ADM1 | GRID3, boundary year 2022, build 2026-11-02. ADM0 polygon area 912,722.24 km² in EPSG:6933; 36 states plus FCT. | OBU polygon 100.3144 km² across Cross River and Ebonyi. Raster metrics use the snapped 100.5100 km² grid. |
+| A4/A5 via HydroATLAS Nigeria v1.0 | 59,914 RiverATLAS lines and 710 LakeATLAS polygons; 12 BasinATLAS levels, 7,142 level-12 polygons. | 28 reaches, 0 lake polygons, 5 level-12 basins intersect OBU. Static networks cannot establish 2018 channel width, presence or origin. |
+| Global Dam Watch v1.0 | Global database; Nigeria by `COUNTRY`: 102 barriers, 94 reservoirs. | No intersecting features; mapped inventory absence does not rule out small works. |
+| GLWD v2 | Native grid, ADM0 centre mask: 4,333,313 cells including 1,634 no-data. Of these, 3,246,041 are dryland and 1,085,638 have a wetland main code. | Static 15 arc-second wetland context. The 220,050 resampled OBU positions with code 33 are a code footprint, not measured rice area. |
+| A8 Ramsar RSIS | Direct service and export HTTP 403 on 2026-12-26; no polygon coverage verified. | GLWD gives wetland context only. No designation geometry inferred from centroids. |
+| ESA WorldCover 2021 v200 | **17** 3° tiles overlap the ADM0 polygon by positive area. A bounding rectangle alone adds three spurious tiles (`N03E000`, `N03E012`, `N12E000`). | **N06E006 only** acquired. OBU covered; 16 missing for Nigeria. Sentinel-derived context, excluded from independent validation. |
+
+The [coverage sheet](../../outputs/maps/PILOT-OBU-2018-TASK38/map_D_national_context_and_source_coverage.pdf)
+shows the actual tile list, state overlap and pilot location. National analysis would require
+separate authorisation, per-tile observations and evidence. These counts describe source
+availability; no national water or ecosystem classification was run.
+
 ---
 
 ## 1. Summary matrix

@@ -1,0 +1,7 @@
+layer,dataset,features_total,features_intersecting_obu,obu_measure,obu_measure_value,nearest_feature_distance_m,nearest_feature,notes,measure_crs,nearest_feature_distance_utm32n_m
+adm1_states,geoBoundaries Nigeria ADM1,37,2,overlap_area_km2,100.314,0.0,Cross River; Ebonyi,AOI straddles Cross River and Ebonyi state polygons.,EPSG:6933,0.0
+LakeATLAS_v10_pol,HydroATLAS Nigeria LakeATLAS v1.0,710,0,intersect_polygon_count,0,3579.3,"Hylak_id 1405745 (unnamed, Lake_type 1, 0.58 km2)",No lake polygon intersects the AOI. Nearest polygon is 3.58 km from the AOI boundary and 10.79 km from its centroid.,EPSG:6933,3493.4
+RiverATLAS_v10,HydroATLAS Nigeria RiverATLAS v1.0,59914,28,total_reach_length_in_obu_km,55.12,0.0,multiple intersecting reaches,Generalised centrelines intersect the AOI; linework does not map channel width.,EPSG:6933,0.0
+BasinATLAS_v10_lev12,HydroATLAS Nigeria BasinATLAS v1.0 level 12,7142,5,overlap_area_km2,100.314,0.0,1120977210; 1120976860; 1120980290; 1120976850; 1120976710,Level-12 sub-basins clipped to the AOI polygon.,EPSG:6933,0.0
+GDW_barriers_v1_0,Global Dam Watch v1.0 barrier points,41145,0,intersect_point_count,0,98705.0,"Obudu (GDW_ID 6612, 1996, Dam)",No GDW barrier inside AOI; nearest mapped barrier is Obudu at 98.7 km from the AOI boundary.,EPSG:6933,103300.3
+GDW_reservoirs_v1_0,Global Dam Watch v1.0 reservoir polygons,35295,0,intersect_polygon_count,0,97291.7,"Obudu (GDW_ID 6612, 0.506 km2)",No GDW reservoir polygon intersects the AOI; small unmapped farm ponds or culverts cannot be excluded.,EPSG:6933,102120.3

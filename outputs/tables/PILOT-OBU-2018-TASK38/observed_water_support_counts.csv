@@ -1,0 +1,7 @@
+support_code,support_name,pixels,percent_aoi,area_km2,description
+5,near_threshold_ambiguous,9475,3.77,3.7900,VV within +/-1 dB of -17 dB in at least one window
+10,clear_water_both_windows,13070,5.20,5.2280,VV < -18 dB in both windows (clear water signature)
+11,clear_water_dry_window_only,1926,0.77,0.7704,dry VV < -18 dB and wet VV > -16 dB (clear dry-only)
+12,clear_water_wet_window_only,5626,2.24,2.2504,wet VV < -18 dB and dry VV > -16 dB (clear wet-only)
+13,clear_non_water_both_windows,221178,88.02,88.4712,VV > -16 dB in both windows (clear non-water)
+255,insufficient_observation,0,0.00,0.0000,non-finite VV in at least one window

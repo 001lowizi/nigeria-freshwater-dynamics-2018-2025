@@ -1,0 +1,9 @@
+class_id,class_name,pixels,percent_aoi,area_ha,context_only,note
+10,Tree cover,119114,47.40,4764.6,1,Sentinel-derived context; never validation
+20,Shrubland,4013,1.60,160.5,1,Sentinel-derived context; never validation
+30,Grassland,58348,23.22,2333.9,1,Sentinel-derived context; never validation
+40,Cropland,38838,15.46,1553.5,1,Sentinel-derived context; never validation
+50,Built-up,5226,2.08,209.0,1,Sentinel-derived context; never validation
+60,Bare / sparse vegetation,444,0.18,17.8,1,Sentinel-derived context; never validation
+80,Permanent water bodies,19738,7.86,789.5,1,Sentinel-derived context; never validation
+90,Herbaceous wetland,5554,2.21,222.2,1,Sentinel-derived context; never validation

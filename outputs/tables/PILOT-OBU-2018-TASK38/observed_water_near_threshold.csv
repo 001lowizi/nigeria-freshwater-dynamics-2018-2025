@@ -1,0 +1,5 @@
+window,within_db,pixels,percent_aoi,note
+dry,1,8826,3.51,finite VV within +/- width of -17 dB
+dry,2,18873,7.51,finite VV within +/- width of -17 dB
+wet,1,771,0.31,finite VV within +/- width of -17 dB
+wet,2,2101,0.84,finite VV within +/- width of -17 dB

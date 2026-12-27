@@ -1,0 +1,211 @@
+{
+  "schema_version": "task38_outputs_manifest_v1",
+  "generated_at_utc": "2026-12-27T15:55:02Z",
+  "cell_id": "PILOT-OBU-2018-WET",
+  "scope": "Task 38 OBU independent-context, observed-water support diagnostic, candidate evidence enrichment, maps, GeoPackage and GeoTIFFs. No six-class classification and no verified reference label.",
+  "file_count": 40,
+  "total_bytes": 10787908,
+  "outputs": [
+    {
+      "size_bytes": 37685,
+      "sha256": "16884b2cb0ae5fb5a255a5ee61903eaffc296488507ac4cd046295996042f821",
+      "path": "docs/datasets/task38_PILOT-OBU-2018-TASK38_processing.json"
+    },
+    {
+      "size_bytes": 213233,
+      "sha256": "e8965b9e60910335c8a4ec824875ebe97f705077b175bf386a91968b4374098e",
+      "path": "docs/datasets/task38_PILOT-OBU-2018-WET_candidate_evidence_enriched.csv"
+    },
+    {
+      "size_bytes": 29376,
+      "sha256": "ea97029ff1b4b1d2111e3cdd0e4e927bc255441d7070b51bfc6cc4ce847243a6",
+      "path": "docs/datasets/task38_source_manifest.json"
+    },
+    {
+      "size_bytes": 4153344,
+      "sha256": "8b0526bb302cc9dd0a7b54f7fa713d1d756b9b00fd02efef5ba3fdfd3c917817",
+      "path": "outputs/geopackage/PILOT-OBU-2018-TASK38/PILOT-OBU-2018-TASK38_context.gpkg"
+    },
+    {
+      "size_bytes": 14322,
+      "sha256": "dbefb40de03bdec3706768a2c8fc851557eea7cd3c9aae12af7f19f867e74991",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/glwd_v2_area_pct_20m.tif"
+    },
+    {
+      "size_bytes": 5759,
+      "sha256": "aae7261b9952990593ac5ebd89243d1e7156c48126eea4ccca32c705a4bc3956",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/glwd_v2_main_class_20m.tif"
+    },
+    {
+      "size_bytes": 1783424,
+      "sha256": "5d2e2278a3fa6497401b8d70f88460e58bda946882b5c31305e7b80f10ddf006",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/observed_water_margin_db_20m.tif"
+    },
+    {
+      "size_bytes": 11952,
+      "sha256": "b39831fb679d74cd7263b7d5205ec220d433086b0972600ea85c369af93e6f3c",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/observed_water_state_20m.tif"
+    },
+    {
+      "size_bytes": 17769,
+      "sha256": "6e291b706c9531943616a60cbcae400699375be9bab3d510fb725181b94e8912",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/observed_water_support_20m.tif"
+    },
+    {
+      "size_bytes": 572568,
+      "sha256": "8656a9f3997f7f99ea68d0a2c7e301b76026a8544544aaec352014a372e28bd2",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/riveratlas_distance_20m.tif"
+    },
+    {
+      "size_bytes": 5239,
+      "sha256": "b3bcd1af410ededf0da7002e5cb11c96d5c19f0d3660b7ff59bd549c03d8075a",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/riveratlas_reach_mask_20m.tif"
+    },
+    {
+      "size_bytes": 37683,
+      "sha256": "c36d158ed1483a2caec78f44596545956fb6111340fd13b68c787a4caacde00d",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/worldcover_2021_mode_20m.tif"
+    },
+    {
+      "size_bytes": 81225,
+      "sha256": "f52348c80e885206472b73909768fe9a33bc90308d9e6544a9a870ce95e27c9c",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_A_observed_window_water_and_support.pdf"
+    },
+    {
+      "size_bytes": 594834,
+      "sha256": "01c643eaa8b4dd2ca32885b4c184bf892af07f57ccc5fe14f67309205a591a9b",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_A_observed_window_water_and_support.png"
+    },
+    {
+      "size_bytes": 92063,
+      "sha256": "4824531e3335d89035c38ae1bbaa3799fc352a1c888fd1df204c9385988ef600",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_B_independent_hydrography_and_wetland_context.pdf"
+    },
+    {
+      "size_bytes": 895836,
+      "sha256": "0d236300533f794b3fa9b33843a373ef3e4b4739d5132f8a2b8745b10ccdb35a",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_B_independent_hydrography_and_wetland_context.png"
+    },
+    {
+      "size_bytes": 57838,
+      "sha256": "f81de7ba3d27e556f672bb95af5893779f778fb8bb05da37b1b3b79c1b2e0c4e",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_C_candidate_independent_context_screening.pdf"
+    },
+    {
+      "size_bytes": 837956,
+      "sha256": "35b0d945e91148f5cbe8bdd4237c6e41ad021878507f9f680a18ddc49f9512c7",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_C_candidate_independent_context_screening.png"
+    },
+    {
+      "size_bytes": 319070,
+      "sha256": "feef64fca918e138916c15345e7ab229f6ead65d0b5e4f0eb6ea61db680d9b99",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_D_national_context_and_source_coverage.pdf"
+    },
+    {
+      "size_bytes": 958861,
+      "sha256": "ac6f0a100991c13390112bf6ade3e00ce14bb5df58a1b0b59abcfce7b69d0a04",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_D_national_context_and_source_coverage.png"
+    },
+    {
+      "size_bytes": 5746,
+      "sha256": "c22c30792c45c61929bcfc26d5802c070f4bcef97fdb4ee751d42e1f6fa945cb",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK38/map_products_manifest.json"
+    },
+    {
+      "size_bytes": 6053,
+      "sha256": "338fcbb2f0fe50b2df246aea75d08a501ca5813e05908ab46c7f3e2a6bc55ff6",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/blind_review_worksheet.csv"
+    },
+    {
+      "size_bytes": 2717,
+      "sha256": "049e04187a8ffebc768aef946269de65deb0d5ea592925d72229617c2296f62e",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/candidate_evidence_summary.csv"
+    },
+    {
+      "size_bytes": 1514,
+      "sha256": "b3bea1ae6f8aa8a53b33364e3481376efb4f6df85f40476f3030bb5ca223dfbe",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/candidate_indicator_counts.csv"
+    },
+    {
+      "size_bytes": 1476,
+      "sha256": "58f1e1b0950861d967676cdcc12b8665ced6223530295156aa26171e57c71a09",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/glwd_national_main_class_counts.csv"
+    },
+    {
+      "size_bytes": 4396,
+      "sha256": "2cb9689077002cfad51caa686b9a5a04afa142da2172ed94514513bb58daa2d6",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/national_coverage_matrix.csv"
+    },
+    {
+      "size_bytes": 253,
+      "sha256": "2d44a835af9663d22911d4dd475ada55ab3e69578241f318787f6247c84430fe",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/observed_water_near_threshold.csv"
+    },
+    {
+      "size_bytes": 423,
+      "sha256": "a5fbc72c13f9bcf87e2c638e427a5224a9140176bd702882e4b65a13d64b1654",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/observed_water_state_counts.csv"
+    },
+    {
+      "size_bytes": 498,
+      "sha256": "5ef5f8d6df38dea9026ea9cb848a59f2300bd238c87a38309c57fc9848f6056e",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/observed_water_summary_metrics.csv"
+    },
+    {
+      "size_bytes": 640,
+      "sha256": "d1cbdda6dd773cd32f557e67dca2a6dda0258946d6d5c868d1768a30ddbf874c",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/observed_water_support_counts.csv"
+    },
+    {
+      "size_bytes": 576,
+      "sha256": "d578655332bf5220a623b976deca1565367ac476c5315d8724ffaac4350349d4",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/observed_water_support_crosstab.csv"
+    },
+    {
+      "size_bytes": 1420,
+      "sha256": "ba2c24aed28f686e6f5abb47658fade8769ffb0f2f7611a95e171384d2f431b5",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/observed_water_threshold_sensitivity.csv"
+    },
+    {
+      "size_bytes": 113,
+      "sha256": "c46f469297c8dcf7a545231040e458ce2b164028725fc33bc66f3ae99a921cdd",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/obu_adm1_intersection.csv"
+    },
+    {
+      "size_bytes": 1603,
+      "sha256": "6207ed736dd7e861dd1f36bf260cc33533780a12e7d4f504e37d896e83c64882",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/obu_context_overlap.csv"
+    },
+    {
+      "size_bytes": 519,
+      "sha256": "b446b1e1989c44a74056ca8378a7dc1b1959c1aee570b4e5c5a6cf2a7b3b62e9",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/obu_glwd_class_counts.csv"
+    },
+    {
+      "size_bytes": 1559,
+      "sha256": "f957d6d8042aca109d89529d0f0ec0de855d89f8ad7077c3a0288a33ef0918e9",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/obu_independent_context_summary.csv"
+    },
+    {
+      "size_bytes": 702,
+      "sha256": "d2be5968c46376c8fe99263ec76e52685fd9f1e64d37d05ac20a7478ffe1d440",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/obu_worldcover_2021_class_counts.csv"
+    },
+    {
+      "size_bytes": 10835,
+      "sha256": "f887fba702340cea98168074d74336cb0934dc6b1d8f7194c1b3ea9b39da2d5b",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/source_inventory.csv"
+    },
+    {
+      "size_bytes": 771,
+      "sha256": "be7bf1fe2ea407342c9c223771ec69e9b5a6bc712e8af8732f1be986c08aa88f",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK38/verified_labels_summary.csv"
+    },
+    {
+      "size_bytes": 26057,
+      "sha256": "e6c5b0713ccd8cc42b35ba692221e929fe4f1e91169f1fdfb41fc4e3ac4d6b51",
+      "path": "pilot/acquisition/task38_national_config.json"
+    }
+  ],
+  "excluded_self": "outputs/tables/PILOT-OBU-2018-TASK38/task38_outputs_manifest.json"
+}

@@ -1,0 +1,9 @@
+observed_state_code,observed_state_name,support_code,support_name,pixels,percent_of_observed_state
+0,neither_observed,5,near_threshold_ambiguous,4130,1.83
+0,neither_observed,13,clear_non_water_both_windows,221178,98.17
+1,dry_window_only,5,near_threshold_ambiguous,2238,53.75
+1,dry_window_only,11,clear_water_dry_window_only,1926,46.25
+2,wet_window_only,5,near_threshold_ambiguous,1698,23.18
+2,wet_window_only,12,clear_water_wet_window_only,5626,76.82
+3,both_observed_windows,5,near_threshold_ambiguous,1409,9.73
+3,both_observed_windows,10,clear_water_both_windows,13070,90.27

@@ -1,0 +1,5 @@
+# Task 38 inventories hash the delivered bytes, including line endings.
+docs/datasets/task38_* text eol=lf
+pilot/acquisition/task38_national_config.json text eol=lf
+outputs/tables/PILOT-OBU-2018-TASK38/* text eol=lf
+outputs/maps/PILOT-OBU-2018-TASK38/map_products_manifest.json text eol=lf

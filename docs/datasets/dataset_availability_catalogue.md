@@ -19,6 +19,28 @@ See the [reference and licensing review](../reports/reference_dataset_and_licens
 for current release, role and reuse evidence. Dataset selection, acquisition and project
 redistribution require separate decisions.
 
+### Task 38 acquisition update — 2026-12-26 to 2026-12-27
+
+The [source inventory](../../outputs/tables/PILOT-OBU-2018-TASK38/source_inventory.csv) and
+[manifest](task38_source_manifest.json) record **11 actual public acquisitions** (eight spatial
+assets and three technical PDFs, 1,288,128,626 bytes), including direct URLs, UTC dates,
+versions, licence qualifications, sizes, SHA-256 and provider MD5 checks. The [Task 38 report](../reports/task38_reference_data_acquisition_and_obu_mapping.md)
+and [coverage table](../../outputs/tables/PILOT-OBU-2018-TASK38/national_coverage_matrix.csv)
+distinguish national inventory extent from OBU intersections. This update supersedes earlier
+metadata-only status for the listed versions. Original files are local under `data/raw/task38/`.
+
+| Acquired product | Extent and use | Licence / limitations |
+|---|---|---|
+| [geoBoundaries gbOpen](https://www.geoboundaries.org/) NGA ADM0/ADM1, GRID3 2022, build 2026-11-02 | Nigeria and 37 administrative features. OBU crosses Cross River and Ebonyi. | CC BY 4.0. Administrative and clip geometry. |
+| [HydroATLAS v1.0 Nigeria](https://data.humdata.org/dataset/hydroatlas-nga) LakeATLAS, RiverATLAS, BasinATLAS + technical document v1.0.1 | 710 lake polygons, 59,914 reaches and 7,142 level-12 sub-basins nationally. OBU: 0, 28 and 5 respectively. | CC BY 4.0 collective database; attribute-level CC BY 4.0 or ODbL 1.0 (§4.1). Generalised static geometry. |
+| [Global Dam Watch v1.0](https://doi.org/10.6084/m9.figshare.25988293.v1) file geodatabase + PDF | Global. Nigeria `COUNTRY`: 102 barriers and 94 reservoirs; 0/0 intersect OBU. | Database CC BY 4.0. Small unrecorded works may exist. This product incorporates data from the GDW database © Global Dam Watch (2024). |
+| [GLWD v2.0](https://doi.org/10.6084/m9.figshare.28519994.v1) combined GeoTIFFs + PDF | Global 15 arc-second static composite, c. 1984–2020. Wetland context; `main_class` ranks only wetland components. | Database CC BY 4.0. A code's footprint is not the area of that wetland type. No Ramsar designation inference. |
+| [ESA WorldCover 2021 v200](https://doi.org/10.5281/zenodo.7254221) | Tile N06E006 covers OBU. 16 further tiles would be needed for national land-cover context. | CC BY 4.0. Sentinel-1/2-derived comparison only. © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. |
+
+The three documents are source-method references; the GDW/GLWD database terms do not establish
+a separate licence for their PDFs. Direct Ramsar RSIS access returned HTTP 403 on 2026-12-26.
+No site geometry was acquired. No source intersection was accepted as an ecosystem label.
+
 ---
 
 ## 1. Precipitation / hydroclimate
@@ -41,8 +63,8 @@ redistribution require separate decisions.
 | Dynamic World | [Project site](https://dynamicworld.app/) and [data catalogue](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | 10 m; per-scene class predictions and probabilities | 27 June 2015 onward; coverage follows eligible Sentinel-2 scenes | **Project site reachable (200)** | Comparison layer only; Dynamic World is **not ground truth** or independent validation for a Sentinel-based map. |
 | HydroLAKES | [HydroLAKES](https://www.hydrosheds.org/products/hydrolakes) | Vector lake polygons; source inventory threshold 10 ha (0.1 km²) | Static | **Product page reachable (200)** | Context for larger lakes and reservoirs. |
 | HydroRIVERS / HydroSHEDS | [HydroRIVERS](https://www.hydrosheds.org/products/hydrorivers) and [HydroSHEDS](https://www.hydrosheds.org/) | HydroRIVERS vectors derived from 15 arc-second grid; HydroSHEDS core available at 3 arc seconds | Static | Product documentation available | An Africa v1.0 geodatabase directory exists locally; it did not open in the metadata check. Verify completeness before reuse. |
-| GLWD v2 (2025) | figshare DOI 10.6084/m9.figshare.28519994 (from matrix S11) | 15 arc-sec fractional | ~1984–2020 static | not probed this run | Reference typology only; static map — cannot serve change detection. |
-| Ramsar RSIS | [Ramsar Sites Information Service](https://rsis.ramsar.org/) | Site records and designation boundaries | Current records; designation dates vary | **Prior automated probe returned 418** | Confirm official access and applicable site geometry at acquisition; site designation is not an annual water observation. |
+| GLWD v2 (2025) | figshare DOI 10.6084/m9.figshare.28519994 (from matrix S11) | 15 arc-sec fractional | ~1984–2020 static | Combined classes and technical PDF verified in Task 38 | Reference typology only; static map — cannot serve change detection. |
+| Ramsar RSIS | [Ramsar Sites Information Service](https://rsis.ramsar.org/) | Site records and designation boundaries | Current records; designation dates vary | Prior 418; Task 38 direct access **403** | No licensed geometry obtained. Site designation is not an annual water observation. |
 
 ### Interpreting JRC across the Landsat transition
 
