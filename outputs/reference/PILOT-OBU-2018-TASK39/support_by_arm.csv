@@ -1,0 +1,5 @@
+arm,sites,blocks,t1_dry,t1_wet,paired_t1,both_5x5_full,no_t1_in_either,cbers_brightness_checks,palsar_usable,nearest_site_min_grid_m
+legacy,150,130,129,100,87,52,8,17,150,20.0
+probability,1276,638,1094,866,754,433,70,170,1276,20.0
+enrichment,384,287,384,384,384,170,0,70,384,120.0
+all,1810,638,1607,1350,1225,655,78,257,1810,20.0

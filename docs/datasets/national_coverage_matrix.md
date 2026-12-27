@@ -18,6 +18,17 @@ regional evidence, never a national input** — see the
 [local dataset provenance checklist](local_dataset_provenance_checklist.md) and risk R21.
 The catalogue context is [dataset_availability_catalogue.md](dataset_availability_catalogue.md).
 
+### Task 39 — reference evidence footprint (2026-12-27)
+
+Only `NGA:OBU:2018` is represented in the [1,810-site review frame](../../outputs/reference/PILOT-OBU-2018-TASK39/candidate_frame.csv).
+The CBERS-4, Landsat and PALSAR-2 native windows and historical OSM extracts cover the
+pilot and a small neighbourhood. Their source catalogues do not establish national
+coverage in either 2018 window. No OBU observation, selection weight, UTM zone,
+translation or confidence assessment transfers to a different tile by default.
+[National schema and isolation rules](../reports/task39_reference_acquisition_and_interpretation.md#7-national-reuse)
+specify domain keys, common spatial blocks, scene lineage and cross-boundary clusters.
+No national processing, labels or classification were produced.
+
 ### Task 38 — measured public-source coverage (2026-12-27)
 
 The Task 8 matrix below records historical probes. For the acquired versions see the

@@ -1,0 +1,906 @@
+{
+  "schema": "task39_obu_independent_review_v1",
+  "generated_utc": "2026-12-27T20:42:43Z",
+  "base_commit": "0bc68775150a67eabdf222689c271517426938b5",
+  "frame": {
+    "seed": 20180339,
+    "domain": "NGA:OBU:2018",
+    "block_size_pixels": 20,
+    "arms": {
+      "legacy": 150,
+      "probability": 1276,
+      "enrichment": 384
+    },
+    "unique_centres": 1810,
+    "blocks": 638,
+    "search": [
+      {
+        "search_setting": "road_valley_works_search",
+        "eligible_before_spacing": 9003,
+        "eligible_after_quality_and_spacing": 2927,
+        "available_blocks": 51,
+        "requested": 72,
+        "drawn": 72,
+        "shortfall": 0
+      },
+      {
+        "search_setting": "off_channel_basin_search",
+        "eligible_before_spacing": 37580,
+        "eligible_after_quality_and_spacing": 11522,
+        "available_blocks": 360,
+        "requested": 96,
+        "drawn": 96,
+        "shortfall": 0
+      },
+      {
+        "search_setting": "tributary_corridor_search",
+        "eligible_before_spacing": 6042,
+        "eligible_after_quality_and_spacing": 1388,
+        "available_blocks": 65,
+        "requested": 48,
+        "drawn": 48,
+        "shortfall": 0
+      },
+      {
+        "search_setting": "overbank_margin_search",
+        "eligible_before_spacing": 19111,
+        "eligible_after_quality_and_spacing": 4819,
+        "available_blocks": 110,
+        "requested": 80,
+        "drawn": 80,
+        "shortfall": 0
+      },
+      {
+        "search_setting": "low_flat_vegetation_search",
+        "eligible_before_spacing": 12559,
+        "eligible_after_quality_and_spacing": 2093,
+        "available_blocks": 127,
+        "requested": 88,
+        "drawn": 88,
+        "shortfall": 0
+      }
+    ],
+    "probability_population": 251125,
+    "sum_probability_weights": 251125.0,
+    "sites_with_neighbour_under_120_grid_m": 557,
+    "legacy_osm_interiors": 22,
+    "legacy_osm_edge_within_30_grid_m": 5,
+    "osm_note": "\u00a9 OpenStreetMap contributors, ODbL 1.0; historical geometry, imagery date unknown",
+    "support": [
+      {
+        "arm": "legacy",
+        "sites": 150,
+        "blocks": 130,
+        "t1_dry": 129,
+        "t1_wet": 100,
+        "paired_t1": 87,
+        "both_5x5_full": 52,
+        "no_t1_in_either": 8,
+        "cbers_brightness_checks": 17,
+        "palsar_usable": 150,
+        "nearest_site_min_grid_m": 20.0
+      },
+      {
+        "arm": "probability",
+        "sites": 1276,
+        "blocks": 638,
+        "t1_dry": 1094,
+        "t1_wet": 866,
+        "paired_t1": 754,
+        "both_5x5_full": 433,
+        "no_t1_in_either": 70,
+        "cbers_brightness_checks": 170,
+        "palsar_usable": 1276,
+        "nearest_site_min_grid_m": 20.0
+      },
+      {
+        "arm": "enrichment",
+        "sites": 384,
+        "blocks": 287,
+        "t1_dry": 384,
+        "t1_wet": 384,
+        "paired_t1": 384,
+        "both_5x5_full": 170,
+        "no_t1_in_either": 0,
+        "cbers_brightness_checks": 70,
+        "palsar_usable": 384,
+        "nearest_site_min_grid_m": 120.0
+      },
+      {
+        "arm": "all",
+        "sites": 1810,
+        "blocks": 638,
+        "t1_dry": 1607,
+        "t1_wet": 1350,
+        "paired_t1": 1225,
+        "both_5x5_full": 655,
+        "no_t1_in_either": 78,
+        "cbers_brightness_checks": 257,
+        "palsar_usable": 1810,
+        "nearest_site_min_grid_m": 20.0
+      }
+    ],
+    "paired_grid_centres": 147434,
+    "legacy_issues": {
+      "visibility": 45,
+      "seasonal_contrast": 18,
+      "small_feature": 19,
+      "bar": 9,
+      "cover": 22,
+      "edge": 14,
+      "continuity": 9,
+      "land_use": 14
+    }
+  },
+  "assisted_readings": 150,
+  "human_submissions": 0,
+  "accepted_labels": 0,
+  "partition_status": "no_accepted_records",
+  "class_counts": [
+    {
+      "class_code": 1,
+      "ecosystem": "River and stream ecosystems",
+      "accepted": 0,
+      "train": 0,
+      "train_blocks": 0,
+      "train_clusters": 0,
+      "validation": 0,
+      "validation_blocks": 0,
+      "validation_clusters": 0,
+      "buffer": 0,
+      "excluded": 0,
+      "unassigned": 0,
+      "train_independent_gap": 30,
+      "validation_independent_gap": 15,
+      "target_review_opportunities": 139,
+      "minimum_met": false
+    },
+    {
+      "class_code": 2,
+      "ecosystem": "Natural lakes and ponds",
+      "accepted": 0,
+      "train": 0,
+      "train_blocks": 0,
+      "train_clusters": 0,
+      "validation": 0,
+      "validation_blocks": 0,
+      "validation_clusters": 0,
+      "buffer": 0,
+      "excluded": 0,
+      "unassigned": 0,
+      "train_independent_gap": 30,
+      "validation_independent_gap": 15,
+      "target_review_opportunities": 139,
+      "minimum_met": false
+    },
+    {
+      "class_code": 3,
+      "ecosystem": "Reservoirs and artificial freshwater impoundments",
+      "accepted": 0,
+      "train": 0,
+      "train_blocks": 0,
+      "train_clusters": 0,
+      "validation": 0,
+      "validation_blocks": 0,
+      "validation_clusters": 0,
+      "buffer": 0,
+      "excluded": 0,
+      "unassigned": 0,
+      "train_independent_gap": 30,
+      "validation_independent_gap": 15,
+      "target_review_opportunities": 139,
+      "minimum_met": false
+    },
+    {
+      "class_code": 4,
+      "ecosystem": "Freshwater marshes",
+      "accepted": 0,
+      "train": 0,
+      "train_blocks": 0,
+      "train_clusters": 0,
+      "validation": 0,
+      "validation_blocks": 0,
+      "validation_clusters": 0,
+      "buffer": 0,
+      "excluded": 0,
+      "unassigned": 0,
+      "train_independent_gap": 30,
+      "validation_independent_gap": 15,
+      "target_review_opportunities": 139,
+      "minimum_met": false
+    },
+    {
+      "class_code": 5,
+      "ecosystem": "Freshwater swamps and vegetated wetlands",
+      "accepted": 0,
+      "train": 0,
+      "train_blocks": 0,
+      "train_clusters": 0,
+      "validation": 0,
+      "validation_blocks": 0,
+      "validation_clusters": 0,
+      "buffer": 0,
+      "excluded": 0,
+      "unassigned": 0,
+      "train_independent_gap": 30,
+      "validation_independent_gap": 15,
+      "target_review_opportunities": 139,
+      "minimum_met": false
+    },
+    {
+      "class_code": 6,
+      "ecosystem": "Seasonally inundated freshwater floodplains",
+      "accepted": 0,
+      "train": 0,
+      "train_blocks": 0,
+      "train_clusters": 0,
+      "validation": 0,
+      "validation_blocks": 0,
+      "validation_clusters": 0,
+      "buffer": 0,
+      "excluded": 0,
+      "unassigned": 0,
+      "train_independent_gap": 30,
+      "validation_independent_gap": 15,
+      "target_review_opportunities": 139,
+      "minimum_met": false
+    }
+  ],
+  "classifier_fitted": false,
+  "national_processing": false,
+  "historical_sources": {
+    "acquisitions_and_records": 197,
+    "native_windows": 160,
+    "metadata_and_browse": 37,
+    "transfer_bytes": 154085269,
+    "staged_bytes": 37191078,
+    "scenes": {
+      "reject_image_quality": 4,
+      "registered_context": 2,
+      "unmasked_pan_context": 3,
+      "off_window_check": 3,
+      "tier1_window_context": 11,
+      "qa_only": 31,
+      "tier2_context_only": 2,
+      "texture_context": 1
+    }
+  },
+  "registration": {
+    "CBERS_4_PAN5M_20180321_104_093_L2": {
+      "fit_chips": 25,
+      "check_chips": 7,
+      "east_m": -54.18,
+      "north_m": -27.39,
+      "check_median_relative_residual_m": 4.68,
+      "check_max_relative_residual_m": 6.84
+    },
+    "CBERS_4_PAN10M_20180321_104_093_L2": {
+      "fit_chips": 33,
+      "check_chips": 25,
+      "east_m": -75.47,
+      "north_m": 12.99,
+      "check_median_relative_residual_m": 3.39,
+      "check_max_relative_residual_m": 15.34
+    }
+  },
+  "frozen_before_after_equal": true,
+  "frozen": {
+    "dry": {
+      "manifest": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+      "manifest_sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7",
+      "manifest_size_bytes": 42098,
+      "outputs_expected": 12,
+      "outputs_matched": 12,
+      "total_bytes": 21793904,
+      "missing": [],
+      "mismatches": [],
+      "all_unchanged": true
+    },
+    "wet": {
+      "manifest": "docs/datasets/task27_PILOT-OBU-2018-WET_openeo_stack.json",
+      "manifest_sha256": "ff285ff1abbb2f498adbbefe376ccda72e1910dea0c5c4bd3fa509ac55e159e4",
+      "manifest_size_bytes": 110165,
+      "outputs_expected": 38,
+      "outputs_matched": 38,
+      "total_bytes": 38182108,
+      "missing": [],
+      "mismatches": [],
+      "all_unchanged": true
+    },
+    "task38": {
+      "manifest": "outputs/tables/PILOT-OBU-2018-TASK38/task38_outputs_manifest.json",
+      "manifest_sha256": "34f9168d64436986b3bc3d8037b38751ba7bf155ab1e22a0f01158f735c14bff",
+      "manifest_size_bytes": 8876,
+      "outputs_expected": 40,
+      "outputs_matched": 40,
+      "total_bytes": 10787908,
+      "missing": [],
+      "mismatches": [],
+      "all_unchanged": true
+    },
+    "watched": {
+      "dry_stack_manifest": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7",
+      "wet_stack_manifest": "ff285ff1abbb2f498adbbefe376ccda72e1910dea0c5c4bd3fa509ac55e159e4",
+      "wet_s2_reflectance": "e99dd0ab5c4a67b978ff744a583a2cab35d1e75cc50deb486e2ab677227f06d0",
+      "wet_s2_indices": "c574e048f5ca77f723fa17bf9de2e00a2bdee3eef603da0e46b0bcd1435d2d11",
+      "wet_s2_quality": "837533deca7b459d02b9994717dbc7b56f214ad5fbec2b9251e036dfd8abeef2",
+      "wet_s2_valid_fraction": "b9867f94abbc97a8bf41e2503fea11f9ad8cbfbdda250cdcb3788e7f88b86508",
+      "wet_s2_composite": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128",
+      "dry_s1_composite": "6c9f171f19cd5e1b3ec95bc2ce918e2b62d25dabe9ee66151fecb5eb88c96655",
+      "wet_s1_composite": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149",
+      "dry_engineering_diagnostic": "6c995ff05b451159d8af77c46b7e382ca3a6cbc99886abecd2d60fb006f52d3c",
+      "wet_engineering_diagnostic": "24b13afdd447ee63d001297756007db23e634e04237804b3ea716042bed247ec",
+      "prepared_dem": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+      "raw_wet_s2_export": "943a00f1a462e18a6c1fa12ba8ba3c8560c4255bbf30c691d0d7389a536e1793",
+      "wet_state": "4aa032fec939add6671cf6f9db035c5721b645b2ba0dec3169ff8690ce4c0a08",
+      "wet_validation": "c9fe98aa86dc9eaa55bd9a757b1db9300481575bd193d17a1fe5298ea2f5e6fe",
+      "dry_processing_record": "319bf51d4f863ce37cd2ffceb2f34cc6a4caa045a2572181d3a9ae90a18dc4a2",
+      "wet_observation_support": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84",
+      "dry_observation_support": "57d69b56777c1706c05673bcda11be966358dc9ebb82df46bb51fef1527960da",
+      "dry_feature_stack": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e",
+      "reference_register_template": "bbf90f0e483c36cad7e566471d8fd6e07f84d431e0005fc97f3d12e74c799d1b",
+      "task37_PILOT-OBU-2018-WET_observed_window_water.json": "16f7b0e1443b91ba82d4612f636cbff50f8e9323eebfd45f52c8a26173919592",
+      "task37_PILOT-OBU-2018-WET_spatial_sampling_frame.json": "5a9c12c0d3be9a7265251a427a2559a90fedefd31c82b452f2e25eec747d994e",
+      "task37_PILOT-OBU-2018-WET_optical_repair.json": "4fa5cbac4d9a176d69d1cb0c32e67bd267843e19490f917f80e632645912e5c2",
+      "PILOT-OBU-2018-DRY_aoi_boundary.geojson": "6fa9a42e40426c2c06baeca5ccf7345db6a6e543fd53d23f697e3dae738567a9",
+      "observed_window_water_state_20m.tif": "67775bd9178f23bcaa46cfeb21a8c08e2a736fffa12ec58aa89ec93b87694f39",
+      "S2_indices_repaired_20m.tif": "540227029063a70de5769e0dbc8c70004b6f044d421f1d70a13a4f41bd9bf82c",
+      "S2_indices_repaired_valid_20m.tif": "b34c902336449e48624eabb7cf6bef69e302b3ee62a1cd2da5633aa3d7f3030a",
+      "task37_PILOT-OBU-2018-WET_reference_candidates.csv": "fdbfab5b867e97c68401a7d4680519c3cbb6a79012bc1af279454fad387b17df"
+    }
+  },
+  "products": [
+    {
+      "size_bytes": 223053,
+      "sha256": "fe50929312c71b05cc531aa3c9badfcde733f69d5e8b5a87cafb1895b19b01bf",
+      "path": "docs/datasets/task39_acquisition_manifest.json"
+    },
+    {
+      "size_bytes": 33564,
+      "sha256": "6bc600171dd1d219ea4321c420a7ac31b699391bb69dbf44a049786ec0453fdd",
+      "path": "docs/datasets/task39_obu_2018_image_readings.csv"
+    },
+    {
+      "size_bytes": 12384,
+      "sha256": "184652bed4089fbb80acda2b619b924f7132292f1002138dff8a19f06756e897",
+      "path": "docs/datasets/task39_source_investigation.csv"
+    },
+    {
+      "size_bytes": 909,
+      "sha256": "de3a2079b8e8281b546b02404de2a3be70bc3481fc14055c6f66fd5ddcb28d1f",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/blind/first_batch.csv"
+    },
+    {
+      "size_bytes": 815022,
+      "sha256": "196460e4c2c63df2ad0317dfc2a85614582c2265c05878b8465952e484c7f892",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/blind/interpretation_worksheet.csv"
+    },
+    {
+      "size_bytes": 999424,
+      "sha256": "ad964013c660141f1fc682be842c24e06ccb0a64c64c137b8aba63f76c608841",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/blind/OBU_2018_blind.gpkg"
+    },
+    {
+      "size_bytes": 5366,
+      "sha256": "84744b10c4ac071263bae02b3c6c56cfbcc606a33829970d7195019eafade25a",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/blind/view_key.csv"
+    },
+    {
+      "size_bytes": 771559,
+      "sha256": "d2197f107bcbad63d632fd614871450d17bfbcd082867a7c48981e461636ed4c",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/candidate_frame.csv"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "b16d8a8e8cc1c6487d749d80a6a5daea1c54e112e6e6e2a027e6159339d10d95",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/ALOS.jgw"
+    },
+    {
+      "size_bytes": 243403,
+      "sha256": "27fec5cf7a5df8f1d61374cf0681ad77598147863eca53c9c678669566c3c395",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/ALOS.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/ALOS.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "7adb8175dab9e0d16f68256981caedef8d1a9ff1fca1f0038a67b46c0b7045a8",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/CB10.jgw"
+    },
+    {
+      "size_bytes": 677718,
+      "sha256": "833e2cb56558981f06eeb19365e84b4890e4caf24d832e477987b3101ed7d2b8",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/CB10.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/CB10.prj"
+    },
+    {
+      "size_bytes": 77,
+      "sha256": "d83acf50a03cc73036c57a4f9ce182e5e1f3594bc84463956602561f0b4807c1",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/CB5.jgw"
+    },
+    {
+      "size_bytes": 1775489,
+      "sha256": "8d2872ed98ebae9e4a82b0b18ac31988c874af1b353302529c66edf9b9d5c00d",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/CB5.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/CB5.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0101.jgw"
+    },
+    {
+      "size_bytes": 118949,
+      "sha256": "7b8f0067694bf73a3dc64d488a7a9e37b3c43f799313c36e815d2fd345553f38",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0101.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0101.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0109.jgw"
+    },
+    {
+      "size_bytes": 102537,
+      "sha256": "f2b16a6e7ac890f453f57f869f04a91c83ac3f6beb13930cab5ba8e2af664214",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0109.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0109.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0117.jgw"
+    },
+    {
+      "size_bytes": 112014,
+      "sha256": "62f2f9cc0baa4ead96088d2e518bcf0a02fc57c0e22c0771f41634900608d489",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0117.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0117.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0125.jgw"
+    },
+    {
+      "size_bytes": 96536,
+      "sha256": "1ded7c42fa11213bef5b0d86af343236ca5177e7be6c21ef18fdcef8b58d1839",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0125.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0125.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0202.jgw"
+    },
+    {
+      "size_bytes": 111901,
+      "sha256": "9c82db35abf8e83c996245ec1d07fafa090a881c38a0f71fdf1e86ead1ea8424",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0202.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0202.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0210.jgw"
+    },
+    {
+      "size_bytes": 90111,
+      "sha256": "f8dc3000d6554ac1f795bbb85fc852f272eb269275c0160f8f2ffd530caf9042",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0210.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0210.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0218.jgw"
+    },
+    {
+      "size_bytes": 98416,
+      "sha256": "24d70bc32595691a766a5ce40245ccc6dd24d1e72b1d5c1a5a253a54e6a7d019",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0218.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0218.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0306.jgw"
+    },
+    {
+      "size_bytes": 86225,
+      "sha256": "0f5e3d7626646658856726b3895162c232d5c46c25592b5f034fade2f6111082",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0306.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0306.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0509.jgw"
+    },
+    {
+      "size_bytes": 134380,
+      "sha256": "a5d18e068a0f0276004ab697402160967f31c7a7858a3f34811befd9f8198580",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0509.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0509.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0704.jgw"
+    },
+    {
+      "size_bytes": 113701,
+      "sha256": "138df9c14c7b64ff12ee74eef0ddc8ac28fa6ffdf94f6086bf5dc1f742879882",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0704.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0704.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0720.jgw"
+    },
+    {
+      "size_bytes": 115888,
+      "sha256": "1e51a295e1fa772d726c3c8ecbc09dc3e951da27d674d05f9f360ede90d8b345",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0720.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0720.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0914.jgw"
+    },
+    {
+      "size_bytes": 120277,
+      "sha256": "0a418c340bdbb7d207b709ad17db5bbe253af4efcaed73e5a90350314cfa1a2f",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0914.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0914.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0922.jgw"
+    },
+    {
+      "size_bytes": 100479,
+      "sha256": "5645a4ed498cbe0291d53ca311209b3f85b33ae1872b670ad17b5e4550260bb1",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0922.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0922.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0930.jgw"
+    },
+    {
+      "size_bytes": 128312,
+      "sha256": "a58af23aee5fb7282ff6b550f94b9d95c6e2cf388dd2d95d74d69c391602b1e4",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0930.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L0930.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "3091b091326acac96a7b4fc03a5b8e1125ce5a9a4c7fa5558bece59f82515001",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L1227.jgw"
+    },
+    {
+      "size_bytes": 122570,
+      "sha256": "f4a095077f2c06a4dffc816b1ba2822c25beccee03744e0ea1d807374b0245f0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L1227.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/L1227.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "9d7b2ca56878ee007e6f9cbfabdf662efe78be78c75d4c1757bfb3c8de2073ff",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0109.jgw"
+    },
+    {
+      "size_bytes": 143073,
+      "sha256": "c18c9cc933cfe80cc1016afdfc93d8fc7ac8003cd63a5deee1a99089f042cd15",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0109.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0109.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "9d7b2ca56878ee007e6f9cbfabdf662efe78be78c75d4c1757bfb3c8de2073ff",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0125.jgw"
+    },
+    {
+      "size_bytes": 228057,
+      "sha256": "849b3f68840fff2c62fe00b120f0e77bb8f56bff05df32c2133d177780483190",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0125.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0125.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "9d7b2ca56878ee007e6f9cbfabdf662efe78be78c75d4c1757bfb3c8de2073ff",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0914.jgw"
+    },
+    {
+      "size_bytes": 242735,
+      "sha256": "433e17aca3e84ccafe6136ffaf75bfd8d2fc68b7b89fd52fa6becfc992f36b80",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0914.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P0914.prj"
+    },
+    {
+      "size_bytes": 79,
+      "sha256": "9d7b2ca56878ee007e6f9cbfabdf662efe78be78c75d4c1757bfb3c8de2073ff",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P1227.jgw"
+    },
+    {
+      "size_bytes": 209343,
+      "sha256": "54712d8f99a7230d4b07dad4a52d71ffbb2a3517ee43c51c734d81c5fb21dc18",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P1227.jpg"
+    },
+    {
+      "size_bytes": 597,
+      "sha256": "b04e6b0da13e11386da93cac5ecd459f25f12f944eec82ec1f9d840d836dc4b0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/images/P1227.prj"
+    },
+    {
+      "size_bytes": 16711,
+      "sha256": "69215e3c07b1c0eaaf5f78b2c0297b4c96a8b466af2d9701083050a47fedb228",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/index.html"
+    },
+    {
+      "size_bytes": 689880,
+      "sha256": "8299eb83baecda4bb72aec88ab6d4f6facbc92c1f5cdd7ec62607e99a3e2e44d",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/desk/records.js"
+    },
+    {
+      "size_bytes": 355,
+      "sha256": "ea127e861f67d172e65b941ee019351f0a8dc3255fdc40b81c4fbf216b5f1f7b",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/enrichment_yield.csv"
+    },
+    {
+      "size_bytes": 15184,
+      "sha256": "4abd232a13835d46f07b3a53a4bd5413e2200285fba56acb05227681e58ba093",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/landsat_2018_qa.csv"
+    },
+    {
+      "size_bytes": 336863,
+      "sha256": "e7a3cd1a5682d63c32429b26988722cc86d5893534479f7a9821f439316c44cc",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/legacy_150_assessment.csv"
+    },
+    {
+      "size_bytes": 247531,
+      "sha256": "8f39e968aa697b97270623fa7388a816ec5a4576d6c5d5d568625d51d3068f27",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/legacy_native_observations.csv"
+    },
+    {
+      "size_bytes": 1978368,
+      "sha256": "29bb2e59103d0dc0286cb738d034c50decf1095d7c21b9024bc8726c57eda055",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/OBU_2018_review.gpkg"
+    },
+    {
+      "size_bytes": 848076,
+      "sha256": "150dff73ac55e307be0519e63e80af0927e1e41f3102ac1cf1fdf6eb8edeb1e0",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_01.jpg"
+    },
+    {
+      "size_bytes": 886946,
+      "sha256": "bd360fc73f911d5418ad17231a5d938aaa08afb7ec05228033539122da32331c",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_02.jpg"
+    },
+    {
+      "size_bytes": 887037,
+      "sha256": "d4855b80cfc6d15eba747fc9fb3ed8747366f7c7d9c7e86e21145c98a01c45da",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_03.jpg"
+    },
+    {
+      "size_bytes": 858304,
+      "sha256": "bf639445f9355298fa9a5a1b8103815ffe46cb11fbaf298a7ddb383dc3ae5329",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_04.jpg"
+    },
+    {
+      "size_bytes": 872676,
+      "sha256": "2440a2f0f86e5ebf4bf8f58953ab89b0517e96175fdf7f10c51ac0b622d25036",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_05.jpg"
+    },
+    {
+      "size_bytes": 860637,
+      "sha256": "35ae5e9c07f0c9930e829c16373416531070cc3c75a4c2d5a4dae36587a0eafb",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_06.jpg"
+    },
+    {
+      "size_bytes": 859304,
+      "sha256": "ba991c304a1427d3d2ffee879f752f64c3f3995e25af6422d30abe4337c52723",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_07.jpg"
+    },
+    {
+      "size_bytes": 851066,
+      "sha256": "3bec5d242320e4f59db96f58bb0be2109d31cc9192fc6df1e564f79b41626eae",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_08.jpg"
+    },
+    {
+      "size_bytes": 855539,
+      "sha256": "48492b1061f588254a35445a5c6f941f4bf3d524dd06736158ee2fbabf66de67",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_09.jpg"
+    },
+    {
+      "size_bytes": 869617,
+      "sha256": "2213645b522da81299cc67bd6046ccb7fdd3be57194c56cc3ad86a3c6dc6144e",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_10.jpg"
+    },
+    {
+      "size_bytes": 873163,
+      "sha256": "8aa266a7decc21c5cb75278122d3abf33332a2fbaff227f58bc78b4537b441ab",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_11.jpg"
+    },
+    {
+      "size_bytes": 871983,
+      "sha256": "a4c3885a9430e9fc8147578906413bd5bec2a7fa1335cd624aa51e97d37789de",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_12.jpg"
+    },
+    {
+      "size_bytes": 876718,
+      "sha256": "08c63c97f135587618537ad910121a2959ef3d5d78ca6d6244902cd1b2ec3c8a",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_13.jpg"
+    },
+    {
+      "size_bytes": 886384,
+      "sha256": "eb33c7cd4536d6d2573344afbee1973e75784e95c48898e5b2a6585523950616",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_14.jpg"
+    },
+    {
+      "size_bytes": 875599,
+      "sha256": "4ac05f2edfe0d4d6fdd7b8fdd0cb96ba9248d9bac1cff53e81df1f9189f39665",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/panels/plate_15.jpg"
+    },
+    {
+      "size_bytes": 13763,
+      "sha256": "4995735fa82be1ff1be2b3b5d45ca3ebe2d504b53105b565c7f4b5430bfdf5f4",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/registration_chips.csv"
+    },
+    {
+      "size_bytes": 394,
+      "sha256": "073d4b9b1b9ab68e5ca2e488c3bc17df35a72d0adc1d3a0c2d9a2ebec9a151c8",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/release/accepted_reference.csv"
+    },
+    {
+      "size_bytes": 663,
+      "sha256": "d018d6466612d0b42a427f2c479df895f4b62d5b055db32ccb9c9ba02e50dbca",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/release/class_counts.csv"
+    },
+    {
+      "size_bytes": 394,
+      "sha256": "073d4b9b1b9ab68e5ca2e488c3bc17df35a72d0adc1d3a0c2d9a2ebec9a151c8",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/release/model_development_validation.csv"
+    },
+    {
+      "size_bytes": 3371,
+      "sha256": "c4e22521ad32cb31fd0aec9dc102fbb83ac6dda2e4a845f923926494bf353b8c",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/release/quality_summary.json"
+    },
+    {
+      "size_bytes": 77843,
+      "sha256": "0a79e16140a9647167e6c76261e3d16afe6ebfe412cee0b7e6b101c110ecdd6c",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/release/review_decisions.csv"
+    },
+    {
+      "size_bytes": 24091,
+      "sha256": "38f1ec9a0c6eeaf839e2a92537cb7ae09854ddf96be5c52e21a1c457298b3228",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/scene_inventory.csv"
+    },
+    {
+      "size_bytes": 226171,
+      "sha256": "4187bb969b71a9f0b06812f58aca918dc696b3258997151230e4e6ede8bd7e53",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/six_class_review.csv"
+    },
+    {
+      "size_bytes": 330,
+      "sha256": "d15b7e9ec5e223e3767498ad7e4069116dc5bea8750a13e408183b32d13626fd",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/support_by_arm.csv"
+    },
+    {
+      "size_bytes": 198,
+      "sha256": "e5eb13f8f4aa246b8d12bb905cf0f0ee49feaf79a0e7693b69473ac9074eeddc",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/templates/adjudication.csv"
+    },
+    {
+      "size_bytes": 231,
+      "sha256": "45ce983d64eeafc81abae0b80ee4535093c011e79bce0491a3bdecf43cb4b407",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/templates/evidence.csv"
+    },
+    {
+      "size_bytes": 198,
+      "sha256": "e5eb13f8f4aa246b8d12bb905cf0f0ee49feaf79a0e7693b69473ac9074eeddc",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/templates/primary.csv"
+    },
+    {
+      "size_bytes": 62,
+      "sha256": "d7864451ad34adb6a222e49d3c8883653ebc850fc2c101d4c03a05a0b80f8dfc",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/templates/release.csv"
+    },
+    {
+      "size_bytes": 198,
+      "sha256": "e5eb13f8f4aa246b8d12bb905cf0f0ee49feaf79a0e7693b69473ac9074eeddc",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/templates/secondary.csv"
+    }
+  ],
+  "product_count_excluding_self": 110,
+  "bytes_excluding_self": 24714113
+}

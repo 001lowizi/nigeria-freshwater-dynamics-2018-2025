@@ -19,6 +19,19 @@ See the [reference and licensing review](../reports/reference_dataset_and_licens
 for current release, role and reuse evidence. Dataset selection, acquisition and project
 redistribution require separate decisions.
 
+### Task 39 — dated, non-Sentinel interpretation evidence (2026-12-27)
+
+The [investigation register](task39_source_investigation.csv) records publishers, query or source URLs, dates, resolution, access and terms. [Native window receipts](task39_acquisition_manifest.json) record transfer ranges, original unsigned URLs and SHA-256 digests for 160 native band windows and 37 metadata/browse files. The [scene inventory](../../outputs/reference/PILOT-OBU-2018-TASK39/scene_inventory.csv) separates imagery from QA-only, off-window and rejected views. All are **pilot extracts**.
+
+| Source | Local acquisition and role | Limit |
+|---|---|---|
+| INPE CBERS-4 L2, CC BY 4.0 | 5 m PAN and 10 m green/red/NIR on 20 March and 14 October 2018; 20 m MUX on 20 August and 14 October. The XML viewing dates precede reception by one day. | March PAN products were translated independently against Landsat for visual review. Wet CBERS views rejected for obscuration or saturation. No sub-3 m imagery obtained. |
+| USGS Landsat 7/8, public domain | 46 Collection 2 QA windows at WRS 188/056, 15 Level 2 multispectral subsets, four historical Collection 1 pan subsets at 15 m. | Only 87/150 initial centres have a passing Tier 1 observation in both windows. QA flags, resolution and scan gaps limit pixel interpretation. |
+| JAXA/EORC PALSAR-2 v200 | 25 m HH/HV, acquisition date and mask. Centre dates 1 or 29 August 2018. Ownership retained by JAXA; acknowledge results; raw data local. | L-band texture is context. It does not establish saturation or ecosystem type. |
+| OpenStreetMap via Overpass, ODbL 1.0 | Historical Cross River bank and line snapshots plus access/road context near OBU. © OpenStreetMap contributors. | Snapshot dates are not capture dates. Used for connectivity checks and enrichment only. |
+
+The [Task 39 report](../reports/task39_reference_acquisition_and_interpretation.md) records unsuccessful VHR, aerial, hydrological and field searches as well as the acquired assets. The [blind hand-off](../../outputs/reference/PILOT-OBU-2018-TASK39/blind/) is distinct from the coordinator's 150-site image readings. No source is automatically promoted to reference truth.
+
 ### Task 38 acquisition update — 2026-12-26 to 2026-12-27
 
 The [source inventory](../../outputs/tables/PILOT-OBU-2018-TASK38/source_inventory.csv) and

@@ -3,3 +3,11 @@ docs/datasets/task38_* text eol=lf
 pilot/acquisition/task38_national_config.json text eol=lf
 outputs/tables/PILOT-OBU-2018-TASK38/* text eol=lf
 outputs/maps/PILOT-OBU-2018-TASK38/map_products_manifest.json text eol=lf
+# Task 39 review records and manifest-listed text are also byte-verified.
+docs/datasets/task39_* text eol=lf
+outputs/reference/PILOT-OBU-2018-TASK39/**/*.csv text eol=lf
+outputs/reference/PILOT-OBU-2018-TASK39/**/*.json text eol=lf
+outputs/reference/PILOT-OBU-2018-TASK39/**/*.js text eol=lf
+outputs/reference/PILOT-OBU-2018-TASK39/**/*.html text eol=lf
+outputs/reference/PILOT-OBU-2018-TASK39/**/*.jgw text eol=lf
+outputs/reference/PILOT-OBU-2018-TASK39/**/*.prj text eol=lf

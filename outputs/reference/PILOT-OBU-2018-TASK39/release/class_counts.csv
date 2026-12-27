@@ -1,0 +1,7 @@
+class_code,ecosystem,accepted,train,train_blocks,train_clusters,validation,validation_blocks,validation_clusters,buffer,excluded,unassigned,train_independent_gap,validation_independent_gap,target_review_opportunities,minimum_met
+1,River and stream ecosystems,0,0,0,0,0,0,0,0,0,0,30,15,139,False
+2,Natural lakes and ponds,0,0,0,0,0,0,0,0,0,0,30,15,139,False
+3,Reservoirs and artificial freshwater impoundments,0,0,0,0,0,0,0,0,0,0,30,15,139,False
+4,Freshwater marshes,0,0,0,0,0,0,0,0,0,0,30,15,139,False
+5,Freshwater swamps and vegetated wetlands,0,0,0,0,0,0,0,0,0,0,30,15,139,False
+6,Seasonally inundated freshwater floodplains,0,0,0,0,0,0,0,0,0,0,30,15,139,False

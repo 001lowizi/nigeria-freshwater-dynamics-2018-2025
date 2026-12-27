@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Obubra • 2018 reference desk</title>
+<style>
+*{box-sizing:border-box}body{color:#152e40;background:#eef2f2;margin:0;font:15px/1.45 system-ui,sans-serif}header{background:#102e40;color:white;padding:16px 3vw;display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:21px;margin:0 auto 0 0;letter-spacing:-.5px}header b{color:#7de0c6}main{max-width:1750px;margin:auto;padding:18px 2.4vw}nav,.controls,.pair,.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{padding-bottom:14px}button,select,input,textarea,.import{font:inherit;color:inherit;background:white;border:1px solid #b6c7cb;padding:7px 9px;border-radius:5px;min-width:0}button,.import{font-weight:600;cursor:pointer}button:hover,.import:hover{background:#daf4ed}button.accent{background:#006961;color:white;border-color:#006961}button.accent:hover{background:#00504c}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.import:focus-within{outline:3px solid #e9aa23}#jump{width:92px;text-transform:uppercase;font-weight:bold}#location{font-size:14px;color:#395460;font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,25%);gap:18px}.controls{margin-bottom:12px}.controls label{font-size:14px}.views{display:grid;gap:12px;grid-template-columns:1fr 1fr}.card,aside,details{background:white;border:1px solid #dce4e4;border-radius:9px;overflow:hidden}.card select{border:0;width:100%;font-weight:650;color:#006961;font-size:15px;padding:11px 10px}canvas{display:block;background:#182932;width:100%;aspect-ratio:1.4;cursor:crosshair}.caption{color:#415863;font-size:12px;padding:9px 12px;min-height:75px;overflow-wrap:anywhere}.caption b{display:block;color:#203d4e;margin-bottom:3px}#note{background:#dcebe7;color:#15564e;padding:11px 14px;border-radius:6px;margin:0 0 12px;font-size:14px}aside{padding:15px;align-self:start}h2{font-size:18px;margin:0 0 4px}small{display:block;color:#566d76}form label{display:block;margin:10px 0 4px;font-size:13px;font-weight:600}form input:not([type=checkbox]),form select,textarea{width:100%;font-weight:400;margin-top:3px;font-size:14px}textarea{resize:vertical;min-height:58px}.pair{display:grid;grid-template-columns:1fr 1fr;align-items:end}#criteria label{font-weight:400;margin:4px 0}#criteria{color:#415e69;font-size:13px}#buttons{margin-top:15px}#status{font-size:13px;color:#006961}#progress{margin-left:auto;font-variant-numeric:tabular-nums}details{padding:12px 16px;margin-top:14px}summary{cursor:pointer;font-weight:650}li{margin:7px 0}#sources{font-size:12px;color:#516670;margin-top:12px}.import{color:#152e40;font-size:14px}.import input{max-width:150px;padding:0;font-size:12px;border:0}#dates{margin-top:5px;font-size:13px;color:#435865}#buttons button{font-size:13px}#scale{min-width:96px}#role{font-size:14px;color:#152e40}#warn{color:#93320d;font-size:13px}#identity{max-width:170px}header label{font-size:13px}#nextEmpty{font-size:14px}#topline{margin:0 0 8px;text-align:left}#zoom{accent-color:#006961}#reset{font-size:13px}#grid{accent-color:#006961}
+@media(max-width:1040px){.layout{grid-template-columns:1fr}aside{max-width:none}}@media(max-width:630px){.views{grid-template-columns:1fr}main{padding:12px}header{gap:10px}#location{width:100%}.pair{gap:5px}#progress{margin:0}}
+</style>
+</head>
+<body>
+<header><h1>Obubra <b>/</b> 2018 <b>·</b> Reference desk</h1>
+<label>Independent session <select id="role"><option value="primary">Reader A</option><option value="secondary">Reader B</option><option value="adjudication">Adjudicator</option></select></label>
+<button id="backup" class="accent">Save session</button><label class="import">Resume <input type="file" id="restore" accept=".json"></label>
+</header>
+<main>
+<nav><button id="prev" aria-label="Previous site">←</button><input id="jump" aria-label="Neutral site ID" maxlength="5"><button id="next" aria-label="Next site">→</button><button id="nextEmpty">Next unread</button><button id="batch">Next unread in first 150</button><span id="location"></span><b id="progress"></b></nav>
+<div class="layout"><section>
+<div class="controls"><label>View width <select id="zoom"><option>360</option><option>720</option><option selected>1080</option><option>1800</option><option>2400</option></select> m</label>
+<label><input type="checkbox" id="grid" checked> 20 m footprint</label><button id="reset">Best available dates</button></div>
+<div id="note">Opening the local image index…</div>
+<div class="views" id="views"></div>
+<div id="dates"></div>
+<details><summary>How to read the panels and record evidence</summary>
+<p>North up. Each yellow reticle is the fixed sample centre. The white outline is the actual EPSG:6933 cell projected to UTM 32N. Change the view width or any date to inspect nearby context. Image pixels are shown without interpolation. Hatched areas are screened or missing. Clear-looking pixels may contain haze, cloud or shadow.</p>
+<p>CBERS: 20 March, system-corrected imagery with a local translation. False colour uses near-infrared / red / green. Landsat Tier 1 false colour uses SWIR / near-infrared / red. Pan views are unmasked. PALSAR-2 is a rendered August mosaic; its date is the date at the original centre. None of these views alone qualifies as a verified label. Zoom cannot increase source resolution.</p>
+<p>Record your own observation without looking at a sampling target, map prediction or another reader's submission. Seek independent field records, a dated sub-3 m capture or a fine survey. Log its unique ID and details in the separate evidence CSV. Each record must cover this footprint and the corresponding 2018 window. Include all relevant dates and counterevidence. Use unresolved for incomplete evidence and exclude for evidenced ineligibility.</p>
+<ol id="legend"></ol></details>
+<div id="sources">Rendered for interpretation • INPE CBERS-4 (CC BY 4.0, locally translated) • USGS Landsat • PALSAR-2 © JAXA/EORC. Coordinates WGS 84. No remote requests.</div>
+</section><aside>
+<h2>Independent reading</h2><small>Proposals require a separate QC release. Save a session file before closing this page.</small>
+<form id="reading" autocomplete="off">
+<div class="pair"><label>Interpreter / role<input id="identity" name="interpreter" placeholder="Named reader"></label><label>Read date (UTC)<input type="date" name="interpretation_date_utc"></label></div>
+<label>Proposed ecosystem<select name="proposed_class"><option value="">Withhold class</option></select></label>
+<div id="criteria"></div>
+<label>Alternative<select name="alternative_class"><option value="">Not assessed</option><option value="none">None supported</option><option value="other">Other / non-target</option></select></label>
+<label>Evidence IDs, separated by ;<input name="evidence_ids" placeholder="From your evidence ledger"></label>
+<label>What supports the interpretation?<textarea name="evidence_for"></textarea></label>
+<label>Counterevidence or ambiguity<textarea name="counterevidence"></textarea></label>
+<label>Interpretation scale (1:denominator)<input name="interpretation_scale" placeholder="e.g. 1:5000"></label>
+<div class="pair"><label>Confidence<select name="confidence"><option value="">Set…</option><option>low</option><option>medium</option><option>high</option></select></label><label>Uncertainty<select name="uncertainty"><option value="">Set…</option><option>none</option><option>low</option><option>medium</option><option>high</option></select></label></div>
+<label>Decision<select name="decision"><option value="">Unread / draft</option><option value="unresolved">Unresolved</option><option value="include">Propose inclusion</option><option value="exclude">Propose exclusion</option></select></label>
+<label>Decision reason<textarea name="reason"></textarea></label>
+<div class="flex" id="buttons"><button class="accent" type="button" id="export">Export readings CSV</button><button type="button" id="clear">Clear site</button></div>
+<p id="status" role="status"></p><p id="warn" role="alert"></p>
+</form></aside></div></main>
+<script src="records.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {sites, images, fields, legend, criteria, frameID} = window.OBU39;
+const form=$("reading"), selectClass=form.elements.proposed_class;
+let i=0, entries={}, dirty=false, identity="", role="primary";
+const cache=new Map(), cards=[];
+const current=()=>sites[i];
+for (const [key,title] of Object.entries(legend)) {
+  for (const source of [selectClass,form.elements.alternative_class]) source.add(new Option(`${key} · ${title}`,key));
+  const li=document.createElement("li"); li.textContent=title+": "+criteria[key].join(", ").replaceAll("_"," "); $("legend").append(li);
+}
+function saved(){dirty=false;$("status").textContent="Session exported. Keep the file private."}
+function download(name,text,type){
+  const url=URL.createObjectURL(new Blob([text],{type})); const a=document.createElement("a");
+  a.href=url; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function draw(card){
+  const key=card.menu.value, view=images.find(x=>x.key===key), s=current(), canvas=card.canvas;
+  const ctx=canvas.getContext("2d");ctx.fillStyle="#1e3343";ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(!view){ctx.fillStyle="white";ctx.font="23px system-ui";ctx.fillText("No passing centre. Choose another image above.",40,235);card.label.textContent="No substitution from another window.";return;}
+  let img=cache.get(key);
+  if(!img){img=new Image();img.src=`images/${key}.jpg`;cache.set(key,img)}
+  if(!img.complete){img.addEventListener("load",()=>draw(card),{once:true});img.addEventListener("error",()=>card.label.textContent="Missing image. Keep the desk folder together.",{once:true});return;}
+  if(!img.naturalWidth){card.label.textContent="Missing image";return}
+  const width=Number($("zoom").value),k=canvas.width/width,cx=canvas.width/2,cy=canvas.height/2;
+  const x=(s.e-view.left)/view.gsd, y=(view.top-s.n)/view.gsd;
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(img,x-cx/k/view.gsd,y-cy/k/view.gsd,width/view.gsd,canvas.height/k/view.gsd,0,0,canvas.width,canvas.height);
+  if($("grid").checked){ctx.beginPath();s.corners.forEach(([east,north],n)=>ctx[n?"lineTo":"moveTo"](cx+east*k,cy-north*k));ctx.closePath();ctx.lineWidth=1.6;ctx.strokeStyle="white";ctx.stroke()}
+  for(const [dx,dy] of [[1,0],[0,1],[-1,0],[0,-1]]){ctx.beginPath();ctx.moveTo(cx+dx*12,cy+dy*12);ctx.lineTo(cx+dx*31,cy+dy*31);ctx.lineWidth=5;ctx.strokeStyle="#172331";ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle="#fbdf40";ctx.stroke()}
+  const length=width<=360?50:width<=1080?100:250;ctx.fillStyle="#132b3ad9";ctx.fillRect(12,canvas.height-54,32+length*k,47);ctx.fillStyle="white";ctx.fillRect(28,canvas.height-18,length*k,4);ctx.font="17px system-ui";ctx.fillText(`${length} m`,28,canvas.height-26);
+  card.label.replaceChildren();const b=document.createElement("b");b.textContent=`${key==="ALOS"?s.radar:view.capture} · ${view.gsd} m · ${view.scene}`;
+  card.label.append(b,(s.available.includes(key)?"":"Centre screened or missing. ")+view.note);
+}
+for(let j=0;j<4;j++){
+  const item=document.createElement("div");item.className="card";const menu=document.createElement("select"); menu.setAttribute("aria-label",`Panel ${j+1} date`);
+  menu.add(new Option("No qualifying Tier 1 date · change view", ""));
+  for(const v of images)menu.add(new Option(`${v.title}  /  ${v.capture}`,v.key));
+  const canvas=document.createElement("canvas");canvas.width=784;canvas.height=560;
+  const label=document.createElement("div");label.className="caption";item.append(menu,canvas,label);$("views").append(item);
+  const card={menu,canvas,label};cards.push(card);menu.onchange=()=>draw(card);
+}
+function defaults(){const s=current();["CB5","CB10",s.dry,s.wet||"ALOS"].forEach((v,n)=>{cards[n].menu.value=v;draw(cards[n])})}
+function criteriaFor(values=""){
+  $("criteria").replaceChildren();for(const item of criteria[selectClass.value]||[]){const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.value=item;input.checked=values.split(";").includes(item);label.append(input," "+item.replaceAll("_"," "));$("criteria").append(label)}
+}
+function progress(){const n=Object.values(entries).filter(e=>e.decision).length;$("progress").textContent=`${n} decision${n===1?"":"s"} / ${sites.length} sites`}
+function show(){
+  const s=current();$("jump").value=s.id;$("location").textContent=`${s.lon}° E  ·  ${s.lat}° N   /   ${i+1} of ${sites.length}`;
+  $("prev").disabled=!i;$("next").disabled=i===sites.length-1;$("warn").textContent="";
+  $("note").textContent=`Centre support: ${s.dry?"dry T1":"dry T1 missing"} / ${s.wet?"wet T1":"wet T1 missing"}.  PALSAR-2: ${s.radar}.  ${s.bright?"Inspect bright features for cloud or sand.":"Inspect cloud, shade and position."}`;
+  $("dates").textContent="Screen-passing optical dates (Tier 1): "+(s.t1.join(" · ")||"none at centre");
+  const entry=entries[s.id]||{};form.reset();form.elements.interpreter.value=identity;
+  for(const name of fields)if(form.elements[name] && entry[name]!==undefined)form.elements[name].value=entry[name];
+  criteriaFor(entry.criteria_observed);defaults();progress();
+}
+function store(e){
+  if(e.target===selectClass)criteriaFor();
+  const values=Object.fromEntries(new FormData(form));identity=values.interpreter;
+  values.criteria_observed=Array.from($("criteria").querySelectorAll("input:checked"),el=>el.value).join(";");
+  entries[current().id]={...values,blind_id:current().id};dirty=true;$("status").textContent="Draft in memory. Save before closing.";
+  $("warn").textContent=values.decision==="include" && (values.confidence!=="high" || !values.evidence_ids || !values.proposed_class || !values.reason || !values.interpreter)?"Incomplete proposal. Evidence, reader identity and QC checks are required.":"";progress();
+}
+form.oninput=store;form.onsubmit=e=>e.preventDefault();
+$("prev").onclick=()=>{if(i>0){i--;show()}};$("next").onclick=()=>{if(i<sites.length-1){i++;show()}};
+$("jump").onchange=()=>{const dest=sites.findIndex(s=>s.id===$("jump").value.trim().toUpperCase());if(dest>=0){i=dest;show()}else{$("jump").value=current().id;$("warn").textContent="Unknown review ID."}};
+function nextUnread(first){for(let n=1;n<=sites.length;n++){const dest=(i+n)%sites.length;if((!first||sites[dest].batch===1)&&!entries[sites[dest].id]?.decision){i=dest;show();return}}$("status").textContent="No unread sites in this queue."}
+$("nextEmpty").onclick=()=>nextUnread(false);$("batch").onclick=()=>nextUnread(true);
+$("clear").onclick=()=>{if(confirm("Clear this draft?")){delete entries[current().id];dirty=true;show();$("status").textContent="Site cleared; save session."}};
+$("role").onchange=()=>{if(Object.keys(entries).length){$("role").value=role;$("warn").textContent="Use a fresh private session for a different reader."}else role=$("role").value};
+$("grid").onchange=$("zoom").onchange=()=>cards.forEach(draw);$("reset").onclick=defaults;
+$("backup").onclick=()=>{download(`obu-${role}.json`,JSON.stringify({frameID,role,i,identity,entries}),"application/json");saved()};
+$("restore").onchange=async e=>{
+  try{const data=JSON.parse(await e.target.files[0].text());if(data.frameID!==frameID || !["primary","secondary","adjudication"].includes(data.role)|| !Number.isInteger(data.i)||!sites[data.i]||Object.keys(data.entries).some(key=>!sites.some(s=>s.id===key)||data.entries[key].blind_id!==key))throw Error();
+    if(dirty&&!confirm("Replace your unsaved draft?"))return;
+    ({role,i,identity,entries}=data);$("role").value=role;dirty=false;show();$("status").textContent="Private session restored.";
+  }catch{$("warn").textContent="Use this frame’s saved JSON file."}finally{e.target.value=""}
+};
+$("export").onclick=()=>{const quote=s=>'"'+String(s??"").replaceAll('"','""')+'"';const data=[fields,...Object.values(entries).map(r=>fields.map(k=>r[k]))];download(`${role}.csv`,data.map(row=>row.map(quote).join(",")).join("\r\n")+"\r\n","text/csv;charset=utf-8");$("status").textContent="Readings exported. Save JSON to resume."};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+const start=sites.findIndex(s=>s.id===location.hash.slice(1));if(start>=0)i=start;show();
+</script>
+</body></html>
