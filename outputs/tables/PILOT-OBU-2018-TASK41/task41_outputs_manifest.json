@@ -1,0 +1,212 @@
+{
+  "schema_version": "task41_outputs_manifest_v1",
+  "task": "Task 41 exploratory model training",
+  "status": "exploratory_unvalidated",
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "generated_at_utc": "2026-12-29T09:08:52Z",
+  "independent_validation_accepted_labels": 0,
+  "inputs": [
+    {
+      "role": "task22_stack_manifest",
+      "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+      "size_bytes": 42098,
+      "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7"
+    },
+    {
+      "role": "task24_classification_manifest",
+      "path": "docs/datasets/task24_PILOT-OBU-2018-DRY_classification.json",
+      "size_bytes": 17059,
+      "sha256": "55c919d794c5f6dbe0b864c68e4737eabe6c05de1b0393603306b5b265ee4c50"
+    },
+    {
+      "role": "frozen_feature_stack_14band",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+      "size_bytes": 10663093,
+      "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e"
+    },
+    {
+      "role": "staged_copernicus_dem",
+      "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+      "size_bytes": 644787,
+      "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389"
+    },
+    {
+      "role": "task39_candidate_frame",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/candidate_frame.csv",
+      "size_bytes": 771559,
+      "sha256": "d2197f107bcbad63d632fd614871450d17bfbcd082867a7c48981e461636ed4c"
+    },
+    {
+      "role": "task41_provisional_labels",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_provisional_labels.csv",
+      "size_bytes": 265734,
+      "sha256": "3d5e81a0faf9b9b250781e1289630c536b9c650b60000c440c576f02cb71a34c"
+    },
+    {
+      "role": "task41_screening_outcomes",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_screening_outcomes.csv",
+      "size_bytes": 35464,
+      "sha256": "329afcae01f83a7a865b060ab06d6d1446d4c5221b76cbc48b643c148688920e"
+    },
+    {
+      "role": "task41_screening_summary",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_screening_summary.json",
+      "size_bytes": 1836,
+      "sha256": "b867d91b89c5fbe30e1dcc8fa16b619d620b80e4e03744aa80bb9620b3dcb0ad"
+    },
+    {
+      "role": "wet_S2_features_composite",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+      "size_bytes": 1735908,
+      "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128"
+    },
+    {
+      "role": "wet_S1_gamma0_composite_db",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+      "size_bytes": 1576861,
+      "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149"
+    },
+    {
+      "role": "wet_observation_support",
+      "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+      "size_bytes": 19177,
+      "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84"
+    },
+    {
+      "role": "wet_repaired_indices",
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_20m.tif",
+      "size_bytes": 291876,
+      "sha256": "540227029063a70de5769e0dbc8c70004b6f044d421f1d70a13a4f41bd9bf82c"
+    },
+    {
+      "role": "wet_repaired_index_validity",
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_valid_20m.tif",
+      "size_bytes": 17112,
+      "sha256": "b34c902336449e48624eabb7cf6bef69e302b3ee62a1cd2da5633aa3d7f3030a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK41/task41_class1_probability_20m.tif",
+      "size_bytes": 340157,
+      "sha256": "b2de4ec40cf4bc2f624543cb24b686b4635e4e019acbdd109b566da53277475e"
+    },
+    {
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK41/task41_class1_uncertainty_20m.tif",
+      "size_bytes": 327205,
+      "sha256": "6198286005cc53a9b327e0fbaff5563dfb32fafc8b3b155bd1a85fefb65f12ce"
+    },
+    {
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK41/task41_supported_class1_map_20m.tif",
+      "size_bytes": 6836,
+      "sha256": "47a8d15517f8e662f21a1ac889da203dcae7739158d096a54eb82715943826cd"
+    },
+    {
+      "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_supported_class1_map_exploratory.pdf",
+      "size_bytes": 47123,
+      "sha256": "a0ff0def7c4b0666ccd8d98e2638f895929ba08050dad7bdc5769f787e4a379d"
+    },
+    {
+      "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_supported_class1_map_exploratory.png",
+      "size_bytes": 188140,
+      "sha256": "c200d9b2da369fa25097578f4149f5ad6491bae50060e81f565960a01861ac37"
+    },
+    {
+      "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_training_sample_locations.pdf",
+      "size_bytes": 42834,
+      "sha256": "b3828b2da2504c6dcc5b66ed284f9b5bed507e6d9622f27682952c65cc626ef1"
+    },
+    {
+      "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_training_sample_locations.png",
+      "size_bytes": 249863,
+      "sha256": "02d9c714dd9a314413b6d6cfcbece0463f9e2b7504a7c60658056845aa8d4238"
+    },
+    {
+      "path": "outputs/models/PILOT-OBU-2018-TASK41/task41_model_provenance.json",
+      "size_bytes": 33669,
+      "sha256": "c8c7f6e73f4d60a8215f496906842a9b9817b16e2532c7cfc723044b2999b982"
+    },
+    {
+      "path": "outputs/models/PILOT-OBU-2018-TASK41/task41_random_forest_binary.joblib",
+      "size_bytes": 60675,
+      "sha256": "d1a8456b97ff636a09d9fb8c5eb2d0827bedde304b9ccd4f5d04fe6fab497a09"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_class_area_summary.csv",
+      "size_bytes": 1087,
+      "sha256": "e2ce07818619c63d9380cb6e85c7da7f7f2ff60a5ef3b2a77797751df9020d84"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_class_feature_availability.csv",
+      "size_bytes": 949,
+      "sha256": "79066ee6d698828dab96ae03d7a899ffe3216f04b06da15a638effc8cf4925ec"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_class_support_summary.csv",
+      "size_bytes": 1724,
+      "sha256": "c27804979a2da874233ccce8c9a8575e8eef653df771efb5a75d4d91325809de"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_confidence_threshold_sensitivity.csv",
+      "size_bytes": 634,
+      "sha256": "2b4d53924fe6f5b3eff950421df30eeb817e5145c3199b4487bff3b012da1051"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_feature_audit.json",
+      "size_bytes": 25963,
+      "sha256": "a8ae7f9183d0c36b77681a4cb20cf86b0d202ad47fa013aa817fafb6682312ad"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_feature_importance.csv",
+      "size_bytes": 2151,
+      "sha256": "b5947d025137e8afcf5b9dbb926c741f00b14ebc90823e1c327e7ba7c558f7f4"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_holdout_predictions.csv",
+      "size_bytes": 5295,
+      "sha256": "87c5cd85f9b168ed2434d2e0ae112624b853b40c3557aecd170d47f4e63aef60"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_label_feature_gate.csv",
+      "size_bytes": 15518,
+      "sha256": "eeaa0e0e6157823929e4e706335050b9cb4801924e657147a9e88baf61a24b77"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_probability_threshold_sensitivity.csv",
+      "size_bytes": 1214,
+      "sha256": "3a52965aac81f4ceb1fc98d4d881a859f8a076452ac7a534894fa1d39ae0e88a"
+    },
+    {
+      "path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_spatial_split_summary.csv",
+      "size_bytes": 612,
+      "sha256": "1dcb98a3fcfb1dd10aca6c9065045c313e2f1bb05ae056e74f69ffef08da9f24"
+    }
+  ],
+  "manifest_path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_outputs_manifest.json",
+  "manifest_note": "This manifest pins every Task 41 output except itself; input hashes are also recorded here and in model provenance.",
+  "summary": {
+    "training_counts": {
+      "class_1": 42,
+      "background": 41,
+      "total": 83,
+      "training_codes": [
+        -1,
+        1
+      ]
+    },
+    "holdout_counts": {
+      "class_1": 9,
+      "background": 19,
+      "total": 28
+    },
+    "buffer_count": 9,
+    "feature_gate_excluded_count": 2,
+    "confidence_excluded_count": 4,
+    "valid_support_pixels": 250241,
+    "withheld_pixels": 1034,
+    "mapped_classes": [
+      1
+    ],
+    "all_six_classes_trained": false
+  }
+}

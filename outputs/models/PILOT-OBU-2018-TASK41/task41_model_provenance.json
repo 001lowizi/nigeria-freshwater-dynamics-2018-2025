@@ -1,0 +1,969 @@
+{
+  "schema_version": "task41_model_provenance_v1",
+  "task": "Task 41 - first exploratory freshwater model training and OBU classification",
+  "status": "exploratory_unvalidated",
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "generated_at_utc": "2026-12-29T09:08:52Z",
+  "scope_statement": "Local exploratory baseline on provisional AI-assisted visual screening labels only. Not a validated six-class classification, not an independent accuracy assessment, not an unbiased area estimate, not observed water and not a national product.",
+  "independent_validation": {
+    "accepted_independent_reference_labels": 0,
+    "independent_validation_sites": 0,
+    "task39_reference_register_status": "untouched; 0 accepted labels",
+    "task41_labels_excluded_from_independent_validation": true,
+    "holdout_role": "provisional-label holdout agreement only; NOT independent validation and NOT scientific accuracy",
+    "non_qualifying_sources_note": "CBERS-4, Landsat and PALSAR-2 displays used for provisional visual screening are independent of the Sentinel predictor features but do not qualify as independent validation reference sources under Task 39 rules; nothing from those source types is assumed or invented."
+  },
+  "inputs": [
+    {
+      "role": "task22_stack_manifest",
+      "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+      "size_bytes": 42098,
+      "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7"
+    },
+    {
+      "role": "task24_classification_manifest",
+      "path": "docs/datasets/task24_PILOT-OBU-2018-DRY_classification.json",
+      "size_bytes": 17059,
+      "sha256": "55c919d794c5f6dbe0b864c68e4737eabe6c05de1b0393603306b5b265ee4c50"
+    },
+    {
+      "role": "frozen_feature_stack_14band",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+      "size_bytes": 10663093,
+      "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e"
+    },
+    {
+      "role": "staged_copernicus_dem",
+      "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+      "size_bytes": 644787,
+      "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389"
+    },
+    {
+      "role": "task39_candidate_frame",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/candidate_frame.csv",
+      "size_bytes": 771559,
+      "sha256": "d2197f107bcbad63d632fd614871450d17bfbcd082867a7c48981e461636ed4c"
+    },
+    {
+      "role": "task41_provisional_labels",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_provisional_labels.csv",
+      "size_bytes": 265734,
+      "sha256": "3d5e81a0faf9b9b250781e1289630c536b9c650b60000c440c576f02cb71a34c"
+    },
+    {
+      "role": "task41_screening_outcomes",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_screening_outcomes.csv",
+      "size_bytes": 35464,
+      "sha256": "329afcae01f83a7a865b060ab06d6d1446d4c5221b76cbc48b643c148688920e"
+    },
+    {
+      "role": "task41_screening_summary",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_screening_summary.json",
+      "size_bytes": 1836,
+      "sha256": "b867d91b89c5fbe30e1dcc8fa16b619d620b80e4e03744aa80bb9620b3dcb0ad"
+    },
+    {
+      "role": "wet_S2_features_composite",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+      "size_bytes": 1735908,
+      "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128"
+    },
+    {
+      "role": "wet_S1_gamma0_composite_db",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+      "size_bytes": 1576861,
+      "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149"
+    },
+    {
+      "role": "wet_observation_support",
+      "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+      "size_bytes": 19177,
+      "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84"
+    },
+    {
+      "role": "wet_repaired_indices",
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_20m.tif",
+      "size_bytes": 291876,
+      "sha256": "540227029063a70de5769e0dbc8c70004b6f044d421f1d70a13a4f41bd9bf82c"
+    },
+    {
+      "role": "wet_repaired_index_validity",
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_valid_20m.tif",
+      "size_bytes": 17112,
+      "sha256": "b34c902336449e48624eabb7cf6bef69e302b3ee62a1cd2da5633aa3d7f3030a"
+    }
+  ],
+  "grid": {
+    "crs": "EPSG:6933",
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ],
+    "width": 437,
+    "height": 575,
+    "resolution_m": 20.0,
+    "pixel_area_m2": 400.0
+  },
+  "feature_frame": {
+    "included_features": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "NDWI",
+      "MNDWI",
+      "NDVI",
+      "VV_dB",
+      "VH_dB",
+      "elevation_m",
+      "slope_deg"
+    ],
+    "stack_band_count": 14,
+    "excluded_stack_columns": [
+      "channel_proximity_m"
+    ],
+    "excluded_columns_and_reasons": {
+      "channel_proximity_m": "Frozen stack band 13. Derived from the dry-sentinel-1 engineering/observed-water diagnostic; using it would leak/circularise the river target and is excluded from Task 41 predictors.",
+      "optical_acquisitions/optical_bins/radar_acquisitions/radar_bins": "Observation-support counts are validity gates only and are never predictors.",
+      "wet_optical_S2": "Wet S2 feature composite has only ~22% finite coverage and invalid stored NDWI/MNDWI/NDVI values; repaired indices exist only at the same limited support. No approved wet feature frame, so wet optical features are excluded from the primary frame.",
+      "wet_radar_S1": "Wet S1 was processed with a different backend chain (openEO sar_backscatter gamma0-terrain with COPERNICUS_30) than dry S1 (local sarsen 0.9.6 RTC with GLO-30). Dry and wet radar are not blindly combined.",
+      "OSM_bank_interior/selection_strata/arm": "Sampling-frame / selection fields used to design the exploratory sample only; never predictors.",
+      "GLWD/WorldCover/RiverATLAS/HydroATLAS/GDW_context": "External static context layers are not part of the frozen Sentinel/DEM feature stack for this exploratory baseline and are excluded from predictors.",
+      "candidate_id/blind_id/label_id/proposed_class/confidence/row/col": "Identifiers and label-derived fields are never predictors; grid row/column are used only to index the raster at candidate points."
+    },
+    "value_bounds": {
+      "B02": [
+        0.0,
+        1.0
+      ],
+      "B03": [
+        0.0,
+        1.0
+      ],
+      "B04": [
+        0.0,
+        1.0
+      ],
+      "B08": [
+        0.0,
+        1.0
+      ],
+      "B11": [
+        0.0,
+        1.0
+      ],
+      "B12": [
+        0.0,
+        1.0
+      ],
+      "NDWI": [
+        -1.0,
+        1.0
+      ],
+      "MNDWI": [
+        -1.0,
+        1.0
+      ],
+      "NDVI": [
+        -1.0,
+        1.0
+      ],
+      "VV_dB": [
+        -40.0,
+        25.0
+      ],
+      "VH_dB": [
+        -40.0,
+        10.0
+      ],
+      "elevation_m": [
+        0.0,
+        1000.0
+      ],
+      "slope_deg": [
+        0.0,
+        90.0
+      ]
+    },
+    "support_floors": {
+      "optical_acquisitions": 3,
+      "optical_bins": 2,
+      "radar_acquisitions": 3,
+      "radar_bins": 2
+    },
+    "wet_features_included": false,
+    "feature_audit_path": "outputs/tables/PILOT-OBU-2018-TASK41/task41_feature_audit.json"
+  },
+  "labels": {
+    "source": {
+      "role": "task41_provisional_labels",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_provisional_labels.csv",
+      "size_bytes": 265734,
+      "sha256": "3d5e81a0faf9b9b250781e1289630c536b9c650b60000c440c576f02cb71a34c"
+    },
+    "validation": {
+      "total_records": 126,
+      "provisional_all_true": true,
+      "independent_validation_eligible_records": 0,
+      "confidence_distribution": {
+        "High": 122,
+        "Medium": 4,
+        "Low": 0
+      },
+      "six_class_provisional_counts": {
+        "1": {
+          "high": 53,
+          "medium": 0,
+          "low": 0,
+          "total": 53
+        },
+        "2": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "total": 0
+        },
+        "3": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "total": 0
+        },
+        "4": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "total": 0
+        },
+        "5": {
+          "high": 0,
+          "medium": 0,
+          "low": 0,
+          "total": 0
+        },
+        "6": {
+          "high": 0,
+          "medium": 4,
+          "low": 0,
+          "total": 4
+        }
+      },
+      "background_role_counts": {
+        "high": 69,
+        "medium": 0,
+        "low": 0,
+        "total": 69
+      },
+      "primary_training_eligible_counts": {
+        "1": 53,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "-1": 69
+      }
+    },
+    "screening_confidence_threshold_sensitivity": [
+      {
+        "threshold_name": "high_only_ge_0.90",
+        "min_screening_score": "0.90",
+        "class_1_labels": 53,
+        "classes_2_to_5_labels": 0,
+        "class_6_labels": 0,
+        "training_background_labels": 69,
+        "total_labels": 122,
+        "primary_training_eligible_labels": 122,
+        "six_class_fit_possible": "false",
+        "note": "Frozen primary-training threshold: High >=0.90 only."
+      },
+      {
+        "threshold_name": "medium_inclusive_ge_0.70",
+        "min_screening_score": "0.70",
+        "class_1_labels": 53,
+        "classes_2_to_5_labels": 0,
+        "class_6_labels": 4,
+        "training_background_labels": 69,
+        "total_labels": 126,
+        "primary_training_eligible_labels": 122,
+        "six_class_fit_possible": "false",
+        "note": "Sensitivity only: Medium scores 0.70-0.89 added for inspection, but Medium/Low labels remain excluded from primary training by rule; class 6 has only 4 candidates (<30)."
+      },
+      {
+        "threshold_name": "all_bands_ge_0.00",
+        "min_screening_score": "0.00",
+        "class_1_labels": 53,
+        "classes_2_to_5_labels": 0,
+        "class_6_labels": 4,
+        "training_background_labels": 69,
+        "total_labels": 126,
+        "primary_training_eligible_labels": 122,
+        "six_class_fit_possible": "false",
+        "note": "Sensitivity only: includes every provisional label; no Low labels exist."
+      }
+    ],
+    "total_rows_including_training_background": 126,
+    "background_is_not_an_obu_class": true,
+    "note": "High-confidence provisional class-1 positives and High-confidence provisional training background observations only; Medium/Low labels are excluded from primary training by rule."
+  },
+  "spatial_split": {
+    "design": "a priori contiguous southern holdout row band with one 20-pixel buffer band",
+    "holdout_start_row": 431,
+    "buffer_start_row": 411,
+    "buffer_rows": 20,
+    "train_rows": "0-410",
+    "buffer_rows_range": "411-430",
+    "holdout_rows": ">=431",
+    "counts": {
+      "train": 83,
+      "buffer": 9,
+      "holdout": 28,
+      "excluded_feature_gate": 2,
+      "excluded_confidence": 4
+    },
+    "block_diagnostics": {
+      "train_blocks": 71,
+      "holdout_blocks": 26,
+      "train_holdout_shared_blocks": [],
+      "class1_train_blocks": 30,
+      "background_train_blocks": 41,
+      "class1_background_shared_training_blocks": []
+    },
+    "rule": "Fixed a priori row bands: training rows <=410, 20-row buffer 411-430 dropped, holdout rows >=431; no shared spatial blocks between training and holdout."
+  },
+  "model_gates": {
+    "gates": {
+      "feature_contract_exact_13": true,
+      "two_training_classes_present": true,
+      "class_1_train_at_least_30": true,
+      "background_train_at_least_30": true,
+      "class_1_present_in_holdout": true,
+      "background_present_in_holdout": true,
+      "spatial_holdout_rows_separated_by_buffer": true,
+      "train_and_holdout_spatial_blocks_disjoint": true,
+      "training_labels_all_value_and_support_valid": true,
+      "all_labels_provisional_and_excluded_from_independent_validation": true,
+      "no_extra_primary_classes_for_binary_baseline": true
+    },
+    "failed_gates": [],
+    "fit_permitted": true,
+    "refusal_reasons": [],
+    "training_counts": {
+      "class_1": 42,
+      "background": 41,
+      "total": 83,
+      "training_codes": [
+        -1,
+        1
+      ]
+    },
+    "holdout_counts": {
+      "class_1": 9,
+      "background": 19,
+      "total": 28
+    },
+    "buffer_count": 9,
+    "feature_gate_excluded_count": 2,
+    "confidence_excluded_count": 4,
+    "block_diagnostics": {
+      "train_blocks": 71,
+      "holdout_blocks": 26,
+      "train_holdout_shared_blocks": [],
+      "class1_train_blocks": 30,
+      "background_train_blocks": 41,
+      "class1_background_shared_training_blocks": []
+    },
+    "class_support": {
+      "1": {
+        "class_name": "Rivers and streams",
+        "total_labels": 53,
+        "high": 53,
+        "medium": 0,
+        "low": 0,
+        "primary_eligible": 53,
+        "feature_support_pass": 51,
+        "feature_gate_excluded": 2,
+        "train": 42,
+        "buffer": 0,
+        "holdout": 9
+      },
+      "2": {
+        "class_name": "Natural lakes and ponds",
+        "total_labels": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "primary_eligible": 0,
+        "feature_support_pass": 0,
+        "feature_gate_excluded": 0,
+        "train": 0,
+        "buffer": 0,
+        "holdout": 0
+      },
+      "3": {
+        "class_name": "Reservoirs and artificial freshwater impoundments",
+        "total_labels": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "primary_eligible": 0,
+        "feature_support_pass": 0,
+        "feature_gate_excluded": 0,
+        "train": 0,
+        "buffer": 0,
+        "holdout": 0
+      },
+      "4": {
+        "class_name": "Freshwater marshes",
+        "total_labels": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "primary_eligible": 0,
+        "feature_support_pass": 0,
+        "feature_gate_excluded": 0,
+        "train": 0,
+        "buffer": 0,
+        "holdout": 0
+      },
+      "5": {
+        "class_name": "Freshwater swamps and vegetated wetlands",
+        "total_labels": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "primary_eligible": 0,
+        "feature_support_pass": 0,
+        "feature_gate_excluded": 0,
+        "train": 0,
+        "buffer": 0,
+        "holdout": 0
+      },
+      "6": {
+        "class_name": "Seasonally inundated freshwater floodplains",
+        "total_labels": 4,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "primary_eligible": 0,
+        "feature_support_pass": 0,
+        "feature_gate_excluded": 0,
+        "train": 0,
+        "buffer": 0,
+        "holdout": 0
+      }
+    },
+    "all_six_classes_supported": false,
+    "six_class_fit_permitted": false,
+    "six_class_refusal_reasons": [
+      "Class 2 (Natural lakes and ponds): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+      "Class 3 (Reservoirs and artificial freshwater impoundments): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+      "Class 4 (Freshwater marshes): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+      "Class 5 (Freshwater swamps and vegetated wetlands): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+      "Class 6 (Seasonally inundated freshwater floodplains): 0 primary training samples (High=0, Medium=4, Low=0); minimum 30 required."
+    ]
+  },
+  "model": {
+    "estimator": "sklearn.ensemble.RandomForestClassifier",
+    "config": {
+      "n_estimators": 500,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "bootstrap": true,
+      "n_jobs": 1,
+      "random_state": 20180331
+    },
+    "random_seed": 20180331,
+    "minimum_train_samples_per_class": 30,
+    "fitted_manifest": {
+      "estimator": "sklearn.ensemble.RandomForestClassifier",
+      "sklearn_version": "1.10.0",
+      "parameters": {
+        "n_estimators": 500,
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "n_jobs": 1,
+        "random_state": 20180331
+      },
+      "feature_names": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "NDWI",
+        "MNDWI",
+        "NDVI",
+        "VV_dB",
+        "VH_dB",
+        "elevation_m",
+        "slope_deg"
+      ],
+      "classes": [
+        -1,
+        1
+      ],
+      "n_estimators_fitted": 500,
+      "random_state": 20180331,
+      "note": "Task 41 exploratory baseline fitted on provisional AI-assisted labels after Task 41 data-quality gates passed; probabilities are uncalibrated impurity-based outputs and are not a validated classification or scientific accuracy measure.",
+      "estimator_class": "sklearn.ensemble.RandomForestClassifier"
+    },
+    "classes": [
+      -1,
+      1
+    ],
+    "class_1_probability_column_index": 1,
+    "predictor_count": 13,
+    "map_probability_threshold": 0.5,
+    "probability_thresholds_sensitivity": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "training_counts": {
+      "class_1": 42,
+      "background": 41,
+      "total": 83,
+      "training_codes": [
+        -1,
+        1
+      ]
+    },
+    "resubstitution": {
+      "role": "training-label resubstitution only; not a performance estimate",
+      "threshold": 0.5,
+      "agreement": {
+        "n": 83,
+        "agree": 83,
+        "fraction": 1.0,
+        "note": "provisional-label agreement only; not independent validation and not scientific accuracy"
+      }
+    },
+    "feature_importance": [
+      {
+        "rank": 1,
+        "feature": "NDVI",
+        "impurity_importance": "0.2002854301",
+        "importance_std_across_trees": "0.3763011340",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 2,
+        "feature": "elevation_m",
+        "impurity_importance": "0.1943263083",
+        "importance_std_across_trees": "0.3756921196",
+        "note": "Impurity importance is descriptive only; terrain may partly reflect sampling/design confounding between bank-interior positives and random background points."
+      },
+      {
+        "rank": 3,
+        "feature": "NDWI",
+        "impurity_importance": "0.1303254303",
+        "importance_std_across_trees": "0.3100557034",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 4,
+        "feature": "slope_deg",
+        "impurity_importance": "0.1077328533",
+        "importance_std_across_trees": "0.2736910714",
+        "note": "Impurity importance is descriptive only; terrain may partly reflect sampling/design confounding between bank-interior positives and random background points."
+      },
+      {
+        "rank": 5,
+        "feature": "MNDWI",
+        "impurity_importance": "0.0925480851",
+        "importance_std_across_trees": "0.2596706108",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 6,
+        "feature": "VH_dB",
+        "impurity_importance": "0.0837769894",
+        "importance_std_across_trees": "0.2492817578",
+        "note": "Impurity importance is descriptive only; dry radar VH values below -40 dB are withheld by the value gate and are never imputed."
+      },
+      {
+        "rank": 7,
+        "feature": "B11",
+        "impurity_importance": "0.0497802488",
+        "importance_std_across_trees": "0.1907473270",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 8,
+        "feature": "VV_dB",
+        "impurity_importance": "0.0492778046",
+        "importance_std_across_trees": "0.1910109508",
+        "note": "Impurity importance is descriptive only; dry radar VH values below -40 dB are withheld by the value gate and are never imputed."
+      },
+      {
+        "rank": 9,
+        "feature": "B08",
+        "impurity_importance": "0.0369790366",
+        "importance_std_across_trees": "0.1617183118",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 10,
+        "feature": "B12",
+        "impurity_importance": "0.0278461371",
+        "importance_std_across_trees": "0.1308155104",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 11,
+        "feature": "B03",
+        "impurity_importance": "0.0092903200",
+        "importance_std_across_trees": "0.0272030499",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 12,
+        "feature": "B02",
+        "impurity_importance": "0.0089420660",
+        "importance_std_across_trees": "0.0275594143",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      },
+      {
+        "rank": 13,
+        "feature": "B04",
+        "impurity_importance": "0.0088892902",
+        "importance_std_across_trees": "0.0288850568",
+        "note": "Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+      }
+    ],
+    "note": "Random Forest is the frozen baseline; one seed, no tuning loop. Probabilities are uncalibrated impurity-based outputs and are not scientific confidence."
+  },
+  "holdout": {
+    "role": "provisional-label holdout agreement only; NOT independent validation; NOT scientific accuracy",
+    "threshold": 0.5,
+    "counts": {
+      "class_1": 9,
+      "background": 19,
+      "total": 28
+    },
+    "agreement": {
+      "overall": {
+        "n": 28,
+        "agree": 28,
+        "fraction": 1.0,
+        "note": "provisional-label agreement only; not independent validation and not scientific accuracy"
+      },
+      "class_1": {
+        "n": 9,
+        "agree": 9,
+        "fraction": 1.0,
+        "note": "provisional-label agreement only; not independent validation and not scientific accuracy"
+      },
+      "background": {
+        "n": 19,
+        "agree": 19,
+        "fraction": 1.0,
+        "note": "provisional-label agreement only; not independent validation and not scientific accuracy"
+      }
+    },
+    "class1_probabilities": [
+      1.0,
+      0.98,
+      1.0,
+      1.0,
+      1.0,
+      0.808,
+      0.996,
+      0.996,
+      1.0,
+      0.0,
+      0.008,
+      0.028,
+      0.022,
+      0.004,
+      0.03,
+      0.004,
+      0.018,
+      0.024,
+      0.0,
+      0.068,
+      0.02,
+      0.118,
+      0.0,
+      0.018,
+      0.15,
+      0.122,
+      0.0,
+      0.0
+    ],
+    "predicted_training_code_counts": {
+      "-1": 19,
+      "1": 9
+    },
+    "confusion": {
+      "class1_predicted_class1": 9,
+      "class1_predicted_background": 0,
+      "background_predicted_class1": 0,
+      "background_predicted_background": 19
+    }
+  },
+  "all_six_classes_trained": false,
+  "all_six_classes_supported": false,
+  "six_class_fit_permitted": false,
+  "six_class_fit_refused": true,
+  "six_class_refusal_reasons": [
+    "Class 2 (Natural lakes and ponds): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+    "Class 3 (Reservoirs and artificial freshwater impoundments): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+    "Class 4 (Freshwater marshes): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+    "Class 5 (Freshwater swamps and vegetated wetlands): 0 primary training samples (High=0, Medium=0, Low=0); minimum 30 required.",
+    "Class 6 (Seasonally inundated freshwater floodplains): 0 primary training samples (High=0, Medium=4, Low=0); minimum 30 required."
+  ],
+  "mapped_classes": [
+    1
+  ],
+  "unsupported_classes": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "class_support": {
+    "1": {
+      "class_name": "Rivers and streams",
+      "total_labels": 53,
+      "high": 53,
+      "medium": 0,
+      "low": 0,
+      "primary_eligible": 53,
+      "feature_support_pass": 51,
+      "feature_gate_excluded": 2,
+      "train": 42,
+      "buffer": 0,
+      "holdout": 9
+    },
+    "2": {
+      "class_name": "Natural lakes and ponds",
+      "total_labels": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "primary_eligible": 0,
+      "feature_support_pass": 0,
+      "feature_gate_excluded": 0,
+      "train": 0,
+      "buffer": 0,
+      "holdout": 0
+    },
+    "3": {
+      "class_name": "Reservoirs and artificial freshwater impoundments",
+      "total_labels": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "primary_eligible": 0,
+      "feature_support_pass": 0,
+      "feature_gate_excluded": 0,
+      "train": 0,
+      "buffer": 0,
+      "holdout": 0
+    },
+    "4": {
+      "class_name": "Freshwater marshes",
+      "total_labels": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "primary_eligible": 0,
+      "feature_support_pass": 0,
+      "feature_gate_excluded": 0,
+      "train": 0,
+      "buffer": 0,
+      "holdout": 0
+    },
+    "5": {
+      "class_name": "Freshwater swamps and vegetated wetlands",
+      "total_labels": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "primary_eligible": 0,
+      "feature_support_pass": 0,
+      "feature_gate_excluded": 0,
+      "train": 0,
+      "buffer": 0,
+      "holdout": 0
+    },
+    "6": {
+      "class_name": "Seasonally inundated freshwater floodplains",
+      "total_labels": 4,
+      "high": 0,
+      "medium": 4,
+      "low": 0,
+      "primary_eligible": 0,
+      "feature_support_pass": 0,
+      "feature_gate_excluded": 0,
+      "train": 0,
+      "buffer": 0,
+      "holdout": 0
+    }
+  },
+  "reproducibility": {
+    "refit_checked": true,
+    "first_fit_probability_sha256": "2c88697c75f8417c3584a3818c90ee21649ded79301724428b2d66bdd7f155c1",
+    "refit_probability_sha256": "2c88697c75f8417c3584a3818c90ee21649ded79301724428b2d66bdd7f155c1",
+    "probability_arrays_bitwise_equal": true,
+    "max_abs_probability_difference": 0.0,
+    "feature_importances_bitwise_equal": true,
+    "reproducible": true
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "sklearn": "1.10.0",
+    "rasterio": "1.5.2",
+    "joblib": "1.6.0"
+  },
+  "map_semantics": {
+    "output_layer": "task41_supported_class1_map_20m.tif",
+    "map_type": "supported-class map: provisional class 1 vs exploratory background; NOT a six-class OBU map",
+    "six_class_map_produced": false,
+    "codes": {
+      "1": "provisional class 1 (Rivers and streams) exploratory model response at probability >= 0.5; not a validated OBU label",
+      "0": "exploratory background response at probability < 0.5; not class 1 at threshold; not an OBU class; not a negative reference label",
+      "255": "withheld: value-invalid or insufficient dry observation support; never imputed"
+    },
+    "legend": [
+      {
+        "code": 0,
+        "label": "Background response, p < 0.5 (not class 1 at threshold; not an OBU class; not a negative reference)",
+        "colour_rgb": [
+          0.93,
+          0.91,
+          0.86
+        ]
+      },
+      {
+        "code": 1,
+        "label": "Provisional class 1: Rivers and streams (exploratory model response, p >= 0.5)",
+        "colour_rgb": [
+          0.26,
+          0.49,
+          0.83
+        ]
+      },
+      {
+        "code": 255,
+        "label": "Withheld: value-invalid or insufficient dry observation support",
+        "colour_rgb": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      }
+    ],
+    "frozen_legend_note": "Task 41 uses an explicit non-frozen legend; frozen maps.py legend code 0 meant 'evidence withheld' and is NOT reused for Task 41 background.",
+    "probability_raster": "task41_class1_probability_20m.tif",
+    "uncertainty_raster": "task41_class1_uncertainty_20m.tif",
+    "uncertainty_definition": "binary entropy (bits) of uncalibrated class-1 probability"
+  },
+  "artifact": {
+    "path": "outputs/models/PILOT-OBU-2018-TASK41/task41_random_forest_binary.joblib",
+    "size_bytes": 60675,
+    "sha256": "d1a8456b97ff636a09d9fb8c5eb2d0827bedde304b9ccd4f5d04fe6fab497a09"
+  },
+  "maps": {
+    "rendered": true,
+    "supported_class1_map": {
+      "png": {
+        "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_supported_class1_map_exploratory.png",
+        "size_bytes": 188140,
+        "sha256": "c200d9b2da369fa25097578f4149f5ad6491bae50060e81f565960a01861ac37"
+      },
+      "pdf": {
+        "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_supported_class1_map_exploratory.pdf",
+        "size_bytes": 47123,
+        "sha256": "a0ff0def7c4b0666ccd8d98e2638f895929ba08050dad7bdc5769f787e4a379d"
+      },
+      "legend": [
+        {
+          "code": 0,
+          "label": "Background response, p < 0.5 (not class 1 at threshold; not an OBU class; not a negative reference)",
+          "colour_rgb": [
+            0.93,
+            0.91,
+            0.86
+          ]
+        },
+        {
+          "code": 1,
+          "label": "Provisional class 1: Rivers and streams (exploratory model response, p >= 0.5)",
+          "colour_rgb": [
+            0.26,
+            0.49,
+            0.83
+          ]
+        },
+        {
+          "code": 255,
+          "label": "Withheld: value-invalid or insufficient dry observation support",
+          "colour_rgb": [
+            0.7,
+            0.7,
+            0.7
+          ]
+        }
+      ],
+      "codes_present": [
+        0,
+        1,
+        255
+      ],
+      "warning_banner": "EXPLORATORY — UNVALIDATED — PROVISIONAL AI LABELS"
+    },
+    "training_sample_locations": {
+      "png": {
+        "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_training_sample_locations.png",
+        "size_bytes": 249863,
+        "sha256": "02d9c714dd9a314413b6d6cfcbece0463f9e2b7504a7c60658056845aa8d4238"
+      },
+      "legend_counts": {
+        "class1_train": 42,
+        "class1_holdout": 9,
+        "class1_feature_excluded": 2,
+        "bg_train": 41,
+        "bg_holdout": 19,
+        "bg_buffer": 9,
+        "class6_medium": 4
+      },
+      "warning_banner": "NOT INDEPENDENT REFERENCE DATA — PROVISIONAL LABELS — NOT VALIDATION",
+      "pdf": {
+        "path": "outputs/maps/PILOT-OBU-2018-TASK41/task41_training_sample_locations.pdf",
+        "size_bytes": 42834,
+        "sha256": "b3828b2da2504c6dcc5b66ed284f9b5bed507e6d9622f27682952c65cc626ef1"
+      }
+    }
+  },
+  "limitations": [
+    "Provisional AI-assisted visual labels only; 0 accepted independent reference labels; no independent human validation.",
+    "Only provisional class 1 (rivers and streams) has sufficient High-confidence evidence; classes 2-5 have no labels and class 6 has only 4 Medium candidates (excluded, below 30).",
+    "Six-class fit and six-class map are refused as unsupported; the output is a clearly named supported-class map for provisional class 1 vs exploratory background.",
+    "Class-1 shortlist is purposive (69 of 106 probability-arm bank-interior candidates screened; 37 not adjudicated), and background is a random probability-arm non-bank sample; selection is not a probability sample and class-1 area is not an unbiased area estimate.",
+    "Holdout agreement is agreement with provisional AI labels, not independent validation and not scientific accuracy.",
+    "Terrain and other impurity importances are descriptive and may reflect sampling design/confounding and collinearity; they are not causal.",
+    "Dry and wet radar chains are incompatible; wet optical coverage/indices are unusable for the primary frame; wet-season floodplain dynamics cannot be learned here.",
+    "CBERS-4, Landsat and PALSAR-2 displays do not qualify as independent validation reference sources under the project's open-source rules.",
+    "Predictions cover the dry-window 2018 pilot cell at 20 m only; no national classification was run."
+  ]
+}

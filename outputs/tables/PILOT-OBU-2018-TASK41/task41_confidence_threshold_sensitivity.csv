@@ -1,0 +1,4 @@
+threshold_name,min_screening_score,class_1_labels,classes_2_to_5_labels,class_6_labels,training_background_labels,total_labels,primary_training_eligible_labels,six_class_fit_possible,note
+high_only_ge_0.90,0.90,53,0,0,69,122,122,false,Frozen primary-training threshold: High >=0.90 only.
+medium_inclusive_ge_0.70,0.70,53,0,4,69,126,122,false,"Sensitivity only: Medium scores 0.70-0.89 added for inspection, but Medium/Low labels remain excluded from primary training by rule; class 6 has only 4 candidates (<30)."
+all_bands_ge_0.00,0.00,53,0,4,69,126,122,false,Sensitivity only: includes every provisional label; no Low labels exist.

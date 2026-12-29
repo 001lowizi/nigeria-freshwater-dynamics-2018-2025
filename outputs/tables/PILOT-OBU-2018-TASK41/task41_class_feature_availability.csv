@@ -1,0 +1,8 @@
+class_code,class_name,label_role,total_labels,value_valid_all13,value_invalid,support_valid,support_invalid,combined_valid,combined_invalid,avail_B02,avail_B03,avail_B04,avail_B08,avail_B11,avail_B12,avail_NDWI,avail_MNDWI,avail_NDVI,avail_VV_dB,avail_VH_dB,avail_elevation_m,avail_slope_deg
+1,Rivers and streams,exploratory_class_1_positive,53,52,1,52,1,51,2,53,53,53,53,53,53,53,53,53,53,52,53,53
+2,Natural lakes and ponds,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+3,Reservoirs and artificial freshwater impoundments,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+4,Freshwater marshes,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+5,Freshwater swamps and vegetated wetlands,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+6,Seasonally inundated freshwater floodplains,candidate_class_6_medium,4,4,0,4,0,4,0,4,4,4,4,4,4,4,4,4,4,4,4,4
+-1,Training background (not an OBU class),training_background_not_obu_class,69,69,0,69,0,69,0,69,69,69,69,69,69,69,69,69,69,69,69,69

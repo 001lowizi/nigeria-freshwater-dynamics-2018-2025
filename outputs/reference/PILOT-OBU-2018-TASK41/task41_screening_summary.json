@@ -1,0 +1,55 @@
+{
+  "screened_sites": 186,
+  "screened_groups": {
+    "class1_shortlist_probability_bank_interior": 69,
+    "background_random_non_bank_probability": 96,
+    "seasonal_close_check_enrichment": 21
+  },
+  "outcomes": {
+    "excluded_or_unresolved": 60,
+    "retained_class_1_high": 53,
+    "retained_training_background_high": 69,
+    "retained_class_6_medium": 4
+  },
+  "retained_by_class_or_role": {
+    "class_1_rivers_and_streams_high": 53,
+    "class_2_natural_lakes_and_ponds": 0,
+    "class_3_reservoirs_and_impoundments": 0,
+    "class_4_freshwater_marshes": 0,
+    "class_5_swamps_and_vegetated_wetlands": 0,
+    "class_6_floodplains_medium": 4,
+    "training_background_not_obu_class_high": 69
+  },
+  "confidence_distribution": {
+    "High": 122,
+    "Medium": 4,
+    "Low": 0,
+    "detail": {
+      "class_1_high": 53,
+      "background_high": 69,
+      "class_6_medium": 4
+    }
+  },
+  "class1_shortlist": {
+    "total": 69,
+    "retained_high": 53,
+    "excluded_or_unresolved": 16
+  },
+  "background_sample": {
+    "total": 96,
+    "retained_high": 69,
+    "excluded_or_unresolved": 27
+  },
+  "seasonal_close_check": {
+    "total": 21,
+    "retained_medium_class_6": 4,
+    "excluded_or_unresolved": 17
+  },
+  "unscreened_probability_bank_interior_candidates": 37,
+  "notes": [
+    "Screening confidence is a bounded visual judgement (High >=0.90, Medium 0.70-0.89, Low <0.70), not a calibrated probability.",
+    "All 122 retained records are provisional AI-assisted labels, not accepted independent reference labels.",
+    "Training background is a Task 41 training role (code -1), not an OBU class and not an independent negative reference.",
+    "The 37 probability-arm bank-interior candidates outside the 69-site shortlist were not adjudicated in Task 41."
+  ]
+}

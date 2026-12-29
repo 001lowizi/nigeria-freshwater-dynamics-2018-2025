@@ -1,0 +1,187 @@
+candidate_id,blind_id,screening_group,outcome,provisional_label_id,reason
+T39-P-122-435,R1600,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-124-130,R1585,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-001,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-125-139,R0751,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-002,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-128-143,R1759,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-003,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-134-435,R1716,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-004,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-149-180,R1744,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-151-169,R0945,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-161-055,R0330,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-005,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-161-167,R1347,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-006,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-161-191,R1035,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-007,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-165-409,R1749,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-008,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-167-398,R1280,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-009,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-174-202,R1029,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-174-206,R1474,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-174-226,R1224,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-010,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-178-398,R0789,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-011,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-178-411,R0277,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-012,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-181-225,R0318,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-013,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-182-038,R0522,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-014,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-182-383,R0938,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-015,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-186-399,R0458,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-016,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-189-202,R0157,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-017,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-195-347,R1704,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-018,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-195-371,R0756,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-019,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-196-373,R0042,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-020,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-200-268,R1364,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-021,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-201-289,R0167,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-022,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-203-226,R1082,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-204-314,R0574,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-023,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-204-331,R0356,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-024,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-206-259,R1001,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-025,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-208-271,R1447,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-026,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-208-322,R0219,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-027,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-210-299,R1586,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-028,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-211-303,R1179,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-029,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-240-049,R0138,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-030,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-268-063,R1269,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-031,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-270-052,R0733,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-032,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-278-059,R0601,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-033,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-280-054,R0569,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-034,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-289-066,R1662,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-035,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-292-063,R1171,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-036,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-308-065,R1687,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-037,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-309-057,R0947,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-038,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-310-068,R0665,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-039,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-321-069,R0914,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-040,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-351-073,R1656,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-361-073,R1604,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-378-047,R1691,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-041,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-384-058,R0029,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-042,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-392-045,R0520,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-043,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-419-047,R1343,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-422-046,R0815,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-434-026,R1448,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-044,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-446-032,R0715,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-459-024,R1355,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-472-017,R0339,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-045,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-472-022,R1120,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-046,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-475-018,R1752,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-047,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-485-007,R0927,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-492-022,R1688,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-507-016,R0419,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-048,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-523-009,R1591,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-049,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-533-013,R0976,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-050,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-543-009,R1497,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-051,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-556-003,R1413,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-052,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-563-014,R1253,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-564-022,R1245,class1_shortlist_probability_bank_interior,excluded_or_unresolved,,"Excluded/unresolved during Task 41 visual screening (cloud, haze, sandbar, bank-boundary or vegetation ambiguity at point); no label forced."
+T39-P-572-007,R0443,class1_shortlist_probability_bank_interior,retained_class_1_high,T41-L-053,Retained as High-confidence exploratory class-1 positive after visual screening.
+T39-P-005-286,R1769,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-007-352,R0279,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-028-163,R0553,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-029-262,R0500,background_random_non_bank_probability,retained_training_background_high,T41-L-054,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-032-316,R0431,background_random_non_bank_probability,retained_training_background_high,T41-L-055,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-041-294,R0673,background_random_non_bank_probability,retained_training_background_high,T41-L-056,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-045-267,R0221,background_random_non_bank_probability,retained_training_background_high,T41-L-057,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-055-248,R1488,background_random_non_bank_probability,retained_training_background_high,T41-L-058,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-057-312,R1378,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-059-012,R1194,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-062-246,R1106,background_random_non_bank_probability,retained_training_background_high,T41-L-059,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-077-301,R0214,background_random_non_bank_probability,retained_training_background_high,T41-L-060,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-087-340,R0845,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-089-374,R1139,background_random_non_bank_probability,retained_training_background_high,T41-L-061,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-092-415,R0482,background_random_non_bank_probability,retained_training_background_high,T41-L-062,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-096-323,R0310,background_random_non_bank_probability,retained_training_background_high,T41-L-063,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-105-148,R0833,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-110-341,R0006,background_random_non_bank_probability,retained_training_background_high,T41-L-064,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-112-312,R1242,background_random_non_bank_probability,retained_training_background_high,T41-L-065,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-114-332,R1771,background_random_non_bank_probability,retained_training_background_high,T41-L-066,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-132-358,R0695,background_random_non_bank_probability,retained_training_background_high,T41-L-067,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-145-386,R1232,background_random_non_bank_probability,retained_training_background_high,T41-L-068,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-162-032,R0782,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-164-012,R1589,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-171-087,R0606,background_random_non_bank_probability,retained_training_background_high,T41-L-069,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-171-145,R0478,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-174-078,R0072,background_random_non_bank_probability,retained_training_background_high,T41-L-070,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-185-145,R0430,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-193-175,R0661,background_random_non_bank_probability,retained_training_background_high,T41-L-071,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-200-436,R1285,background_random_non_bank_probability,retained_training_background_high,T41-L-072,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-204-137,R1092,background_random_non_bank_probability,retained_training_background_high,T41-L-073,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-214-011,R0649,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-223-067,R0852,background_random_non_bank_probability,retained_training_background_high,T41-L-074,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-224-364,R0049,background_random_non_bank_probability,retained_training_background_high,T41-L-075,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-228-123,R1741,background_random_non_bank_probability,retained_training_background_high,T41-L-076,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-237-428,R0449,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-241-179,R0261,background_random_non_bank_probability,retained_training_background_high,T41-L-077,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-250-072,R0921,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-253-103,R0877,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-259-398,R0208,background_random_non_bank_probability,retained_training_background_high,T41-L-078,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-265-100,R1063,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-291-172,R0876,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-292-402,R0315,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-293-255,R0001,background_random_non_bank_probability,retained_training_background_high,T41-L-079,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-295-357,R0990,background_random_non_bank_probability,retained_training_background_high,T41-L-080,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-297-226,R1476,background_random_non_bank_probability,retained_training_background_high,T41-L-081,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-298-200,R0638,background_random_non_bank_probability,retained_training_background_high,T41-L-082,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-302-086,R1233,background_random_non_bank_probability,retained_training_background_high,T41-L-083,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-302-263,R0764,background_random_non_bank_probability,retained_training_background_high,T41-L-084,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-307-215,R1481,background_random_non_bank_probability,retained_training_background_high,T41-L-085,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-321-329,R1456,background_random_non_bank_probability,retained_training_background_high,T41-L-086,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-323-003,R1673,background_random_non_bank_probability,retained_training_background_high,T41-L-087,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-330-117,R0098,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-333-372,R0783,background_random_non_bank_probability,retained_training_background_high,T41-L-088,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-336-241,R1676,background_random_non_bank_probability,retained_training_background_high,T41-L-089,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-340-083,R1617,background_random_non_bank_probability,retained_training_background_high,T41-L-090,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-348-389,R1784,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-356-246,R1091,background_random_non_bank_probability,retained_training_background_high,T41-L-091,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-365-092,R1445,background_random_non_bank_probability,retained_training_background_high,T41-L-092,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-379-100,R1652,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-382-314,R0765,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-385-297,R1611,background_random_non_bank_probability,retained_training_background_high,T41-L-093,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-395-260,R1807,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-406-287,R1727,background_random_non_bank_probability,retained_training_background_high,T41-L-094,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-413-381,R1184,background_random_non_bank_probability,retained_training_background_high,T41-L-095,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-416-226,R0943,background_random_non_bank_probability,retained_training_background_high,T41-L-096,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-419-267,R0960,background_random_non_bank_probability,retained_training_background_high,T41-L-097,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-420-221,R0871,background_random_non_bank_probability,retained_training_background_high,T41-L-098,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-423-300,R1123,background_random_non_bank_probability,retained_training_background_high,T41-L-099,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-425-262,R1410,background_random_non_bank_probability,retained_training_background_high,T41-L-100,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-429-106,R1004,background_random_non_bank_probability,retained_training_background_high,T41-L-101,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-429-134,R0866,background_random_non_bank_probability,retained_training_background_high,T41-L-102,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-430-076,R1764,background_random_non_bank_probability,retained_training_background_high,T41-L-103,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-433-249,R1200,background_random_non_bank_probability,retained_training_background_high,T41-L-104,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-442-389,R0264,background_random_non_bank_probability,retained_training_background_high,T41-L-105,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-451-123,R0088,background_random_non_bank_probability,retained_training_background_high,T41-L-106,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-463-034,R1440,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-479-340,R1407,background_random_non_bank_probability,retained_training_background_high,T41-L-107,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-482-083,R0354,background_random_non_bank_probability,retained_training_background_high,T41-L-108,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-484-291,R1782,background_random_non_bank_probability,retained_training_background_high,T41-L-109,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-502-325,R0244,background_random_non_bank_probability,retained_training_background_high,T41-L-110,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-507-203,R0143,background_random_non_bank_probability,retained_training_background_high,T41-L-111,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-515-408,R0447,background_random_non_bank_probability,retained_training_background_high,T41-L-112,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-517-190,R0168,background_random_non_bank_probability,retained_training_background_high,T41-L-113,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-519-058,R1521,background_random_non_bank_probability,retained_training_background_high,T41-L-114,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-525-146,R1222,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-538-082,R0002,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-542-380,R1409,background_random_non_bank_probability,retained_training_background_high,T41-L-115,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-543-266,R0446,background_random_non_bank_probability,retained_training_background_high,T41-L-116,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-562-172,R0642,background_random_non_bank_probability,retained_training_background_high,T41-L-117,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-565-433,R0400,background_random_non_bank_probability,excluded_or_unresolved,,"Not retained after Task 41 visual screening (cloud/haze, visual ambiguity, or point not confidently non-river)."
+T39-P-566-388,R0241,background_random_non_bank_probability,retained_training_background_high,T41-L-118,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-568-291,R0230,background_random_non_bank_probability,retained_training_background_high,T41-L-119,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-569-094,R0814,background_random_non_bank_probability,retained_training_background_high,T41-L-120,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-569-269,R0122,background_random_non_bank_probability,retained_training_background_high,T41-L-121,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-P-569-367,R0018,background_random_non_bank_probability,retained_training_background_high,T41-L-122,Retained as High-confidence training background (not class 1 at point; not an OBU class).
+T39-E-052-145,R1545,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-099-112,R0808,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-106-125,R1220,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-118-146,R1464,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-127-417,R1548,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-146-399,R1527,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-152-035,R0323,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-174-363,R1019,seasonal_close_check_enrichment,retained_class_6_medium,T41-L-123,Retained as Medium-confidence class-6 candidate only; excluded from primary training.
+T39-E-178-028,R0362,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-184-073,R0900,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-186-334,R1459,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-221-291,R0242,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-228-300,R0340,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-229-058,R0365,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-266-075,R0377,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-317-050,R0236,seasonal_close_check_enrichment,retained_class_6_medium,T41-L-124,Retained as Medium-confidence class-6 candidate only; excluded from primary training.
+T39-E-362-025,R1162,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-367-080,R0327,seasonal_close_check_enrichment,retained_class_6_medium,T41-L-125,Retained as Medium-confidence class-6 candidate only; excluded from primary training.
+T39-E-428-047,R1034,seasonal_close_check_enrichment,excluded_or_unresolved,,Rejected: wet-season Tier 1 view is green/not inundated at the point (T39-E-428-047).
+T39-E-482-425,R0969,seasonal_close_check_enrichment,excluded_or_unresolved,,Not retained: point not shown seasonally inundated or wet/dry interpretation ambiguous; no label forced.
+T39-E-500-000,R1444,seasonal_close_check_enrichment,retained_class_6_medium,T41-L-126,Retained as Medium-confidence class-6 candidate only; excluded from primary training.

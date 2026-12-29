@@ -1,0 +1,6 @@
+threshold,class1_pixels,class1_area_m2,class1_area_km2,background_pixels,background_area_km2,withheld_pixels,valid_support_pixels,class1_fraction_of_valid_support,class1_fraction_of_grid,exploratory_note
+0.50,22102,8840800.0,8.840800,228139,91.255600,1034,250241,0.08832286,0.08795941,"Exploratory unvalidated class-1 response; not an unbiased area estimate, not a six-class area, and not observed water."
+0.60,21096,8438400.0,8.438400,229145,91.658000,1034,250241,0.08430273,0.08395583,"Exploratory unvalidated class-1 response; not an unbiased area estimate, not a six-class area, and not observed water."
+0.70,20552,8220800.0,8.220800,229689,91.875600,1034,250241,0.08212883,0.08179087,"Exploratory unvalidated class-1 response; not an unbiased area estimate, not a six-class area, and not observed water."
+0.80,19816,7926400.0,7.926400,230425,92.170000,1034,250241,0.07918766,0.07886180,"Exploratory unvalidated class-1 response; not an unbiased area estimate, not a six-class area, and not observed water."
+0.90,17175,6870000.0,6.870000,233066,93.226400,1034,250241,0.06863384,0.06835141,"Exploratory unvalidated class-1 response; not an unbiased area estimate, not a six-class area, and not observed water."

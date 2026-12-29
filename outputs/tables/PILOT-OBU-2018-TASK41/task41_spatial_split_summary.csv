@@ -1,0 +1,6 @@
+zone,row_min,row_max,class_1_count,background_count,class_6_medium_count,other_count,total,note
+train,29,406,42,41,0,0,83,rows 0-410; used for the exploratory fit
+buffer,413,430,0,9,0,0,9,rows 411-430; dropped from model development
+holdout,433,572,9,19,0,0,28,"rows >=431; spatial holdout for provisional-label agreement only (not independent validation, not scientific accuracy)"
+excluded_feature_gate,124,472,2,0,0,0,2,primary-eligible labels failing value or support gates; excluded without imputation
+excluded_confidence,174,500,0,0,4,0,4,Medium/Low-confidence labels excluded from primary training by rule

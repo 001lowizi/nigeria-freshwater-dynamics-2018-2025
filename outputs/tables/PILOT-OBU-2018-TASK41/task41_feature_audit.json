@@ -1,0 +1,791 @@
+{
+  "schema_version": "task41_feature_audit_v1",
+  "task": "Task 41",
+  "status": "exploratory_unvalidated",
+  "cell_id": "PILOT-OBU-2018-DRY",
+  "generated_at_utc": "2026-12-29T09:08:52Z",
+  "grid": {
+    "crs": "EPSG:6933",
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ],
+    "width": 437,
+    "height": 575,
+    "resolution_m": 20.0,
+    "pixel_area_m2": 400.0
+  },
+  "input_records": [
+    {
+      "role": "task22_stack_manifest",
+      "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+      "size_bytes": 42098,
+      "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7"
+    },
+    {
+      "role": "task24_classification_manifest",
+      "path": "docs/datasets/task24_PILOT-OBU-2018-DRY_classification.json",
+      "size_bytes": 17059,
+      "sha256": "55c919d794c5f6dbe0b864c68e4737eabe6c05de1b0393603306b5b265ee4c50"
+    },
+    {
+      "role": "frozen_feature_stack_14band",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+      "size_bytes": 10663093,
+      "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e"
+    },
+    {
+      "role": "staged_copernicus_dem",
+      "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+      "size_bytes": 644787,
+      "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389"
+    },
+    {
+      "role": "task39_candidate_frame",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK39/candidate_frame.csv",
+      "size_bytes": 771559,
+      "sha256": "d2197f107bcbad63d632fd614871450d17bfbcd082867a7c48981e461636ed4c"
+    },
+    {
+      "role": "task41_provisional_labels",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_provisional_labels.csv",
+      "size_bytes": 265734,
+      "sha256": "3d5e81a0faf9b9b250781e1289630c536b9c650b60000c440c576f02cb71a34c"
+    },
+    {
+      "role": "task41_screening_outcomes",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_screening_outcomes.csv",
+      "size_bytes": 35464,
+      "sha256": "329afcae01f83a7a865b060ab06d6d1446d4c5221b76cbc48b643c148688920e"
+    },
+    {
+      "role": "task41_screening_summary",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK41/task41_screening_summary.json",
+      "size_bytes": 1836,
+      "sha256": "b867d91b89c5fbe30e1dcc8fa16b619d620b80e4e03744aa80bb9620b3dcb0ad"
+    },
+    {
+      "role": "wet_S2_features_composite",
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+      "size_bytes": 1735908,
+      "sha256": "ceb28b0510b856d9b33864446c776902656f9a523f1ed4c2a9d98963acf6f128"
+    },
+    {
+      "role": "wet_S1_gamma0_composite_db",
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+      "size_bytes": 1576861,
+      "sha256": "e49cba2c18096d3244266c4651a142d4a3846ed9921bcdc2e22631d0e8074149"
+    },
+    {
+      "role": "wet_observation_support",
+      "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+      "size_bytes": 19177,
+      "sha256": "d235f51b75a9e484f2251188b3c1431866e22b01c3a003c483e1e8fce0e59c84"
+    },
+    {
+      "role": "wet_repaired_indices",
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_20m.tif",
+      "size_bytes": 291876,
+      "sha256": "540227029063a70de5769e0dbc8c70004b6f044d421f1d70a13a4f41bd9bf82c"
+    },
+    {
+      "role": "wet_repaired_index_validity",
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_valid_20m.tif",
+      "size_bytes": 17112,
+      "sha256": "b34c902336449e48624eabb7cf6bef69e302b3ee62a1cd2da5633aa3d7f3030a"
+    }
+  ],
+  "feature_frame": {
+    "source": "frozen dry feature stack bands 0-12 of pilot_feature_stack_20m.tif",
+    "included_features": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "NDWI",
+      "MNDWI",
+      "NDVI",
+      "VV_dB",
+      "VH_dB",
+      "elevation_m",
+      "slope_deg"
+    ],
+    "included_feature_count": 13,
+    "stack_band_count": 14,
+    "used_stack_band_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "excluded_stack_columns": [
+      "channel_proximity_m"
+    ],
+    "excluded_columns_and_reasons": {
+      "channel_proximity_m": "Frozen stack band 13. Derived from the dry-sentinel-1 engineering/observed-water diagnostic; using it would leak/circularise the river target and is excluded from Task 41 predictors.",
+      "optical_acquisitions/optical_bins/radar_acquisitions/radar_bins": "Observation-support counts are validity gates only and are never predictors.",
+      "wet_optical_S2": "Wet S2 feature composite has only ~22% finite coverage and invalid stored NDWI/MNDWI/NDVI values; repaired indices exist only at the same limited support. No approved wet feature frame, so wet optical features are excluded from the primary frame.",
+      "wet_radar_S1": "Wet S1 was processed with a different backend chain (openEO sar_backscatter gamma0-terrain with COPERNICUS_30) than dry S1 (local sarsen 0.9.6 RTC with GLO-30). Dry and wet radar are not blindly combined.",
+      "OSM_bank_interior/selection_strata/arm": "Sampling-frame / selection fields used to design the exploratory sample only; never predictors.",
+      "GLWD/WorldCover/RiverATLAS/HydroATLAS/GDW_context": "External static context layers are not part of the frozen Sentinel/DEM feature stack for this exploratory baseline and are excluded from predictors.",
+      "candidate_id/blind_id/label_id/proposed_class/confidence/row/col": "Identifiers and label-derived fields are never predictors; grid row/column are used only to index the raster at candidate points."
+    },
+    "value_bounds": {
+      "B02": [
+        0.0,
+        1.0
+      ],
+      "B03": [
+        0.0,
+        1.0
+      ],
+      "B04": [
+        0.0,
+        1.0
+      ],
+      "B08": [
+        0.0,
+        1.0
+      ],
+      "B11": [
+        0.0,
+        1.0
+      ],
+      "B12": [
+        0.0,
+        1.0
+      ],
+      "NDWI": [
+        -1.0,
+        1.0
+      ],
+      "MNDWI": [
+        -1.0,
+        1.0
+      ],
+      "NDVI": [
+        -1.0,
+        1.0
+      ],
+      "VV_dB": [
+        -40.0,
+        25.0
+      ],
+      "VH_dB": [
+        -40.0,
+        10.0
+      ],
+      "elevation_m": [
+        0.0,
+        1000.0
+      ],
+      "slope_deg": [
+        0.0,
+        90.0
+      ]
+    },
+    "support_floors": {
+      "optical_acquisitions": 3,
+      "optical_bins": 2,
+      "radar_acquisitions": 3,
+      "radar_bins": 2
+    },
+    "equality_checks": {
+      "s2_composite_equals_stack_bands_0_to_8": true,
+      "s1_composite_equals_stack_bands_9_to_10": true,
+      "support_raster_bands": [
+        "optical_acquisitions",
+        "optical_bins",
+        "radar_acquisitions",
+        "radar_bins"
+      ]
+    },
+    "feature_stats": {
+      "B02": {
+        "bound_min": 0.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 0.06923453509807587,
+        "max": 0.16329379379749298,
+        "mean": 0.08663822076840373
+      },
+      "B03": {
+        "bound_min": 0.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 0.0847732275724411,
+        "max": 0.20627999305725098,
+        "mean": 0.10578564549136453
+      },
+      "B04": {
+        "bound_min": 0.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 0.08030657470226288,
+        "max": 0.2633226215839386,
+        "mean": 0.11307697802034851
+      },
+      "B08": {
+        "bound_min": 0.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 0.0896575003862381,
+        "max": 0.3683525025844574,
+        "mean": 0.22703111178500654
+      },
+      "B11": {
+        "bound_min": 0.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 0.07393983751535416,
+        "max": 0.8313380479812622,
+        "mean": 0.2378950000264113
+      },
+      "B12": {
+        "bound_min": 0.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 0.05282996594905853,
+        "max": 0.8769456744194031,
+        "mean": 0.1717136779751615
+      },
+      "NDWI": {
+        "bound_min": -1.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": -0.5676243901252747,
+        "max": 0.08094554394483566,
+        "mean": -0.3525552638029257
+      },
+      "MNDWI": {
+        "bound_min": -1.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": -0.6193927526473999,
+        "max": 0.2110351324081421,
+        "mean": -0.3720103173685392
+      },
+      "NDVI": {
+        "bound_min": -1.0,
+        "bound_max": 1.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": -0.10514116287231445,
+        "max": 0.5916537642478943,
+        "mean": 0.3260601577408798
+      },
+      "VV_dB": {
+        "bound_min": -40.0,
+        "bound_max": 25.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": -39.31584548950195,
+        "max": 19.915996551513672,
+        "mean": -10.88849988726834
+      },
+      "VH_dB": {
+        "bound_min": -40.0,
+        "bound_max": 10.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 362,
+        "invalid_pixels": 362,
+        "valid_pixels": 250913,
+        "min": -104.80887603759766,
+        "max": 3.2654664516448975,
+        "mean": -17.303419602838645
+      },
+      "elevation_m": {
+        "bound_min": 0.0,
+        "bound_max": 1000.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 34.30084228515625,
+        "max": 136.38876342773438,
+        "mean": 53.321698557495324
+      },
+      "slope_deg": {
+        "bound_min": 0.0,
+        "bound_max": 90.0,
+        "finite_pixels": 251275,
+        "nonfinite_pixels": 0,
+        "finite_fraction": 1.0,
+        "out_of_bounds_pixels": 0,
+        "invalid_pixels": 0,
+        "valid_pixels": 251275,
+        "min": 5.885071004740894e-05,
+        "max": 33.077125549316406,
+        "mean": 2.5691142265715396
+      }
+    },
+    "support_stats": {
+      "optical_acquisitions": {
+        "floor": 3,
+        "valid_pixels": 250584,
+        "invalid_pixels": 691,
+        "value_counts": {
+          "1": 40,
+          "2": 651,
+          "3": 250584
+        }
+      },
+      "optical_bins": {
+        "floor": 2,
+        "valid_pixels": 250647,
+        "invalid_pixels": 628,
+        "value_counts": {
+          "1": 628,
+          "2": 250647
+        }
+      },
+      "radar_acquisitions": {
+        "floor": 3,
+        "valid_pixels": 251275,
+        "invalid_pixels": 0,
+        "value_counts": {
+          "3": 251275
+        }
+      },
+      "radar_bins": {
+        "floor": 2,
+        "valid_pixels": 251275,
+        "invalid_pixels": 0,
+        "value_counts": {
+          "3": 251275
+        }
+      }
+    },
+    "radar_tails": {
+      "VH_lt_minus45_pixels": 247,
+      "VH_lt_minus40_pixels": 362,
+      "VH_lt_minus35_pixels": 891,
+      "VH_gt_10_pixels": 0,
+      "VV_lt_minus40_pixels": 0,
+      "VV_gt_0_pixels": 272,
+      "VV_gt_25_pixels": 0,
+      "VH_min_dB": -104.80887603759766,
+      "VH_max_dB": 3.2654664516448975,
+      "VV_min_dB": -39.31584548950195,
+      "VV_max_dB": 19.915996551513672
+    },
+    "validity_summary": {
+      "grid_pixels": 251275,
+      "value_valid_pixels": 250913,
+      "value_invalid_pixels": 362,
+      "support_valid_pixels": 250584,
+      "support_invalid_pixels": 691,
+      "combined_valid_pixels": 250241,
+      "withheld_pixels": 1034,
+      "overlap_value_and_support_invalid_pixels": 19,
+      "optical_support_sufficient_pixels": 250584,
+      "radar_support_sufficient_pixels": 251275,
+      "value_invalid_by_feature": {
+        "B02": 0,
+        "B03": 0,
+        "B04": 0,
+        "B08": 0,
+        "B11": 0,
+        "B12": 0,
+        "NDWI": 0,
+        "MNDWI": 0,
+        "NDVI": 0,
+        "VV_dB": 0,
+        "VH_dB": 362,
+        "elevation_m": 0,
+        "slope_deg": 0
+      }
+    },
+    "terrain": {
+      "elevation_min_m": 34.30084228515625,
+      "elevation_max_m": 136.38876342773438,
+      "slope_min_deg": 5.885071004740894e-05,
+      "slope_max_deg": 33.077125549316406,
+      "bounds": {
+        "elevation_m": [
+          0.0,
+          1000.0
+        ],
+        "slope_deg": [
+          0.0,
+          90.0
+        ]
+      },
+      "dem_check": {
+        "checked": true,
+        "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+        "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389",
+        "matches_classification_manifest": true,
+        "elevation_matches_stack_band_11": true,
+        "elevation_max_abs_diff": 0.0,
+        "slope_matches_stack_band_12_tolerance_1e-4": true,
+        "slope_max_abs_diff": 9.836588219513942e-07
+      }
+    }
+  },
+  "wet_dry_audit": {
+    "primary_frame_includes_wet_features": false,
+    "wet_S2_features_composite": {
+      "available": true,
+      "path": "data/processed/PILOT-OBU-2018-WET/S2_features_composite_20m.tif",
+      "shape": [
+        9,
+        575,
+        437
+      ],
+      "band_names": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "NDWI",
+        "MNDWI",
+        "NDVI"
+      ],
+      "dtype": "float32",
+      "bands": {
+        "B02": {
+          "finite_pixels": 55833,
+          "finite_fraction": 0.22219878619042882,
+          "min": -0.07530000060796738,
+          "max": 0.273499995470047,
+          "in_0_to_1_pixels": 12537,
+          "outside_0_to_1_pixels": 43296
+        },
+        "B03": {
+          "finite_pixels": 55833,
+          "finite_fraction": 0.22219878619042882,
+          "min": -0.06689999997615814,
+          "max": 0.2833000123500824,
+          "in_0_to_1_pixels": 26824,
+          "outside_0_to_1_pixels": 29009
+        },
+        "B04": {
+          "finite_pixels": 55833,
+          "finite_fraction": 0.22219878619042882,
+          "min": -0.08049999922513962,
+          "max": 0.29019999504089355,
+          "in_0_to_1_pixels": 12356,
+          "outside_0_to_1_pixels": 43477
+        },
+        "B08": {
+          "finite_pixels": 55833,
+          "finite_fraction": 0.22219878619042882,
+          "min": -0.07519999891519547,
+          "max": 0.5785999894142151,
+          "in_0_to_1_pixels": 54442,
+          "outside_0_to_1_pixels": 1391
+        },
+        "B11": {
+          "finite_pixels": 55833,
+          "finite_fraction": 0.22219878619042882,
+          "min": -0.08780000358819962,
+          "max": 0.4851999878883362,
+          "in_0_to_1_pixels": 53943,
+          "outside_0_to_1_pixels": 1890
+        },
+        "B12": {
+          "finite_pixels": 55833,
+          "finite_fraction": 0.22219878619042882,
+          "min": -0.09130000323057175,
+          "max": 0.4629000127315521,
+          "in_0_to_1_pixels": 48194,
+          "outside_0_to_1_pixels": 7639
+        },
+        "NDWI": {
+          "finite_pixels": 55832,
+          "finite_fraction": 0.22219480648691672,
+          "min": -1221.0247802734375,
+          "max": 607.0010375976562,
+          "in_minus1_to_1_pixels": 27754,
+          "outside_minus1_to_1_pixels": 28078
+        },
+        "MNDWI": {
+          "finite_pixels": 55824,
+          "finite_fraction": 0.22216296885882003,
+          "min": -675.013671875,
+          "max": 1037.02099609375,
+          "in_minus1_to_1_pixels": 27548,
+          "outside_minus1_to_1_pixels": 28276
+        },
+        "NDVI": {
+          "finite_pixels": 55830,
+          "finite_fraction": 0.22218684707989256,
+          "min": -1558.9736328125,
+          "max": 832.9859008789062,
+          "in_minus1_to_1_pixels": 13107,
+          "outside_minus1_to_1_pixels": 42723
+        }
+      }
+    },
+    "wet_S1_gamma0_composite": {
+      "available": true,
+      "path": "data/processed/PILOT-OBU-2018-WET/S1_gamma0_composite_db.tif",
+      "shape": [
+        2,
+        575,
+        437
+      ],
+      "band_names": [
+        "VV",
+        "VH"
+      ],
+      "dtype": "float32",
+      "bands": {
+        "VV": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": -24.46930694580078,
+          "max": 21.414779663085938,
+          "count_lt_minus40": 0,
+          "count_gt_0": 347
+        },
+        "VH": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": -34.19319152832031,
+          "max": 3.9925765991210938,
+          "count_lt_minus40": 0,
+          "count_gt_0": 9
+        }
+      }
+    },
+    "wet_observation_support": {
+      "available": true,
+      "path": "data/processed/PILOT-OBU-2018-WET/observation_support_20m.tif",
+      "shape": [
+        4,
+        575,
+        437
+      ],
+      "band_names": [
+        "optical_acquisitions",
+        "optical_bins",
+        "radar_acquisitions",
+        "radar_bins"
+      ],
+      "dtype": "uint8",
+      "bands": {
+        "optical_acquisitions": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": 0.0,
+          "max": 1.0,
+          "value_counts": {
+            "0": 195442,
+            "1": 55833
+          }
+        },
+        "optical_bins": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": 0.0,
+          "max": 1.0,
+          "value_counts": {
+            "0": 195442,
+            "1": 55833
+          }
+        },
+        "radar_acquisitions": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": 5.0,
+          "max": 10.0,
+          "value_counts": {
+            "5": 1,
+            "7": 40,
+            "8": 572,
+            "9": 4623,
+            "10": 246039
+          }
+        },
+        "radar_bins": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": 4.0,
+          "max": 8.0,
+          "value_counts": {
+            "4": 1,
+            "5": 4,
+            "6": 177,
+            "7": 2651,
+            "8": 248442
+          }
+        }
+      }
+    },
+    "repaired_wet_indices": {
+      "available": true,
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_20m.tif",
+      "shape": [
+        3,
+        575,
+        437
+      ],
+      "band_names": [
+        "NDWI",
+        "MNDWI",
+        "NDVI"
+      ],
+      "dtype": "float32",
+      "bands": {
+        "NDWI": {
+          "finite_pixels": 26570,
+          "finite_fraction": 0.10574072231618745,
+          "min": -1.0,
+          "max": 0.9601139426231384,
+          "in_minus1_to_1_pixels": 26570,
+          "outside_minus1_to_1_pixels": 0
+        },
+        "MNDWI": {
+          "finite_pixels": 26221,
+          "finite_fraction": 0.10435180579046861,
+          "min": -1.0,
+          "max": 0.9584569931030273,
+          "in_minus1_to_1_pixels": 26221,
+          "outside_minus1_to_1_pixels": 0
+        },
+        "NDVI": {
+          "finite_pixels": 12018,
+          "finite_fraction": 0.04782807680827778,
+          "min": -0.9711999893188477,
+          "max": 1.0,
+          "in_minus1_to_1_pixels": 12018,
+          "outside_minus1_to_1_pixels": 0
+        }
+      }
+    },
+    "repaired_wet_index_validity": {
+      "available": true,
+      "path": "data/derived/task37/PILOT-OBU-2018-WET/S2_20181027/S2_indices_repaired_valid_20m.tif",
+      "shape": [
+        3,
+        575,
+        437
+      ],
+      "band_names": [
+        "NDWI_valid",
+        "MNDWI_valid",
+        "NDVI_valid"
+      ],
+      "dtype": "uint8",
+      "bands": {
+        "NDWI_valid": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": 0.0,
+          "max": 1.0,
+          "true_pixels": 26570
+        },
+        "MNDWI_valid": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": 0.0,
+          "max": 1.0,
+          "true_pixels": 26221
+        },
+        "NDVI_valid": {
+          "finite_pixels": 251275,
+          "finite_fraction": 1.0,
+          "min": 0.0,
+          "max": 1.0,
+          "true_pixels": 12018
+        }
+      }
+    },
+    "radar_processing_chains": {
+      "dry": "Local sarsen 0.9.6 gamma0-terrain RTC with prepared Copernicus GLO-30 DEM, noise removal, 3 looks / 3 bins, then linear gamma0 median converted to dB.",
+      "wet": "openEO sar_backscatter(gamma0-terrain, COPERNICUS_30, noise_removal=True) with bilinear resampling, 5-10 looks / 4-8 bins, then dB.",
+      "combined_in_primary_frame": false,
+      "reason": "Backends, DEM, looks and resampling differ; dry and wet radar are not combined in the primary exploratory feature frame."
+    },
+    "optical_note": "The wet S2 feature composite is finite at only ~22.2% of pixels and its stored NDWI/MNDWI/NDVI include physically invalid values; repaired indices remain limited to the same support. No approved wet optical feature frame is used in Task 41."
+  },
+  "excluded_features_and_context": {
+    "channel_proximity_m": "Frozen stack band 13. Derived from the dry-sentinel-1 engineering/observed-water diagnostic; using it would leak/circularise the river target and is excluded from Task 41 predictors.",
+    "optical_acquisitions/optical_bins/radar_acquisitions/radar_bins": "Observation-support counts are validity gates only and are never predictors.",
+    "wet_optical_S2": "Wet S2 feature composite has only ~22% finite coverage and invalid stored NDWI/MNDWI/NDVI values; repaired indices exist only at the same limited support. No approved wet feature frame, so wet optical features are excluded from the primary frame.",
+    "wet_radar_S1": "Wet S1 was processed with a different backend chain (openEO sar_backscatter gamma0-terrain with COPERNICUS_30) than dry S1 (local sarsen 0.9.6 RTC with GLO-30). Dry and wet radar are not blindly combined.",
+    "OSM_bank_interior/selection_strata/arm": "Sampling-frame / selection fields used to design the exploratory sample only; never predictors.",
+    "GLWD/WorldCover/RiverATLAS/HydroATLAS/GDW_context": "External static context layers are not part of the frozen Sentinel/DEM feature stack for this exploratory baseline and are excluded from predictors.",
+    "candidate_id/blind_id/label_id/proposed_class/confidence/row/col": "Identifiers and label-derived fields are never predictors; grid row/column are used only to index the raster at candidate points."
+  },
+  "observed_water_separation": "No observed-water diagnostic (dry or wet) is used as a predictor or presented as an OBU classification. Frozen band 13 channel_proximity_m, derived from the dry S1 observed-water/engineering diagnostic, is excluded.",
+  "hydrography_and_context": {
+    "osm_bank_interior": "Candidate-frame selection field only; never a predictor.",
+    "GLWD_v2": "Static wetland context; not in the frozen Sentinel/DEM feature stack; not a predictor.",
+    "ESA_WorldCover_2021": "Static land-cover context; not in the frozen feature stack; not a predictor.",
+    "RiverATLAS_HydroATLAS": "Static hydrography context; not in the frozen feature stack; not a predictor.",
+    "GDW": "Static dam context; not in the frozen feature stack; not a predictor.",
+    "channel_proximity_m": "Frozen stack band 13. Derived from the dry-sentinel-1 engineering/observed-water diagnostic; using it would leak/circularise the river target and is excluded from Task 41 predictors."
+  }
+}

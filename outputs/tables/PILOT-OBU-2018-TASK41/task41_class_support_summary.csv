@@ -1,0 +1,8 @@
+class_code,class_name,label_role,provisional_high,provisional_medium,provisional_low,total_provisional,primary_training_eligible,feature_support_pass,feature_gate_excluded,confidence_or_role_excluded,train_count,buffer_count,holdout_count,train_min_samples_required_30_met,mapped_in_task41_output,output_code_or_role,note
+1,Rivers and streams,exploratory_class_1_positive,53,0,0,53,53,51,2,0,42,0,9,true,true,1 (provisional class 1 response),Only supported class: High-confidence provisional positives train the exploratory class-1-vs-background baseline and appear in the supported-class map at p>=0.5.
+2,Natural lakes and ponds,,0,0,0,0,0,0,0,0,0,0,0,false,false,,No provisional labels; class unsupported and not mapped.
+3,Reservoirs and artificial freshwater impoundments,,0,0,0,0,0,0,0,0,0,0,0,false,false,,No provisional labels; class unsupported and not mapped.
+4,Freshwater marshes,,0,0,0,0,0,0,0,0,0,0,0,false,false,,No provisional labels; class unsupported and not mapped.
+5,Freshwater swamps and vegetated wetlands,,0,0,0,0,0,0,0,0,0,0,0,false,false,,No provisional labels; class unsupported and not mapped.
+6,Seasonally inundated freshwater floodplains,candidate_class_6_medium,0,4,0,4,0,0,0,4,0,0,0,false,false,,Four Medium-confidence class-6 candidates exist but Medium/Low labels are excluded from primary training and the count is below the frozen 30-sample minimum; class 6 is not mapped.
+-1,Training background (not an OBU class),training_background_not_obu_class,69,0,0,69,69,69,0,0,41,9,19,true,true,0 (background response; not an OBU class; not a negative reference),Training background role only (training code -1; map code 0 at p<0.5); not an OBU class and not an independent negative reference label.

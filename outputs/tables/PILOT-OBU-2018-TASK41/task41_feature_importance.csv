@@ -1,0 +1,14 @@
+rank,feature,impurity_importance,importance_std_across_trees,note
+1,NDVI,0.2002854301,0.3763011340,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+2,elevation_m,0.1943263083,0.3756921196,Impurity importance is descriptive only; terrain may partly reflect sampling/design confounding between bank-interior positives and random background points.
+3,NDWI,0.1303254303,0.3100557034,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+4,slope_deg,0.1077328533,0.2736910714,Impurity importance is descriptive only; terrain may partly reflect sampling/design confounding between bank-interior positives and random background points.
+5,MNDWI,0.0925480851,0.2596706108,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+6,VH_dB,0.0837769894,0.2492817578,Impurity importance is descriptive only; dry radar VH values below -40 dB are withheld by the value gate and are never imputed.
+7,B11,0.0497802488,0.1907473270,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+8,VV_dB,0.0492778046,0.1910109508,Impurity importance is descriptive only; dry radar VH values below -40 dB are withheld by the value gate and are never imputed.
+9,B08,0.0369790366,0.1617183118,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+10,B12,0.0278461371,0.1308155104,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+11,B03,0.0092903200,0.0272030499,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+12,B02,0.0089420660,0.0275594143,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
+13,B04,0.0088892902,0.0288850568,"Mean decrease in impurity is descriptive only, biased under collinearity/scale and not a causal or accuracy measure."
