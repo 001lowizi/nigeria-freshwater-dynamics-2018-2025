@@ -1,0 +1,95 @@
+{
+  "schema_version": "task42_evidence_gaps_v1",
+  "task": "PILOT-OBU-2018-TASK42",
+  "generated_at_utc": "2026-12-29T23:37:34Z",
+  "independent_validation_references_accepted": 0,
+  "statement": "No class has independent accepted reference labels or independent validation sites. Weak satellite-derived candidates are not independent validation.",
+  "gwl_fcs30d_acquisition": {
+    "status": "not_acquired",
+    "source": "GWL_FCS30D annual 30 m wetland map 2018 (Zenodo 10068479; CC BY 4.0); satellite-derived weak context only, never independent reference",
+    "note": "Optional weak context only; never an independent reference label."
+  },
+  "gaps": [
+    {
+      "class_code": 2,
+      "class_name": "Natural lakes and ponds",
+      "decision": "refuse_fit_evidence_gap",
+      "blocker": "no credible natural-origin evidence: LakeATLAS intersect=0, GLWD lake/pond=0, GDW barrier/reservoir intersect=0; standing-water geometry alone cannot establish a natural lake or pond",
+      "candidate_sites_total": 74,
+      "included_sites": 0,
+      "training_pixels_if_forced": 0,
+      "holdout_pixels_if_forced": 0,
+      "independent_validation_references": 0,
+      "evidence_layers_inspected": [
+        "GLWD v2",
+        "WorldCover 2021 v200",
+        "Task 38 observed water",
+        "RiverATLAS v1.0",
+        "LakeATLAS v1.0",
+        "Global Dam Watch v1.0",
+        "Copernicus GLO-30 DEM",
+        "GWL_FCS30D 2018 (optional; see acquisition status)"
+      ],
+      "what_would_be_needed": [
+        "independent accepted reference labels or authoritative class-specific inventory records",
+        "for class 2: natural-origin evidence (authoritative lake/pond inventory, basin/geomorphic evidence) and exclusion of small impoundments",
+        "for class 3: documented dam/barrier/impoundment record or authoritative reservoir inventory",
+        "for class 5: corroborated woody-canopy-over-hydric-soil evidence with enough spatially distinct sites (>=30 training site target and >=15 independent validation references)"
+      ]
+    },
+    {
+      "class_code": 3,
+      "class_name": "Reservoirs and artificial freshwater impoundments",
+      "decision": "refuse_fit_evidence_gap",
+      "blocker": "no documented dam/barrier/impoundment/authoritative reservoir record intersects the AOI (GDW barriers 0, reservoirs 0; nearest barrier ~98.7 km); engineered origin is never inferred from shape",
+      "candidate_sites_total": 0,
+      "included_sites": 0,
+      "training_pixels_if_forced": 0,
+      "holdout_pixels_if_forced": 0,
+      "independent_validation_references": 0,
+      "evidence_layers_inspected": [
+        "GLWD v2",
+        "WorldCover 2021 v200",
+        "Task 38 observed water",
+        "RiverATLAS v1.0",
+        "LakeATLAS v1.0",
+        "Global Dam Watch v1.0",
+        "Copernicus GLO-30 DEM",
+        "GWL_FCS30D 2018 (optional; see acquisition status)"
+      ],
+      "what_would_be_needed": [
+        "independent accepted reference labels or authoritative class-specific inventory records",
+        "for class 2: natural-origin evidence (authoritative lake/pond inventory, basin/geomorphic evidence) and exclusion of small impoundments",
+        "for class 3: documented dam/barrier/impoundment record or authoritative reservoir inventory",
+        "for class 5: corroborated woody-canopy-over-hydric-soil evidence with enough spatially distinct sites (>=30 training site target and >=15 independent validation references)"
+      ]
+    },
+    {
+      "class_code": 5,
+      "class_name": "Freshwater swamps and vegetated wetlands",
+      "decision": "refuse_fit_evidence_gap",
+      "blocker": "woody swamp candidates are not corroborated: 10 GLWD forested-wetland components exist but 0 reach the majority WorldCover tree-cover rule (only 2 contain any tree pixels; centroid zones 1 train, 1 holdout; 7 blocks), far below the 30-site training target; ordinary forest is not equated with swamp",
+      "candidate_sites_total": 10,
+      "included_sites": 0,
+      "training_pixels_if_forced": 0,
+      "holdout_pixels_if_forced": 0,
+      "independent_validation_references": 0,
+      "evidence_layers_inspected": [
+        "GLWD v2",
+        "WorldCover 2021 v200",
+        "Task 38 observed water",
+        "RiverATLAS v1.0",
+        "LakeATLAS v1.0",
+        "Global Dam Watch v1.0",
+        "Copernicus GLO-30 DEM",
+        "GWL_FCS30D 2018 (optional; see acquisition status)"
+      ],
+      "what_would_be_needed": [
+        "independent accepted reference labels or authoritative class-specific inventory records",
+        "for class 2: natural-origin evidence (authoritative lake/pond inventory, basin/geomorphic evidence) and exclusion of small impoundments",
+        "for class 3: documented dam/barrier/impoundment record or authoritative reservoir inventory",
+        "for class 5: corroborated woody-canopy-over-hydric-soil evidence with enough spatially distinct sites (>=30 training site target and >=15 independent validation references)"
+      ]
+    }
+  ]
+}

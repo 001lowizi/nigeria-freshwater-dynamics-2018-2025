@@ -1,0 +1,342 @@
+{
+  "schema_version": "task42_outputs_manifest_v1",
+  "task": "PILOT-OBU-2018-TASK42",
+  "status": "provisional_exploratory_unvalidated",
+  "generated_at_utc": "2026-12-29T23:37:44Z",
+  "note": "All listed outputs are exploratory/unvalidated; independent validation references = 0. Raw acquisitions and temp files are not tracked.",
+  "inputs": [
+    {
+      "role": "task22_stack_manifest",
+      "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+      "size_bytes": 42098,
+      "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7"
+    },
+    {
+      "role": "task24_classification_manifest",
+      "path": "docs/datasets/task24_PILOT-OBU-2018-DRY_classification.json",
+      "size_bytes": 17059,
+      "sha256": "55c919d794c5f6dbe0b864c68e4737eabe6c05de1b0393603306b5b265ee4c50"
+    },
+    {
+      "role": "frozen_feature_stack_14band",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+      "size_bytes": 10663093,
+      "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e"
+    },
+    {
+      "role": "staged_copernicus_dem",
+      "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+      "size_bytes": 644787,
+      "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/glwd_v2_main_class_20m.tif",
+      "size_bytes": 5759,
+      "sha256": "aae7261b9952990593ac5ebd89243d1e7156c48126eea4ccca32c705a4bc3956"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/worldcover_2021_mode_20m.tif",
+      "size_bytes": 37683,
+      "sha256": "c36d158ed1483a2caec78f44596545956fb6111340fd13b68c787a4caacde00d"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/observed_water_state_20m.tif",
+      "size_bytes": 11952,
+      "sha256": "b39831fb679d74cd7263b7d5205ec220d433086b0972600ea85c369af93e6f3c"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/observed_water_support_20m.tif",
+      "size_bytes": 17769,
+      "sha256": "6e291b706c9531943616a60cbcae400699375be9bab3d510fb725181b94e8912"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/riveratlas_distance_20m.tif",
+      "size_bytes": 572568,
+      "sha256": "8656a9f3997f7f99ea68d0a2c7e301b76026a8544544aaec352014a372e28bd2"
+    },
+    {
+      "role": "task41_model_read_only",
+      "path": "outputs/models/PILOT-OBU-2018-TASK41/task41_random_forest_binary.joblib",
+      "size_bytes": 60675,
+      "sha256": "d1a8456b97ff636a09d9fb8c5eb2d0827bedde304b9ccd4f5d04fe6fab497a09"
+    },
+    {
+      "role": "task41_probability_read_only",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK41/task41_class1_probability_20m.tif",
+      "size_bytes": 340157,
+      "sha256": "b2de4ec40cf4bc2f624543cb24b686b4635e4e019acbdd109b566da53277475e"
+    },
+    {
+      "role": "task41_map_read_only",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK41/task41_supported_class1_map_20m.tif",
+      "size_bytes": 6836,
+      "sha256": "47a8d15517f8e662f21a1ac889da203dcae7739158d096a54eb82715943826cd"
+    }
+  ],
+  "task41_baseline_reproduction": {
+    "task41_model_sha256": "d1a8456b97ff636a09d9fb8c5eb2d0827bedde304b9ccd4f5d04fe6fab497a09",
+    "task41_probability_sha256": "b2de4ec40cf4bc2f624543cb24b686b4635e4e019acbdd109b566da53277475e",
+    "task41_map_sha256": "47a8d15517f8e662f21a1ac889da203dcae7739158d096a54eb82715943826cd",
+    "feature_list_matches": true,
+    "valid_pixels": 250241,
+    "probability_max_abs_diff_vs_stored": 2.95639037695139e-08,
+    "probability_exact_within_1e-6": true,
+    "map_codes_identical_vs_stored": true,
+    "stored_map_codes": {
+      "0": 228139,
+      "1": 22102,
+      "255": 1034
+    },
+    "note": "Read-only re-prediction check; Task 41 outputs were not modified."
+  },
+  "fitted_classes": [
+    4,
+    6
+  ],
+  "refused_classes": [
+    2,
+    3,
+    5
+  ],
+  "combined_stats": {
+    "pixels": {
+      "0": 221954,
+      "1": 16308,
+      "4": 83,
+      "6": 311,
+      "253": 5741,
+      "254": 5844,
+      "255": 1034
+    },
+    "multi_response_pixels": 11343,
+    "resolved_by_margin_pixels": 5499,
+    "unresolved_ambiguous_pixels": 5844,
+    "unsupported_evidence_code_pixels": 5741,
+    "margin_rule": 0.2,
+    "threshold": 0.5
+  },
+  "outputs": [
+    {
+      "role": "geotiff",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK42/task42_combined_exploratory_map_20m.tif",
+      "size_bytes": 10072,
+      "sha256": "08d4907d7f9155e11e0989b5b64370e5fbe3e4b2b1c26f6ac6a4c09b0a1f4008"
+    },
+    {
+      "role": "geotiff",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK42/task42_combined_probability_margin_20m.tif",
+      "size_bytes": 55186,
+      "sha256": "4970d2f8a7e80faad962537892a4d5de9857c610e727bc9989ba3adcf928cb83"
+    },
+    {
+      "role": "geotiff",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK42/task42_observation_support_20m.tif",
+      "size_bytes": 17889,
+      "sha256": "1263d9a89cc8b8a0b81bb2f39cd1f0f34c5c9040d3eb901e2c10093dd50d5c11"
+    },
+    {
+      "role": "geotiff",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK42/task42_probability_6class_20m.tif",
+      "size_bytes": 927808,
+      "sha256": "73ba7b53f3a09473c931bf46e9c29519d334128be79802eef19993a904f186a3"
+    },
+    {
+      "role": "geotiff",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK42/task42_uncertainty_6class_20m.tif",
+      "size_bytes": 922146,
+      "sha256": "e1d79f379ead43fed0407363939871f144632fb0e1d04c3cad488ce56236af40"
+    },
+    {
+      "role": "geotiff",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK42/task42_unsupported_candidate_mask_20m.tif",
+      "size_bytes": 4280,
+      "sha256": "3302130fc21769a0ba88b32075a94002b98b492d8be722c8075cba92977745c8"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_candidate_counts.csv",
+      "size_bytes": 1546,
+      "sha256": "192ec88bde178dfd659ff5cfacda93f3cd4c883184e5ea042bf78edd9d43dc1e"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_candidates_all_classes.csv",
+      "size_bytes": 439055,
+      "sha256": "2811e2850d38fdbb54ab321a1548466faab74b5a4feeeb4a2ca8d3c21065a57b"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_class_gates.csv",
+      "size_bytes": 2120,
+      "sha256": "677f96e75d317943b291de60bdb3a0af14e520328a457970e84e30e84704f358"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_class_probability_summary.csv",
+      "size_bytes": 1505,
+      "sha256": "129913e29ea876da015dd830f755032b5a502d837753cbdd62f07a0b3ae1a794"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_combined_class_area_summary.csv",
+      "size_bytes": 1602,
+      "sha256": "5e836907050c9eaa4a4ca6c16c03057fc85fc7c1d263319b31d8f0fdf6f2f4f3"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_conflict_summary.csv",
+      "size_bytes": 673,
+      "sha256": "41863031d7c203a9baff05ccfe0b23e08c14c5774cbba1ae1909f8a34350895e"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_feature_importance.csv",
+      "size_bytes": 2468,
+      "sha256": "959db84bbe9e7c02a54187fcc2daf000e267b5ea498cee8868e54304d395f5c4"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_holdout_weak_agreement.csv",
+      "size_bytes": 674,
+      "sha256": "7f35d87224143c62f2459b22c8443a5277e760ddce9b5f78dca68e1c17b27aec"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_spatial_split_summary.csv",
+      "size_bytes": 1922,
+      "sha256": "c4212ad94a208c2a10dc2947b3ab20dd39b767a4e8dfd62734d9ddf31cd8029e"
+    },
+    {
+      "role": "table",
+      "path": "outputs/tables/PILOT-OBU-2018-TASK42/task42_task41_reproduction_check.csv",
+      "size_bytes": 578,
+      "sha256": "d0b17b93b87b556590c1560a1b8f131b1bc03b39881b1f359eba4671a0f0f41d"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_candidates_class_2.csv",
+      "size_bytes": 128217,
+      "sha256": "732f0a1898211ea83bd86b9d7303f24b06bd19e21ea59e35f1830350f30b369a"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_candidates_class_3.csv",
+      "size_bytes": 491,
+      "sha256": "7fb441f3f7f2f283eccfe0656a9f812e84f19ab6095ea0fa1c9832c4a501db21"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_candidates_class_4.csv",
+      "size_bytes": 198174,
+      "sha256": "ee461d2eda57685e50961e00cbb2e3de4c8fcc6ca7d2cc576b936e6f2d8ef2da"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_candidates_class_5.csv",
+      "size_bytes": 15283,
+      "sha256": "833a7364244f63ff181aa46f4434b8c57109545624f13bcee0f0829cd079cfc6"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_candidates_class_6.csv",
+      "size_bytes": 98854,
+      "sha256": "cb5dd288d7c40c161c7fd74aaf586a436cc7530454d2097015a1ddf68a8a9f44"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_evidence_gaps.json",
+      "size_bytes": 5117,
+      "sha256": "e3ed3acb9dfe9b69d78d5eaa248dd85386442614b8d8d2d2f05098fbab70f2bf"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_weak_training_labels_class_4.csv",
+      "size_bytes": 311679,
+      "sha256": "3c8330cf16fd1e0ae05a7f6660dd98c78b454586c0c705c83c2a87ac25fbf978"
+    },
+    {
+      "role": "reference",
+      "path": "outputs/reference/PILOT-OBU-2018-TASK42/task42_weak_training_labels_class_6.csv",
+      "size_bytes": 206819,
+      "sha256": "34c4f60e9d9c93c4a5bdc75d96d03b65c872f2203fbd17e3acaa3e9635d6dafd"
+    },
+    {
+      "role": "model_or_provenance",
+      "path": "outputs/models/PILOT-OBU-2018-TASK42/task42_class4_random_forest_onevsrest.joblib",
+      "size_bytes": 4536010,
+      "sha256": "bc380c33edd2e622a03b473141ef776839918cfd937787645ead2ff4ba149bb5"
+    },
+    {
+      "role": "model_or_provenance",
+      "path": "outputs/models/PILOT-OBU-2018-TASK42/task42_class6_random_forest_onevsrest.joblib",
+      "size_bytes": 3060314,
+      "sha256": "0835adcd8de4b0c5ba68fe418d3ab9f3abb1711516da8d6ac3f1316524b4311f"
+    },
+    {
+      "role": "model_or_provenance",
+      "path": "outputs/models/PILOT-OBU-2018-TASK42/task42_model_provenance.json",
+      "size_bytes": 32505,
+      "sha256": "1c92bcc4fddf3d937e0d777c3a961ff18da6af5ff174073cbc9a9d00f434746d"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_class4_probability_map.pdf",
+      "size_bytes": 151770,
+      "sha256": "bb8c39a59c60bbd0cc048c10a074ab956d48183824b9fc1f31d88fde33e228a7"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_class4_probability_map.png",
+      "size_bytes": 263181,
+      "sha256": "69b4d65bfc61cb6ed053864d5dfe1dead3b967eafff6fb936c6192e3fea75555"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_class6_probability_map.pdf",
+      "size_bytes": 186190,
+      "sha256": "b08c0eae65a6cfd6549de7e7b737d5b46e7232090df25a02bd140b86637fe23c"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_class6_probability_map.png",
+      "size_bytes": 337436,
+      "sha256": "32c58d0c7d26d95c28688522ca1acff1cae1ac47493892626f96a00f01c0b100"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_combined_exploratory_map.pdf",
+      "size_bytes": 48853,
+      "sha256": "b690dbe24946ddc0eae598b1740882b66ca6aba98c115dd4e83efc6ee1f5b137"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_combined_exploratory_map.png",
+      "size_bytes": 118181,
+      "sha256": "b4c8ba153768b4f71e21b5d55a00209c04b129a765fc211bec4cb3553e114d51"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_unsupported_candidate_evidence.pdf",
+      "size_bytes": 35687,
+      "sha256": "47ed5aec1f61a193a8712f02e28f98004bf5f062bf5c5dadbcf6c2c1cf622d0a"
+    },
+    {
+      "role": "map",
+      "path": "outputs/maps/PILOT-OBU-2018-TASK42/task42_unsupported_candidate_evidence.png",
+      "size_bytes": 86482,
+      "sha256": "925ef6c31b014a5bf45bb5acfb9bd5f1e621839b6789cdf606ecbb1f10516872"
+    },
+    {
+      "role": "geopackage",
+      "path": "outputs/geopackage/PILOT-OBU-2018-TASK42/PILOT-OBU-2018-TASK42_exploratory.gpkg",
+      "size_bytes": 704512,
+      "sha256": "f9b76ecb1510c5b3978ff57fb1d36804899a9d0acda7be63b96d93dec70cf8a8"
+    }
+  ],
+  "outputs_count": 36
+}

@@ -1,0 +1,11 @@
+field,value
+task41_model_sha256,d1a8456b97ff636a09d9fb8c5eb2d0827bedde304b9ccd4f5d04fe6fab497a09
+task41_probability_sha256,b2de4ec40cf4bc2f624543cb24b686b4635e4e019acbdd109b566da53277475e
+task41_map_sha256,47a8d15517f8e662f21a1ac889da203dcae7739158d096a54eb82715943826cd
+feature_list_matches,true
+valid_pixels,250241
+probability_max_abs_diff_vs_stored,2.95639037695139e-08
+probability_exact_within_1e-6,true
+map_codes_identical_vs_stored,true
+stored_map_codes,"{""0"": 228139, ""1"": 22102, ""255"": 1034}"
+note,Read-only re-prediction check; Task 41 outputs were not modified.

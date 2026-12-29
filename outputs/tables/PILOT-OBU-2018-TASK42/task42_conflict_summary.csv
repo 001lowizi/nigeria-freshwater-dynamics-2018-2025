@@ -1,0 +1,5 @@
+responding_classes,pixels,resolved_by_margin_pixels,unresolved_ambiguous_pixels,margin_rule,note
+1+4+6,6428,1727,4701,top1-top2 >= 0.2 resolves to the top class; otherwise code 254,independent one-vs-rest responses conflict; not simply stacked
+1+6,2568,2106,462,top1-top2 >= 0.2 resolves to the top class; otherwise code 254,independent one-vs-rest responses conflict; not simply stacked
+1+4,2156,1642,514,top1-top2 >= 0.2 resolves to the top class; otherwise code 254,independent one-vs-rest responses conflict; not simply stacked
+4+6,191,24,167,top1-top2 >= 0.2 resolves to the top class; otherwise code 254,independent one-vs-rest responses conflict; not simply stacked

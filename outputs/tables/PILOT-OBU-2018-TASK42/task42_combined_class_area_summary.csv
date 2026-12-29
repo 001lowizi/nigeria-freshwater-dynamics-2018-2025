@@ -1,0 +1,8 @@
+layer,code,label,pixels,area_m2,area_km2,fraction_of_grid,fraction_of_valid_support,is_obu_class_role,exploratory_note
+combined_exploratory_map,0,Background response (no model response at p >= 0.5; not an ecosystems class; not a negative reference),221954,88781600.0,88.7816,0.883311,0.886961,False,background is not an ecosystem class and not a negative reference
+combined_exploratory_map,1,"Class 1 Rivers and streams (Task 41 baseline, p >= 0.5; provisional)",16308,6523200.0,6.5232,0.064901,0.065169,True,"provisional exploratory class response, unvalidated; code 0 is background only"
+combined_exploratory_map,4,"Class 4 Freshwater marshes (new weak exploratory model, p >= 0.5; provisional)",83,33200.0,0.0332,0.00033,0.000332,True,"provisional exploratory class response, unvalidated; code 0 is background only"
+combined_exploratory_map,6,"Class 6 Seasonally inundated floodplains (new weak exploratory model, p >= 0.5; provisional)",311,124400.0,0.1244,0.001238,0.001243,True,"provisional exploratory class response, unvalidated; code 0 is background only"
+combined_exploratory_map,253,Candidate evidence for unsupported classes 2/3/5 (no model fitted; unresolved),5741,2296400.0,2.2964,0.022847,0.022942,False,explicit non-class code; see legend
+combined_exploratory_map,254,Ambiguous / conflicting model responses (unresolved conflict),5844,2337600.0,2.3376,0.023257,0.023353,False,explicit non-class code; see legend
+combined_exploratory_map,255,Withheld: value-invalid or insufficient dry observation support,1034,413600.0,0.4136,0.004115,0.004132,False,explicit non-class code; see legend

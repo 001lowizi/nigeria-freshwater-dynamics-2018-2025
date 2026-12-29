@@ -1,0 +1,901 @@
+{
+  "schema_version": "task42_remaining_classes_v1",
+  "task": "Task 42 - remaining freshwater ecosystem classes 2-6 (exploratory, unvalidated)",
+  "status": "provisional_exploratory_unvalidated",
+  "generated_at_utc": "2026-12-29T23:37:34Z",
+  "scope_statement": "Task 41 exploratory class-1 baseline preserved read-only. Classes 2-6 advanced via local candidate generation and conservative evidence gates. Weak one-vs-rest RF fitted only for classes 4 and 6; classes 2, 3 and 5 refused with evidence-gap records. Combined map is provisional, exploratory and unvalidated; no independent validation exists.",
+  "independent_validation": {
+    "accepted_reference_labels": 0,
+    "independent_validation_sites": 0,
+    "weak_satellite_candidates_treated_as_validation": false,
+    "statement": "No weak label, provisional Task 41 label or satellite-derived candidate is independent validation."
+  },
+  "acquisition": {
+    "status": "not_acquired",
+    "source": "GWL_FCS30D annual 30 m wetland map 2018 (Zenodo 10068479; CC BY 4.0); satellite-derived weak context only, never independent reference",
+    "note": "Optional weak context only; never an independent reference label."
+  },
+  "inputs": [
+    {
+      "role": "task22_stack_manifest",
+      "path": "docs/datasets/task22_PILOT-OBU-2018-DRY_stack.json",
+      "size_bytes": 42098,
+      "sha256": "7cff3847cc6011cee7746c3f60cda9e3590ac01ee0126e9b831216ae961fcca7"
+    },
+    {
+      "role": "task24_classification_manifest",
+      "path": "docs/datasets/task24_PILOT-OBU-2018-DRY_classification.json",
+      "size_bytes": 17059,
+      "sha256": "55c919d794c5f6dbe0b864c68e4737eabe6c05de1b0393603306b5b265ee4c50"
+    },
+    {
+      "role": "frozen_feature_stack_14band",
+      "path": "data/processed/PILOT-OBU-2018-DRY/classification/pilot_feature_stack_20m.tif",
+      "size_bytes": 10663093,
+      "sha256": "ef9a934a51a976a64bfe94aa0be04a513f61e88da53f6d4f25ee8873e40c920e"
+    },
+    {
+      "role": "staged_copernicus_dem",
+      "path": "data/interim/PILOT-OBU-2018-DRY/dem/Copernicus_DSM_COG_10_N06_00_E008_00_DEM_20m_6933_ellipsoidal.tif",
+      "size_bytes": 644787,
+      "sha256": "f9d800e6f6392018a544960e8b44074123f86d12daed25cd4f7f01ab4b65d389"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/glwd_v2_main_class_20m.tif",
+      "size_bytes": 5759,
+      "sha256": "aae7261b9952990593ac5ebd89243d1e7156c48126eea4ccca32c705a4bc3956"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/worldcover_2021_mode_20m.tif",
+      "size_bytes": 37683,
+      "sha256": "c36d158ed1483a2caec78f44596545956fb6111340fd13b68c787a4caacde00d"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/observed_water_state_20m.tif",
+      "size_bytes": 11952,
+      "sha256": "b39831fb679d74cd7263b7d5205ec220d433086b0972600ea85c369af93e6f3c"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/observed_water_support_20m.tif",
+      "size_bytes": 17769,
+      "sha256": "6e291b706c9531943616a60cbcae400699375be9bab3d510fb725181b94e8912"
+    },
+    {
+      "role": "task42_context_raster",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK38/riveratlas_distance_20m.tif",
+      "size_bytes": 572568,
+      "sha256": "8656a9f3997f7f99ea68d0a2c7e301b76026a8544544aaec352014a372e28bd2"
+    },
+    {
+      "role": "task41_model_read_only",
+      "path": "outputs/models/PILOT-OBU-2018-TASK41/task41_random_forest_binary.joblib",
+      "size_bytes": 60675,
+      "sha256": "d1a8456b97ff636a09d9fb8c5eb2d0827bedde304b9ccd4f5d04fe6fab497a09"
+    },
+    {
+      "role": "task41_probability_read_only",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK41/task41_class1_probability_20m.tif",
+      "size_bytes": 340157,
+      "sha256": "b2de4ec40cf4bc2f624543cb24b686b4635e4e019acbdd109b566da53277475e"
+    },
+    {
+      "role": "task41_map_read_only",
+      "path": "outputs/geotiffs/PILOT-OBU-2018-TASK41/task41_supported_class1_map_20m.tif",
+      "size_bytes": 6836,
+      "sha256": "47a8d15517f8e662f21a1ac889da203dcae7739158d096a54eb82715943826cd"
+    }
+  ],
+  "grid": {
+    "crs": "EPSG:6933",
+    "transform": [
+      20.0,
+      0.0,
+      799360.0,
+      0.0,
+      -20.0,
+      779980.0
+    ],
+    "width": 437,
+    "height": 575,
+    "resolution_m": 20.0,
+    "pixel_area_m2": 400.0
+  },
+  "feature_frame": {
+    "predictors": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "NDWI",
+      "MNDWI",
+      "NDVI",
+      "VV_dB",
+      "VH_dB",
+      "elevation_m",
+      "slope_deg",
+      "tpi_m"
+    ],
+    "count": 14,
+    "frozen_task41_predictors": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "NDWI",
+      "MNDWI",
+      "NDVI",
+      "VV_dB",
+      "VH_dB",
+      "elevation_m",
+      "slope_deg"
+    ],
+    "added_terrain_feature": "tpi_m",
+    "terrain_feature_definition": "elevation_m minus 5x5 pixel local mean of elevation_m (Copernicus GLO-30 band 12); terrain position only",
+    "excluded_from_predictors": {
+      "channel_proximity_m": "frozen stack band 13; target-leaking engineering diagnostic",
+      "GLWD/WorldCover/RiverATLAS/observed-water/support/GWL": "candidate-defining evidence or validity context; never predictors",
+      "candidate/class/stratum/ID/split fields": "identifiers or label-derived fields",
+      "wet-window S1/S2": "wet S2 only ~22% finite coverage with invalid stored indices; wet S1 processed with a different backend (openEO gamma0-terrain) than dry S1 (local sarsen 0.9.6); excluded to avoid cross-backend mixing"
+    },
+    "forbidden_tokens": [
+      "candidate",
+      "label",
+      "blind",
+      "proposed",
+      "target",
+      "class",
+      "glwd",
+      "worldcover",
+      "riveratlas",
+      "hydroatlas",
+      "observed",
+      "water",
+      "support",
+      "acquisition",
+      "bin",
+      "channel_proximity",
+      "stratum",
+      "strata",
+      "arm",
+      "split",
+      "block",
+      "row",
+      "col",
+      "distance",
+      "uncertainty",
+      "id"
+    ],
+    "leakage_check_passed": true
+  },
+  "candidate_methods": {
+    "2": {
+      "footprint_rule": "WorldCover permanent water (80) & observed both-window water (state 3) & GLWD != large river (4) & RiverATLAS distance > 100 m & non-saline",
+      "inclusion_rule": "none: natural-origin evidence required and absent (LakeATLAS intersect=0, GLWD lake/pond=0, GDW barrier/reservoir intersect=0)",
+      "source_classes": "WorldCover 80 permanent water; observed water state 3; GLWD main class != 4; RiverATLAS distance"
+    },
+    "3": {
+      "footprint_rule": "documented GDW barrier/reservoir or authoritative impoundment record intersecting the AOI",
+      "inclusion_rule": "none: zero GDW barriers and zero GDW reservoirs intersect; engineered origin is never inferred from shape",
+      "source_classes": "Global Dam Watch v1.0 barrier/reservoir records"
+    },
+    "4": {
+      "footprint_rule": "WorldCover 90 herbaceous wetland & non-saline & not built-up & not open water & not GLWD rice paddy (33)",
+      "inclusion_rule": "footprint & observed wet or both-window water support (state 2/3) & slope < 5 degrees; site-level majority rule",
+      "source_classes": "WorldCover 90 herbaceous wetland; observed water state 2/3; GLWD main class; Copernicus GLO-30 slope"
+    },
+    "5": {
+      "footprint_rule": "GLWD v2 forested wetland classes 12/14/26 & non-saline & not built-up & not open water",
+      "inclusion_rule": "footprint & WorldCover tree cover (10) & site-level majority rule",
+      "source_classes": "GLWD v2 classes 12/14/26; WorldCover 10 tree cover"
+    },
+    "6": {
+      "footprint_rule": "(RiverATLAS distance <= 100 m or GLWD 12 riverine seasonally flooded) & observed wet or both-window water support (state 2/3) & non-saline & not built-up & not open water & not GLWD rice paddy (33)",
+      "inclusion_rule": "footprint & not WorldCover tree cover (10) & slope < 10 degrees; site-level majority rule",
+      "source_classes": "RiverATLAS distance; GLWD 12; observed water state 2/3; WorldCover 10/80; GLWD 33; slope"
+    }
+  },
+  "gates": [
+    {
+      "class_code": 2,
+      "class_name": "Natural lakes and ponds",
+      "candidate_sites_total": 74,
+      "included_sites_total": 0,
+      "included_sites_train": 0,
+      "included_sites_buffer": 0,
+      "included_sites_holdout": 0,
+      "training_pixels": 0,
+      "holdout_pixels": 0,
+      "training_blocks": 0,
+      "holdout_blocks": 0,
+      "features_finite_train": false,
+      "features_finite_holdout": false,
+      "independent_validation_references": 0,
+      "independent_validation_target_15_met": false,
+      "fit_permitted": false,
+      "decision": "refuse_fit_evidence_gap",
+      "refusal_or_fit_reason": "no credible natural-origin evidence: LakeATLAS intersect=0, GLWD lake/pond=0, GDW barrier/reservoir intersect=0; standing-water geometry alone cannot establish a natural lake or pond",
+      "gate_min_training_pixels_30": false,
+      "gate_min_holdout_pixels_15": false,
+      "gate_min_training_sites_10": false,
+      "gate_min_holdout_sites_3": false,
+      "gate_min_training_blocks_10": false,
+      "gate_min_holdout_blocks_3": false,
+      "gate_features_finite_train": false,
+      "gate_features_finite_holdout": false,
+      "gate_independent_validation_references_15_target_met": false
+    },
+    {
+      "class_code": 3,
+      "class_name": "Reservoirs and artificial freshwater impoundments",
+      "candidate_sites_total": 0,
+      "included_sites_total": 0,
+      "included_sites_train": 0,
+      "included_sites_buffer": 0,
+      "included_sites_holdout": 0,
+      "training_pixels": 0,
+      "holdout_pixels": 0,
+      "training_blocks": 0,
+      "holdout_blocks": 0,
+      "features_finite_train": false,
+      "features_finite_holdout": false,
+      "independent_validation_references": 0,
+      "independent_validation_target_15_met": false,
+      "fit_permitted": false,
+      "decision": "refuse_fit_evidence_gap",
+      "refusal_or_fit_reason": "no documented dam/barrier/impoundment/authoritative reservoir record intersects the AOI (GDW barriers 0, reservoirs 0; nearest barrier ~98.7 km); engineered origin is never inferred from shape",
+      "gate_min_training_pixels_30": false,
+      "gate_min_holdout_pixels_15": false,
+      "gate_min_training_sites_10": false,
+      "gate_min_holdout_sites_3": false,
+      "gate_min_training_blocks_10": false,
+      "gate_min_holdout_blocks_3": false,
+      "gate_features_finite_train": false,
+      "gate_features_finite_holdout": false,
+      "gate_independent_validation_references_15_target_met": false
+    },
+    {
+      "class_code": 4,
+      "class_name": "Freshwater marshes",
+      "candidate_sites_total": 129,
+      "included_sites_total": 81,
+      "included_sites_train": 66,
+      "included_sites_buffer": 5,
+      "included_sites_holdout": 10,
+      "training_pixels": 640,
+      "holdout_pixels": 58,
+      "training_blocks": 54,
+      "holdout_blocks": 9,
+      "features_finite_train": true,
+      "features_finite_holdout": true,
+      "independent_validation_references": 0,
+      "independent_validation_target_15_met": false,
+      "fit_permitted": true,
+      "decision": "fit_weak_exploratory_one_vs_rest",
+      "refusal_or_fit_reason": "",
+      "gate_min_training_pixels_30": true,
+      "gate_min_holdout_pixels_15": true,
+      "gate_min_training_sites_10": true,
+      "gate_min_holdout_sites_3": true,
+      "gate_min_training_blocks_10": true,
+      "gate_min_holdout_blocks_3": true,
+      "gate_features_finite_train": true,
+      "gate_features_finite_holdout": true,
+      "gate_independent_validation_references_15_target_met": false
+    },
+    {
+      "class_code": 5,
+      "class_name": "Freshwater swamps and vegetated wetlands",
+      "candidate_sites_total": 10,
+      "included_sites_total": 0,
+      "included_sites_train": 0,
+      "included_sites_buffer": 0,
+      "included_sites_holdout": 0,
+      "training_pixels": 0,
+      "holdout_pixels": 0,
+      "training_blocks": 0,
+      "holdout_blocks": 0,
+      "features_finite_train": false,
+      "features_finite_holdout": false,
+      "independent_validation_references": 0,
+      "independent_validation_target_15_met": false,
+      "fit_permitted": false,
+      "decision": "refuse_fit_evidence_gap",
+      "refusal_or_fit_reason": "woody swamp candidates are not corroborated: 10 GLWD forested-wetland components exist but 0 reach the majority WorldCover tree-cover rule (only 2 contain any tree pixels; centroid zones 1 train, 1 holdout; 7 blocks), far below the 30-site training target; ordinary forest is not equated with swamp",
+      "gate_min_training_pixels_30": false,
+      "gate_min_holdout_pixels_15": false,
+      "gate_min_training_sites_10": false,
+      "gate_min_holdout_sites_3": false,
+      "gate_min_training_blocks_10": false,
+      "gate_min_holdout_blocks_3": false,
+      "gate_features_finite_train": false,
+      "gate_features_finite_holdout": false,
+      "gate_independent_validation_references_15_target_met": false
+    },
+    {
+      "class_code": 6,
+      "class_name": "Seasonally inundated freshwater floodplains",
+      "candidate_sites_total": 59,
+      "included_sites_total": 46,
+      "included_sites_train": 38,
+      "included_sites_buffer": 3,
+      "included_sites_holdout": 5,
+      "training_pixels": 422,
+      "holdout_pixels": 41,
+      "training_blocks": 33,
+      "holdout_blocks": 5,
+      "features_finite_train": true,
+      "features_finite_holdout": true,
+      "independent_validation_references": 0,
+      "independent_validation_target_15_met": false,
+      "fit_permitted": true,
+      "decision": "fit_weak_exploratory_one_vs_rest",
+      "refusal_or_fit_reason": "",
+      "gate_min_training_pixels_30": true,
+      "gate_min_holdout_pixels_15": true,
+      "gate_min_training_sites_10": true,
+      "gate_min_holdout_sites_3": true,
+      "gate_min_training_blocks_10": true,
+      "gate_min_holdout_blocks_3": true,
+      "gate_features_finite_train": true,
+      "gate_features_finite_holdout": true,
+      "gate_independent_validation_references_15_target_met": false
+    }
+  ],
+  "fitted_classes": [
+    4,
+    6
+  ],
+  "refused_classes": [
+    2,
+    3,
+    5
+  ],
+  "models": {
+    "4": {
+      "class_code": 4,
+      "class_name": "Freshwater marshes",
+      "status": "provisional_exploratory_unvalidated",
+      "artifact_path": "outputs/models/PILOT-OBU-2018-TASK42/task42_class4_random_forest_onevsrest.joblib",
+      "artifact_sha256": "bc380c33edd2e622a03b473141ef776839918cfd937787645ead2ff4ba149bb5",
+      "artifact_bytes": 4536010,
+      "config": {
+        "n_estimators": 300,
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "n_jobs": 1,
+        "random_state": 20180331
+      },
+      "fitted_manifest": {
+        "estimator": "sklearn.ensemble.RandomForestClassifier",
+        "sklearn_version": "1.10.0",
+        "parameters": {
+          "n_estimators": 300,
+          "criterion": "gini",
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "n_jobs": 1,
+          "random_state": 20180331
+        },
+        "feature_names": [
+          "B02",
+          "B03",
+          "B04",
+          "B08",
+          "B11",
+          "B12",
+          "NDWI",
+          "MNDWI",
+          "NDVI",
+          "VV_dB",
+          "VH_dB",
+          "elevation_m",
+          "slope_deg",
+          "tpi_m"
+        ],
+        "classes": [
+          0,
+          1
+        ],
+        "n_estimators_fitted": 300,
+        "random_state": 20180331,
+        "note": "Fitted only after pilot.classification.adequacy permitted the fit; probabilities are uncalibrated impurity-based outputs."
+      },
+      "feature_names": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "NDWI",
+        "MNDWI",
+        "NDVI",
+        "VV_dB",
+        "VH_dB",
+        "elevation_m",
+        "slope_deg",
+        "tpi_m"
+      ],
+      "training_agreement_weak": {
+        "positive_pixels": 640,
+        "negative_pixels": 1280,
+        "positive_predicted_present_at_0p5": 640,
+        "negative_predicted_absent_at_0p5": 1280,
+        "agreement_fraction": 1.0
+      },
+      "holdout_agreement_weak": {
+        "positive_pixels": 58,
+        "negative_pixels": 116,
+        "positive_predicted_present_at_0p5": 53,
+        "negative_predicted_absent_at_0p5": 115,
+        "agreement_fraction": 0.9655172413793104
+      },
+      "holdout_role_note": "weak holdout label agreement only; NOT independent validation and NOT scientific accuracy",
+      "training_counts": {
+        "positive_pixels": 640,
+        "background_pixels": 1280,
+        "background_available": 171733
+      },
+      "holdout_counts": {
+        "positive_pixels": 58,
+        "background_pixels": 116,
+        "background_available": 61789
+      },
+      "feature_importance": [
+        {
+          "class_code": 4,
+          "rank": 1,
+          "feature": "elevation_m",
+          "impurity_importance": 0.19740793486536892,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 2,
+          "feature": "NDVI",
+          "impurity_importance": 0.18608898524440348,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 3,
+          "feature": "NDWI",
+          "impurity_importance": 0.1294238835274057,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 4,
+          "feature": "VH_dB",
+          "impurity_importance": 0.09164891769870367,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 5,
+          "feature": "MNDWI",
+          "impurity_importance": 0.07276196471223763,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 6,
+          "feature": "B11",
+          "impurity_importance": 0.07152135061278131,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 7,
+          "feature": "tpi_m",
+          "impurity_importance": 0.04746441528324026,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 8,
+          "feature": "VV_dB",
+          "impurity_importance": 0.043188559750765694,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 9,
+          "feature": "B08",
+          "impurity_importance": 0.043104362161902915,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 10,
+          "feature": "B12",
+          "impurity_importance": 0.0354533404441895,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 11,
+          "feature": "slope_deg",
+          "impurity_importance": 0.025839808884061722,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 12,
+          "feature": "B03",
+          "impurity_importance": 0.020482030043389592,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 13,
+          "feature": "B04",
+          "impurity_importance": 0.018741942560091138,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 4,
+          "rank": 14,
+          "feature": "B02",
+          "impurity_importance": 0.016872504211458444,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        }
+      ],
+      "environment": {
+        "sklearn": "1.10.0",
+        "python": "3.12.10"
+      }
+    },
+    "6": {
+      "class_code": 6,
+      "class_name": "Seasonally inundated freshwater floodplains",
+      "status": "provisional_exploratory_unvalidated",
+      "artifact_path": "outputs/models/PILOT-OBU-2018-TASK42/task42_class6_random_forest_onevsrest.joblib",
+      "artifact_sha256": "0835adcd8de4b0c5ba68fe418d3ab9f3abb1711516da8d6ac3f1316524b4311f",
+      "artifact_bytes": 3060314,
+      "config": {
+        "n_estimators": 300,
+        "criterion": "gini",
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "bootstrap": true,
+        "n_jobs": 1,
+        "random_state": 20180331
+      },
+      "fitted_manifest": {
+        "estimator": "sklearn.ensemble.RandomForestClassifier",
+        "sklearn_version": "1.10.0",
+        "parameters": {
+          "n_estimators": 300,
+          "criterion": "gini",
+          "max_depth": null,
+          "min_samples_leaf": 1,
+          "max_features": "sqrt",
+          "bootstrap": true,
+          "n_jobs": 1,
+          "random_state": 20180331
+        },
+        "feature_names": [
+          "B02",
+          "B03",
+          "B04",
+          "B08",
+          "B11",
+          "B12",
+          "NDWI",
+          "MNDWI",
+          "NDVI",
+          "VV_dB",
+          "VH_dB",
+          "elevation_m",
+          "slope_deg",
+          "tpi_m"
+        ],
+        "classes": [
+          0,
+          1
+        ],
+        "n_estimators_fitted": 300,
+        "random_state": 20180331,
+        "note": "Fitted only after pilot.classification.adequacy permitted the fit; probabilities are uncalibrated impurity-based outputs."
+      },
+      "feature_names": [
+        "B02",
+        "B03",
+        "B04",
+        "B08",
+        "B11",
+        "B12",
+        "NDWI",
+        "MNDWI",
+        "NDVI",
+        "VV_dB",
+        "VH_dB",
+        "elevation_m",
+        "slope_deg",
+        "tpi_m"
+      ],
+      "training_agreement_weak": {
+        "positive_pixels": 422,
+        "negative_pixels": 844,
+        "positive_predicted_present_at_0p5": 422,
+        "negative_predicted_absent_at_0p5": 844,
+        "agreement_fraction": 1.0
+      },
+      "holdout_agreement_weak": {
+        "positive_pixels": 41,
+        "negative_pixels": 82,
+        "positive_predicted_present_at_0p5": 41,
+        "negative_predicted_absent_at_0p5": 78,
+        "agreement_fraction": 0.967479674796748
+      },
+      "holdout_role_note": "weak holdout label agreement only; NOT independent validation and NOT scientific accuracy",
+      "training_counts": {
+        "positive_pixels": 422,
+        "background_pixels": 844,
+        "background_available": 171733
+      },
+      "holdout_counts": {
+        "positive_pixels": 41,
+        "background_pixels": 82,
+        "background_available": 61789
+      },
+      "feature_importance": [
+        {
+          "class_code": 6,
+          "rank": 1,
+          "feature": "NDVI",
+          "impurity_importance": 0.19433549403233014,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 2,
+          "feature": "elevation_m",
+          "impurity_importance": 0.18113915133786723,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 3,
+          "feature": "VH_dB",
+          "impurity_importance": 0.13359100585739508,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 4,
+          "feature": "NDWI",
+          "impurity_importance": 0.09857165063913206,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 5,
+          "feature": "MNDWI",
+          "impurity_importance": 0.08082741169963416,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 6,
+          "feature": "B11",
+          "impurity_importance": 0.06878020709056026,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 7,
+          "feature": "VV_dB",
+          "impurity_importance": 0.056969802325947394,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 8,
+          "feature": "tpi_m",
+          "impurity_importance": 0.03990712082869725,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 9,
+          "feature": "B12",
+          "impurity_importance": 0.03511729568583526,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 10,
+          "feature": "B08",
+          "impurity_importance": 0.031319580380919004,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 11,
+          "feature": "B03",
+          "impurity_importance": 0.022355757393294748,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 12,
+          "feature": "B04",
+          "impurity_importance": 0.01998357730372283,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 13,
+          "feature": "B02",
+          "impurity_importance": 0.019297693329763166,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        },
+        {
+          "class_code": 6,
+          "rank": 14,
+          "feature": "slope_deg",
+          "impurity_importance": 0.017804252094901458,
+          "note": "impurity-based, uncalibrated; weak labels; not causal"
+        }
+      ],
+      "environment": {
+        "sklearn": "1.10.0",
+        "python": "3.12.10"
+      }
+    }
+  },
+  "task41_baseline_reproduction": {
+    "task41_model_sha256": "d1a8456b97ff636a09d9fb8c5eb2d0827bedde304b9ccd4f5d04fe6fab497a09",
+    "task41_probability_sha256": "b2de4ec40cf4bc2f624543cb24b686b4635e4e019acbdd109b566da53277475e",
+    "task41_map_sha256": "47a8d15517f8e662f21a1ac889da203dcae7739158d096a54eb82715943826cd",
+    "feature_list_matches": true,
+    "valid_pixels": 250241,
+    "probability_max_abs_diff_vs_stored": 2.95639037695139e-08,
+    "probability_exact_within_1e-6": true,
+    "map_codes_identical_vs_stored": true,
+    "stored_map_codes": {
+      "0": 228139,
+      "1": 22102,
+      "255": 1034
+    },
+    "note": "Read-only re-prediction check; Task 41 outputs were not modified."
+  },
+  "combined_map": {
+    "legend": {
+      "0": {
+        "label": "Background response (no model response at p >= 0.5; not an ecosystems class; not a negative reference)",
+        "rgb": [
+          0.93,
+          0.91,
+          0.86
+        ]
+      },
+      "1": {
+        "label": "Class 1 Rivers and streams (Task 41 baseline, p >= 0.5; provisional)",
+        "rgb": [
+          0.26,
+          0.49,
+          0.83
+        ]
+      },
+      "4": {
+        "label": "Class 4 Freshwater marshes (new weak exploratory model, p >= 0.5; provisional)",
+        "rgb": [
+          0.18,
+          0.65,
+          0.52
+        ]
+      },
+      "6": {
+        "label": "Class 6 Seasonally inundated floodplains (new weak exploratory model, p >= 0.5; provisional)",
+        "rgb": [
+          0.95,
+          0.62,
+          0.18
+        ]
+      },
+      "253": {
+        "label": "Candidate evidence for unsupported classes 2/3/5 (no model fitted; unresolved)",
+        "rgb": [
+          0.58,
+          0.4,
+          0.74
+        ]
+      },
+      "254": {
+        "label": "Ambiguous / conflicting model responses (unresolved conflict)",
+        "rgb": [
+          0.84,
+          0.25,
+          0.55
+        ]
+      },
+      "255": {
+        "label": "Withheld: value-invalid or insufficient dry observation support",
+        "rgb": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      }
+    },
+    "threshold": 0.5,
+    "margin_resolve_threshold": 0.2,
+    "conflict_handling": "independent model responses at p>=0.5; >=2 responses resolved to top class only when top1-top2>=0.20, otherwise code 254 ambiguous; no simple probability stacking",
+    "stats": {
+      "pixels": {
+        "0": 221954,
+        "1": 16308,
+        "4": 83,
+        "6": 311,
+        "253": 5741,
+        "254": 5844,
+        "255": 1034
+      },
+      "multi_response_pixels": 11343,
+      "resolved_by_margin_pixels": 5499,
+      "unresolved_ambiguous_pixels": 5844,
+      "unsupported_evidence_code_pixels": 5741,
+      "margin_rule": 0.2,
+      "threshold": 0.5
+    },
+    "conflicts": [
+      {
+        "responding_classes": "1+4+6",
+        "pixels": 6428,
+        "resolved_by_margin_pixels": 1727,
+        "unresolved_ambiguous_pixels": 4701,
+        "margin_rule": "top1-top2 >= 0.2 resolves to the top class; otherwise code 254",
+        "note": "independent one-vs-rest responses conflict; not simply stacked"
+      },
+      {
+        "responding_classes": "1+6",
+        "pixels": 2568,
+        "resolved_by_margin_pixels": 2106,
+        "unresolved_ambiguous_pixels": 462,
+        "margin_rule": "top1-top2 >= 0.2 resolves to the top class; otherwise code 254",
+        "note": "independent one-vs-rest responses conflict; not simply stacked"
+      },
+      {
+        "responding_classes": "1+4",
+        "pixels": 2156,
+        "resolved_by_margin_pixels": 1642,
+        "unresolved_ambiguous_pixels": 514,
+        "margin_rule": "top1-top2 >= 0.2 resolves to the top class; otherwise code 254",
+        "note": "independent one-vs-rest responses conflict; not simply stacked"
+      },
+      {
+        "responding_classes": "4+6",
+        "pixels": 191,
+        "resolved_by_margin_pixels": 24,
+        "unresolved_ambiguous_pixels": 167,
+        "margin_rule": "top1-top2 >= 0.2 resolves to the top class; otherwise code 254",
+        "note": "independent one-vs-rest responses conflict; not simply stacked"
+      }
+    ]
+  },
+  "limitations": [
+    "All class 4 and class 6 labels are weak satellite-derived candidates from layers with mixed dates (2018 windows, WorldCover 2021, GLWD v2 static); not independent reference labels.",
+    "Holdout agreement is spatial weak-label agreement only; no independent validation; not scientific accuracy.",
+    "GLWD riverine seasonally flooded forested (12) and WorldCover non-tree / herbaceous classes disagree in places; class 4 and class 6 candidates overlap and conflicts are mapped explicitly.",
+    "Classes 2, 3 and 5 are unresolved; code 253 only shows candidate evidence and is not an ecosystem class response.",
+    "Small unmapped ponds/impoundments cannot be excluded from the AOI.",
+    "GWL_FCS30D 2018 is optional weak context only and does not substitute for independent validation; see acquisition status."
+  ]
+}

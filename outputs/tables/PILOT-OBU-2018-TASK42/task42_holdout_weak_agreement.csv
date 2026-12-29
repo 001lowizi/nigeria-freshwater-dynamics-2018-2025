@@ -1,0 +1,5 @@
+class_code,partition,positive_pixels,negative_pixels,positive_predicted_present_at_0p5,negative_predicted_absent_at_0p5,agreement_fraction,role_note
+4,train_resubstitution,640,1280,640,1280,1.0,resubstitution on weak training labels only; NOT accuracy or validation
+4,holdout_weak_agreement,58,116,53,115,0.9655172413793104,weak holdout label agreement only; NOT independent validation and NOT scientific accuracy
+6,train_resubstitution,422,844,422,844,1.0,resubstitution on weak training labels only; NOT accuracy or validation
+6,holdout_weak_agreement,41,82,41,78,0.967479674796748,weak holdout label agreement only; NOT independent validation and NOT scientific accuracy
